@@ -1,0 +1,8 @@
+{
+  "_checked": "2026-12-04",
+  "kubernetes": "1.37",
+  "kubectl": "v1.37.3",
+  "kind": "v0.33.0",
+  "helm": "v4.3.2",
+  "app_image": "quay.io/nginx/nginx-unprivileged:1.31.10-alpine"
+}

@@ -6,7 +6,8 @@ MOD = ROOT / "Module01-Platform-Mindset"
 LAB = MOD / "pe-lab"
 if LAB.exists(): shutil.rmtree(LAB)
 LAB.mkdir()
-APP_IMG = "quay.io/nginx/nginx-unprivileged:1.29-alpine"
+VERS = check_versions()
+APP_IMG = VERS["app_image"]
 
 steps = []
 def step(title, goal, tags, blocks, why=None, check=None, story=None, folder="pe-lab/"):
@@ -26,7 +27,7 @@ step("Check your toolbelt",
      ["Slide 12", "~3 min"],
      [("cmd", "Terminal", "mkdir -p pe-lab && cd pe-lab\ndocker --version\nkind version\nkubectl version --client\nhelm version --short")],
      why=["<b>Docker</b> runs the containers. <b>kind</b> (Kubernetes in Docker) turns Docker containers into cluster nodes — a throwaway platform on your laptop.",
-          "<b>kubectl</b> is the CLI for the Kubernetes API. <b>Helm</b> installs packaged software (we use it from Module 5 on).",
+          "<b>kubectl</b> is the CLI for the Kubernetes API. <b>Helm</b> installs packaged software. This course uses <b>Helm 4</b>; Helm 3 reached the end of its feature releases in September 2026.",
           "Versions in your terminal may be newer. Any recent release works for this module."],
      check="All four commands print a version and none say <code>command not found</code>.",
      story="<b>Monday 09:05.</b> Priya joins Fastbite, a food-delivery startup with 40 developers. Her laptop is ready. Her manager says: <i>“Ship the new <code>payments-api</code> this week.”</i> Nobody has told her <i>how</i>. Before she asks, she checks her tools.",
@@ -75,7 +76,7 @@ metadata:
   name: payments
   labels:
     team: payments
-    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/enforce: restricted
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -106,7 +107,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: app
-          image: quay.io/nginx/nginx-unprivileged:1.29-alpine
+          image: quay.io/nginx/nginx-unprivileged:1.31.10-alpine
           ports:
             - containerPort: 8080
           resources:
@@ -175,7 +176,7 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: ${TEAM}
-  labels: {team: ${TEAM}, pod-security.kubernetes.io/enforce: baseline}
+  labels: {team: ${TEAM}, pod-security.kubernetes.io/enforce: restricted}
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -234,7 +235,7 @@ step("After the platform: the first golden path",
      "Capture the same decisions <b>once</b>, in a template, so a developer supplies only four values.",
      ["Slides 9–10", "~6 min"],
      [("cmd", "Create the golden-path template and script", tmpl),
-      ("cmd", "Deploy a brand-new service with four inputs", "./golden/deploy.sh menu-api catalog quay.io/nginx/nginx-unprivileged:1.29-alpine 8080\nkubectl -n catalog get deploy,svc,pdb,pods", {"max_lines": 25})],
+      ("cmd", "Deploy a brand-new service with four inputs", "./golden/deploy.sh menu-api catalog quay.io/nginx/nginx-unprivileged:1.31.10-alpine 8080\nkubectl -n catalog get deploy,svc,pdb,pods", {"max_lines": 25})],
      why=["The 73 lines of decisions now live in <b>one reviewed template</b> owned by the platform team. Security fixes happen there, once, for everyone.",
           "The developer's interface shrank from 73 lines to <b>4 values</b>: <code>NAME TEAM IMAGE PORT</code>.",
           "This is a <b>golden path</b>: the easiest route is also the safe route. It is not a gate — Priya can still write raw YAML when she needs to.",
@@ -263,6 +264,20 @@ done""")],
      why=["<code>kubectl port-forward</code> tunnels a local port to a Service through the API server — a quick way to test without an Ingress (Module 7 adds one).",
           "Same HTTP 200, same hardening. Consistency is the platform's product."],
      check="Both services print <b>HTTP 200</b> and both show <code>runAsNonRoot=true</code>.")
+
+# ---- 7b guardrail
+step("Guardrails: the platform rejects an unsafe pod",
+     "Try to start a pod that breaks the rules — the namespace the template created refuses it, with no human reviewer involved.",
+     ["Slide 10", "~3 min"],
+     [("cmd", "Terminal", """kubectl -n catalog run root-test --image=quay.io/nginx/nginx-unprivileged:1.31.10-alpine --restart=Never
+echo "exit code: $?"
+kubectl -n catalog get pods -l run=root-test --no-headers | wc -l | sed 's/^/root-test pods created: /'""", {"allow_fail": True})],
+     why=["The template labelled the namespace <code>pod-security.kubernetes.io/enforce: restricted</code>. That turns on the built-in <b>Pod Security Admission</b> controller for it.",
+          "<code>kubectl run</code> sends a bare pod: no <code>runAsNonRoot</code>, no seccomp profile, no dropped capabilities. The API server rejects it at <b>admission</b>, before anything is scheduled, and lists every violated rule.",
+          "The golden path's own pods pass, because the template sets exactly those fields. This is a <b>guardrail, not a gate</b>: the safe path is the easy path, and the unsafe path fails fast with a clear message.",
+          "We use <code>restricted</code>, the strictest standard profile, because Priya's manifest already meets it. <code>baseline</code> would have let an unsafe pod through."],
+     check="The output contains <b>forbidden: violates PodSecurity \"restricted:latest\"</b> and <b>root-test pods created: 0</b>.",
+     story="<b>Wednesday 14:00.</b> Priya tests a quick debug pod in the catalog namespace. It is rejected in milliseconds, with the exact fields to fix. No ticket, no reviewer, no waiting.")
 
 # ---- 8 measure & record
 step("Measure the difference and record a baseline",

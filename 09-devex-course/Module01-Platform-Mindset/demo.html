@@ -1,83 +1,53 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 1 Lab — The Platform Engineering Mindset</title><style>
-:root{--bg:#f5f7f9;--panel:#fff;--ink:#17212b;--soft:#586776;--line:#dfe6ec;--accent:#1c7293;--deep:#21295c;
---code:#1d232b;--code-ink:#e8f1f5;--out:#f1f5f8;--good:#2f8f57;--good-bg:#eaf6ee;--warn:#b36b1d;--warn-bg:#fcf3e6;--r:10px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
-a{color:var(--accent)}
-p,li,td,dd,.ct,.goal{overflow-wrap:anywhere}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:.9em;background:#eaf1f5;padding:1px 5px;border-radius:4px}
-header.top{background:linear-gradient(135deg,var(--deep),var(--accent));color:#fff;padding:34px 24px 30px}
-header.top .in{max-width:1200px;margin:0 auto}
-header.top .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;opacity:.85}
-header.top h1{margin:6px 0 8px;font-size:clamp(24px,4vw,34px);line-height:1.2}
-header.top p{margin:0;max-width:780px;opacity:.93}
-header.top .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-header.top .meta span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;font-size:12.5px}
-.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1200px;margin:0 auto}
-nav.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:22px 14px 40px;border-right:1px solid var(--line)}
-nav.side .grp{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);font-weight:700;margin:16px 6px 6px}
-nav.side a{display:flex;gap:8px;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13px;line-height:1.35}
-nav.side a:hover{background:var(--panel)}
-nav.side a .n{flex:0 0 22px;color:var(--accent);font-weight:700;text-align:right}
-main{padding:26px 30px 90px;min-width:0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:20px}
-.card h2{margin:0 0 10px;font-size:20px;color:var(--deep)}
-.flow{display:grid;gap:12px}
-.flow .part{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
-.flow .letter{width:44px;height:44px;border-radius:10px;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
-.flow .ptitle{font-weight:700}
-.flow .psub{font-size:12.5px;color:var(--soft)}
-.flow .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.flow .chips a{font-size:12.5px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink);background:var(--bg)}
-.flow .chips a:hover{border-color:var(--accent);color:var(--accent)}
-.rules{margin:0;padding-left:20px}
-.rules li{margin:4px 0}
-.part-head{margin:34px 0 14px;padding:12px 18px;background:var(--deep);color:#fff;border-radius:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
-.part-head b{font-size:15px}
-.part-head span{font-size:12.5px;opacity:.85}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:20px;scroll-margin-top:12px}
-.step-top{display:flex;gap:14px;align-items:flex-start}
-.step-num{flex:0 0 46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
-.step-top h2{margin:2px 0 4px;font-size:19px;color:var(--deep);line-height:1.3}
-.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
-.tags span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--soft)}
-.goal{margin:14px 0 6px}
-.folder{font-size:12.5px;color:var(--soft);margin-bottom:6px}
-.step h3{font-size:15px;margin:18px 0 4px;color:var(--ink)}
-.code{margin:12px 0;border-radius:8px;overflow:hidden;background:var(--code)}
-.code-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:#2a323c;color:#b9c7d1;font-size:12px;font-weight:600}
-.code-bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.code pre{margin:0;background:var(--code);color:var(--code-ink);padding:14px 16px;overflow-x:auto;font-size:13.2px;line-height:1.55}
-.code pre code{background:none;padding:0;font-size:inherit;color:inherit}
-.copy{flex:0 0 auto;background:rgba(255,255,255,.1);color:var(--code-ink);border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}
-.copy:hover{background:rgba(255,255,255,.2)}
-.copy.done{background:var(--good);border-color:var(--good);color:#fff}
-.output{margin:-4px 0 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;background:var(--out)}
-.output-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);padding:8px 14px 0}
-.output pre{margin:0;padding:6px 14px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12.8px;overflow-x:auto;color:#2a3843}
-.why{margin:14px 0;background:#f7fafc;border:1px solid var(--line);border-radius:8px;padding:10px 16px}
-.why-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--deep)}
-.why ul{margin:6px 0 2px;padding-left:20px}
-.why li{margin:4px 0}
-.callout{margin:12px 0;padding:10px 14px;border-radius:8px;background:#eaf4f8;font-size:14px}
-.callout.warn{background:var(--warn-bg);border:1px solid #efd6b4}
-.callout.warn b{color:var(--warn)}
-.check{margin-top:14px;display:flex;gap:10px;align-items:baseline;background:var(--good-bg);border:1px solid #cfe9d8;border-radius:8px;padding:9px 14px;font-size:14px}
-.check .ct{min-width:0}
-.check > span{flex:0 0 auto;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--good)}
-.table-wrap{overflow-x:auto;margin:12px 0}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--bg);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
-.trouble dt{font-weight:600;margin-top:12px}
-.trouble dd{margin:4px 0 0 0;color:var(--soft)}
-footer{text-align:center;color:var(--soft);font-size:12.5px;padding:30px}
-@media (max-width:900px){.wrap{grid-template-columns:1fr}nav.side{position:relative;max-height:none;border-right:0;border-bottom:1px solid var(--line)}main{padding:20px 16px 60px}.step,.card{padding:18px 16px}}
-@media print{nav.side,.copy{display:none}.wrap{display:block}.step,.card{break-inside:avoid}}
+<title>Module 1 Lab — The Platform Engineering Mindset</title><style>:root{--paper:#faf8f4;--card:#fff;--ink:#1f2328;--mute:#69707a;--rule:#e4dfd5;--brand:#0f766e;--brand-d:#0b4f4a;--amber:#b45309;--amber-bg:#fff7e6;--ok:#15803d;--ok-bg:#ecf8f0;--term:#12171d;--term-bar:#1d252e;--term-ink:#d7e3ea;--out-bg:#f1efe9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--brand)}p,li,.goal,.ct{overflow-wrap:anywhere}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efece4;padding:1px 6px;border-radius:5px}
+header.top{background:#10231f;color:#e8f4f1;border-bottom:6px solid var(--brand)}
+header.top .in{max-width:1180px;margin:0 auto;padding:40px 28px 30px}
+.eyebrow{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#6ee7d8}
+header.top h1{margin:8px 0 10px;font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:800}
+header.top p{margin:0;max-width:760px;color:#bcd7d2}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid #2f5a53;border-radius:6px;padding:3px 11px;font:12.5px ui-monospace,Menlo,monospace;color:#9fd8cf}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:26px 16px 40px 28px;border-right:1px solid var(--rule)}
+nav.side .grp{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+nav.side a{display:flex;gap:10px;padding:6px 0;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px dashed var(--rule)}
+nav.side a:hover{color:var(--brand)}nav.side .n{flex:0 0 20px;color:var(--brand);font-weight:800}
+main{padding:30px 34px 100px;min-width:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:4px 14px 14px 4px;border-left:5px solid var(--brand);padding:20px 26px;margin-bottom:26px}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--brand-d)}.rules{margin:0;padding-left:20px}
+.step{position:relative;margin:0 0 34px;padding:0 0 0 76px;scroll-margin-top:14px}
+.step::before{content:"";position:absolute;left:27px;top:62px;bottom:-34px;width:2px;background:var(--rule)}
+.step:last-of-type::before{display:none}
+.step-num{position:absolute;left:0;top:0;width:56px;height:56px;border:3px solid var(--brand);border-radius:16px 16px 16px 4px;display:grid;place-items:center;font:800 24px ui-monospace,Menlo,monospace;color:var(--brand);background:var(--paper)}
+.step-top{display:block}.step-top h2{margin:2px 0 6px;font-size:22px;line-height:1.25;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font:12px ui-monospace,Menlo,monospace;color:var(--mute);border:1px solid var(--rule);border-radius:4px;padding:0 8px}
+.goal{margin:14px 0 6px;font-size:16px}.folder{font-size:12.5px;color:var(--mute);margin:0 0 4px}
+.story{background:var(--amber-bg);border:1px dashed #e3b45f;border-radius:10px;padding:10px 16px;margin:14px 0}
+.story-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.code{margin:12px 0 0;border-radius:10px 10px 0 0;overflow:hidden;background:var(--term);box-shadow:0 1px 0 #000 inset}
+.code-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 8px 5px 14px;background:var(--term-bar);color:#8fa3b0;font:12px ui-monospace,Menlo,monospace}
+.code-bar span::before{content:"$ ";color:#6ee7d8}
+.copy{background:transparent;color:#c7d8e0;border:1px solid #3a4856;border-radius:5px;padding:2px 10px;font:12px ui-monospace,Menlo,monospace;cursor:pointer}
+.copy:hover{background:#2a3643}.copy.done{color:#6ee7d8;border-color:#6ee7d8}
+.code pre{margin:0;padding:13px 16px;color:var(--term-ink);overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.output{margin:0 0 6px;background:var(--out-bg);border:1px solid var(--rule);border-top:0;border-radius:0 0 10px 10px}
+.output-label{font:800 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px 14px 0}
+.output.real .output-label::after{content:"  ·  real captured output";color:var(--ok);letter-spacing:.04em;text-transform:none;font-weight:700}
+.output pre{margin:0;padding:6px 14px 12px;overflow-x:auto;font:12.7px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2d3339}
+.code + .code{margin-top:18px}
+.why{margin:18px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--brand)}
+.why-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-d)}.why ul{margin:6px 0;padding-left:18px}.why li{margin:5px 0}
+.check{margin-top:16px;display:flex;gap:12px;align-items:baseline;background:var(--ok-bg);border:1px solid #bfe3cb;border-radius:8px;padding:9px 14px}
+.check>span{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+@media(max-width:820px){.wrap{display:block}nav.side{display:none}main{padding:20px 16px 80px}.step{padding-left:0}.step::before{display:none}.step-num{position:static;margin-bottom:8px}}
 
+.file{display:none}
 .story{background:#fff8e8;border:1px solid #f0dcae;border-left:5px solid #e0a526;border-radius:8px;padding:12px 18px;margin:14px 0}
 .story .story-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#a06d00}
 .output.real .output-label::after{content:" · captured from a real run";color:var(--good);text-transform:none;letter-spacing:0;font-weight:600}
@@ -85,17 +55,17 @@ footer{text-align:center;color:var(--soft);font-size:12.5px;padding:30px}
 </style></head><body>
 <header class="top"><div class="in"><div class="eyebrow">Platform Engineering &amp; DevEx · Module 1</div><h1>Module 1 Lab — The Platform Engineering Mindset</h1>
 <p>Feel the problem before building the solution. You deploy a service the hard way, then collect the same decisions into a first <b>golden path</b>, and measure the difference.</p><div class="meta"><span>Level: beginner</span><span>~45 min</span><span>Runs on: kind (local)</span><span>Needs: Docker</span></div></div></header>
-<div class="wrap"><nav class="side"><div class="grp">Lab steps</div><a href="#step-1"><span class="n">1</span><span>Check your toolbelt</span></a><a href="#step-2"><span class="n">2</span><span>Create the Fastbite platform cluster</span></a><a href="#step-3"><span class="n">3</span><span>Meet your cluster</span></a><a href="#step-4"><span class="n">4</span><span>Before the platform: Priya deploys by hand</span></a><a href="#step-5"><span class="n">5</span><span>Deploy it and time it</span></a><a href="#step-6"><span class="n">6</span><span>After the platform: the first golden path</span></a><a href="#step-7"><span class="n">7</span><span>Prove both services work</span></a><a href="#step-8"><span class="n">8</span><span>Measure the difference and record a baseline</span></a></nav><main>
+<div class="wrap"><nav class="side"><div class="grp">Lab steps</div><a href="#step-1"><span class="n">1</span><span>Check your toolbelt</span></a><a href="#step-2"><span class="n">2</span><span>Create the Fastbite platform cluster</span></a><a href="#step-3"><span class="n">3</span><span>Meet your cluster</span></a><a href="#step-4"><span class="n">4</span><span>Before the platform: Priya deploys by hand</span></a><a href="#step-5"><span class="n">5</span><span>Deploy it and time it</span></a><a href="#step-6"><span class="n">6</span><span>After the platform: the first golden path</span></a><a href="#step-7"><span class="n">7</span><span>Prove both services work</span></a><a href="#step-8"><span class="n">8</span><span>Guardrails: the platform rejects an unsafe pod</span></a><a href="#step-9"><span class="n">9</span><span>Measure the difference and record a baseline</span></a></nav><main>
 <div class="card"><h2>The story so far</h2><p>Priya is a new developer at <b>Fastbite</b>, a 40-developer food-delivery startup. Over this course she will go from “it took me 11 days to deploy” to a self-service platform where a new service is live in minutes. You will build every piece of that platform. This lab is Monday and Tuesday of her first week.</p><p>Everything runs on a local <b>kind</b> cluster named <code>fastbite-platform</code>. Keep it — every later module builds on it.</p></div>
 <section class="step" id="step-1"><div class="step-top"><div class="step-num">1</div><div><h2>Check your toolbelt</h2><div class="tags"><span>Slide 12</span><span>~3 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 09:05.</b> Priya joins Fastbite, a food-delivery startup with 40 developers. Her laptop is ready. Her manager says: <i>“Ship the new <code>payments-api</code> this week.”</i> Nobody has told her <i>how</i>. Before she asks, she checks her tools.</div><p class="goal"><b>Goal:</b> Confirm the four tools every platform engineer uses daily are installed: Docker, kind, kubectl, Helm.</p><div class="folder">Run from: <code>anywhere</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p pe-lab &amp;&amp; cd pe-lab
 docker --version
 kind version
 kubectl version --client
 helm version --short</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Docker version 29.9.3, build 5457199
-kind v0.34.0-alpha+9abdf1c7b4bad9 go1.27.4 linux/amd64
+kind v0.33.0 go1.26.7 linux/amd64
 Client Version: v1.37.3
 Kustomize Version: v5.8.1
-v3.19.0+g3d8990f</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>Docker</b> runs the containers. <b>kind</b> (Kubernetes in Docker) turns Docker containers into cluster nodes — a throwaway platform on your laptop.</li><li><b>kubectl</b> is the CLI for the Kubernetes API. <b>Helm</b> installs packaged software (we use it from Module 5 on).</li><li>Versions in your terminal may be newer. Any recent release works for this module.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">All four commands print a version and none say <code>command not found</code>.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Create the Fastbite platform cluster</h2><div class="tags"><span>Slides 13–14</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Build the cluster that every later module in this course adds to: one control-plane node and one worker.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Create kind-cluster.yaml</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; kind-cluster.yaml &lt;&lt;'EOF'
+v4.3.2+g8346aaa</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>Docker</b> runs the containers. <b>kind</b> (Kubernetes in Docker) turns Docker containers into cluster nodes — a throwaway platform on your laptop.</li><li><b>kubectl</b> is the CLI for the Kubernetes API. <b>Helm</b> installs packaged software. This course uses <b>Helm 4</b>; Helm 3 reached the end of its feature releases in September 2026.</li><li>Versions in your terminal may be newer. Any recent release works for this module.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">All four commands print a version and none say <code>command not found</code>.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Create the Fastbite platform cluster</h2><div class="tags"><span>Slides 13–14</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Build the cluster that every later module in this course adds to: one control-plane node and one worker.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Create kind-cluster.yaml</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; kind-cluster.yaml &lt;&lt;'EOF'
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 name: fastbite-platform
@@ -129,13 +99,13 @@ nodes:
  ✓ Joining worker nodes 🚜
  • Waiting ≤ 3m0s for control-plane = Ready ⏳  ...
  ✓ Waiting ≤ 3m0s for control-plane = Ready ⏳
- • Ready after 9s 💚
+ • Ready after 6s 💚
 Set kubectl context to "kind-fastbite-platform"
 You can now use your cluster with:
 
 kubectl cluster-info --context kind-fastbite-platform
 
-Thanks for using kind! 😊</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The config file is the first <b>platform-as-code</b> artifact: anyone on the team can recreate this cluster with one command.</li><li>The worker has a label so later modules can <b>schedule platform tools and apps onto different nodes</b>.</li><li><code>--wait 180s</code> blocks until the control plane reports Ready, so the next step never races the cluster.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The last line says <b>Have a question, bug, or feature request?</b> and <code>kubectl config current-context</code> shows <code>kind-fastbite-platform</code>.</div></div></section><section class="step" id="step-3"><div class="step-top"><div class="step-num">3</div><div><h2>Meet your cluster</h2><div class="tags"><span>Slide 14</span><span>~3 min</span></div></div></div><p class="goal"><b>Goal:</b> Look at what a fresh cluster contains, so you know what is <i>already</i> there before you add anything.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl wait --for=condition=Ready node --all --timeout=120s
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The config file is the first <b>platform-as-code</b> artifact: anyone on the team can recreate this cluster with one command.</li><li>The worker has a label so later modules can <b>schedule platform tools and apps onto different nodes</b>.</li><li><code>--wait 180s</code> blocks until the control plane reports Ready, so the next step never races the cluster.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The output contains <b>Set kubectl context to "kind-fastbite-platform"</b>. (The friendly closing line varies between kind versions.)</div></div></section><section class="step" id="step-3"><div class="step-top"><div class="step-num">3</div><div><h2>Meet your cluster</h2><div class="tags"><span>Slide 14</span><span>~3 min</span></div></div></div><p class="goal"><b>Goal:</b> Look at what a fresh cluster contains, so you know what is <i>already</i> there before you add anything.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl wait --for=condition=Ready node --all --timeout=120s
 kubectl config current-context
 kubectl get nodes -o wide --show-labels | cut -c1-170
 kubectl get pods -A</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>node/fastbite-platform-control-plane condition met
@@ -145,24 +115,24 @@ NAME                              STATUS   ROLES           AGE   VERSION   INTER
 fastbite-platform-control-plane   Ready    control-plane   27s   v1.37.0   172.18.0.2    &lt;none&gt;        Debian GNU/Linux 13 (trixie)   6.18.44-fc-v1252 (amd64)   container
 fastbite-platform-worker          Ready    &lt;none&gt;          12s   v1.37.0   172.18.0.3    &lt;none&gt;        Debian GNU/Linux 13 (trixie)   6.18.44-fc-v1252 (amd64)   container
 NAMESPACE            NAME                                                      READY   STATUS    RESTARTS   AGE
-kube-system          coredns-559f6c778d-4hmq7                                  1/1     Running   0          16s
-kube-system          coredns-559f6c778d-hvg69                                  1/1     Running   0          16s
-kube-system          etcd-fastbite-platform-control-plane                      1/1     Running   0          25s
-kube-system          kindnet-4lv2g                                             1/1     Running   0          16s
-kube-system          kindnet-jnp2q                                             1/1     Running   0          12s
-kube-system          kube-apiserver-fastbite-platform-control-plane            1/1     Running   0          25s
-kube-system          kube-controller-manager-fastbite-platform-control-plane   1/1     Running   0          25s
-kube-system          kube-proxy-2zh2n                                          1/1     Running   0          16s
-kube-system          kube-proxy-z9d8s                                          1/1     Running   0          12s
-kube-system          kube-scheduler-fastbite-platform-control-plane            1/1     Running   0          25s
-local-path-storage   local-path-provisioner-75f7fc7dc5-9prqw                   1/1     Running   0          16s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>kubectl wait</code> blocks until both nodes are <code>Ready</code> — a freshly joined worker can take a few seconds. Two nodes, both <code>Ready</code>. The control plane runs <code>kube-apiserver</code>, <code>etcd</code>, scheduler and controller-manager as pods in <code>kube-system</code>.</li><li>There are <b>no application pods</b> and no namespaces for teams yet. Everything above that line is what a platform team builds.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">You can name the 2 nodes and see pods only in <code>kube-system</code> and <code>local-path-storage</code>.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Before the platform: Priya deploys by hand</h2><div class="tags"><span>Slides 6–8</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 11:30.</b> A wiki page from 2022 says <i>“copy another team's YAML.”</i> Priya copies one. It runs as root, has no limits, and uses a deprecated API. She spends the morning fixing it. This is what the file looks like when it is finally right.</div><p class="goal"><b>Goal:</b> Write everything a developer must know to deploy <b>one</b> small service safely on raw Kubernetes — and count it.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Create the manual manifest</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p manual &amp;&amp; cat &gt; manual/payments-api.yaml &lt;&lt;'EOF'
+kube-system          coredns-559f6c778d-72dl6                                  1/1     Running   0          17s
+kube-system          coredns-559f6c778d-9qxh7                                  1/1     Running   0          17s
+kube-system          etcd-fastbite-platform-control-plane                      1/1     Running   0          26s
+kube-system          kindnet-rjl2b                                             1/1     Running   0          18s
+kube-system          kindnet-x9khj                                             1/1     Running   0          12s
+kube-system          kube-apiserver-fastbite-platform-control-plane            1/1     Running   0          26s
+kube-system          kube-controller-manager-fastbite-platform-control-plane   1/1     Running   0          26s
+kube-system          kube-proxy-rfn78                                          1/1     Running   0          12s
+kube-system          kube-proxy-xlgbk                                          1/1     Running   0          18s
+kube-system          kube-scheduler-fastbite-platform-control-plane            1/1     Running   0          26s
+local-path-storage   local-path-provisioner-75f7fc7dc5-lvmk7                   1/1     Running   0          17s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>kubectl wait</code> blocks until both nodes are <code>Ready</code> — a freshly joined worker can take a few seconds. Two nodes, both <code>Ready</code>. The control plane runs <code>kube-apiserver</code>, <code>etcd</code>, scheduler and controller-manager as pods in <code>kube-system</code>.</li><li>There are <b>no application pods</b> and no namespaces for teams yet. Everything above that line is what a platform team builds.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">You can name the 2 nodes and see pods only in <code>kube-system</code> and <code>local-path-storage</code>.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Before the platform: Priya deploys by hand</h2><div class="tags"><span>Slides 6–8</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 11:30.</b> A wiki page from 2022 says <i>“copy another team's YAML.”</i> Priya copies one. It runs as root, has no limits, and uses a deprecated API. She spends the morning fixing it. This is what the file looks like when it is finally right.</div><p class="goal"><b>Goal:</b> Write everything a developer must know to deploy <b>one</b> small service safely on raw Kubernetes — and count it.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Create the manual manifest</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p manual &amp;&amp; cat &gt; manual/payments-api.yaml &lt;&lt;'EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: payments
   labels:
     team: payments
-    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/enforce: restricted
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -193,7 +163,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: app
-          image: quay.io/nginx/nginx-unprivileged:1.29-alpine
+          image: quay.io/nginx/nginx-unprivileged:1.31.10-alpine
           ports:
             - containerPort: 8080
           resources:
@@ -244,24 +214,24 @@ poddisruptionbudget.policy/payments-api created
 Waiting for deployment "payments-api" rollout to finish: 0 of 2 updated replicas are available...
 Waiting for deployment "payments-api" rollout to finish: 1 of 2 updated replicas are available...
 deployment "payments-api" successfully rolled out
-cluster time: 1s
+cluster time: 2s
 NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/payments-api   2/2     2            2           0s
+deployment.apps/payments-api   2/2     2            2           2s
 
 NAME                   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
-service/payments-api   ClusterIP   10.96.26.109   &lt;none&gt;        80/TCP    1s
+service/payments-api   ClusterIP   10.96.156.86   &lt;none&gt;        80/TCP    2s
 
 NAME                                      MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
-poddisruptionbudget.policy/payments-api   1               N/A               1                     1s
+poddisruptionbudget.policy/payments-api   1               N/A               1                     2s
 
 NAME                                READY   STATUS    RESTARTS   AGE
-pod/payments-api-7f448fc568-6rs6f   1/1     Running   0          1s
-pod/payments-api-7f448fc568-7n5ff   1/1     Running   0          1s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>apply</code> returns instantly — Kubernetes is <b>declarative</b>: it records what you want and controllers converge.</li><li><code>rollout status</code> waits for both replicas to pass readiness. With <code>maxUnavailable: 0</code> old pods are never removed before new ones are ready.</li><li>The <b>machine</b> part takes seconds. The <b>human</b> part — knowing what to write — took Priya a morning. That asymmetry is what platform engineering attacks.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>payments-api</code> shows <b>2/2</b> ready and two pods are <code>Running</code>.</div></div></section><section class="step" id="step-6"><div class="step-top"><div class="step-num">6</div><div><h2>After the platform: the first golden path</h2><div class="tags"><span>Slides 9–10</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 09:30.</b> Marco on the platform team sees Priya's struggle. “Give me an hour.” He turns her YAML into a template and hands her a script. Her colleague Sam, on the catalog team, deploys <code>menu-api</code> with it in under a minute.</div><p class="goal"><b>Goal:</b> Capture the same decisions <b>once</b>, in a template, so a developer supplies only four values.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Create the golden-path template and script</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p golden &amp;&amp; cat &gt; golden/app.tmpl.yaml &lt;&lt;'EOF'
+pod/payments-api-764b4bcbcb-k4llj   1/1     Running   0          2s
+pod/payments-api-764b4bcbcb-tps6k   1/1     Running   0          2s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>apply</code> returns instantly — Kubernetes is <b>declarative</b>: it records what you want and controllers converge.</li><li><code>rollout status</code> waits for both replicas to pass readiness. With <code>maxUnavailable: 0</code> old pods are never removed before new ones are ready.</li><li>The <b>machine</b> part takes seconds. The <b>human</b> part — knowing what to write — took Priya a morning. That asymmetry is what platform engineering attacks.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>payments-api</code> shows <b>2/2</b> ready and two pods are <code>Running</code>.</div></div></section><section class="step" id="step-6"><div class="step-top"><div class="step-num">6</div><div><h2>After the platform: the first golden path</h2><div class="tags"><span>Slides 9–10</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 09:30.</b> Marco on the platform team sees Priya's struggle. “Give me an hour.” He turns her YAML into a template and hands her a script. Her colleague Sam, on the catalog team, deploys <code>menu-api</code> with it in under a minute.</div><p class="goal"><b>Goal:</b> Capture the same decisions <b>once</b>, in a template, so a developer supplies only four values.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Create the golden-path template and script</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p golden &amp;&amp; cat &gt; golden/app.tmpl.yaml &lt;&lt;'EOF'
 apiVersion: v1
 kind: Namespace
 metadata:
   name: ${TEAM}
-  labels: {team: ${TEAM}, pod-security.kubernetes.io/enforce: baseline}
+  labels: {team: ${TEAM}, pod-security.kubernetes.io/enforce: restricted}
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -317,7 +287,7 @@ EOF
 chmod +x golden/deploy.sh
 wc -l golden/app.tmpl.yaml golden/deploy.sh</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>  48 golden/app.tmpl.yaml
    6 golden/deploy.sh
-  54 total</pre></div><div class="code"><div class="code-bar"><span>Deploy a brand-new service with four inputs</span><button class="copy" type="button">Copy</button></div><pre><code>./golden/deploy.sh menu-api catalog quay.io/nginx/nginx-unprivileged:1.29-alpine 8080
+  54 total</pre></div><div class="code"><div class="code-bar"><span>Deploy a brand-new service with four inputs</span><button class="copy" type="button">Copy</button></div><pre><code>./golden/deploy.sh menu-api catalog quay.io/nginx/nginx-unprivileged:1.31.10-alpine 8080
 kubectl -n catalog get deploy,svc,pdb,pods</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>namespace/catalog created
 serviceaccount/menu-api created
 deployment.apps/menu-api created
@@ -327,17 +297,17 @@ Waiting for deployment "menu-api" rollout to finish: 0 of 2 updated replicas are
 Waiting for deployment "menu-api" rollout to finish: 1 of 2 updated replicas are available...
 deployment "menu-api" successfully rolled out
 NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/menu-api   2/2     2            2           6s
+deployment.apps/menu-api   2/2     2            2           1s
 
-NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
-service/menu-api   ClusterIP   10.96.65.243   &lt;none&gt;        80/TCP    6s
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/menu-api   ClusterIP   10.96.210.147   &lt;none&gt;        80/TCP    1s
 
 NAME                                  MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
-poddisruptionbudget.policy/menu-api   1               N/A               1                     6s
+poddisruptionbudget.policy/menu-api   1               N/A               1                     1s
 
 NAME                            READY   STATUS    RESTARTS   AGE
-pod/menu-api-6455d5655d-l8cmn   1/1     Running   0          6s
-pod/menu-api-6455d5655d-ql7mq   1/1     Running   0          6s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The 73 lines of decisions now live in <b>one reviewed template</b> owned by the platform team. Security fixes happen there, once, for everyone.</li><li>The developer's interface shrank from 73 lines to <b>4 values</b>: <code>NAME TEAM IMAGE PORT</code>.</li><li>This is a <b>golden path</b>: the easiest route is also the safe route. It is not a gate — Priya can still write raw YAML when she needs to.</li><li>In Module 6 this shell script becomes a Backstage software template with a UI.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>menu-api</code> in namespace <code>catalog</code> is <b>2/2</b> and has the same security settings as <code>payments-api</code> — without Priya writing them.</div></div></section><section class="step" id="step-7"><div class="step-top"><div class="step-num">7</div><div><h2>Prove both services work</h2><div class="tags"><span>Slide 10</span><span>~3 min</span></div></div></div><p class="goal"><b>Goal:</b> Call each service through the cluster to show the golden-path service behaves like the hand-written one.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>for t in payments/payments-api catalog/menu-api; do
+pod/menu-api-678f54f7d6-6rzq4   1/1     Running   0          1s
+pod/menu-api-678f54f7d6-bhjk5   1/1     Running   0          1s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The 73 lines of decisions now live in <b>one reviewed template</b> owned by the platform team. Security fixes happen there, once, for everyone.</li><li>The developer's interface shrank from 73 lines to <b>4 values</b>: <code>NAME TEAM IMAGE PORT</code>.</li><li>This is a <b>golden path</b>: the easiest route is also the safe route. It is not a gate — Priya can still write raw YAML when she needs to.</li><li>In Module 6 this shell script becomes a Backstage software template with a UI.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>menu-api</code> in namespace <code>catalog</code> is <b>2/2</b> and has the same security settings as <code>payments-api</code> — without Priya writing them.</div></div></section><section class="step" id="step-7"><div class="step-top"><div class="step-num">7</div><div><h2>Prove both services work</h2><div class="tags"><span>Slide 10</span><span>~3 min</span></div></div></div><p class="goal"><b>Goal:</b> Call each service through the cluster to show the golden-path service behaves like the hand-written one.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>for t in payments/payments-api catalog/menu-api; do
   ns=${t%/*}; svc=${t#*/}
   kubectl -n $ns port-forward svc/$svc 8081:80 &gt;/dev/null 2&gt;&amp;1 &amp;
   pf=$!; sleep 3
@@ -354,7 +324,12 @@ done</code></pre></div><div class="output real"><div class="output-label">Output
 menu-api               HTTP 200
 --- security settings, side by side ---
 payments-api   runAsNonRoot=true  drop=["ALL"]
-menu-api       runAsNonRoot=true  drop=["ALL"]</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>kubectl port-forward</code> tunnels a local port to a Service through the API server — a quick way to test without an Ingress (Module 7 adds one).</li><li>Same HTTP 200, same hardening. Consistency is the platform's product.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Both services print <b>HTTP 200</b> and both show <code>runAsNonRoot=true</code>.</div></div></section><section class="step" id="step-8"><div class="step-top"><div class="step-num">8</div><div><h2>Measure the difference and record a baseline</h2><div class="tags"><span>Slides 15–16</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Turn the comparison into numbers and save them in the cluster. Module 2 builds on this baseline.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>manual_lines=$(wc -l &lt; manual/payments-api.yaml)
+menu-api       runAsNonRoot=true  drop=["ALL"]</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>kubectl port-forward</code> tunnels a local port to a Service through the API server — a quick way to test without an Ingress (Module 7 adds one).</li><li>Same HTTP 200, same hardening. Consistency is the platform's product.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Both services print <b>HTTP 200</b> and both show <code>runAsNonRoot=true</code>.</div></div></section><section class="step" id="step-8"><div class="step-top"><div class="step-num">8</div><div><h2>Guardrails: the platform rejects an unsafe pod</h2><div class="tags"><span>Slide 10</span><span>~3 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 14:00.</b> Priya tests a quick debug pod in the catalog namespace. It is rejected in milliseconds, with the exact fields to fix. No ticket, no reviewer, no waiting.</div><p class="goal"><b>Goal:</b> Try to start a pod that breaks the rules — the namespace the template created refuses it, with no human reviewer involved.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog run root-test --image=quay.io/nginx/nginx-unprivileged:1.31.10-alpine --restart=Never
+echo "exit code: $?"
+kubectl -n catalog get pods -l run=root-test --no-headers | wc -l | sed 's/^/root-test pods created: /'</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Error from server (Forbidden): pods "root-test" is forbidden: violates PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "root-test" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "root-test" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "root-test" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "root-test" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+exit code: 1
+No resources found in catalog namespace.
+root-test pods created: 0</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The template labelled the namespace <code>pod-security.kubernetes.io/enforce: restricted</code>. That turns on the built-in <b>Pod Security Admission</b> controller for it.</li><li><code>kubectl run</code> sends a bare pod: no <code>runAsNonRoot</code>, no seccomp profile, no dropped capabilities. The API server rejects it at <b>admission</b>, before anything is scheduled, and lists every violated rule.</li><li>The golden path's own pods pass, because the template sets exactly those fields. This is a <b>guardrail, not a gate</b>: the safe path is the easy path, and the unsafe path fails fast with a clear message.</li><li>We use <code>restricted</code>, the strictest standard profile, because Priya's manifest already meets it. <code>baseline</code> would have let an unsafe pod through.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The output contains <b>forbidden: violates PodSecurity "restricted:latest"</b> and <b>root-test pods created: 0</b>.</div></div></section><section class="step" id="step-9"><div class="step-top"><div class="step-num">9</div><div><h2>Measure the difference and record a baseline</h2><div class="tags"><span>Slides 15–16</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Turn the comparison into numbers and save them in the cluster. Module 2 builds on this baseline.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>manual_lines=$(wc -l &lt; manual/payments-api.yaml)
 golden_inputs=4
 manual_objs=$(grep -c '^kind:' manual/payments-api.yaml)
 kubectl create namespace platform-system
@@ -372,25 +347,14 @@ configmap/platform-baseline created
 Developer-facing surface: 73 lines  -&gt;  4 values  (95% less)</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>A <code>ConfigMap</code> is a handy place to keep small facts. Module 2 reads this baseline to compute a DevEx score; Module 11 charts it.</li><li><b>You cannot improve what you do not measure</b> — the first rule of platform-as-a-product.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The ConfigMap prints the line count, object count and <code>golden_path_inputs: 4</code>.</div></div></section>
 <div class="card"><h2>Clean up</h2><p><b>Keep the cluster</b> — Module 2 uses it. To remove everything later:</p><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>kind delete cluster --name fastbite-platform</code></pre></div></div>
 <div class="card"><h2>What you built</h2><ul class="rules"><li>A working <b>platform cluster</b> from a config file (<code>kind-cluster.yaml</code>).</li><li>A <b>manual deployment</b> that shows the real cognitive load of raw Kubernetes.</li><li>Your first <b>golden path</b>: template + script, 73 lines → 4 inputs.</li><li>A recorded <b>baseline</b> (<code>platform-baseline</code> ConfigMap) for Module 2.</li></ul></div>
-</main></div><script>
-document.querySelectorAll('.copy').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var text = btn.closest('.code').querySelector('pre').innerText;
-    var done = function () {
-      btn.textContent = 'Copied!';
-      btn.classList.add('done');
-      setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1500);
-    };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
-    } else { fallback(text); done(); }
+</main></div><script>document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.closest('.code').querySelector('pre').innerText;
+    var ok = function () { b.textContent = 'copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'copy'; b.classList.remove('done'); }, 1400); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, function () { legacy(text); ok(); }); }
+    else { legacy(text); ok(); }
   });
+  b.textContent = 'copy';
 });
-function fallback(text) {
-  var ta = document.createElement('textarea');
-  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); } catch (e) {}
-  document.body.removeChild(ta);
-}
+function legacy(t) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); }
 </script></body></html>

@@ -15,7 +15,7 @@ startup — and one growing artifact: the `fastbite-platform` cluster. Every mod
 
 | # | Module | Status | Slides | Lab |
 |---|---|---|---|---|
-| 1 | The Platform Engineering Mindset | ✅ built & verified | [slides](Module01-Platform-Mindset/Slides.html) | [lab](Module01-Platform-Mindset/demo.html) |
+| 1 | The Platform Engineering Mindset | ✅ built & verified (rebuilt on pinned versions, 2026-12-04) | [slides](Module01-Platform-Mindset/Slides.html) | [lab](Module01-Platform-Mindset/demo.html) |
 | 2 | DevEx Fundamentals (DORA, SPACE, friction audit) | next | | |
 | 3 | Platform Architecture & Reference Design | planned | | |
 | 4 | Infrastructure Foundations (Terraform, Crossplane) | planned | | |
@@ -31,6 +31,8 @@ startup — and one growing artifact: the `fastbite-platform` cluster. Every mod
 | 14 | AI in Platform Engineering & DevEx | planned | | |
 | 15 | Capstone | planned | | |
 | 16 | Career & Next Steps | planned | | |
+
+**Versions:** every tool is pinned to the current stable release, checked against official sources — see [VERSIONS.md](VERSIONS.md). Builds abort if your tools differ.
 
 Rebuild any module with `python3 build/m01_lab.py` (needs Docker, kind, kubectl, helm; set `PE_BIN` to a directory holding them if they are not on `PATH`). Open `Module01-Platform-Mindset/demo.html` in a browser to start. See [SANDBOX-NOTES.md](SANDBOX-NOTES.md) for how the
 labs were verified.

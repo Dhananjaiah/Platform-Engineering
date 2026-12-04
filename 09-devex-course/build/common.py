@@ -8,13 +8,24 @@ ENV = dict(os.environ)
 if BIN: ENV["PATH"] = BIN + ":" + ENV["PATH"]
 ENV["NO_COLOR"] = "1"
 
+def check_versions():
+    """Abort unless installed tools match build/versions.json."""
+    v = json.loads((HERE / "versions.json").read_text())
+    want = {"kind": ("kind version", v["kind"]), "helm": ("helm version --short", v["helm"]),
+            "kubectl": ("kubectl version --client", v["kubectl"])}
+    for name, (cmd, ver) in want.items():
+        got = run(cmd, HERE)
+        if ver not in got:
+            raise SystemExit(f"VERSION MISMATCH: {name} wants {ver}, got: {got.splitlines()[0]}")
+    return v
+
 def esc(s): return html.escape(s, quote=False)
 
 def run(cmd, cwd, max_lines=40, allow_fail=False, timeout=420):
     """Run a bash snippet for real; return trimmed combined output. Fails the build on non-zero exit."""
     p = subprocess.run(["bash", "-lc", "set -o pipefail\n" + cmd], cwd=cwd, env=ENV,
-                       capture_output=True, text=True, timeout=timeout)
-    out = (p.stdout + p.stderr).replace(str(cwd), ".")
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=timeout)
+    out = p.stdout.replace(str(cwd), ".")
     # Sandbox normalisation (see SANDBOX-NOTES.md): hide the shimmed node image name and the cgroup-v1 notice
     out = out.replace("idp-node:local", "kindest/node:v1.37.0")
     out = "\n".join(l for l in out.splitlines() if not l.startswith("cgroup v1 is deprecated")).rstrip()
@@ -27,6 +38,7 @@ def run(cmd, cwd, max_lines=40, allow_fail=False, timeout=420):
 
 # ---------------------------------------------------------------- lab page
 EXTRA_CSS = """
+.file{display:none}
 .story{background:#fff8e8;border:1px solid #f0dcae;border-left:5px solid #e0a526;border-radius:8px;padding:12px 18px;margin:14px 0}
 .story .story-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#a06d00}
 .output.real .output-label::after{content:" · captured from a real run";color:var(--good);text-transform:none;letter-spacing:0;font-weight:600}
