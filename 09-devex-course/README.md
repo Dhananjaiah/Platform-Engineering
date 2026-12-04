@@ -1,0 +1,36 @@
+# 09 - DevEx Course: Platform Engineering & Developer Experience (Udemy)
+
+> Part of the [Platform-Engineering](../README.md) repo. Modules 00-08 are the Staff-interview track (markdown, hand-typed labs); this folder is the **Udemy course** track: beginner-friendly HTML slides and labs, one running story, one growing cluster.
+
+## Build an Internal Developer Platform
+
+A hands-on course for Udemy. One running story — **Priya's first weeks at Fastbite**, a 40-developer food-delivery
+startup — and one growing artifact: the `fastbite-platform` cluster. Every module has:
+
+- **`Slides.html`** — a keyboard-driven deck (← → to move, Ctrl+P for PDF) built around the day's story
+- **`demo.html`** — a step-by-step lab with copy-ready commands and **real captured output**
+- (coming per module) a lecture script and quiz
+
+## Modules
+
+| # | Module | Status | Slides | Lab |
+|---|---|---|---|---|
+| 1 | The Platform Engineering Mindset | ✅ built & verified | [slides](Module01-Platform-Mindset/Slides.html) | [lab](Module01-Platform-Mindset/demo.html) |
+| 2 | DevEx Fundamentals (DORA, SPACE, friction audit) | next | | |
+| 3 | Platform Architecture & Reference Design | planned | | |
+| 4 | Infrastructure Foundations (Terraform, Crossplane) | planned | | |
+| 5 | Developer Portal with Backstage | planned | | |
+| 6 | Software Templates & Golden Paths | planned | | |
+| 7 | CI/CD Platform | planned | | |
+| 8 | GitOps & Progressive Delivery (Argo CD, Rollouts) | planned | | |
+| 9 | Developer Environments & Preview Envs | planned | | |
+| 10 | Platform APIs & Self-Service (CRDs, CLI) | planned | | |
+| 11 | Observability as a Platform Capability | planned | | |
+| 12 | Security, Policy & Compliance | planned | | |
+| 13 | Operating the Platform as a Product | planned | | |
+| 14 | AI in Platform Engineering & DevEx | planned | | |
+| 15 | Capstone | planned | | |
+| 16 | Career & Next Steps | planned | | |
+
+Rebuild any module with `python3 build/m01_lab.py` (needs Docker, kind, kubectl, helm; set `PE_BIN` to a directory holding them if they are not on `PATH`). Open `Module01-Platform-Mindset/demo.html` in a browser to start. See [SANDBOX-NOTES.md](SANDBOX-NOTES.md) for how the
+labs were verified.

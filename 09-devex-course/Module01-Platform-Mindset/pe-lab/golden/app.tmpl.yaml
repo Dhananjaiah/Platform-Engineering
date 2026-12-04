@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${TEAM}
+  labels: {team: ${TEAM}, pod-security.kubernetes.io/enforce: baseline}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: ${NAME}, namespace: ${TEAM}}
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${NAME}
+  namespace: ${TEAM}
+  labels: {app: ${NAME}, team: ${TEAM}}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: ${NAME}}}
+  strategy: {rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  template:
+    metadata: {labels: {app: ${NAME}, team: ${TEAM}}}
+    spec:
+      serviceAccountName: ${NAME}
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: app
+          image: ${IMAGE}
+          ports: [{containerPort: ${PORT}}]
+          resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {cpu: 200m, memory: 128Mi}}
+          readinessProbe: {httpGet: {path: /, port: ${PORT}}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /, port: ${PORT}}, initialDelaySeconds: 10}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: ${NAME}, namespace: ${TEAM}}
+spec:
+  selector: {app: ${NAME}}
+  ports: [{port: 80, targetPort: ${PORT}}]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: ${NAME}, namespace: ${TEAM}}
+spec:
+  minAvailable: 1
+  selector: {matchLabels: {app: ${NAME}}}

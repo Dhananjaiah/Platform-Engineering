@@ -33,6 +33,7 @@ Developer -> Backstage template -> GitHub repo (code + catalog-info + reusable C
 | 06 | [GitHub Actions / CI-CD platform](06-github-actions/README.md) | done |
 | 07 | [Staff-level IC: influence, adoption, roadmap](07-staff-leadership/README.md) | done |
 | 08 | [Capstone: end-to-end golden path](08-capstone/README.md) | done |
+| 09 | [DevEx course for Udemy: slides + verified HTML labs](09-devex-course/README.md) | in progress (Module 1 of 16) |
 
 Recommended order for learning: 00, 05, 06, 03, 04, 01, 02, 07, 08. Interview kit (mock interviews, rapid-fire, glossary): [interview/](interview/README.md).
 
