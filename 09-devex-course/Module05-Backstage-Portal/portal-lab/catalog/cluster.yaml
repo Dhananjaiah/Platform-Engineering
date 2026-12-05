@@ -1,0 +1,91 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: fastbite-ordering
+  description: Everything a hungry customer touches between the menu and the doorbell.
+spec:
+  owner: group:default/platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-catalog
+  description: The catalog team.
+spec:
+  type: team
+  parent: engineering
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-checkout
+  description: The checkout team.
+spec:
+  type: team
+  parent: engineering
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-payments
+  description: The payments team.
+spec:
+  type: team
+  parent: engineering
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: menu-api
+  description: menu-api (namespace catalog, 2 replicas).
+  annotations:
+    fastbite.io/namespace: catalog
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/team-catalog
+  system: fastbite-ordering
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: cart-api
+  description: cart-api (namespace checkout, 2 replicas).
+  annotations:
+    fastbite.io/namespace: checkout
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/team-checkout
+  system: fastbite-ordering
+  dependsOn: [resource:default/cart-db]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: payments-api
+  description: payments-api (namespace payments, 2 replicas).
+  annotations:
+    fastbite.io/namespace: payments
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/team-payments
+  system: fastbite-ordering
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: cart-db
+  description: PostgreSQL database (small) requested through the platform Database API.
+  annotations:
+    fastbite.io/namespace: checkout
+spec:
+  type: database
+  owner: group:default/team-checkout
+  system: fastbite-ordering

@@ -1,0 +1,10 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: loyalty-api
+  description: Draft service for a loyalty programme. Not deployed yet.
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/team-loyalty
+  system: fastbite-ordering

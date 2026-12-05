@@ -11,5 +11,9 @@
   "fn_auto_ready": "v0.6.0",
   "provider_kubernetes": "3.6.0",
   "provider_random": "3.9.1",
-  "postgres_image": "postgres:18-alpine"
+  "postgres_image": "postgres:18-alpine",
+  "node": "24.23.0",
+  "yarn": "1.22.22",
+  "backstage_create_app": "0.9.4",
+  "backstage_cli": "0.36.8"
 }

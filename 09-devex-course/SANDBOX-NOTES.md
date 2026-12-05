@@ -27,3 +27,8 @@ Module 4 needs images and packages nodes cannot fetch. `build/sandbox_prep.py` p
 
 Also: a plan to expose the sandbox's authenticated egress proxy to the container network was **declined by the environment's policy**; it was not retried or worked around. The local registry is the replacement.
 Two real failures during the build became part of the lab's lessons: the Kubernetes provider required `run_as_non_root = true` at the container level for the `restricted` profile, and an old event can pollute an event listing, so the lab filters events by object.
+
+## Module 5 additions
+- Backstage needs Node 24.15+ and the sandbox shipped Node 22. Node 24.23.0 was downloaded from nodejs.org and linked over the Node 22 binaries (build-time only).
+- Dependencies came from the npm registry through the sandbox proxy; the first scaffold took about 2 minutes, later runs less because of caching.
+- Screenshots are taken with Playwright against the portal running on localhost during the build, and stored in `Module05-Backstage-Portal/img/`.

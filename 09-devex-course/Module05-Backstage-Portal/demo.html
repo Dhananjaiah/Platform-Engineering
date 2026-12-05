@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 Lab — Backstage: Your Developer Portal</title><style>:root{--paper:#faf8f4;--card:#fff;--ink:#1f2328;--mute:#69707a;--rule:#e4dfd5;--brand:#0f766e;--brand-d:#0b4f4a;--amber:#b45309;--amber-bg:#fff7e6;--ok:#15803d;--ok-bg:#ecf8f0;--term:#12171d;--term-bar:#1d252e;--term-ink:#d7e3ea;--out-bg:#f1efe9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--brand)}p,li,.goal,.ct{overflow-wrap:anywhere}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efece4;padding:1px 6px;border-radius:5px}
+header.top{background:#10231f;color:#e8f4f1;border-bottom:6px solid var(--brand)}
+header.top .in{max-width:1180px;margin:0 auto;padding:40px 28px 30px}
+.eyebrow{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#6ee7d8}
+header.top h1{margin:8px 0 10px;font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:800}
+header.top p{margin:0;max-width:760px;color:#bcd7d2}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid #2f5a53;border-radius:6px;padding:3px 11px;font:12.5px ui-monospace,Menlo,monospace;color:#9fd8cf}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:26px 16px 40px 28px;border-right:1px solid var(--rule)}
+nav.side .grp{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+nav.side a{display:flex;gap:10px;padding:6px 0;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px dashed var(--rule)}
+nav.side a:hover{color:var(--brand)}nav.side .n{flex:0 0 20px;color:var(--brand);font-weight:800}
+main{padding:30px 34px 100px;min-width:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:4px 14px 14px 4px;border-left:5px solid var(--brand);padding:20px 26px;margin-bottom:26px}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--brand-d)}.rules{margin:0;padding-left:20px}
+.step{position:relative;margin:0 0 34px;padding:0 0 0 76px;scroll-margin-top:14px}
+.step::before{content:"";position:absolute;left:27px;top:62px;bottom:-34px;width:2px;background:var(--rule)}
+.step:last-of-type::before{display:none}
+.step-num{position:absolute;left:0;top:0;width:56px;height:56px;border:3px solid var(--brand);border-radius:16px 16px 16px 4px;display:grid;place-items:center;font:800 24px ui-monospace,Menlo,monospace;color:var(--brand);background:var(--paper)}
+.step-top{display:block}.step-top h2{margin:2px 0 6px;font-size:22px;line-height:1.25;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font:12px ui-monospace,Menlo,monospace;color:var(--mute);border:1px solid var(--rule);border-radius:4px;padding:0 8px}
+.goal{margin:14px 0 6px;font-size:16px}.folder{font-size:12.5px;color:var(--mute);margin:0 0 4px}
+.story{background:var(--amber-bg);border:1px dashed #e3b45f;border-radius:10px;padding:10px 16px;margin:14px 0}
+.story-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.code{margin:12px 0 0;border-radius:10px 10px 0 0;overflow:hidden;background:var(--term);box-shadow:0 1px 0 #000 inset}
+.code-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 8px 5px 14px;background:var(--term-bar);color:#8fa3b0;font:12px ui-monospace,Menlo,monospace}
+.code-bar span::before{content:"$ ";color:#6ee7d8}
+.copy{background:transparent;color:#c7d8e0;border:1px solid #3a4856;border-radius:5px;padding:2px 10px;font:12px ui-monospace,Menlo,monospace;cursor:pointer}
+.copy:hover{background:#2a3643}.copy.done{color:#6ee7d8;border-color:#6ee7d8}
+.code pre{margin:0;padding:13px 16px;color:var(--term-ink);overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.output{margin:0 0 6px;background:var(--out-bg);border:1px solid var(--rule);border-top:0;border-radius:0 0 10px 10px}
+.output-label{font:800 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px 14px 0}
+.output.real .output-label::after{content:"  ·  real captured output";color:var(--ok);letter-spacing:.04em;text-transform:none;font-weight:700}
+.output pre{margin:0;padding:6px 14px 12px;overflow-x:auto;font:12.7px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2d3339}
+.code + .code{margin-top:18px}
+.why{margin:18px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--brand)}
+.why-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-d)}.why ul{margin:6px 0;padding-left:18px}.why li{margin:5px 0}
+.check{margin-top:16px;display:flex;gap:12px;align-items:baseline;background:var(--ok-bg);border:1px solid #bfe3cb;border-radius:8px;padding:9px 14px}
+.check>span{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+@media(max-width:820px){.wrap{display:block}nav.side{display:none}main{padding:20px 16px 80px}.step{padding-left:0}.step::before{display:none}.step-num{position:static;margin-bottom:8px}}
+
+.file{display:none}
+.story{background:#fff8e8;border:1px solid #f0dcae;border-left:5px solid #e0a526;border-radius:8px;padding:12px 18px;margin:14px 0}
+.story .story-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#a06d00}
+.output.real .output-label::after{content:" · captured from a real run";color:var(--good);text-transform:none;letter-spacing:0;font-weight:600}
+.file{margin:12px 0;border-radius:8px;overflow:hidden;background:var(--code)}
+</style></head><body>
+<header class="top"><div class="in"><div class="eyebrow">Platform Engineering &amp; DevEx · Module 5</div><h1>Module 5 Lab — Backstage: Your Developer Portal</h1>
+<p>Create a real Backstage portal, fill its catalog from the Fastbite cluster, and answer “who owns this and what does it depend on?” with one click.</p><div class="meta"><span>Level: intermediate</span><span>~90 min</span><span>Needs: Modules 1–4, Node.js 24</span><span>Uses: Backstage (create-app 0.9.4)</span></div></div></header>
+<div class="wrap"><nav class="side"><div class="grp">Lab steps</div><a href="#step-1"><span class="n">1</span><span>Check the tools and the cluster</span></a><a href="#step-2"><span class="n">2</span><span>Create the Backstage app</span></a><a href="#step-3"><span class="n">3</span><span>Look inside the app</span></a><a href="#step-4"><span class="n">4</span><span>Build the catalog from what is really running</span></a><a href="#step-5"><span class="n">5</span><span>Point the portal at your catalog, and start it</span></a><a href="#step-6"><span class="n">6</span><span>Ask the catalog the question from Slack</span></a><a href="#step-7"><span class="n">7</span><span>Find the catalog's blind spot</span></a><a href="#step-8"><span class="n">8</span><span>Validate an entity before it reaches the catalog</span></a><a href="#step-9"><span class="n">9</span><span>See it in the browser</span></a><a href="#step-10"><span class="n">10</span><span>Record the capability and stop the portal</span></a></nav><main>
+<div class="card"><h2>The story so far</h2><p>Three weeks in, Priya still cannot tell who owns which service. Marco builds the <b>front door</b> of the platform: a catalog fed by what is really running. Services, databases, teams and people, all linked.</p><p><b>What is real:</b> the Backstage app, its install, the catalog and every API answer in this lab ran for real. The screenshots come from the same run. The people (Priya, Marco) and the draft service are fictional sample data.</p></div>
+<section class="step" id="step-1"><div class="step-top"><div class="step-num">1</div><div><h2>Check the tools and the cluster</h2><div class="tags"><span>Slide 3</span><span>~3 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 09:00.</b> Priya has been at Fastbite for three weeks. Today's question in Slack: “Who owns payments-api, and what does cart-api talk to?” Nobody knows without asking around. Marco opens a terminal.</div><p class="goal"><b>Goal:</b> Confirm Node.js 24, Yarn, and the Fastbite services from Modules 1 to 4. The portal will read them.</p><div class="folder">Run from: <code>folder that holds arch-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>node --version
+yarn --version
+kubectl get deploy -A -l team
+kubectl -n checkout get databases</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>v24.23.0
+1.22.22
+NAMESPACE   NAME           READY   UP-TO-DATE   AVAILABLE   AGE
+catalog     menu-api       2/2     2            2           55m
+checkout    cart-api       2/2     2            2           54m
+payments    payments-api   2/2     2            2           55m
+NAME      SYNCED   READY   RESPONSIVE   COMPOSITION         AGE
+cart-db   True     True    True         database-postgres   52m</pre></div><div class="code"><div class="code-bar"><span>Create this module's lab folder</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p portal-lab &amp;&amp; cd portal-lab &amp;&amp; echo "now in: $(basename "$PWD")"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>now in: portal-lab</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>Backstage needs a current Node.js LTS.</b> The 0.9.4 scaffolding tool refuses to run on Node 22 and asks for 24.15 or newer; this lab uses Node 24.23.0. If your <code>node --version</code> is older, install Node 24 first (for example with <code>nvm install 24</code>).</li><li><b>Yarn 1.22 (classic)</b> is the package manager the generated app expects.</li><li>The services listed come from Modules 1–4. They carry a <code>team</code> label. That label is how the portal will learn who owns what.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Node prints <code>v24.x</code>, Yarn prints <code>1.22.x</code>, and the Deployment list shows <code>cart-api</code>, <code>menu-api</code>, <code>payments-api</code> and the <code>cart-db</code> Database.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Create the Backstage app</h2><div class="tags"><span>Slide 5</span><span>~5 min</span></div></div></div><p class="goal"><b>Goal:</b> Generate a complete Backstage portal and install its dependencies.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Scaffold the app</span><button class="copy" type="button">Copy</button></div><pre><code>echo fastbite-portal | npx --yes @backstage/create-app@0.9.4 --path fastbite-portal 2&gt;&amp;1 | tail -12</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>  init          git repository ✔ 
+  executing     yarn install ✔ 
+  executing     yarn tsc ✔ 
+
+🥇  Successfully created fastbite-portal
+
+
+ All set! Now you might want to:
+  Run the app: cd fastbite-portal &amp;&amp; yarn start
+  Set up the software catalog: https://backstage.io/docs/features/software-catalog/configuration
+  Add authentication: https://backstage.io/docs/auth/</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>create-app</code> asks for an app name. We pass it on the command line so the lab is repeatable; on your machine you can run the command without the <code>echo</code> and type the name.</li><li>The version is <b>pinned</b> (<code>0.9.4</code>) so your result matches this page. It then runs <code>yarn install</code> and a TypeScript check, which is why it takes a few minutes.</li><li>You now own a normal Node project: a React front end, a Node back end and an in-memory database for local use.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The output ends with <b>Successfully created fastbite-portal</b>.</div></div></section><section class="step" id="step-3"><div class="step-top"><div class="step-num">3</div><div><h2>Look inside the app</h2><div class="tags"><span>Slide 6</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Find out what the scaffolding gave you before you change anything.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>cat fastbite-portal/backstage.json
+ls fastbite-portal fastbite-portal/packages
+echo "--- plugins wired into the back end:"
+grep -o "backend-plugin-[a-z-]*\|plugin-[a-z-]*-backend" fastbite-portal/packages/backend/package.json | sort -u</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>{
+  "version": "1.57.0"
+}
+fastbite-portal:
+README.md
+app-config.production.yaml
+app-config.yaml
+backstage.json
+catalog-info.yaml
+dist-types
+examples
+node_modules
+package.json
+packages
+playwright.config.ts
+plugins
+tsconfig.json
+yarn.lock
+
+fastbite-portal/packages:
+README.md
+app
+backend
+--- plugins wired into the back end:
+plugin-app-backend
+plugin-auth-backend
+plugin-catalog-backend
+plugin-kubernetes-backend
+plugin-mcp-actions-backend
+plugin-notifications-backend
+plugin-permission-backend
+plugin-proxy-backend
+plugin-scaffolder-backend
+plugin-search-backend
+plugin-signals-backend
+plugin-techdocs-backend
+plugin-user-settings-backend</pre></div><div class="code"><div class="code-bar"><span>Where the catalog reads its data</span><button class="copy" type="button">Copy</button></div><pre><code>grep -n 'locations:' -A12 fastbite-portal/app-config.yaml | head -16</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>190:  locations:
+191-    # Local example data, file locations are relative to the backend process, typically `packages/backend`
+192-    - type: file
+193-      target: ../../examples/entities.yaml
+194-
+195-    # Local example template
+196-    - type: file
+197-      target: ../../examples/template/template.yaml
+198-      rules:
+199-        - allow: [Template]
+200-
+201-    # Local example organizational data
+202-    - type: file</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>packages/app</code> is the web front end; <code>packages/backend</code> is the server with <b>plugins</b> for the catalog, scaffolder (Module 6), search, TechDocs and more.</li><li><code>app-config.yaml</code> is the single configuration file. Under <code>catalog.locations</code> the example app reads sample files from disk. We will point it at <b>Fastbite's real services</b> instead.</li><li><b>Rule:</b> never edit <code>app-config.yaml</code> for your own settings. Put them in <code>app-config.local.yaml</code>, which overrides it and stays out of Git.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">You can name the two packages (<code>app</code>, <code>backend</code>) and see <code>type: file</code> locations in the config.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Build the catalog from what is really running</h2><div class="tags"><span>Slides 7–9</span><span>~8 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 09:20.</b> Instead of asking around, Marco decides the answer should live in one place that never goes stale: a catalog built from the cluster itself.</div><p class="goal"><b>Goal:</b> Generate catalog entities from the cluster, and add the people and the teams.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the generator and run it</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; gen-catalog.py &lt;&lt;'EOF'
+#!/usr/bin/env python3
+"""Turn what is running in the cluster into Backstage catalog entities."""
+import json, subprocess
+
+def kube(*args):
+    return json.loads(subprocess.check_output(["kubectl", *args, "-o", "json"], text=True))["items"]
+
+teams = sorted({ns["metadata"]["labels"]["team"]
+                for ns in kube("get", "ns", "-l", "platform.fastbite.io/managed-by=onboard-team")})
+deploys = [d for d in kube("get", "deploy", "-A", "-l", "team")
+           if d["metadata"]["labels"].get("platform.fastbite.io/managed-by") != "crossplane"]
+dbs = kube("get", "databases.platform.fastbite.io", "-A")
+
+docs = ["""apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: fastbite-ordering
+  description: Everything a hungry customer touches between the menu and the doorbell.
+spec:
+  owner: group:default/platform-team"""]
+for t in teams:
+    docs.append(f"""apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-{t}
+  description: The {t} team.
+spec:
+  type: team
+  parent: engineering
+  children: []""")
+for d in deploys:
+    m = d["metadata"]
+    needs = ", ".join("resource:default/" + b["metadata"]["name"] for b in dbs
+                      if b["metadata"]["namespace"] == m["namespace"])
+    docs.append(f"""apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: {m['name']}
+  description: {m['name']} (namespace {m['namespace']}, {d['spec']['replicas']} replicas).
+  annotations:
+    fastbite.io/namespace: {m['namespace']}
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/team-{m['labels']['team']}
+  system: fastbite-ordering
+  dependsOn: [{needs}]""")
+for b in dbs:
+    m = b["metadata"]
+    docs.append(f"""apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: {m['name']}
+  description: PostgreSQL database ({b['spec']['size']}) requested through the platform Database API.
+  annotations:
+    fastbite.io/namespace: {m['namespace']}
+spec:
+  type: database
+  owner: group:default/team-{m['namespace']}
+  system: fastbite-ordering""")
+print("\n---\n".join(docs))
+EOF
+mkdir -p catalog
+python3 gen-catalog.py &gt; catalog/cluster.yaml
+echo "entities generated:"; grep '^kind:' catalog/cluster.yaml | sort | uniq -c</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>entities generated:
+      3 kind: Component
+      3 kind: Group
+      1 kind: Resource
+      1 kind: System</pre></div><div class="code"><div class="code-bar"><span>Describe the organisation, and one draft service</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; catalog/org.yaml &lt;&lt;'EOF'
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: engineering
+  description: All of Fastbite engineering.
+spec:
+  type: organization
+  children: [platform-team]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: platform-team
+  description: Builds and runs the internal developer platform.
+spec:
+  type: team
+  parent: engineering
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: marco
+spec:
+  profile:
+    displayName: Marco Rossi
+  memberOf: [platform-team]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: priya
+spec:
+  profile:
+    displayName: Priya Nair
+  memberOf: [team-checkout]
+EOF
+cat &gt; catalog/draft.yaml &lt;&lt;'EOF'
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: loyalty-api
+  description: Draft service for a loyalty programme. Not deployed yet.
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/team-loyalty
+  system: fastbite-ordering
+EOF
+grep -c '^kind:' catalog/org.yaml catalog/draft.yaml</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>catalog/org.yaml:4
+catalog/draft.yaml:1</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The Backstage catalog is a set of small YAML files called <b>entities</b>: <code>Component</code> (a service), <code>Resource</code> (a database), <code>System</code> (a group of them), <code>Group</code> and <code>User</code>. Each declares an <b>owner</b> and, for a component, what it <code>dependsOn</code>.</li><li>Writing these by hand rots. So the generator <b>reads the truth from the cluster</b>: the <code>team</code> label becomes the owner, and the Crossplane <code>Database</code> from Module 4 becomes a <code>Resource</code> that <code>cart-api</code> depends on.</li><li>Notice what is <b>not</b> invented: no entity exists for the Crossplane-managed <code>cart-db</code> Deployment. The platform created it, so the catalog lists the <i>Database</i>, the thing a human asked for.</li><li><code>draft.yaml</code> describes <code>loyalty-api</code>, a service someone is planning, owned by a team (<code>team-loyalty</code>) that does <b>not exist yet</b>. Keep that in mind; we will check for it later.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The generator reports <b>3 Component</b> (one per team-labelled Deployment), <b>1 Resource</b> (the Database), <b>3 Group</b> (one per onboarded team) and <b>1 System</b>.</div></div></section><section class="step" id="step-5"><div class="step-top"><div class="step-num">5</div><div><h2>Point the portal at your catalog, and start it</h2><div class="tags"><span>Slide 10</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 09:40.</b> Marco opens localhost:3000. Backstage is running — with Fastbite's own data in it.</div><p class="goal"><b>Goal:</b> Add your own settings, then run the portal on your machine.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write app-config.local.yaml</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; fastbite-portal/app-config.local.yaml &lt;&lt;EOF
+backend:
+  auth:
+    externalAccess:          # lets scripts (and this lab's curl) call the API
+      - type: static
+        options:
+          token: \${PORTAL_TOKEN}
+          subject: lab-curl
+catalog:
+  rules:
+    - allow: [Component, System, API, Resource, Location, Group, User]
+  locations:
+    - type: file
+      target: $PWD/catalog/cluster.yaml
+    - type: file
+      target: $PWD/catalog/org.yaml
+    - type: file
+      target: $PWD/catalog/draft.yaml
+EOF
+echo "export PORTAL_TOKEN=$(openssl rand -hex 16)" &gt; .portal-env
+wc -l fastbite-portal/app-config.local.yaml</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>17 fastbite-portal/app-config.local.yaml</pre></div><div class="code"><div class="code-bar"><span>Start the portal</span><button class="copy" type="button">Copy</button></div><pre><code>source .portal-env
+cd fastbite-portal
+setsid nohup yarn start &gt; ../portal.log 2&gt;&amp;1 &lt; /dev/null &amp;
+cd ..
+for i in $(seq 1 60); do
+  sleep 4
+  curl -s -H "Authorization: Bearer $PORTAL_TOKEN" localhost:7007/api/catalog/entities 2&gt;/dev/null | grep -q apiVersion &amp;&amp; { echo "portal ready after about $((i*4)) seconds"; break; }
+done
+sed -E 's/\x1b\[[0-9;]*m//g; s/^[0-9T:.Z-]+ //' portal.log | grep -E "Plugin initialization complete|Listening on" | cut -c1-170</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>portal ready after about 12 seconds
+rootHttpRouter info Listening on :7007 
+backstage info Plugin initialization complete, newly initialized: 'notifications', 'scaffolder', 'catalog' type="initialization"</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>catalog.locations</code> now lists three files. The catalog reads them on start and then on a schedule, so edits show up without a restart.</li><li><code>externalAccess</code> gives scripts a <b>static token</b>. The API rejects anonymous calls by default, which is the safe choice. The token is random and kept in <code>.portal-env</code>; never commit it.</li><li><code>yarn start</code> runs the web app on <b>port 3000</b> and the back end on <b>7007</b>. The first start compiles everything, which is why we wait.</li><li>The database is <b>in memory</b>: stop the portal and the catalog is rebuilt from the YAML on next start. That is fine here because Git and the cluster are the real source.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The log shows <code>Plugin initialization complete</code> naming the catalog, and a line about listening on port 7007.</div></div></section><section class="step" id="step-6"><div class="step-top"><div class="step-num">6</div><div><h2>Ask the catalog the question from Slack</h2><div class="tags"><span>Slide 11</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Answer “who owns it and what does it depend on?” with one API call.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Query the catalog API</span><button class="copy" type="button">Copy</button></div><pre><code>source .portal-env
+api() { curl -s -H "Authorization: Bearer $PORTAL_TOKEN" "localhost:7007/api/catalog/$1"; }
+echo "--- how many of each kind?"
+api "entity-facets?facet=kind" | python3 -c "
+import json,sys
+for f in json.load(sys.stdin)['facets']['kind']: print(f\"{f['count']:&gt;3}  {f['value']}\")"
+echo "--- every component: owner and dependencies"
+api "entities?filter=kind=component" | python3 -c "
+import json,sys
+for e in sorted(json.load(sys.stdin), key=lambda e: e['metadata']['name']):
+    rel = {}
+    for r in e.get('relations', []): rel.setdefault(r['type'], []).append(r['targetRef'].split('/')[-1])
+    print(f\"{e['metadata']['name']:&lt;13} owner={','.join(rel.get('ownedBy', ['-'])):&lt;14} dependsOn={','.join(rel.get('dependsOn', ['-']))}\")"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>--- how many of each kind?
+  4  Component
+  5  Group
+  3  Location
+  1  Resource
+  1  System
+  2  User
+--- every component: owner and dependencies
+cart-api      owner=team-checkout  dependsOn=cart-db
+loyalty-api   owner=team-loyalty   dependsOn=-
+menu-api      owner=team-catalog   dependsOn=-
+payments-api  owner=team-payments  dependsOn=-</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Everything the web page shows comes from this same <b>HTTP API</b>. That matters: scripts, CI pipelines and AI assistants (Module 14) can ask the same questions a person asks.</li><li>The catalog <b>computed relations</b> from the files: <code>ownedBy</code>, <code>partOf</code> and <code>dependsOn</code>. A <code>dependsOn: [resource:default/cart-db]</code> in one file and a <code>Resource</code> in another became a link between them.</li><li>This is the answer to Monday's Slack thread, in under a second, and it can never be older than the last generation of the file.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>cart-api</code> shows <code>owner=team-checkout</code> and <code>dependsOn=cart-db</code>, and each service has the owning team you expect.</div></div></section><section class="step" id="step-7"><div class="step-top"><div class="step-num">7</div><div><h2>Find the catalog's blind spot</h2><div class="tags"><span>Slide 12</span><span>~5 min</span></div></div></div><p class="goal"><b>Goal:</b> The catalog accepts links to things that do not exist. Write a check that finds them.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Look for dangling relations</span><button class="copy" type="button">Copy</button></div><pre><code>source .portal-env
+api() { curl -s -H "Authorization: Bearer $PORTAL_TOKEN" "localhost:7007/api/catalog/$1"; }
+cat &gt; check-orphans.py &lt;&lt;'EOF'
+#!/usr/bin/env python3
+"""List relations that point at an entity the catalog does not have."""
+import json, os, sys, urllib.request, urllib.parse
+
+H = {"Authorization": "Bearer " + os.environ["PORTAL_TOKEN"]}
+def get(path):
+    req = urllib.request.Request("http://localhost:7007/api/catalog/" + path, headers=H)
+    try:
+        return json.load(urllib.request.urlopen(req))
+    except urllib.error.HTTPError as e:
+        return None if e.code == 404 else sys.exit(e)
+
+def by_name(ref):                       # "group:default/team-x" -&gt; "group/default/team-x"
+    kind, rest = ref.split(":", 1)
+    return kind + "/" + rest
+
+bad = 0
+for e in get("entities"):
+    me = f"{e['kind'].lower()}:{e['metadata'].get('namespace','default')}/{e['metadata']['name']}"
+    for r in e.get("relations", []):
+        if r["type"] in ("ownedBy", "dependsOn", "partOf") and get("entities/by-name/" + by_name(r["targetRef"])) is None:
+            print(f"MISSING  {me}  --{r['type']}--&gt;  {r['targetRef']}")
+            bad += 1
+print(f"{bad} dangling relation(s)")
+sys.exit(1 if bad else 0)
+EOF
+python3 check-orphans.py</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>MISSING  component:default/loyalty-api  --ownedBy--&gt;  group:default/team-loyalty
+1 dangling relation(s)</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Remember <code>loyalty-api</code>, owned by <code>team-loyalty</code>? That team has no entity. The catalog <b>accepted the file anyway</b> and recorded an <code>ownedBy</code> link to nothing.</li><li>Same lesson as Module 3's network policy: <b>accepted is not the same as correct</b>. A catalog full of ownerless services is the exact problem it was built to remove.</li><li><code>check-orphans.py</code> exits with <b>1</b> when it finds one, so a pipeline can fail on it (Module 7). In Module 6, creating a service from a template will also create its team entity, so this cannot happen.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The script reports <b>1 dangling relation(s)</b> and names <code>loyalty-api</code> and <code>group:default/team-loyalty</code>.</div></div></section><section class="step" id="step-8"><div class="step-top"><div class="step-num">8</div><div><h2>Validate an entity before it reaches the catalog</h2><div class="tags"><span>Slide 13</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Ask the catalog to check a file without registering it.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Send a bad entity</span><button class="copy" type="button">Copy</button></div><pre><code>source .portal-env
+cat &gt; bad-entity.json &lt;&lt;'EOF'
+{"entity":{"apiVersion":"backstage.io/v1alpha1","kind":"Component","metadata":{"name":"Order API!"},
+ "spec":{"type":"service","lifecycle":"production"}},"location":"url:http://localhost/bad"}
+EOF
+curl -s -X POST -H "Authorization: Bearer $PORTAL_TOKEN" -H 'Content-Type: application/json' \
+  -d @bad-entity.json localhost:7007/api/catalog/validate-entity | python3 -c "
+import json,sys
+for e in json.load(sys.stdin)['errors']: print(e['message'].split(' To learn more')[0])"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Policy check failed for component:default/order api!; caused by Error: "metadata.name" is not valid; expected a string that is sequences of [a-zA-Z0-9] separated by any of [-_.], at most 63 characters in total but found "Order API!".</pre></div><div class="code"><div class="code-bar"><span>Send a good one</span><button class="copy" type="button">Copy</button></div><pre><code>source .portal-env
+python3 - &lt;&lt;'EOF' &gt; good-entity.json
+import json
+print(json.dumps({"entity": {"apiVersion": "backstage.io/v1alpha1", "kind": "Component",
+  "metadata": {"name": "order-api"}, "spec": {"type": "service", "lifecycle": "production", "owner": "group:default/team-checkout"}},
+  "location": "url:http://localhost/good"}))
+EOF
+curl -s -o /dev/null -w "valid entity -&gt; HTTP %{http_code}\n" -X POST -H "Authorization: Bearer $PORTAL_TOKEN" -H 'Content-Type: application/json' -d @good-entity.json localhost:7007/api/catalog/validate-entity</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>valid entity -&gt; HTTP 200</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The catalog has a <b>validation endpoint</b>. It runs the same rules as real registration but stores nothing. The name <code>Order API!</code> breaks the naming rule (letters, digits and <code>- _ .</code> only), and the message says exactly why.</li><li>A bad file that lands in Git otherwise fails <b>silently</b>: the entity simply never appears. Calling this endpoint from CI turns that into a failed check on the pull request.</li><li>Note what validation does <b>not</b> catch: the dangling owner from step 7 is a valid file. Two different checks, two different mistakes.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The bad entity prints the naming-rule message; the good one prints <code>HTTP 200</code>.</div></div></section><section class="step" id="step-9"><div class="step-top"><div class="step-num">9</div><div><h2>See it in the browser</h2><div class="tags"><span>Slide 14</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Open the portal as a developer would.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>echo "Open http://localhost:3000 in your browser, then click: Enter  (guest sign-in)."
+echo "Catalog -&gt; Kind: Component -&gt; cart-api"
+curl -s -o /dev/null -w "front end: HTTP %{http_code}\n" localhost:3000</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Open http://localhost:3000 in your browser, then click: Enter  (guest sign-in).
+Catalog -&gt; Kind: Component -&gt; cart-api
+front end: HTTP 200</pre></div><figure class="shot"><img src="img/catalog.png" alt="Backstage catalog listing the Fastbite services" style="max-width:100%;border:1px solid #d5dde4;border-radius:8px"><figcaption>The catalog page, captured from this run.</figcaption></figure><figure class="shot"><img src="img/cart-api.png" alt="The cart-api entity page" style="max-width:100%;border:1px solid #d5dde4;border-radius:8px"><figcaption>The cart-api entity page, captured from this run.</figcaption></figure><div class="why"><div class="why-label">What just happened</div><ul><li>The first page asks you to sign in. <b>Guest</b> sign-in is for local use only; Module 12 replaces it with real single sign-on.</li><li>The <b>Catalog</b> page lists every component with its owner and lifecycle. The entity page for <code>cart-api</code> shows the owner, the system, and the <b>Depends on resources</b> card that links to <code>cart-db</code>.</li><li>Click the owner. You land on the team and see everything it owns. That click replaces the Slack thread.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">You can open <code>cart-api</code>, click <code>team-checkout</code>, and see it owns <code>cart-api</code> and <code>cart-db</code>.</div></div></section><section class="step" id="step-10"><div class="step-top"><div class="step-num">10</div><div><h2>Record the capability and stop the portal</h2><div class="tags"><span>Slide 15</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Update the inventory and the cluster snapshot, then shut the portal down cleanly.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Update the inventory and snapshot</span><button class="copy" type="button">Copy</button></div><pre><code>sed -i 's/^portal,\(.*\),planned$/portal,\1,built/' ../arch-lab/capabilities.csv
+(cd ../arch-lab &amp;&amp; ./coverage.sh)
+source .portal-env
+n=$(curl -s -H "Authorization: Bearer $PORTAL_TOKEN" localhost:7007/api/catalog/entities | python3 -c "import json,sys; print(len(json.load(sys.stdin)))")
+built=$(awk -F, 'NR&gt;1 &amp;&amp; $5=="built"' ../arch-lab/capabilities.csv | wc -l); total=$(($(wc -l &lt; ../arch-lab/capabilities.csv)-1))
+kubectl -n platform-system patch configmap platform-architecture --type merge \
+  -p "{\"data\":{\"capabilities_built\":\"$built/$total\",\"portal\":\"Backstage (create-app 0.9.4), $n catalog entities\"}}"
+kubectl -n platform-system get cm platform-architecture -o jsonpath='{.data}'; echo</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>developer-control      2/4 built  [##..]
+integration-delivery   0/3 built  [...]
+monitoring-logging     0/1 built  [.]
+resource               3/4 built  [###.]
+security               1/2 built  [#.]
+configmap/platform-architecture patched (no change)
+{"capabilities_built":"6/14","data_service":"Database XRD platform.fastbite.io/v1alpha1 (Crossplane)","developer_role":"fastbite-developer","netpol_enforced":"false","next_slice":"build_test","portal":"Backstage (create-app 0.9.4), 16 catalog entities","teams_onboarded":"checkout,payments,catalog"}</pre></div><div class="code"><div class="code-bar"><span>Stop the portal</span><button class="copy" type="button">Copy</button></div><pre><code>pkill -f "[y]arn start"; pkill -f "[b]ackstage-cli"; sleep 3
+pgrep -f "[b]ackstage-cli" &gt; /dev/null &amp;&amp; echo "portal still running" || echo "portal stopped"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>portal stopped</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The <code>developer-control</code> plane moved from 1/4 to <b>2/4</b>: the portal is built. The snapshot now says how many entities the catalog holds.</li><li>Stopping the portal discards its in-memory database. Start it again any time with <code>cd fastbite-portal && source ../.portal-env && yarn start</code>; the catalog rebuilds from the files in seconds.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Coverage shows <code>developer-control 2/4</code> and the snapshot mentions Backstage; the last line reads <code>portal stopped</code>.</div></div></section>
+<div class="card"><h2>Clean up</h2><p>The portal is stopped. The folder <code>portal-lab/fastbite-portal</code> is a normal project: keep it, Module 6 adds software templates to it. The cluster objects from earlier modules stay.</p></div>
+<div class="card"><h2>What you built</h2><ul class="rules"><li>A real <b>Backstage</b> app, scaffolded and run locally on Node 24.</li><li>A catalog <b>generated from the cluster</b>: services, a database, teams, people, one system.</li><li>The catalog <b>API</b>, with a token, answering ownership and dependency questions.</li><li>A <b>validation</b> check and a <b>dangling-relation</b> check that catch two different kinds of mistake.</li><li>The <code>developer-control</code> plane at 2/4, recorded in the cluster.</li></ul></div>
+</main></div><script>document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.closest('.code').querySelector('pre').innerText;
+    var ok = function () { b.textContent = 'copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'copy'; b.classList.remove('done'); }, 1400); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, function () { legacy(text); ok(); }); }
+    else { legacy(text); ok(); }
+  });
+  b.textContent = 'copy';
+});
+function legacy(t) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); }
+</script></body></html>

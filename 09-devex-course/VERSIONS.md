@@ -45,3 +45,9 @@ Every lab installs exactly these. The build aborts if the tools on the machine d
 - **Not confirmed:** the licences of OpenTofu and Terraform, so the slides make no licence claim.
 - **Measured in the lab:** all line counts (177+3 for OpenTofu, 36+116 for Crossplane, 7 for the developer's request), the 7 s time to Ready, the quota arithmetic (650m used, 500m requested, 1 CPU limit), and the drift and self-healing behaviour.
 - **Simplification flagged in the lab:** the Crossplane password is derived from the resource UID so the composition is stable; Module 12 replaces it with a proper secret manager.
+
+## Sources read for Module 5 (checked 2026-12-05)
+- **Versions:** `@backstage/create-app` 0.9.4 (npm registry; generates a Backstage app reporting release 1.57.0 in `backstage.json`), `@backstage/cli` 0.36.8, Node.js 24.23.0, Yarn 1.22.22. **Node 22 is rejected by create-app 0.9.4**, which asks for 24.15+ or 26.13+; the lab states this.
+- **What was read vs measured:** the Backstage documentation pages were **not** read this session. Everything the lab and slides assert about Backstage was **measured** by running it: the generated project layout, the back-end plugin list, that the catalog API rejects anonymous calls, the static `externalAccess` token setup, relation computation, the `validate-entity` endpoint and its naming-rule message, and that a dangling `owner` is accepted.
+- **Not claimed:** no statement about Backstage's governance, adoption or roadmap.
+- **Sample data:** Priya, Marco and the draft `loyalty-api` are fictional; services, teams, the database and all counts come from the live cluster.

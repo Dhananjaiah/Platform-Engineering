@@ -1,0 +1,17 @@
+backend:
+  auth:
+    externalAccess:          # lets scripts (and this lab's curl) call the API
+      - type: static
+        options:
+          token: ${PORTAL_TOKEN}
+          subject: lab-curl
+catalog:
+  rules:
+    - allow: [Component, System, API, Resource, Location, Group, User]
+  locations:
+    - type: file
+      target: /tmp/m05-mcd0ofky/portal-lab/catalog/cluster.yaml
+    - type: file
+      target: /tmp/m05-mcd0ofky/portal-lab/catalog/org.yaml
+    - type: file
+      target: /tmp/m05-mcd0ofky/portal-lab/catalog/draft.yaml
