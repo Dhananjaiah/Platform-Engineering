@@ -1,0 +1,621 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 4 Transcript: Infrastructure Foundations</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Calibri,Arial,sans-serif;color:#17212b;background:#f3f6f8;line-height:1.6}
+header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:36px 6vw}header h1{margin:.1em 0;font-size:2em}header p{margin:.3em 0;opacity:.92;max-width:900px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78em;font-weight:800;opacity:.85}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:24px 6vw;max-width:1400px;margin:auto}
+nav{position:sticky;top:12px;align-self:start;font-size:.88em}nav a{display:block;padding:5px 9px;color:#21295c;text-decoration:none;border-radius:6px}nav a:hover{background:#e3edf2}nav .g{font-weight:800;margin:12px 0 4px;color:#1c7293;text-transform:uppercase;font-size:.78em;letter-spacing:.1em}
+main{min-width:0}.card{background:#fff;border:1px solid #dfe6ec;border-radius:12px;padding:20px 26px;margin:0 0 18px}
+h2{color:#21295c;margin:.1em 0 .5em}h3{margin:.2em 0;color:#21295c}
+.slide,.step{background:#fff;border:1px solid #dfe6ec;border-left:6px solid #1c7293;border-radius:12px;padding:16px 24px;margin:0 0 16px}
+.step{border-left-color:#2f8f57}.meta{font-size:.8em;color:#586776;margin-bottom:6px}.meta b{color:#21295c}
+.say{background:#eef6fa;border-radius:8px;padding:10px 16px;margin:8px 0}.say p{margin:.5em 0}.say .lbl,.lbl{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c7293}
+.cue{background:#fff8e8;border-left:4px solid #e0a526;padding:8px 14px;margin:8px 0;font-size:.92em;border-radius:0 8px 8px 0}
+.do{background:#eaf6ee;border-radius:8px;padding:10px 16px;margin:8px 0}.do .lbl{color:#2f8f57}
+pre{background:#1d232b;color:#e8f1f5;border-radius:8px;padding:10px 14px;font-size:.82em;overflow:auto;margin:.4em 0;white-space:pre-wrap}
+code{background:#eef2f5;padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e9ee;padding:6px 10px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;margin-top:10px}.faq dd{margin:2px 0 0 0}
+.warn{background:#fdeeee;border-left:4px solid #b34242;padding:8px 14px;margin:6px 0;border-radius:0 8px 8px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}nav{position:static}}
+@media print{nav{display:none}.wrap{display:block}}
+</style></head><body>
+<header><div class="eyebrow">Platform Engineering &amp; DevEx · Instructor transcript</div><h1>Module 4 Transcript: Infrastructure Foundations</h1><p>Students can compare Infrastructure as Code with a platform API, and explain why the second lets developers self-serve safely.</p></header><div class="wrap"><nav><div class="g">Module</div><a href="#overview">Overview</a><a href="#slides">1 · Slide script</a><a href="#lab">2 · Lab walkthrough</a><a href="#notes">3 · Teaching notes</a><div class="g">Slides</div><a href="#s1">1. Infrastructure Foundations</a><a href="#s2">2. “We need a database”</a><a href="#s3">3. What you will do in this mod</a><a href="#s4">4. What “a database” really mea</a><a href="#s5">5. Infrastructure as Code</a><a href="#s6">6. One file, 177 lines — writte</a><a href="#s7">7. Plan first, then apply</a><a href="#s8">8. Drift: nobody noticed</a><a href="#s9">9. Where IaC stops being enough</a><a href="#s10">10. Crossplane: a control plane </a><a href="#s11">11. Functions, and only the perm</a><a href="#s12">12. The XRD: the schema develope</a><a href="#s13">13. The Composition: what a Data</a><a href="#s14">14. Priya self-serves: seven lin</a><a href="#s15">15. Self-healing: the contrast w</a><a href="#s16">16. Two layers stop a bad reques</a><a href="#s17">17. The two ways, with measured </a><a href="#s18">18. Quiz</a><a href="#s19">19. Module 5: Backstage</a><div class="g">Lab steps</div><a href="#l1">1. Check the starting point and</a><a href="#l2">2. Way 1 — Infrastructure as Co</a><a href="#l3">3. Describe the database as cod</a><a href="#l4">4. Plan, apply, and use the dat</a><a href="#l5">5. Drift: when reality changes </a><a href="#l6">6. Destroy the IaC database</a><a href="#l7">7. Way 2 — a platform API: inst</a><a href="#l8">8. Give Crossplane its function</a><a href="#l9">9. Define the platform API: the</a><a href="#l10">10. Self-service: the developer </a><a href="#l11">11. Self-healing: the contrast w</a><a href="#l12">12. Test the guardrails on the n</a><a href="#l13">13. Record what you built and co</a></nav><main><div class="card" id="overview"><h2>Overview</h2><p><b>Objective.</b> Students can compare Infrastructure as Code with a platform API, and explain why the second lets developers self-serve safely.</p><p><b>Plan for about 90 minutes.</b> The slide script below takes roughly 13 minutes spoken; the rest is lab time.</p><h3>Before you start</h3><ul><li>Cluster running; nodes have no internet so images are pre-loaded (the lab handles this)</li><li>Expect this module to be the slowest to build: warn people about the Crossplane install</li></ul><h3>How to open</h3><p><i>"We need a database."</i> Ask what that sentence hides: size, backups, who is paged, who pays. The XRD is the answer to that question, written once.</p><h3>Run of show</h3><table><tr><td><b>0–20 min</b></td><td>Slides 1–9: what a database means, IaC, plan/apply, drift</td></tr><tr><td><b>20–45 min</b></td><td>Lab steps 1–6: OpenTofu, plan, apply, drift, destroy</td></tr><tr><td><b>45–80 min</b></td><td>Slides 10–16 and lab steps 7–11: Crossplane, the XRD, the Composition, self-service, self-healing</td></tr><tr><td><b>80–90 min</b></td><td>Step 12–13 and the measured comparison</td></tr></table></div><h2 id="slides">Part 1: Slide script</h2><p>Say it in your own words. The blue box is what to say; the yellow box is what to do. Times are rough speaking estimates.</p><section class="slide" id="s1"><div class="meta"><b>Slide 1</b> · Platform Engineering &amp; DevEx · Module 4 · about 0:29</div><h3>Infrastructure Foundations</h3><div class="cue">Pause on this slide for a few seconds. Say who the course is for and what they will have built by the end of the module.</div><div class="say"><div class="lbl">Say</div><p>The same database, two ways: Infrastructure as Code and a platform API.</p><p>Running example: a PostgreSQL database for the checkout team</p></div></section><section class="slide" id="s2"><div class="meta"><b>Slide 2</b> · Friday, 09:30 · about 0:51</div><h3>“We need a database”</h3><div class="cue">Tell this as a story, not a slide. Slow down, use Priya's name, and let the problem feel real before you offer any solution.</div><div class="say"><div class="lbl">Say</div><p>Priya, on the <b>checkout</b> team, needs PostgreSQL for the cart service. Today that means a ticket, a wait, and a platform engineer’s afternoon.</p><p>Marco will build it <b>twice</b>, on the same cluster, and let you see the difference: first as code he runs, then as an API Priya can call herself.</p><p><b>Question for this module:</b> when is code enough, and when does the platform need to offer an API?</p></div></section><section class="slide" id="s3"><div class="meta"><b>Slide 3</b> · Agenda · about 0:45</div><h3>What you will do in this module</h3><div class="say"><div class="lbl">Say</div><p>Define a database with <b>OpenTofu</b>: init, plan, apply, destroy</p><p>Watch <b>drift</b> go undetected until someone runs the tool</p><p>Install <b>Crossplane</b> and publish a <code>Database</code> API</p><p>Let Priya <b>self-serve</b> it, then break it on purpose</p><p><b>Test the guardrails</b>: schema and quota</p><p>Compare the two ways with <b>measured</b> numbers</p><p><b>Lab prerequisite:</b> the cluster and onboarding from Module 3.</p></div></section><section class="slide" id="s4"><div class="meta"><b>Slide 4</b> · The infrastructure plane · about 0:45</div><h3>What “a database” really means</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="say"><div class="lbl">Say</div><p>One request, several objects that must agree:</p><p>The path is: Password → Secret → Deployment (non-root, limits, probe) → Service → Ready database.</p><p>Every one must follow the <b>cluster’s rules</b> (Module 3): restricted pod security, quota, labels</p><p>Done by hand, each team gets it slightly different</p><p>This is the <b>resource plane</b> capability <code>data</code> in the inventory</p></div></section><section class="slide" id="s5"><div class="meta"><b>Slide 5</b> · Way 1 · about 0:51</div><h3>Infrastructure as Code</h3><div class="say"><div class="lbl">Say</div><p>You <b>declare</b> the end state in files; the tool works out the steps</p><p><b>Providers</b> are plug-ins that talk to an API — here <code>kubernetes</code> 3.6.0 and <code>random</code> 3.9.1, pinned exactly</p><p><b>State</b> is the tool’s memory of what it created</p><p><b>Plan</b> shows the change before it happens; <b>apply</b> performs it</p><p>We use <b>OpenTofu 1.13.11</b>. HashiCorp’s Terraform (v1.17.3 at time of writing) uses the same workflow and file format for this lab.</p></div></section><section class="slide" id="s6"><div class="meta"><b>Slide 6</b> · Lab · about 0:35</div><h3>One file, 177 lines — written once</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>main.tf           177 lines  (the definition)
+terraform.tfvars    3 lines   (the inputs)
+
+name      = "pg-tofu"
+namespace = "checkout"
+size      = "small"</pre><p>The definition holds the safe defaults: non-root user, dropped capabilities, limits, readiness probe</p><p><code>tofu init</code> downloaded both providers and wrote a <b>lock file</b> of checksums — commit it</p></div></section><section class="slide" id="s7"><div class="meta"><b>Slide 7</b> · Lab result · about 0:42</div><h3>Plan first, then apply</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>Plan: 4 to add, 0 to change, 0 to destroy.
+
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+PostgreSQL 18.7 on x86_64-pc-linux-musl ...</pre><p>A saved plan (<code>-out=tfplan</code>) means apply does <b>exactly</b> what was reviewed</p><p>Passwords show as <code>(sensitive value)</code> in the plan — but they sit in <b>plain text in the state file</b>. Protect the state.</p><p>Real teams use a shared, locked, backed-up state backend</p></div></section><section class="slide" id="s8"><div class="meta"><b>Slide 8</b> · Lab finding · about 0:40</div><h3>Drift: nobody noticed</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>service "pg-tofu" deleted
+--- 20 seconds later: is the Service back?
+Error from server (NotFound): services "pg-tofu" not found
+
+tofu plan -detailed-exitcode  -&gt;  1 to add   (exit code 2)</pre><p>Someone deleted the Service. <b>The tool did nothing</b>, because it only looks when you run it.</p><p>Exit code <b>2</b> means “changes pending”: usable in a scheduled check</p><p>Repair is one <code>apply</code> — <b>if</b> someone notices</p></div></section><section class="slide" id="s9"><div class="meta"><b>Slide 9</b> · Trade-offs · about 0:42</div><h3>Where IaC stops being enough</h3><div class="cue">Compare the two columns. Read the left, pause, then the right. Let the contrast do the talking.</div><div class="say"><div class="lbl">Say</div><p><b>Strengths</b> — Excellent plan review Huge provider ecosystem Familiar to ops teams</p><p><b>Limits for self-service</b> — The developer needs the tool, state access and credentials Or files a ticket for a platform engineer No continuous repair</p><p>Marco’s question: can Priya <b>ask for a database like she asks for a Deployment</b>?</p></div></section><section class="slide" id="s10"><div class="meta"><b>Slide 10</b> · Way 2 · about 0:44</div><h3>Crossplane: a control plane for your own API</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="say"><div class="lbl">Say</div><p>The path is: Developer applies a Database → Crossplane reconciles → Composition builds the objects → Ready, and kept ready.</p><p>You define <b>new Kubernetes resource kinds</b> — here <code>Database</code>. They work with <code>kubectl</code>, RBAC and GitOps like any other.</p><p>A controller <b>continuously</b> compares desired and actual state</p><p>Version used: <b>Crossplane 2.5.0</b>, installed with <b>Helm 4</b></p></div></section><section class="slide" id="s11"><div class="meta"><b>Slide 11</b> · Lab · about 0:37</div><h3>Functions, and only the permissions they need</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>function-go-templating   v0.9.2   Healthy
+function-auto-ready      v0.6.0   Healthy</pre><p>Compositions in v2 are <b>pipelines</b> of functions: one renders objects, one marks readiness</p><p>Crossplane may only create what you let it: a <b>ClusterRole</b> labelled <code>rbac.crossplane.io/aggregate-to-crossplane</code> adds Deployments, Services and Secrets</p><p>Least privilege applies to the platform too</p></div></section><section class="slide" id="s12"><div class="meta"><b>Slide 12</b> · Define the API · about 0:40</div><h3>The XRD: the schema developers see</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>kind: Database
+apiVersion: platform.fastbite.io/v1alpha1
+scope: Namespaced
+spec.size: small | medium   # enum</pre><p>36 lines. The <b>enum</b> is guardrail layer 1: invalid sizes never reach the composition</p><p><b>Namespaced</b> scope (new in v2): a team’s databases live in the team’s namespace, under the team’s RBAC and quota</p><p><code>kubectl explain database.spec</code> documents it for free</p></div></section><section class="slide" id="s13"><div class="meta"><b>Slide 13</b> · Implement the API · about 0:44</div><h3>The Composition: what a Database contains</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="say"><div class="lbl">Say</div><p>The path is: render (go-templating) → auto-ready.</p><p>116 lines: the same four objects as Way 1</p><p>The password is derived from the resource’s unique ID, so it is <b>stable</b> across reconciles</p><p>Readiness is computed from the Deployment’s available replicas, so <b>Ready means usable</b>, not “created”</p><p>The platform author writes this <b>once</b>; developers never see it</p></div></section><section class="slide" id="s14"><div class="meta"><b>Slide 14</b> · Lab result · about 0:34</div><h3>Priya self-serves: seven lines</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>apiVersion: platform.fastbite.io/v1alpha1
+kind: Database
+metadata: {name: cart-db, namespace: checkout}
+spec: {size: small}</pre><pre>priya can create databases in checkout: yes
+priya can create databases in payments: no
+
+cart-db   SYNCED True   READY True   (ready after 7 s)
+PostgreSQL 18  -&gt;  app|18.7</pre><p>No ticket, no tool install, no state file. RBAC from Module 3 still keeps her inside her own namespace.</p></div></section><section class="slide" id="s15"><div class="meta"><b>Slide 15</b> · Lab finding · about 0:38</div><h3>Self-healing: the contrast with Way 1</h3><div class="cue">Compare the two columns. Read the left, pause, then the right. Let the contrast do the talking.</div><div class="say"><div class="lbl">Say</div><p><b>OpenTofu</b> — Service deleted 20 s later: NotFound</p><p><b>Crossplane</b> — Service deleted recreated after 0 s nobody ran anything</p><p>Continuous reconciliation repairs drift <b>by itself</b>. The price: it also repairs changes you <b>wanted</b> to keep. Change the Database, not the children.</p></div></section><section class="slide" id="s16"><div class="meta"><b>Slide 16</b> · Guardrails · about 0:48</div><h3>Two layers stop a bad request</h3><div class="cue">Compare the two columns. Read the left, pause, then the right. Let the contrast do the talking.</div><div class="say"><div class="lbl">Say</div><p><b>Layer 1: schema</b> — size: huge Unsupported value: "huge" supported: "small", "medium"</p><p><b>Layer 2: quota</b> — big-db (medium) READY False exceeded quota: checkout-quota requested limits.cpu=500m used 650m of 1</p><p>A valid size can still not fit. The Module 3 quota stopped the pod, the Database stayed <b>not Ready</b>, and the event named the exact limit. Delete it and nothing else is harmed.</p></div></section><section class="slide" id="s17"><div class="meta"><b>Slide 17</b> · Decision · about 0:32</div><h3>The two ways, with measured numbers</h3><div class="say"><div class="lbl">Say</div><p>Neither wins. Use IaC for <b>foundations</b> platform engineers own (clusters, networks). Use a platform API where <b>developers ask repeatedly</b>. The inventory now reads <b>5 of 14</b> built.</p></div></section><section class="slide" id="s18"><div class="meta"><b>Slide 18</b> · Check yourself · about 1:06</div><h3>Quiz</h3><div class="cue">Give the room about a minute per question before revealing answers. Ask for reasons, not just letters. A wrong answer with a reason is useful.</div><div class="say"><div class="lbl">Say</div><p>1. Someone deletes a resource managed by OpenTofu. When does it come back? a) Immediately · b) After the next plan/apply · c) Never Answer: b</p><p>2. A Database with size: medium is accepted but never becomes Ready. Why? a) Invalid schema · b) The team quota has no room for its pod · c) Crossplane crashed Answer: b: schema allows it, quota blocks the pod</p><p>3. What is the main benefit of a platform API over a tool the developer runs? a) Fewer lines in total · b) Self-service inside existing RBAC and quota · c) No Kubernetes needed Answer: b</p></div></section><section class="slide" id="s19"><div class="meta"><b>Slide 19</b> · Next · about 0:27</div><h3>Module 5: Backstage</h3><div class="cue">Pause on this slide for a few seconds. Say who the course is for and what they will have built by the end of the module.</div><div class="say"><div class="lbl">Say</div><p>A portal where Priya finds, and asks for, all of this.</p><p>Moves <code>portal</code> from planned to built.</p></div></section><h2 id="lab">Part 2: Lab walkthrough</h2><p>Run these on screen while students follow the lab page. Every command and output below is the real captured run. When your output differs in timings or hashes, that is normal; say so.</p><section class="step" id="l1"><div class="meta"><b>Step 1</b> · Slide 3, ~2 min · run from folder that holds pe-lab/, devex-lab/ and arch-lab/</div><h3>Check the starting point and create the lab folder</h3><div class="cue"><b>Open with Priya:</b> Friday 09:30. The checkout team's cart service needs a PostgreSQL database. In the old world that was a ticket to the DBA team and five working days (a typical figure at companies like Fastbite, not a measurement). Marco has an idea: solve it twice, two different ways, and let the team see the difference.</div><div class="say"><div class="lbl">Say</div><p>Confirm Module 3's architecture snapshot, then see that <code>data</code> is still a planned capability.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>ls
+grep -E '^(capability|data),' arch-lab/capabilities.csv
+kubectl -n platform-system get cm platform-architecture -o jsonpath='{.data.capabilities_built}'; echo</pre><div class="lbl">Expect</div><pre>arch-lab
+capability,cncf_domain,plane,module,status
+data,Data services,resource,4,planned
+4/14</pre><div class="lbl">Type · Create this module's lab folder</div><pre>mkdir -p infra-lab &amp;&amp; cd infra-lab &amp;&amp; echo "now in: $(basename "$PWD")"</pre><div class="lbl">Expect</div><pre>now in: infra-lab</pre></div><div class="lbl">Explain</div><ul><li>The <code>data</code> row is <code>planned</code> in the inventory you wrote in Module 3. By the end of this module it is <code>built</code>.</li><li>Your folder should now hold <code>pe-lab</code>, <code>devex-lab</code>, <code>arch-lab</code> and the new <code>infra-lab</code>.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>data</code> shows <code>planned</code> and the snapshot shows <code>4/14</code> capabilities built.</p></section><section class="step" id="l2"><div class="meta"><b>Step 2</b> · Slide 5, ~3 min · run from devex-lab/</div><h3>Way 1 — Infrastructure as Code: install OpenTofu</h3><div class="say"><div class="lbl">Say</div><p>Install the IaC tool the platform team will use to describe infrastructure as reviewable code.</p></div><div class="do"><div class="lbl">Type · Download the binary</div><pre>mkdir -p bin
+curl -fsSL -o tofu.zip https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_amd64.zip
+unzip -oq tofu.zip tofu -d bin &amp;&amp; rm tofu.zip
+export PATH=$PWD/bin:$PATH
+tofu version</pre><div class="lbl">Expect</div><pre>OpenTofu v1.13.11
+on linux_amd64</pre></div><div class="lbl">Explain</div><ul><li>This is the <b>standalone binary</b> install: one file, no package manager. The OpenTofu docs list package installs for most distributions too; use whichever your team can audit. On macOS or Windows pick the matching archive name.</li><li>We pin <b>v1.13.11</b>. Terraform (HashiCorp) is the sibling tool; the docs show Terraform 1.17.x as latest. Both read the same HCL language, and the providers used here are <code>hashicorp/*</code> ones that OpenTofu installs from its own public registry. Check each tool's licence terms yourself before adopting it for your company.</li><li>Everything in this lab uses <code>tofu</code>; with Terraform you would type <code>terraform</code> instead.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>tofu version</code> prints <b>OpenTofu v1.13.11</b>.</p></section><section class="step" id="l3"><div class="meta"><b>Step 3</b> · Slide 6, ~6 min · run from devex-lab/</div><h3>Describe the database as code, then initialise</h3><div class="cue"><b>Open with Priya:</b> Friday 10:00. Way 1: Marco writes the database as code. He has done it a hundred times; the file is long, but it only needs writing once.</div><div class="say"><div class="lbl">Say</div><p>Write one reusable definition of a safe PostgreSQL service, and download the providers it needs.</p></div><div class="do"><div class="lbl">Type · Write the configuration</div><pre>cat &gt; main.tf &lt;&lt;'EOF'
+terraform {
+  required_version = "&gt;= 1.13"
+  required_providers {
+    kubernetes = {
+      source  = "hashicorp/kubernetes"
+      version = "3.6.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "3.9.1"
+    }
+  }
+}
+
+provider "kubernetes" {
+  config_path    = "~/.kube/config"
+  config_context = "kind-fastbite-platform"
+}
+
+variable "name" {
+  type = string
+}
+
+variable "namespace" {
+  type = string
+}
+
+variable "size" {
+  type    = string
+  default = "small"
+  validation {
+    condition     = contains(["small", "medium"], var.size)
+    error_message = "size must be small or medium."
+  }
+}
+
+locals {
+  sizes  = { small = { cpu = "250m", mem = "256Mi" }, medium = { cpu = "500m", mem = "512Mi" } }
+  labels = { app = var.name, "platform.fastbite.io/managed-by" = "opentofu" }
+}
+
+resource "random_password" "db" {
+  length  = 24
+  special = false
+}
+
+resource "kubernetes_secret_v1" "db" {
+  metadata {
+    name      = "${var.name}-credentials"
+    namespace = var.namespace
+    labels    = local.labels
+  }
+  data = {
+    username = "app"
+    password = random_password.db.result
+    database = "app"
+  }
+}
+
+resource "kubernetes_deployment_v1" "db" {
+  metadata {
+    name      = var.name
+    namespace = var.namespace
+    labels    = local.labels
+  }
+  spec {
+    replicas = 1
+    selector {
+      match_labels = { app = var.name }
+    }
+    template {
+      metadata {
+        labels = local.labels
+      }
+      spec {
+        security_context {
+          run_as_non_root = true
+          run_as_user     = 70
+          run_as_group    = 70
+          fs_group        = 70
+          seccomp_profile {
+            type = "RuntimeDefault"
+          }
+        }
+        container {
+          name  = "postgres"
+          image = "postgres:18-alpine"
+          port {
+            container_port = 5432
+          }
+          env {
+            name = "POSTGRES_USER"
+            value_from {
+              secret_key_ref {
+                name = kubernetes_secret_v1.db.metadata[0].name
+                key  = "username"
+              }
+            }
+          }
+          env {
+            name = "POSTGRES_PASSWORD"
+            value_from {
+              secret_key_ref {
+                name = kubernetes_secret_v1.db.metadata[0].name
+                key  = "password"
+              }
+            }
+          }
+          env {
+            name = "POSTGRES_DB"
+            value_from {
+              secret_key_ref {
+                name = kubernetes_secret_v1.db.metadata[0].name
+                key  = "database"
+              }
+            }
+          }
+          resources {
+            requests = { cpu = "50m", memory = "128Mi" }
+            limits   = { cpu = local.sizes[var.size].cpu, memory = local.sizes[var.size].mem }
+          }
+          readiness_probe {
+            exec {
+              command = ["pg_isready", "-U", "app"]
+            }
+            period_seconds = 5
+          }
+          security_context {
+            run_as_non_root            = true
+            allow_privilege_escalation = false
+            capabilities {
+              drop = ["ALL"]
+            }
+          }
+          volume_mount {
+            name       = "data"
+            mount_path = "/var/lib/postgresql"
+          }
+          volume_mount {
+            name       = "run"
+            mount_path = "/var/run/postgresql"
+          }
+        }
+        volume {
+          name = "data"
+          empty_dir {}
+        }
+        volume {
+          name = "run"
+          empty_dir {}
+        }
+      }
+    }
+  }
+}
+
+resource "kubernetes_service_v1" "db" {
+  metadata {
+    name      = var.name
+    namespace = var.namespace
+    labels    = local.labels
+  }
+  spec {
+    selector = { app = var.name }
+    port {
+      port        = 5432
+      target_port = 5432
+    }
+  }
+}
+
+output "endpoint" {
+  value = "${var.name}.${var.namespace}.svc:5432"
+}
+output "credentials_secret" {
+  value = kubernetes_secret_v1.db.metadata[0].name
+}
+EOF
+printf 'name      = "pg-tofu"\nnamespace = "checkout"\nsize      = "small"\n' &gt; terraform.tfvars
+wc -l main.tf terraform.tfvars</pre><div class="lbl">Expect</div><pre>177 main.tf
+   3 terraform.tfvars
+ 180 total</pre><div class="lbl">Type · Initialise</div><pre>tofu init</pre><div class="lbl">Expect</div><pre>[0m[1mInitializing the backend...[0m
+
+[0m[1mInitializing provider plugins...[0m
+- Finding hashicorp/random versions matching "3.9.1"...
+- Finding hashicorp/kubernetes versions matching "3.6.0"...
+- Installing hashicorp/random v3.9.1...
+- Installing hashicorp/kubernetes v3.6.0...
+- Installed hashicorp/random v3.9.1 (signed, key ID [0m[1m0C0AF313E5FD9F80[0m[0m)
+- Installed hashicorp/kubernetes v3.6.0 (signed, key ID [0m[1m0C0AF313E5FD9F80[0m[0m)
+
+… (14 more lines)</pre></div><div class="lbl">Explain</div><ul><li><code>main.tf</code> is the <b>whole definition</b>: a generated password, a Secret, a Deployment (non-root, dropped capabilities, resource limits, a readiness probe) and a Service. It follows the same restricted-profile rules as Module 1's golden path, so the cluster accepts it.</li><li><code>terraform.tfvars</code> holds the three <b>inputs</b>. The platform engineer copies this file per database; the 160-odd lines of definition never change.</li><li><code>tofu init</code> downloads the <b>providers</b> — plug-ins that talk to an API. Here: <code>kubernetes</code> 3.6.0 and <code>random</code> 3.9.1, pinned exactly. A pre-release 4.0.0 beta exists; we do not use it. Pinning is what makes yesterday's plan equal today's.</li><li><code>init</code> also writes <code>.terraform.lock.hcl</code>, which records the provider checksums. Commit it to Git.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The output ends with <b>OpenTofu has been successfully initialized!</b> and shows both providers installed.</p></section><section class="step" id="l4"><div class="meta"><b>Step 4</b> · Slide 7, ~5 min · run from devex-lab/</div><h3>Plan, apply, and use the database</h3><div class="say"><div class="lbl">Say</div><p>See exactly what will change before anything changes, then apply it and connect to the result.</p></div><div class="do"><div class="lbl">Type · Preview the change</div><pre>tofu plan -out=tfplan 2&gt;&amp;1 | tail -30</pre><div class="lbl">Expect</div><pre>[1m  # random_password.db[0m will be created
+[0m  [32m+[0m[0m resource "random_password" "db" {
+      [32m+[0m[0m bcrypt_hash = (sensitive value)
+      [32m+[0m[0m id          = (known after apply)
+      [32m+[0m[0m length      = 24
+      [32m+[0m[0m lower       = true
+      [32m+[0m[0m min_lower   = 0
+      [32m+[0m[0m min_numeric = 0
+      [32m+[0m[0m min_special = 0
+      [32m+[0m[0m min_upper   = 0
+… (19 more lines)</pre><div class="lbl">Type · Apply the saved plan</div><pre>tofu apply tfplan</pre><div class="lbl">Expect</div><pre>[0m[1mrandom_password.db: Creating...[0m[0m
+[0m[1mrandom_password.db: Creation complete after 1s [id=none][0m
+[0m[1mkubernetes_service_v1.db: Creating...[0m[0m
+[0m[1mkubernetes_secret_v1.db: Creating...[0m[0m
+[0m[1mkubernetes_secret_v1.db: Creation complete after 0s [id=checkout/pg-tofu-credentials][0m
+[0m[1mkubernetes_service_v1.db: Creation complete after 0s [id=checkout/pg-tofu][0m
+[0m[1mkubernetes_deployment_v1.db: Creating...[0m[0m
+[0m[1mkubernetes_deployment_v1.db: Creation complete after 7s [id=checkout/pg-tofu][0m
+[0m[1m[32m
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+… (5 more lines)</pre><div class="lbl">Type · Use the database</div><pre>kubectl -n checkout get deploy,svc,secret -l app=pg-tofu
+kubectl -n checkout exec deploy/pg-tofu -- psql -U app -d app -tAc "select version()" | cut -c1-70</pre><div class="lbl">Expect</div><pre>NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/pg-tofu   1/1     1            1           8s
+
+NAME              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/pg-tofu   ClusterIP   10.96.104.234   &lt;none&gt;        5432/TCP   8s
+
+NAME                         TYPE     DATA   AGE
+secret/pg-tofu-credentials   Opaque   3      8s
+PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.</pre></div><div class="lbl">Explain</div><ul><li><b>plan</b> is the heart of IaC: a <b>diff between your code and reality</b>, reviewed by a human before anything is touched. <code>-out=tfplan</code> saves it, so <code>apply</code> executes exactly what was reviewed and nothing else.</li><li>Four resources are created: the password, the Secret, the Deployment and the Service. OpenTofu works out the order from references (the Deployment reads the Secret's name, so the Secret comes first).</li><li><code>apply</code> waits for the Deployment to roll out, so when it returns the database is <b>up</b>. The <code>psql</code> call proves a real PostgreSQL 18 answers.</li><li>OpenTofu also wrote <code>terraform.tfstate</code> — its <b>memory</b> of what it created. Lose it and the tool no longer knows what it owns. Real teams keep state in a shared, locked, backed-up backend; Module 12 returns to this.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Apply ends with <b>Apply complete! Resources: 4 added</b>, and <code>psql</code> prints a line beginning <code>PostgreSQL 18</code>.</p></section><section class="step" id="l5"><div class="meta"><b>Step 5</b> · Slide 8, ~4 min · run from devex-lab/</div><h3>Drift: when reality changes behind the tool's back</h3><div class="cue"><b>Open with Priya:</b> Friday 11:00. Priya deletes the Service to see what happens. Nothing happens. For a while. Marco: “It is not broken — it is just not watching.”</div><div class="say"><div class="lbl">Say</div><p>Delete the Service by hand, then see when — and how — OpenTofu finds out.</p></div><div class="do"><div class="lbl">Type · Break it by hand</div><pre>kubectl -n checkout delete svc pg-tofu
+sleep 20
+echo "--- 20 seconds later: is the Service back?"
+kubectl -n checkout get svc pg-tofu 2&gt;&amp;1 | tail -1</pre><div class="lbl">Expect</div><pre>service "pg-tofu" deleted from checkout namespace
+--- 20 seconds later: is the Service back?
+Error from server (NotFound): services "pg-tofu" not found</pre><div class="lbl">Type · Ask OpenTofu what it sees</div><pre>tofu plan -detailed-exitcode 2&gt;&amp;1 | tail -14; echo "exit code: ${PIPESTATUS[0]}"</pre><div class="lbl">Expect</div><pre>[32m+[0m[0m protocol    = "TCP"
+              [32m+[0m[0m target_port = "5432"
+            }
+
+          [32m+[0m[0m session_affinity_config (known after apply)
+        }
+    }
+
+[1mPlan:[0m 1 to add, 0 to change, 0 to destroy.
+[0m[90m
+… (5 more lines)</pre><div class="lbl">Type · Repair</div><pre>tofu apply -auto-approve 2&gt;&amp;1 | tail -4</pre><div class="lbl">Expect</div><pre>Outputs:
+
+[0mcredentials_secret = "pg-tofu-credentials"
+endpoint = "pg-tofu.checkout.svc:5432"</pre></div><div class="lbl">Explain</div><ul><li>Twenty seconds later the Service is <b>still gone</b>. OpenTofu runs only when someone runs it. Between runs nothing watches, nothing repairs — that is the defining property of the <b>plan/apply workflow</b>.</li><li><code>plan</code> compares the state file and the real world, sees the missing Service, and proposes to create it. <code>-detailed-exitcode</code> returns <b>2</b> when changes are pending — handy for a scheduled 'is anything drifting?' job.</li><li>This is not a flaw; it is a <b>trade-off</b>. Human-reviewed, explicit changes suit shared foundations like networks and clusters. The cost is that drift lives until the next run. Keep this result in mind for Crossplane (step 10).</li><li><b>Note:</b> if the Service reappears on its own in your cluster, something else is reconciling it — which is exactly what the next half of the module builds, on purpose.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The Service is <b>NotFound</b> after 20 s, <code>plan</code> shows <b>1 to add</b> with exit code <b>2</b>, and <code>apply</code> restores it.</p></section><section class="step" id="l6"><div class="meta"><b>Step 6</b> · Slide 8, ~2 min · run from devex-lab/</div><h3>Destroy the IaC database</h3><div class="say"><div class="lbl">Say</div><p>Remove everything OpenTofu created, in the right order, and free the team's quota for the next half.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>tofu state list
+tofu destroy -auto-approve 2&gt;&amp;1 | tail -4
+echo "--- what is left in checkout?"
+kubectl -n checkout get deploy</pre><div class="lbl">Expect</div><pre>kubernetes_deployment_v1.db
+kubernetes_secret_v1.db
+kubernetes_service_v1.db
+random_password.db
+[0m[1mrandom_password.db: Destruction complete after 0s[0m
+[0m[1m[32m
+Destroy complete! Resources: 4 destroyed.
+[0m--- what is left in checkout?
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+cart-api   2/2     2            2           89s</pre></div><div class="lbl">Explain</div><ul><li><code>state list</code> shows the four things OpenTofu owns. <code>destroy</code> removes them in reverse dependency order and nothing else — it never touches <code>cart-api</code>, which it did not create.</li><li>Cleanup being <b>one command that knows exactly what it owns</b> is a major IaC strength. Hand-made resources are the ones that get forgotten and keep costing money.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><b>Destroy complete! Resources: 4 destroyed.</b> and only <code>cart-api</code> remains.</p></section><section class="step" id="l7"><div class="meta"><b>Step 7</b> · Slide 10, ~4 min · run from devex-lab/</div><h3>Way 2 — a platform API: install Crossplane with Helm 4</h3><div class="cue"><b>Open with Priya:</b> Friday 13:00. Way 2. Marco installs Crossplane. The idea: instead of a platform engineer running a tool for the developer, the developer asks the cluster for a database and the cluster delivers it, and keeps delivering it.</div><div class="say"><div class="lbl">Say</div><p>Install a controller that turns infrastructure into Kubernetes APIs developers can call, using Helm 4 as the docs describe.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>helm repo add crossplane-stable https://charts.crossplane.io/stable
+helm repo update
+helm install crossplane --namespace crossplane-system --create-namespace crossplane-stable/crossplane --version 2.5.0 --wait
+kubectl -n crossplane-system get pods</pre><div class="lbl">Expect</div><pre>"crossplane-stable" already exists with the same configuration, skipping
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "crossplane-stable" chart repository
+Update Complete. ⎈Happy Helming!⎈
+NAME: crossplane
+LAST DEPLOYED: Sat Dec  5 15:31:22 2026
+NAMESPACE: crossplane-system
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+… (13 more lines)</pre></div><div class="lbl">Explain</div><ul><li>Crossplane <b>v2.5.0</b> (pinned with <code>--version</code>; the docs' own command pins nothing). <code>--wait</code> blocks until the pods are ready. Helm 4 uses <b>server-side apply</b> by default, as noted in Module 3.</li><li>Two pods: the <b>core</b> controller, and an <b>rbac-manager</b> that creates roles for the APIs you define later. Crossplane itself does almost nothing until you give it functions and a definition of the API you want.</li><li>Crossplane v2 changed a lot from v1: composite resources are <b>namespaced by default</b>, and Compositions run only as <b>pipelines of functions</b>. Older tutorials that use 'claims' or inline patch lists describe the v1 model.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Helm reports <b>STATUS: deployed</b> and two pods, <code>crossplane</code> and <code>crossplane-rbac-manager</code>, are <b>1/1 Running</b>.</p></section><section class="step" id="l8"><div class="meta"><b>Step 8</b> · Slide 11, ~4 min · run from devex-lab/</div><h3>Give Crossplane its functions — and only the permissions it needs</h3><div class="say"><div class="lbl">Say</div><p>Install the two functions the composition will use, and explicitly allow Crossplane to manage the objects a database is made of.</p></div><div class="do"><div class="lbl">Type · Install the functions</div><pre>cat &gt; functions.yaml &lt;&lt;'EOF'
+apiVersion: pkg.crossplane.io/v1
+kind: Function
+metadata:
+  name: function-go-templating
+spec:
+  package: xpkg.crossplane.io/crossplane-contrib/function-go-templating:v0.9.2
+---
+apiVersion: pkg.crossplane.io/v1
+kind: Function
+metadata:
+  name: function-auto-ready
+spec:
+  package: xpkg.crossplane.io/crossplane-contrib/function-auto-ready:v0.6.0
+EOF
+kubectl apply -f functions.yaml
+kubectl wait function --all --for=condition=Healthy --timeout=180s
+kubectl get functions</pre><div class="lbl">Expect</div><pre>function.pkg.crossplane.io/function-go-templating created
+function.pkg.crossplane.io/function-auto-ready created
+function.pkg.crossplane.io/function-auto-ready condition met
+function.pkg.crossplane.io/function-go-templating condition met
+NAME                     INSTALLED   HEALTHY   PACKAGE                                                            AGE
+function-auto-ready      True        True      xpkg.crossplane.io/crossplane-contrib/function-auto-ready:v0.6.0      2s
+function-go-templating   True        True      xpkg.crossplane.io/crossplane-contrib/function-go-templating:v0.9.2   2s</pre><div class="lbl">Type · Grant least-privilege access</div><pre>cat &gt; crossplane-rbac.yaml &lt;&lt;'EOF'
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: crossplane-compose-database-parts
+  labels:
+    rbac.crossplane.io/aggregate-to-crossplane: "true"
+rules:
+  - apiGroups: [""]
+    resources: [secrets, services]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list, watch, create, update, patch, delete]
+EOF
+kubectl apply -f crossplane-rbac.yaml</pre><div class="lbl">Expect</div><pre>clusterrole.rbac.authorization.k8s.io/crossplane-compose-database-parts created</pre></div><div class="lbl">Explain</div><ul><li>A <b>function</b> is a small program Crossplane calls to decide what objects a request needs. <code>function-go-templating</code> renders Go templates (like Helm); <code>function-auto-ready</code> works out when the whole bundle is ready. Packages come from the public <code>xpkg.crossplane.io</code> registry.</li><li>Crossplane installs each function as its own <b>pod</b> — you will see them in <code>crossplane-system</code>. 'Healthy' means the package was fetched, unpacked and the pod answers.</li><li>Crossplane starts with <b>no</b> permission to create Deployments, Services or Secrets. The aggregated ClusterRole (label <code>rbac.crossplane.io/aggregate-to-crossplane</code>) grants exactly those three kinds and nothing else. Least privilege applies to the platform's own controller too.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Both functions show <code>INSTALLED True</code> and <code>HEALTHY True</code>.</p></section><section class="step" id="l9"><div class="meta"><b>Step 9</b> · Slides 12–13, ~8 min · run from devex-lab/</div><h3>Define the platform API: the Database resource</h3><div class="cue"><b>Open with Priya:</b> Friday 13:45. Marco writes the recipe. It is long. Priya asks why. “Because it is the last time anyone writes it. Now watch how little you have to.”</div><div class="say"><div class="lbl">Say</div><p>Write the <b>interface</b> developers will see (an XRD) and the <b>recipe</b> behind it (a Composition), then look at the new API as a developer would.</p></div><div class="do"><div class="lbl">Type · Write the interface and the recipe</div><pre>cat &gt; database-xrd.yaml &lt;&lt;'EOF'
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: databases.platform.fastbite.io
+spec:
+  scope: Namespaced
+  group: platform.fastbite.io
+  names:
+    kind: Database
+    plural: databases
+  defaultCompositionRef:
+    name: database-postgres
+  versions:
+    - name: v1alpha1
+      served: true
+      referenceable: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              description: A PostgreSQL database for one team.
+              properties:
+                size:
+                  type: string
+                  description: small = 250m CPU, medium = 500m CPU.
+                  enum: [small, medium]
+                  default: small
+            status:
+              type: object
+              properties:
+                endpoint:
+                  type: string
+                credentialsSecret:
+                  type: string
+EOF
+cat &gt; database-composition.yaml &lt;&lt;'EOF'
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: database-postgres
+spec:
+  compositeTypeRef:
+    apiVersion: platform.fastbite.io/v1alpha1
+    kind: Database
+  mode: Pipeline
+  pipeline:
+    - step: render
+      functionRef:
+        name: function-go-templating
+      input:
+        apiVersion: gotemplating.fn.crossplane.io/v1beta1
+        kind: GoTemplate
+        source: Inline
+        inline:
+          template: |
+            {{- $xr := .observed.composite.resource }}
+            {{- $name := $xr.metadata.name }}
+            {{- $ns := $xr.metadata.namespace }}
+            {{- $size := $xr.spec.size | default "small" }}
+            {{- $cpu := "250m" }}
+            {{- $mem := "256Mi" }}
+            {{- if eq $size "medium" }}
+            {{- $cpu = "500m" }}
+            {{- $mem = "512Mi" }}
+            {{- end }}
+            {{- $pw := sha256sum (printf "%s-fastbite" $xr.metadata.uid) | trunc 24 }}
+            {{- $obs := .observed.resources | default (dict) }}
+            {{- $dep := index $obs "deployment" | default (dict) }}
+            {{- $ready := "False" }}
+            {{- if eq (dig "resource" "status" "availableReplicas" 0 $dep | int) 1 }}
+            {{- $ready = "True" }}
+            {{- end }}
+            ---
+            apiVersion: v1
+            kind: Secret
+            metadata:
+              name: {{ $name }}-credentials
+              namespace: {{ $ns }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: credentials
+                gotemplating.fn.crossplane.io/ready: "True"
+            stringData:
+              username: app
+              password: {{ $pw }}
+              database: app
+            ---
+            apiVersion: apps/v1
+            kind: Deployment
+            metadata:
+              name: {{ $name }}
+              namespace: {{ $ns }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: deployment
+                gotemplating.fn.crossplane.io/ready: {{ $ready | quote }}
+            spec:
+              replicas: 1
+              selector:
+                matchLabels: {app: {{ $name }}}
+              template:
+                metadata:
+                  labels: {app: {{ $name }}, platform.fastbite.io/managed-by: crossplane}
+                spec:
+                  securityContext:
+                    runAsNonRoot: true
+                    runAsUser: 70
+                    runAsGroup: 70
+                    fsGroup: 70
+                    seccompProfile: {type: RuntimeDefault}
+                  containers:
+                    - name: postgres
+                      image: postgres:18-alpine
+                      ports: [{containerPort: 5432}]
+                      env:
+                        - {name: POSTGRES_USER, valueFrom: {secretKeyRef: {name: {{ $name }}-credentials, key: username}}}
+                        - {name: POSTGRES_PASSWORD, valueFrom: {secretKeyRef: {name: {{ $name }}-credentials, key: password}}}
+                        - {name: POSTGRES_DB, valueFrom: {secretKeyRef: {name: {{ $name }}-credentials, key: database}}}
+                      resources:
+                        requests: {cpu: 50m, memory: 128Mi}
+                        limits: {cpu: {{ $cpu }}, memory: {{ $mem }}}
+                      readinessProbe:
+                        exec: {command: [pg_isready, -U, app]}
+                        periodSeconds: 5
+                      securityContext:
+                        allowPrivilegeEscalation: false
+                        capabilities: {drop: [ALL]}
+                      volumeMounts:
+                        - {name: data, mountPath: /var/lib/postgresql}
+                        - {name: run, mountPath: /var/run/postgresql}
+                  volumes:
+                    - {name: data, emptyDir: {}}
+                    - {name: run, emptyDir: {}}
+            ---
+            apiVersion: v1
+            kind: Service
+            metadata:
+              name: {{ $name }}
+              namespace: {{ $ns }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: service
+                gotemplating.fn.crossplane.io/ready: "True"
+            spec:
+              selector: {app: {{ $name }}}
+              ports: [{port: 5432, targetPort: 5432}]
+            ---
+            apiVersion: {{ $xr.apiVersion }}
+            kind: {{ $xr.kind }}
+            status:
+              endpoint: {{ $name }}.{{ $ns }}.svc:5432
+              credentialsSecret: {{ $name }}-credentials
+    - step: auto-ready
+      functionRef:
+        name: function-auto-ready
+EOF
+wc -l database-xrd.yaml database-composition.yaml</pre><div class="lbl">Expect</div><pre>36 database-xrd.yaml
+ 116 database-composition.yaml
+ 152 total</pre><div class="lbl">Type · Install both and wait for the API to exist</div><pre>kubectl apply -f database-xrd.yaml -f database-composition.yaml
+kubectl wait xrd/databases.platform.fastbite.io --for=condition=Established --timeout=60s
+kubectl api-resources --api-group=platform.fastbite.io</pre><div class="lbl">Expect</div><pre>compositeresourcedefinition.apiextensions.crossplane.io/databases.platform.fastbite.io created
+composition.apiextensions.crossplane.io/database-postgres created
+compositeresourcedefinition.apiextensions.crossplane.io/databases.platform.fastbite.io condition met
+NAME        SHORTNAMES   APIVERSION                      NAMESPACED   KIND
+databases                platform.fastbite.io/v1alpha1   true         Database</pre><div class="lbl">Type · Read the API's own documentation</div><pre>kubectl explain database.spec</pre><div class="lbl">Expect</div><pre>GROUP:      platform.fastbite.io
+KIND:       Database
+VERSION:    v1alpha1
+
+FIELD: spec &lt;Object&gt;
+
+
+DESCRIPTION:
+    A PostgreSQL database for one team.
+    
+… (6 more lines)</pre></div><div class="lbl">Explain</div><ul><li>The <b>XRD</b> (<code>CompositeResourceDefinition</code>, <code>apiextensions.crossplane.io/v2</code>) declares a <b>new Kubernetes API</b>: kind <code>Database</code> in group <code>platform.fastbite.io</code>, namespaced, with one field, <code>size</code>, restricted to <code>small</code> or <code>medium</code>. That is the <b>entire surface a developer sees</b>.</li><li>The <b>Composition</b> is the platform team's recipe: one pipeline with two steps. Step 1 renders a Secret, a Deployment, a Service and the Database's own status. Step 2 (<code>function-auto-ready</code>) works out when the bundle is ready.</li><li><b>Honest caveat:</b> the password is derived from the object's unique ID so it stays stable between runs without storing state. That is fine for a lab and <b>not</b> how you would manage production secrets — Module 12 replaces it with a proper secret manager.</li><li><code>kubectl explain</code> shows the API's documentation, taken from the XRD's descriptions. <b>Self-service is only real if developers can discover how to use it</b> without asking you.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The <code>databases</code> API appears under <code>platform.fastbite.io/v1alpha1</code>, and <code>explain</code> prints the <code>size</code> field with its description.</p></section><section class="step" id="l10"><div class="meta"><b>Step 10</b> · Slide 14, ~6 min · run from devex-lab/</div><h3>Self-service: the developer asks for a database</h3><div class="cue"><b>Open with Priya:</b> Friday 14:15. Priya types six lines. The database is ready before she finishes her coffee. She never learned what a PodDisruptionBudget is, and she never had to.</div><div class="say"><div class="lbl">Say</div><p>Let a checkout developer — not an admin — request a database with six lines of YAML, and time it.</p></div><div class="do"><div class="lbl">Type · Allow developers to request databases</div><pre>cat &gt;&gt; ../arch-lab/onboarding/developer-role.yaml &lt;&lt;'EOF'
+  - apiGroups: [platform.fastbite.io]
+    resources: [databases]
+    verbs: [get, list, watch, create, update, patch, delete]
+EOF
+kubectl apply --server-side --field-manager=fastbite-platform --force-conflicts -f ../arch-lab/onboarding/developer-role.yaml
+who="--as=priya --as-group=team-checkout"
+echo "priya can create databases in checkout: $(kubectl auth can-i create databases.platform.fastbite.io -n checkout $who)"
+echo "priya can create databases in payments: $(kubectl auth can-i create databases.platform.fastbite.io -n payments $who)"
+echo "priya can create deployments in checkout: $(kubectl auth can-i create deployments -n checkout $who)"</pre><div class="lbl">Expect</div><pre>clusterrole.rbac.authorization.k8s.io/fastbite-developer serverside-applied
+priya can create databases in checkout: yes
+priya can create databases in payments: no
+priya can create deployments in checkout: yes</pre><div class="lbl">Type · Priya requests a database</div><pre>cat &gt; cart-db.yaml &lt;&lt;'EOF'
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Database
+metadata:
+  name: cart-db
+  namespace: checkout
+spec:
+  size: small
+EOF
+start=$(date +%s)
+kubectl apply -f cart-db.yaml --as=priya --as-group=team-checkout
+kubectl -n checkout wait database/cart-db --for=condition=Ready --timeout=180s
+echo "ready after $(( $(date +%s) - start )) s"
+kubectl -n checkout get database cart-db</pre><div class="lbl">Expect</div><pre>database.platform.fastbite.io/cart-db created
+database.platform.fastbite.io/cart-db condition met
+ready after 8 s
+NAME      SYNCED   READY   RESPONSIVE   COMPOSITION         AGE
+cart-db   True     True    True         database-postgres   7s</pre><div class="lbl">Type · Look at what Crossplane built, and use it</div><pre>kubectl -n checkout get deploy,svc,secret -l crossplane.io/composite=cart-db
+kubectl -n checkout get database cart-db -o jsonpath='{.status}'; echo
+kubectl -n checkout exec deploy/cart-db -- psql -U app -d app -tAc "select current_user, split_part(version(), ' ', 2)"</pre><div class="lbl">Expect</div><pre>NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/cart-db   1/1     1            1           7s
+
+NAME              TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/cart-db   ClusterIP   10.96.172.59   &lt;none&gt;        5432/TCP   7s
+
+NAME                         TYPE     DATA   AGE
+secret/cart-db-credentials   Opaque   3      7s
+{"conditions":[{"lastTransitionTime":"2026-12-05T15:31:37Z","observedGeneration":3,"reason":"ReconcileSuccess","status":"True","type":"Synced"},{"lastTransitionTime":"2026-12-05T15:31:44Z","observedGeneration":3,"reason":"Available","status":"True","type":"Ready"},{"lastTransitionTime":"2026-12-05T15:31:37Z","observedGeneration":3,"reason":"WatchCircuitClosed","status":"True","type":"Responsive"}],"credentialsSecret":"cart-db-credentials","endpoint":"cart-db.checkout.svc:5432"}
+app|18.7</pre></div><div class="lbl">Explain</div><ul><li>Priya applies the request <b>as herself</b> (<code>--as=priya</code>). She may create <code>databases</code> but <b>not</b> Deployments — and she does not need to. <b>Crossplane</b>, with its own narrow permissions, creates the Deployment, Service and Secret on her behalf. The platform acts for the developer without handing the developer extra power.</li><li>The request is <b>six lines</b>: a name, a namespace and a size. Compare with the 160-odd lines of HCL and the platform engineer needed for Way 1.</li><li>The XR's <code>status</code> was filled by the composition: the <b>endpoint</b> and the <b>Secret</b> holding credentials. That is the contract the application uses — no hunting through other people's code.</li><li>The role file lives in Module 3's <code>arch-lab/onboarding</code>. Extending it there, then re-applying, is platform-as-code in action: the new permission reaches <b>every team</b> from one reviewed change.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Priya can create <b>databases</b> (yes in checkout, no in payments) but <b>not</b> deployments; the Database reaches <code>READY True</code>; <code>psql</code> connects as <code>app</code>.</p></section><section class="step" id="l11"><div class="meta"><b>Step 11</b> · Slide 15, ~3 min · run from devex-lab/</div><h3>Self-healing: the contrast with Way 1</h3><div class="say"><div class="lbl">Say</div><p>Delete the same Service by hand that you deleted from the IaC database, and watch what happens this time.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>kubectl -n checkout delete svc cart-db
+start=$(date +%s)
+until kubectl -n checkout get svc cart-db &gt;/dev/null 2&gt;&amp;1; do sleep 1; done
+echo "Service recreated after $(( $(date +%s) - start )) s — nobody ran anything"
+kubectl -n checkout get database cart-db</pre><div class="lbl">Expect</div><pre>service "cart-db" deleted from checkout namespace
+Service recreated after 0 s — nobody ran anything
+NAME      SYNCED   READY   RESPONSIVE   COMPOSITION         AGE
+cart-db   True     True    True         database-postgres   7s</pre></div><div class="lbl">Explain</div><ul><li>Way 1: the missing Service stayed missing until someone ran <code>plan</code>. Way 2: Crossplane runs a <b>control loop</b> — it constantly compares the request with reality and <b>repairs differences automatically</b>. This is the same pattern Kubernetes itself uses for Deployments.</li><li>Neither is 'better'. IaC's <b>explicit, reviewed, human-run</b> changes suit foundations that change rarely and carry high blast radius (clusters, networks). Crossplane's <b>continuous reconciliation behind a developer API</b> suits resources developers request often. Mature platforms use both — OpenTofu to build the cluster Crossplane runs on.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The Service is recreated within seconds and the Database is still <code>READY True</code>.</p></section><section class="step" id="l12"><div class="meta"><b>Step 12</b> · Slide 16, ~5 min · run from devex-lab/</div><h3>Test the guardrails on the new API</h3><div class="cue"><b>Open with Priya:</b> Friday 15:30. Priya tries to be clever and asks for a medium. The platform says yes — then the quota says not yet. She files a request for more quota, with data. That is how it should feel.</div><div class="say"><div class="lbl">Say</div><p>Ask for something invalid, then ask for something valid that exceeds the team's quota. Two different layers should say no.</p></div><div class="do"><div class="lbl">Type · An invalid size is rejected immediately</div><pre>cat &gt; bad-size.yaml &lt;&lt;'EOF'
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Database
+metadata: {name: huge-db, namespace: checkout}
+spec: {size: huge}
+EOF
+kubectl apply -f bad-size.yaml --as=priya --as-group=team-checkout 2&gt;&amp;1 | cut -c1-260</pre><div class="lbl">Expect</div><pre>The Database "huge-db" is invalid: spec.size: Unsupported value: "huge": supported values: "small", "medium"</pre><div class="lbl">Type · A valid request that does not fit the quota</div><pre>cat &gt; big-db.yaml &lt;&lt;'EOF'
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Database
+metadata: {name: big-db, namespace: checkout}
+spec: {size: medium}
+EOF
+kubectl apply -f big-db.yaml --as=priya --as-group=team-checkout
+kubectl -n checkout wait database/big-db --for=condition=Ready --timeout=40s
+kubectl -n checkout get database big-db
+kubectl -n checkout get events --field-selector reason=FailedCreate -o custom-columns=OBJECT:.involvedObject.name,MESSAGE:.message | grep '^big-db' | tail -1 | cut -c1-300</pre><div class="lbl">Expect</div><pre>database.platform.fastbite.io/big-db created
+error: timed out waiting for the condition on databases/big-db
+NAME     SYNCED   READY   RESPONSIVE   COMPOSITION         AGE
+big-db   True     False   True         database-postgres   41s
+big-db-54776d7489    (combined from similar events): Error creating: pods "big-db-54776d7489-vnqbm" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=500m, used: limits.cpu=650m, limited: limits.cpu=1</pre><div class="lbl">Type · Remove the oversized request</div><pre>kubectl -n checkout delete database big-db --as=priya --as-group=team-checkout
+kubectl -n checkout get deploy</pre><div class="lbl">Expect</div><pre>database.platform.fastbite.io "big-db" deleted from checkout namespace
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+cart-api   2/2     2            2           2m33s
+cart-db    1/1     1            1           48s</pre></div><div class="lbl">Explain</div><ul><li><b>Layer 1 — schema:</b> the XRD's <code>enum</code> rejects <code>huge</code> at the API server, instantly, with a message naming the allowed values. Bad input never reaches the composition.</li><li><b>Layer 2 — quota:</b> <code>medium</code> is a valid size, so the request is accepted and Crossplane builds the bundle. But the Deployment's pod needs <b>500m</b> of CPU limit; <code>cart-api</code> and <code>cart-db</code> already use 650m of the team's 1000m. Module 3's ResourceQuota stops the pod. The Database stays <b>not Ready</b> and the event names the exact limit.</li><li>Notice that the quota — built for a different purpose in a different module — protects this new API <b>for free</b>. Guardrails compose. A platform that stacks <b>schema</b>, <b>admission</b>, <b>quota</b> and <b>RBAC</b> needs no custom code for each new resource type.</li><li>The wait of 40 seconds <b>timing out</b> is the expected result here, not a failure.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>huge</code> is rejected with <b>Unsupported value</b>; <code>big-db</code> never becomes Ready and an <b>exceeded quota</b> event appears; deleting it leaves <code>cart-api</code> and <code>cart-db</code>.</p></section><section class="step" id="l13"><div class="meta"><b>Step 13</b> · Slide 17, ~4 min · run from devex-lab/</div><h3>Record what you built and compare the two ways</h3><div class="say"><div class="lbl">Say</div><p>Mark <code>data</code> as built in the inventory, update the architecture snapshot, and put numbers on Way 1 versus Way 2.</p></div><div class="do"><div class="lbl">Type · Update the inventory and snapshot</div><pre>sed -i 's/^data,\(.*\),planned$/data,\1,built/' ../arch-lab/capabilities.csv
+(cd ../arch-lab &amp;&amp; ./coverage.sh)
+built=$(awk -F, 'NR&gt;1 &amp;&amp; $5=="built"' ../arch-lab/capabilities.csv | wc -l); total=$(($(wc -l &lt; ../arch-lab/capabilities.csv)-1))
+kubectl -n platform-system patch configmap platform-architecture --type merge \
+  -p "{\"data\":{\"capabilities_built\":\"$built/$total\",\"data_service\":\"Database XRD platform.fastbite.io/v1alpha1 (Crossplane)\"}}"
+kubectl -n platform-system get cm platform-architecture -o jsonpath='{.data}'; echo</pre><div class="lbl">Expect</div><pre>developer-control      1/4 built  [#...]
+integration-delivery   0/3 built  [...]
+monitoring-logging     0/1 built  [.]
+resource               3/4 built  [###.]
+security               1/2 built  [#.]
+configmap/platform-architecture patched
+{"capabilities_built":"5/14","data_service":"Database XRD platform.fastbite.io/v1alpha1 (Crossplane)","developer_role":"fastbite-developer","netpol_enforced":"false","next_slice":"build_test","teams_onboarded":"checkout,payments,catalog"}</pre><div class="lbl">Type · Compare the two ways</div><pre>echo "                        Way 1 (OpenTofu)        Way 2 (Crossplane)"
+printf 'developer-written lines  %-23s %s\n' "$(wc -l &lt; terraform.tfvars) (+ must ask a platform eng.)" "$(wc -l &lt; cart-db.yaml) (self-service)"
+printf 'platform-written lines   %-23s %s\n' "$(wc -l &lt; main.tf)" "$(( $(wc -l &lt; database-xrd.yaml) + $(wc -l &lt; database-composition.yaml) ))"
+printf 'repairs drift by itself  %-23s %s\n' "no (next plan/apply)" "yes (continuous)"
+printf 'reviewed change preview  %-23s %s\n' "yes (tofu plan)" "no built-in plan"</pre><div class="lbl">Expect</div><pre>Way 1 (OpenTofu)        Way 2 (Crossplane)
+developer-written lines  3 (+ must ask a platform eng.) 7 (self-service)
+platform-written lines   177                     152
+repairs drift by itself  no (next plan/apply)    yes (continuous)
+reviewed change preview  yes (tofu plan)         no built-in plan</pre></div><div class="lbl">Explain</div><ul><li>Both ways have a cost. Way 2's <b>platform-written</b> lines are higher (the XRD and the composition) — you pay once, up front, to make every later request tiny. Way 1 is cheaper to write and richer for review, but the developer cannot self-serve it.</li><li>The rule of thumb: <b>build the foundation with IaC; offer capabilities to developers through an API.</b> In Module 8 the same Git-driven delivery will manage both.</li><li>You now have <b>5 of 14</b> capabilities built, and the resource plane has a data service. The architecture snapshot in the cluster says so.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Coverage shows the <code>resource</code> plane improved (data built), the snapshot shows <code>5/14</code>, and the comparison table prints.</p></section><h2 id="notes">Part 3: Teaching notes</h2><div class="card"><h3>Where students get stuck</h3><div class="warn">Installs take real time. Fill the wait with the matching slide, not silence.</div><div class="warn">Students confuse the XRD (the schema developers see) with the Composition (what it creates). Draw the two boxes.</div><div class="warn">The database password is derived, not a real secret manager. State it; Module 12 fixes it.</div></div><div class="card"><h3>Questions you will be asked</h3><dl class="faq"><dt>Why not just use Terraform for everything?</dt><dd>Slide 'Where IaC stops being enough': IaC does not keep checking reality, and developers must learn it. A platform API does both jobs.</dd><dt>Is Crossplane required for a platform?</dt><dd>No. It is one way to give developers a small API. The principle is the point.</dd><dt>Why are the functions given only certain permissions?</dt><dd>Least privilege, applied to the platform itself. Slide 11.</dd></dl></div><div class="card"><h3>How to close</h3><p>Put the two measured paths side by side. <i>"Same database. Seven lines against a pile of tooling. And one of them heals itself."</i></p><h3>Homework</h3><p>List three things your developers request through tickets that could become a seven-line resource.</p></div></main></div></body></html>

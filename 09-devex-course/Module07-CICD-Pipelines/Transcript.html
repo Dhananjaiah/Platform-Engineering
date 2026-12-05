@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 7 Transcript: CI/CD Pipelines</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Calibri,Arial,sans-serif;color:#17212b;background:#f3f6f8;line-height:1.6}
+header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:36px 6vw}header h1{margin:.1em 0;font-size:2em}header p{margin:.3em 0;opacity:.92;max-width:900px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78em;font-weight:800;opacity:.85}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:24px 6vw;max-width:1400px;margin:auto}
+nav{position:sticky;top:12px;align-self:start;font-size:.88em}nav a{display:block;padding:5px 9px;color:#21295c;text-decoration:none;border-radius:6px}nav a:hover{background:#e3edf2}nav .g{font-weight:800;margin:12px 0 4px;color:#1c7293;text-transform:uppercase;font-size:.78em;letter-spacing:.1em}
+main{min-width:0}.card{background:#fff;border:1px solid #dfe6ec;border-radius:12px;padding:20px 26px;margin:0 0 18px}
+h2{color:#21295c;margin:.1em 0 .5em}h3{margin:.2em 0;color:#21295c}
+.slide,.step{background:#fff;border:1px solid #dfe6ec;border-left:6px solid #1c7293;border-radius:12px;padding:16px 24px;margin:0 0 16px}
+.step{border-left-color:#2f8f57}.meta{font-size:.8em;color:#586776;margin-bottom:6px}.meta b{color:#21295c}
+.say{background:#eef6fa;border-radius:8px;padding:10px 16px;margin:8px 0}.say p{margin:.5em 0}.say .lbl,.lbl{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c7293}
+.cue{background:#fff8e8;border-left:4px solid #e0a526;padding:8px 14px;margin:8px 0;font-size:.92em;border-radius:0 8px 8px 0}
+.do{background:#eaf6ee;border-radius:8px;padding:10px 16px;margin:8px 0}.do .lbl{color:#2f8f57}
+pre{background:#1d232b;color:#e8f1f5;border-radius:8px;padding:10px 14px;font-size:.82em;overflow:auto;margin:.4em 0;white-space:pre-wrap}
+code{background:#eef2f5;padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e9ee;padding:6px 10px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;margin-top:10px}.faq dd{margin:2px 0 0 0}
+.warn{background:#fdeeee;border-left:4px solid #b34242;padding:8px 14px;margin:6px 0;border-radius:0 8px 8px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}nav{position:static}}
+@media print{nav{display:none}.wrap{display:block}}
+</style></head><body>
+<header><div class="eyebrow">Platform Engineering &amp; DevEx · Instructor transcript</div><h1>Module 7 Transcript: CI/CD Pipelines</h1><p>Students can run a pipeline locally, publish an image to a registry, deploy it by digest, and explain why CI holds no cluster credentials.</p></header><div class="wrap"><nav><div class="g">Module</div><a href="#overview">Overview</a><a href="#slides">1 · Slide script</a><a href="#lab">2 · Lab walkthrough</a><a href="#notes">3 · Teaching notes</a><div class="g">Slides</div><a href="#s1">1. CI/CD: A Pipeline in Every G</a><a href="#s2">2. Files are not a service</a><a href="#s3">3. What you will do in this mod</a><a href="#s4">4. CI, CD, and what sits betwee</a><a href="#s5">5. One workflow file, run on yo</a><a href="#s6">6. Somewhere to put the result</a><a href="#s7">7. Every new service gets all o</a><a href="#s8">8. Five steps, each must pass</a><a href="#s9">9. Tag or digest?</a><a href="#s10">10. Create the service, then put</a><a href="#s11">11. The first green run</a><a href="#s12">12. What the pipeline left behin</a><a href="#s13">13. A failing test stops the cha</a><a href="#s14">14. A policy violation stops eve</a><a href="#s15">15. The tested image, by digest,</a><a href="#s16">16. The inventory moves again</a><a href="#s17">17. What this lab did not do</a><a href="#s18">18. Quiz</a><a href="#s19">19. Module 8: GitOps and Progres</a><div class="g">Lab steps</div><a href="#l1">1. Check what Module 6 left beh</a><a href="#l2">2. Get a pipeline runner</a><a href="#l3">3. Run a registry next to the c</a><a href="#l4">4. Teach the template about pip</a><a href="#l5">5. Create a service and put it </a><a href="#l6">6. Run the pipeline</a><a href="#l7">7. Look at what the pipeline le</a><a href="#l8">8. Break it on purpose: a faili</a><a href="#l9">9. Break it again: a policy vio</a><a href="#l10">10. Deploy the tested image, as </a><a href="#l11">11. Measure it, record it, clean</a></nav><main><div class="card" id="overview"><h2>Overview</h2><p><b>Objective.</b> Students can run a pipeline locally, publish an image to a registry, deploy it by digest, and explain why CI holds no cluster credentials.</p><p><b>Plan for about 75 minutes.</b> The slide script below takes roughly 12 minutes spoken; the rest is lab time.</p><h3>Before you start</h3><ul><li>Module 6 portal templates present</li><li>The runner (act) and registry are installed by the lab; allow download time</li><li>Registry lives at localhost:5001 and is reached from nodes as kind-registry:5000</li></ul><h3>How to open</h3><p>Ask: <i>"If your pipeline is green, what exactly did it prove?"</i> Then show a failing test and a failing policy check stopping a change.</p><h3>Run of show</h3><table><tr><td><b>0–15 min</b></td><td>Slides 1–9: CI vs CD, the runner, the registry, tag vs digest</td></tr><tr><td><b>15–40 min</b></td><td>Lab steps 1–6: runner, registry, template, first green run</td></tr><tr><td><b>40–60 min</b></td><td>Lab steps 7–9: two deliberate failures</td></tr><tr><td><b>60–75 min</b></td><td>Steps 10–11: deploy by digest, measure, quiz</td></tr></table></div><h2 id="slides">Part 1: Slide script</h2><p>Say it in your own words. The blue box is what to say; the yellow box is what to do. Times are rough speaking estimates.</p><section class="slide" id="s1"><div class="meta"><b>Slide 1</b> · Platform Engineering &amp; DevEx · Module 7 · about 0:27</div><h3>CI/CD: A Pipeline in Every Golden Path</h3><div class="cue">Pause on this slide for a few seconds. Say who the course is for and what they will have built by the end of the module.</div><div class="say"><div class="lbl">Say</div><p>Lint, build, test, inventory, publish. Then deploy the exact bytes you tested.</p><p>Running example: Priya's eta-api service</p></div></section><section class="slide" id="s2"><div class="meta"><b>Slide 2</b> · Wednesday, 09:00 · about 0:49</div><h3>Files are not a service</h3><div class="cue">Tell this as a story, not a slide. Slow down, use Priya's name, and let the problem feel real before you offer any solution.</div><div class="say"><div class="lbl">Say</div><p>Priya's service from last week is only files. Nothing builds it, tests it, or puts it in front of the cluster.</p><p>She wants her change live <b>without asking anyone</b>.</p><p>Marco will not write a pipeline for her service. He writes it <b>once, into the template</b>, so every service gets it.</p><p><b>Question for this module:</b> what should a pipeline do, and who should be allowed to deploy?</p></div></section><section class="slide" id="s3"><div class="meta"><b>Slide 3</b> · Agenda · about 0:46</div><h3>What you will do in this module</h3><div class="say"><div class="lbl">Say</div><p>Run a real pipeline with <b>act</b>, using a GitHub Actions workflow</p><p>Run a <b>registry</b> beside the cluster</p><p>Add a Dockerfile, test, workflow and deploy script to the <b>golden path</b></p><p>See a <b>failing test</b> and a <b>policy violation</b> stop bad changes</p><p>Deploy the tested image <b>by digest, as a developer</b></p><p><b>Lab prerequisites:</b> Modules 1–6, Docker, and Go (for act).</p></div></section><section class="slide" id="s4"><div class="meta"><b>Slide 4</b> · Concepts · about 0:46</div><h3>CI, CD, and what sits between</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="say"><div class="lbl">Say</div><p>The path is: Commit → CI: lint, build, test → Artifact in a registry → CD: deploy.</p><p><b>Continuous integration</b>: every change is built and tested automatically</p><p>The result is an <b>artifact</b>, here a container image, stored in a registry</p><p><b>Delivery</b> puts that artifact in front of users. Who does it, and how, is the big design choice (Module 8).</p></div></section><section class="slide" id="s5"><div class="meta"><b>Slide 5</b> · The runner · about 0:40</div><h3>One workflow file, run on your machine</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>on: [push]
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lint the Dockerfile
+        run: docker run ... hadolint &lt; Dockerfile</pre><p>A pipeline is a <b>file in the repository</b></p><p><b>act</b> v0.2.99 runs the same file locally in a container, so you can test it before pushing</p><p>All tool versions are <b>pinned</b>: a pipeline that changes under you cannot be trusted</p></div></section><section class="slide" id="s6"><div class="meta"><b>Slide 6</b> · The registry · about 0:44</div><h3>Somewhere to put the result</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="say"><div class="lbl">Say</div><p>The path is: Pipeline pushes to localhost:5001 → Registry (Distribution 3) → Node pulls via kind-registry:5000.</p><p>Inside the cluster, <code>localhost</code> means the node itself, so each node gets a small mapping file</p><p>This is kind's standard local-registry pattern</p><p><b>Plain HTTP</b>: fine for one machine, wrong for anything shared. A real registry uses TLS and logins.</p></div></section><section class="slide" id="s7"><div class="meta"><b>Slide 7</b> · The golden path grows · about 0:29</div><h3>Every new service gets all of this</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>Dockerfile              2 lines: pinned, non-root base + site
+site/index.html         the page, baked into the image
+tests/smoke.sh          start the image, check what a customer sees
+.github/workflows/ci.yaml   the pipeline
+deploy.sh               apply the recorded image digest
+k8s/app.yaml            __IMAGE__ placeholder</pre><p>Written <b>once</b> into the template, not once per service.</p></div></section><section class="slide" id="s8"><div class="meta"><b>Slide 8</b> · The pipeline · about 0:44</div><h3>Five steps, each must pass</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="say"><div class="lbl">Say</div><p>The path is: Lint → Build → Smoke test → SBOM → Push + digest.</p><p>A failure <b>stops</b> the pipeline right there; later steps never run</p><p>Image named after the <b>Git commit</b>: every image traces to its code</p><p>Notice what is <b>not</b> there: <b>no cluster credentials</b>. CI can publish; it cannot touch production.</p></div></section><section class="slide" id="s9"><div class="meta"><b>Slide 9</b> · Identity · about 0:38</div><h3>Tag or digest?</h3><div class="cue">Compare the two columns. Read the left, pause, then the right. Let the contrast do the talking.</div><div class="say"><div class="lbl">Say</div><p><b>A tag</b> — eta-api:d4d0a47 A label. It can be moved to different bytes.</p><p><b>A digest</b> — eta-api@sha256:b875… A fingerprint of the exact bytes. Cannot move.</p><p>We deploy the digest the pipeline recorded in <code>image.txt</code>. What you tested is what runs.</p></div></section><section class="slide" id="s10"><div class="meta"><b>Slide 10</b> · Lab · about 0:33</div><h3>Create the service, then put it in Git</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>repos/eta-api/
+  .github/workflows/ci.yaml
+  Dockerfile  deploy.sh  .gitignore
+  catalog-info.yaml  k8s/app.yaml
+  site/index.html  tests/smoke.sh
+
+$ git log --oneline
+d4d0a47 Create eta-api from the golden path</pre><p>Git comes first because the image is <b>named after the commit</b></p><p>The portal is only needed to create the service, then it is stopped</p></div></section><section class="slide" id="s11"><div class="meta"><b>Slide 11</b> · Lab result · about 0:32</div><h3>The first green run</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>Success - Lint the Dockerfile
+built localhost:5001/eta-api:d4d0a47
+PASS  home page contains: eta-api
+PASS  home page contains: Owned by team checkout
+1282 components in the SBOM
+pushed localhost:5001/eta-api@sha256:7a99…
+Job succeeded      pipeline took 6 s</pre><p>Fast because Docker had the base image cached. A first run on a fresh machine is slower.</p></div></section><section class="slide" id="s12"><div class="meta"><b>Slide 12</b> · Lab result · about 0:46</div><h3>What the pipeline left behind</h3><div class="say"><div class="lbl">Say</div><p><b>image.txt</b>: the digest reference to deploy</p><p><b>The registry</b>: one tag, the commit hash</p><p><b>The SBOM</b>: a list of <b>1282 components</b> in <b>CycloneDX 1.7</b> format, from <code>alpine-baselayout</code> to the nginx packages</p><p>The page's text really is inside the image</p><p>You cannot answer “are we affected by this new vulnerability?” unless you know what you shipped. Module 12 uses this list.</p></div></section><section class="slide" id="s13"><div class="meta"><b>Slide 13</b> · Lab finding · about 0:34</div><h3>A failing test stops the change</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>Success - Lint the Dockerfile
+built localhost:5001/eta-api:88d43fe
+PASS  home page contains: eta-api
+FAIL  home page is missing: Owned by team checkout
+Failure - Smoke test
+Job failed
+
+tags in the registry: ["d4d0a47"]   (unchanged)</pre><p>Priya deleted the owner line by accident. SBOM and push <b>never ran</b>. A change that breaks the page cannot reach the cluster.</p></div></section><section class="slide" id="s14"><div class="meta"><b>Slide 14</b> · Lab finding · about 0:42</div><h3>A policy violation stops even earlier</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>Failure - Lint the Dockerfile
+DL3002 warning: Last USER should not be root
+Job failed</pre><p>The <b>first</b> step failed: nothing was built, tested or pushed</p><p>Module 1 made the cluster refuse a root pod. This catches it <b>a stage earlier</b>, with a message that says what to change.</p><p>Two layers, not duplicates: a third arrives at admission in Module 12</p></div></section><section class="slide" id="s15"><div class="meta"><b>Slide 15</b> · Deploy · about 0:42</div><h3>The tested image, by digest, as Priya</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="cue">Compare the two columns. Read the left, pause, then the right. Let the contrast do the talking.</div><div class="say"><div class="lbl">Say</div><pre>pipeline 5 s + deploy 2 s = 7 s from commit to running
+
+image: localhost:5001/eta-api@sha256:b875…</pre><p><b>Finding</b> — Two runs on the same commit gave two digests. Builds are not bit-for-bit repeatable, and the tag moved.</p><p><b>The catch</b> — Someone still has to run deploy.sh. The pipeline has no cluster access, so a person is the gap. Module 8 closes it.</p></div></section><section class="slide" id="s16"><div class="meta"><b>Slide 16</b> · Result · about 0:34</div><h3>The inventory moves again</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>developer-control      2/4 built  [##..]
+integration-delivery   2/3 built  [##.]
+resource               3/4 built  [###.]
+
+capabilities_built: 8/14
+ci_pipeline: workflow in golden path:
+  lint, build, smoke test, SBOM, push by digest</pre><p><code>build_test</code> and <code>artifact_storage</code> are built</p><p>Next slice by data: <code>deliver_verify</code></p><p>Lead time from commit to running: <b>seconds</b>, compared with the days Module 2 reported</p></div></section><section class="slide" id="s17"><div class="meta"><b>Slide 17</b> · Honest limits · about 0:53</div><h3>What this lab did not do</h3><div class="say"><div class="lbl">Say</div><p><b>No vulnerability scan.</b> The SBOM lists what is inside; matching it to known flaws is Module 12.</p><p>Run locally with <b>act</b>, not on GitHub's machines. On GitHub you add a checkout step first (the workflow notes this).</p><p>The registry is <b>plain HTTP</b> and has no login</p><p>Deploy is <b>push-based</b> and manual: the weakness Module 8 addresses</p><p>A static page needs only a smoke test; a real service needs unit and integration tests too</p></div></section><section class="slide" id="s18"><div class="meta"><b>Slide 18</b> · Check yourself · about 1:04</div><h3>Quiz</h3><div class="cue">Give the room about a minute per question before revealing answers. Ask for reasons, not just letters. A wrong answer with a reason is useful.</div><div class="say"><div class="lbl">Say</div><p>1. Why deploy an image digest instead of a tag? a) It is shorter · b) A tag can move to different bytes; a digest cannot · c) Registries require it Answer: b</p><p>2. The smoke test fails. Which steps run afterwards? a) All of them · b) Only push · c) None: the pipeline stops Answer: c</p><p>3. Why does the pipeline hold no cluster credentials? a) A leaked pipeline token cannot reach production · b) Docker cannot talk to Kubernetes · c) It is faster Answer: a (and the cost is someone must deploy: Module 8)</p></div></section><section class="slide" id="s19"><div class="meta"><b>Slide 19</b> · Next · about 0:25</div><h3>Module 8: GitOps and Progressive Delivery</h3><div class="cue">Pause on this slide for a few seconds. Say who the course is for and what they will have built by the end of the module.</div><div class="say"><div class="lbl">Say</div><p>Replace the person who runs deploy.sh.</p><p>Adds <code>deliver_verify</code> to the inventory.</p></div></section><h2 id="lab">Part 2: Lab walkthrough</h2><p>Run these on screen while students follow the lab page. Every command and output below is the real captured run. When your output differs in timings or hashes, that is normal; say so.</p><section class="step" id="l1"><div class="meta"><b>Step 1</b> · Slide 3, ~3 min · run from portal-lab/</div><h3>Check what Module 6 left behind</h3><div class="cue"><b>Open with Priya:</b> Wednesday 09:00. Priya's service from last week is just files. Nothing builds it, tests it, or puts it in front of the cluster. Today she wants her change live without asking anyone. Marco's answer is a pipeline, and the first thing it needs is a place to run.</div><div class="say"><div class="lbl">Say</div><p>Confirm the template, the cluster and a working Docker.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>ls
+ls templates/fastbite-service
+docker version --format 'docker engine {{.Server.Version}}'
+kubectl auth can-i create serviceaccounts -n checkout --as=priya --as-group=team-checkout</pre><div class="lbl">Expect</div><pre>api.sh
+catalog
+fastbite-portal
+gen-catalog.py
+register.sh
+scaffold.py
+templates
+skeleton
+skeleton-db
+skeleton-team
+… (3 more lines)</pre></div><div class="lbl">Explain</div><ul><li>You need <code>portal-lab/</code> with the <code>fastbite-service</code> template from Module 6, and <b>Docker</b>: a pipeline builds container images, so it needs an engine to build them.</li><li>The last command confirms the role fix from Module 6 is still in place. The service we create today relies on it.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>You see <code>templates</code> and <code>fastbite-portal</code>, a Docker engine version, and <code>yes</code>.</p></section><section class="step" id="l2"><div class="meta"><b>Step 2</b> · Slide 5, ~6 min · run from devex-lab/</div><h3>Get a pipeline runner</h3><div class="say"><div class="lbl">Say</div><p>Install <code>act</code>, a tool that runs a GitHub Actions workflow on your own machine.</p></div><div class="do"><div class="lbl">Type · Install act</div><pre>go install github.com/nektos/act@v0.2.99 2&gt;&amp;1 | tail -2; act --version</pre><div class="lbl">Expect</div><pre>go: github.com/nektos/act@v0.2.99 requires go &gt;= 1.26.11; switching to go1.26.11
+act version 0.2.99</pre><div class="lbl">Type · Pull the images the pipeline will use</div><pre>for img in ghcr.io/catthehacker/ubuntu:act-latest ghcr.io/hadolint/hadolint:v2.15.1 ghcr.io/anchore/syft:v1.57.2; do
+  docker pull -q $img
+done</pre><div class="lbl">Expect</div><pre>ghcr.io/catthehacker/ubuntu:act-latest
+ghcr.io/hadolint/hadolint:v2.15.1
+ghcr.io/anchore/syft:v1.57.2</pre></div><div class="lbl">Explain</div><ul><li>A <b>pipeline</b> is a workflow file in the repository. On GitHub it runs on GitHub's machines; with <code>act</code> the <b>same file</b> runs on yours, in a container. That makes it testable before you push.</li><li><code>act</code> v0.2.99 is installed with Go here. This version asks for a newer Go and your Go will download it on its own, as the first line shows. If you have no Go, <code>brew install act</code> or the project's release page work too.</li><li>Three images: a <b>runner</b> image to run steps in, <code>hadolint</code> to lint Dockerfiles, and <code>syft</code> to list what is inside an image. All three versions are pinned, because a pipeline that changes under you is not a pipeline you can trust.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>act version 0.2.99</code> prints, and three image names are listed.</p></section><section class="step" id="l3"><div class="meta"><b>Step 3</b> · Slide 6, ~5 min · run from devex-lab/</div><h3>Run a registry next to the cluster</h3><div class="say"><div class="lbl">Say</div><p>Give the pipeline somewhere to push images that the cluster can pull from.</p></div><div class="do"><div class="lbl">Type · Start the registry</div><pre>docker rm -f kind-registry &gt; /dev/null 2&gt;&amp;1 || true
+docker run -d --restart=always --name kind-registry --network kind -p 127.0.0.1:5001:5000 registry:3 | cut -c1-12
+sleep 2
+curl -s localhost:5001/v2/ &amp;&amp; echo " &lt;- registry answers"
+curl -s localhost:5001/v2/_catalog; echo</pre><div class="lbl">Expect</div><pre>58e24a466377
+{} &lt;- registry answers
+{"repositories":[]}</pre><div class="lbl">Type · Tell the cluster nodes where localhost:5001 is</div><pre>for node in $(kind get nodes --name fastbite-platform); do
+  docker exec $node mkdir -p /etc/containerd/certs.d/localhost:5001
+  printf '[host."http://kind-registry:5000"]\n' | docker exec -i $node tee /etc/containerd/certs.d/localhost:5001/hosts.toml &gt; /dev/null
+  echo "$node: configured"
+done</pre><div class="lbl">Expect</div><pre>fastbite-platform-worker: configured
+fastbite-platform-control-plane: configured</pre></div><div class="lbl">Explain</div><ul><li>An image registry stores the images a pipeline builds. This is <b>Distribution 3</b> running as a container on the same Docker network as the cluster.</li><li>On your machine the registry is <code>localhost:5001</code>. Inside the cluster, <code>localhost</code> means the node itself, so each node is told: “when you see <code>localhost:5001</code>, fetch from <code>kind-registry:5000</code>”. This is the standard kind local-registry pattern.</li><li>It uses plain HTTP, which is fine for a lab on one machine and wrong for anything shared. A real registry uses TLS and logins.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The registry answers with <code>{}</code>, the catalog is empty, and both nodes say <b>configured</b>.</p></section><section class="step" id="l4"><div class="meta"><b>Step 4</b> · Slides 7–9, ~10 min · run from devex-lab/</div><h3>Teach the template about pipelines</h3><div class="cue"><b>Open with Priya:</b> Wednesday 09:40. Marco does not write a pipeline for Priya's service. He writes it once, into the template, so Priya's service and every future one get it.</div><div class="say"><div class="lbl">Say</div><p>Add a Dockerfile, a test, a workflow and a deploy script to the golden path, so every new service gets them.</p></div><div class="do"><div class="lbl">Type · Write the pipeline files into the skeleton</div><pre>mkdir -p templates/fastbite-service/skeleton
+cat &gt; templates/fastbite-service/skeleton/Dockerfile &lt;&lt;'EOF'
+FROM quay.io/nginx/nginx-unprivileged:1.31.10-alpine
+COPY site/ /usr/share/nginx/html/
+EOF
+mkdir -p templates/fastbite-service/skeleton/site
+cat &gt; templates/fastbite-service/skeleton/site/index.html &lt;&lt;'EOF'
+&lt;!doctype html&gt;
+&lt;title&gt;${{ values.name }}&lt;/title&gt;
+&lt;h1&gt;${{ values.name }}&lt;/h1&gt;
+&lt;p&gt;${{ values.description }}&lt;/p&gt;
+&lt;p&gt;Owned by team ${{ values.team }}.&lt;/p&gt;
+EOF
+mkdir -p templates/fastbite-service/skeleton/tests
+cat &gt; templates/fastbite-service/skeleton/tests/smoke.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# Start the image, ask it for the home page, check what a customer would see.
+set -euo pipefail
+image="$1"
+cid=$(docker run -d -P "$image")
+trap 'docker rm -f "$cid" &gt; /dev/null' EXIT
+port=$(docker port "$cid" 8080/tcp | head -1 | sed 's/.*://')
+for i in $(seq 1 20); do curl -sf "http://localhost:$port/" &gt; page.html &amp;&amp; break; sleep 0.5; done
+check() {
+  if grep -q "$1" page.html; then echo "PASS  home page contains: $1"
+  else echo "FAIL  home page is missing: $1"; exit 1; fi
+}
+check "${{ values.name }}"
+check "Owned by team ${{ values.team }}"
+EOF
+chmod +x templates/fastbite-service/skeleton/tests/smoke.sh
+mkdir -p templates/fastbite-service/skeleton/.github/workflows
+cat &gt; templates/fastbite-service/skeleton/.github/workflows/ci.yaml &lt;&lt;'EOF'
+name: ci
+on: [push]
+env:
+  REGISTRY: localhost:5001
+  NAME: ${{ values.name }}
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      # On GitHub, put a checkout step here first. Locally, act mounts your folder.
+      - name: Lint the Dockerfile
+        run: docker run --rm -i ghcr.io/hadolint/hadolint:v2.15.1 &lt; Dockerfile
+      - name: Build the image
+        run: |
+          echo "IMAGE=$REGISTRY/$NAME:$(git rev-parse --short HEAD)" &gt; build.env
+          . ./build.env
+          docker build -q -t "$IMAGE" . &gt; /dev/null
+          echo "built $IMAGE"
+      - name: Smoke test
+        run: . ./build.env &amp;&amp; ./tests/smoke.sh "$IMAGE"
+      - name: Software bill of materials
+        run: |
+          . ./build.env
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            -e SYFT_CHECK_FOR_APP_UPDATE=false ghcr.io/anchore/syft:v1.57.2 -q "$IMAGE" -o cyclonedx-json &gt; sbom.json
+          python3 -c "import json; print(len(json.load(open('sbom.json'))['components']), 'components in the SBOM')"
+      - name: Push and record the digest
+        run: |
+          . ./build.env
+          docker push -q "$IMAGE" &gt; /dev/null
+          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE")
+          echo "$digest" &gt; image.txt
+          echo "pushed $digest"
+EOF
+mkdir -p templates/fastbite-service/skeleton
+cat &gt; templates/fastbite-service/skeleton/deploy.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# Deploy the image the pipeline recorded. Usage: ./deploy.sh [kubectl flags, e.g. --as=priya]
+set -euo pipefail
+image=$(cat image.txt)
+sed "s#__IMAGE__#$image#" k8s/app.yaml | kubectl apply -f - "$@"
+kubectl -n ${{ values.team }} rollout status deploy/${{ values.name }} --timeout=120s "$@"
+EOF
+chmod +x templates/fastbite-service/skeleton/deploy.sh
+mkdir -p templates/fastbite-service/skeleton
+cat &gt; templates/fastbite-service/skeleton/.gitignore &lt;&lt;'EOF'
+build.env
+image.txt
+sbom.json
+page.html
+push.log
+EOF
+mkdir -p templates/fastbite-service/skeleton/k8s
+cat &gt; templates/fastbite-service/skeleton/k8s/app.yaml &lt;&lt;'EOF'
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ${{ values.name }}
+  namespace: ${{ values.team }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${{ values.name }}
+  namespace: ${{ values.team }}
+  labels: {app: ${{ values.name }}, team: ${{ values.team }}}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: ${{ values.name }}}
+  template:
+    metadata:
+      labels: {app: ${{ values.name }}, team: ${{ values.team }}}
+    spec:
+      serviceAccountName: ${{ values.name }}
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: __IMAGE__
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /, port: 8080}, initialDelaySeconds: 10}
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ${{ values.name }}
+  namespace: ${{ values.team }}
+spec:
+  selector: {app: ${{ values.name }}}
+  ports: [{port: 80, targetPort: 8080}]
+EOF
+cd templates/fastbite-service/skeleton &amp;&amp; find . -type f | sort</pre><div class="lbl">Expect</div><pre>./.github/workflows/ci.yaml
+./.gitignore
+./Dockerfile
+./catalog-info.yaml
+./deploy.sh
+./k8s/app.yaml
+./site/index.html
+./tests/smoke.sh</pre></div><div class="lbl">Explain</div><ul><li><b>Dockerfile</b>: two lines. A pinned, non-root nginx image plus the site. The web page is baked into the image, so the same image runs everywhere.</li><li><b>tests/smoke.sh</b>: starts the built image and checks what a customer would see: the service's name and its owner. It prints <code>FAIL</code> and stops on the first thing that is wrong.</li><li><b>.github/workflows/ci.yaml</b>: the pipeline, five steps in order: <b>lint, build, smoke test, software bill of materials, push</b>. Each tool's version is pinned. Note what is not in it: <b>no cluster credentials</b>. The pipeline can build and publish, but it cannot touch the cluster.</li><li><b>deploy.sh</b> is run by a person (or, from Module 8, by GitOps). It takes the <b>image digest</b> the pipeline recorded and applies the manifest. A digest identifies exact bytes; a tag like <code>latest</code> can be moved.</li><li><b>k8s/app.yaml</b> loses its ConfigMap, since the content is now in the image, and gains an <code>__IMAGE__</code> placeholder.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>find</code> lists nine files including <code>.github/workflows/ci.yaml</code>, <code>Dockerfile</code> and <code>tests/smoke.sh</code>.</p></section><section class="step" id="l5"><div class="meta"><b>Step 5</b> · Slide 10, ~7 min · run from devex-lab/</div><h3>Create a service and put it in Git</h3><div class="cue"><b>Open with Priya:</b> Wednesday 10:30. Priya fills in the form for eta-api, the service that tells a customer when their food will arrive.</div><div class="say"><div class="lbl">Say</div><p>Run the updated template and turn the result into a Git repository.</p></div><div class="do"><div class="lbl">Type · Start the portal (same as Module 6)</div><pre>source .portal-env
+mkdir -p repos
+setsid nohup python3 -m http.server 8099 --bind 127.0.0.1 --directory repos &gt; repos-server.log 2&gt;&amp;1 &lt; /dev/null &amp;
+export FASTBITE_REPOS_DIR=$PWD/repos
+cd fastbite-portal
+setsid nohup yarn start &gt; ../portal.log 2&gt;&amp;1 &lt; /dev/null &amp;
+cd ..
+for i in $(seq 1 70); do
+  sleep 4
+  curl -s -H "Authorization: Bearer $PORTAL_TOKEN" "localhost:7007/api/catalog/entities?filter=kind=template" 2&gt;/dev/null | grep -q fastbite-service &amp;&amp; { echo "portal ready after about $((i*4)) seconds"; break; }
+done</pre><div class="lbl">Expect</div><pre>portal ready after about 12 seconds</pre><div class="lbl">Type · Create eta-api</div><pre>source .portal-env
+cat &gt; eta.json &lt;&lt;'EOF'
+{"name":"eta-api","description":"Tells a customer when their food arrives.","team":"checkout","database":false,"newTeam":false}
+EOF
+./scaffold.py fastbite-service eta.json | grep -v "Writing file"
+find repos/eta-api -type f | sort</pre><div class="lbl">Expect</div><pre>Beginning step Create the service files
+Beginning step Add the database request
+Skipping step database because its if condition was false
+Beginning step Add the team to the catalog
+Skipping step team because its if condition was false
+Beginning step Publish
+info: Published eta-api to ./repos/eta-api
+Run completed with status: completed
+status: completed, 0.6 s
+repos/eta-api/.github/workflows/ci.yaml
+… (7 more lines)</pre><div class="lbl">Type · Stop the portal and make the first commit</div><pre>pkill -f "[y]arn start"; pkill -f "[b]ackstage-cli"; pkill -f "[h]ttp.server 8099"
+cd repos/eta-api
+git init -q -b main .
+git add -A
+git -c user.name=priya -c user.email=priya@fastbite.example commit -qm "Create eta-api from the golden path"
+git log --oneline</pre><div class="lbl">Expect</div><pre>88d43fe Create eta-api from the golden path</pre></div><div class="lbl">Explain</div><ul><li>The template's skeleton changed, so the next service gets the pipeline. <code>eta-api</code> now has the Dockerfile, the workflow, the smoke test and the deploy script, with its name and team filled in.</li><li>The pipeline names the image after the <b>Git commit</b> (<code>git rev-parse --short HEAD</code>). That is why Git comes first: every image can be traced back to exactly the code that made it.</li><li>The portal is only needed to create the service, so it is stopped again.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>find</code> lists the pipeline files for <code>eta-api</code> and <code>git log</code> shows one commit.</p></section><section class="step" id="l6"><div class="meta"><b>Step 6</b> · Slide 11, ~6 min · run from devex-lab/</div><h3>Run the pipeline</h3><div class="cue"><b>Open with Priya:</b> Wednesday 10:45. Priya pushes. For the first time, nothing is left to remember.</div><div class="say"><div class="lbl">Say</div><p>Push a commit's worth of work through lint, build, test, SBOM and publish.</p></div><div class="do"><div class="lbl">Type · Run it</div><pre>cd repos/eta-api
+start=$SECONDS
+act push --bind -W .github/workflows/ci.yaml -P ubuntu-latest=ghcr.io/catthehacker/ubuntu:act-latest --pull=false 2&gt;&amp;1 | grep -E "Run Main|Success - Main|Failure - Main|PASS|FAIL|built |pushed |components|Job (succeeded|failed)" | sed -E "s/^\[ci\/pipeline\] +//; s/ \[[0-9.]+(ms|s)\]$//"
+echo "pipeline took $((SECONDS-start)) s"</pre><div class="lbl">Expect</div><pre>⭐ Run Main Lint the Dockerfile
+✅  Success - Main Lint the Dockerfile
+⭐ Run Main Build the image
+| built localhost:5001/eta-api:88d43fe
+✅  Success - Main Build the image
+⭐ Run Main Smoke test
+| PASS  home page contains: eta-api
+| PASS  home page contains: Owned by team checkout
+✅  Success - Main Smoke test
+⭐ Run Main Software bill of materials
+… (7 more lines)</pre></div><div class="lbl">Explain</div><ul><li>Each <b>Run Main</b> line is one step of the workflow, and each must succeed before the next starts. A failure stops the pipeline right there.</li><li><b>Lint</b> found nothing to complain about. <b>Build</b> made an image named after the commit. <b>Smoke test</b> started it and checked two facts a customer would see. The <b>SBOM</b> step listed every package inside the image (more on that next). <b>Push</b> published it and recorded the digest.</li><li>Total time: a few seconds, because Docker's cache already holds the base image. A first run on a fresh machine is slower.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Every step shows a green success mark, the smoke test prints two <b>PASS</b> lines, and the last line says <b>Job succeeded</b>.</p></section><section class="step" id="l7"><div class="meta"><b>Step 7</b> · Slide 12, ~5 min · run from devex-lab/</div><h3>Look at what the pipeline left behind</h3><div class="say"><div class="lbl">Say</div><p>Inspect the image record, the SBOM and the registry.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>cd repos/eta-api
+echo "image the pipeline recorded:"; cat image.txt
+echo "--- tags in the registry:"
+curl -s localhost:5001/v2/eta-api/tags/list; echo
+echo "--- the SBOM, first packages:"
+python3 -c "
+import json
+d = json.load(open('sbom.json'))
+print(d['bomFormat'], d['specVersion'], '|', len(d['components']), 'components')
+for c in d['components'][:6]: print(' ', c['name'], c['version'])"
+echo "--- is the page in the image?"
+. ./build.env; docker run --rm --entrypoint cat "$IMAGE" /usr/share/nginx/html/index.html</pre><div class="lbl">Expect</div><pre>image the pipeline recorded:
+localhost:5001/eta-api@sha256:7a99a3523203bbe0b63e7f8282503d9e20524a10b40d86b3fc8dc3bad2700a14
+--- tags in the registry:
+{"name":"eta-api","tags":["88d43fe"]}
+
+--- the SBOM, first packages:
+CycloneDX 1.7 | 1282 components
+  alpine-baselayout 3.7.2-r1
+  alpine-baselayout-data 3.7.2-r1
+  alpine-keys 2.6-r0
+… (9 more lines)</pre></div><div class="lbl">Explain</div><ul><li><b>image.txt</b> holds a reference with a <b>digest</b> (<code>sha256:…</code>). That is the identity of these exact bytes. Deploying the digest instead of a tag means what you tested is what runs.</li><li>The <b>SBOM</b> (software bill of materials) lists what the image contains, in the <b>CycloneDX</b> format. You cannot answer “are we affected by this new vulnerability?” unless you know what you shipped. Module 12 uses this list.</li><li>The registry now has one tag, the commit hash. The page's text really is inside the image.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>image.txt</code> shows a <code>@sha256:</code> reference, the registry lists one tag for <code>eta-api</code>, and the SBOM prints a component count.</p></section><section class="step" id="l8"><div class="meta"><b>Step 8</b> · Slide 13, ~5 min · run from devex-lab/</div><h3>Break it on purpose: a failing test</h3><div class="cue"><b>Open with Priya:</b> Wednesday 11:30. Priya tidies the home page and, without noticing, deletes the owner line.</div><div class="say"><div class="lbl">Say</div><p>Commit a change that removes the owner from the home page, and watch the pipeline refuse it.</p></div><div class="do"><div class="lbl">Type · A careless commit</div><pre>cd repos/eta-api
+sed -i '/Owned by/d' site/index.html
+git -c user.name=priya -c user.email=priya@fastbite.example commit -qam "Tidy the home page"
+act push --bind -W .github/workflows/ci.yaml -P ubuntu-latest=ghcr.io/catthehacker/ubuntu:act-latest --pull=false 2&gt;&amp;1 | grep -E "Run Main|Success - Main|Failure - Main|PASS|FAIL|built |pushed |components|Job (succeeded|failed)" | sed -E "s/^\[ci\/pipeline\] +//; s/ \[[0-9.]+(ms|s)\]$//"
+echo "exit code: ${PIPESTATUS[0]}"
+echo "--- tags in the registry:"
+curl -s localhost:5001/v2/eta-api/tags/list; echo</pre><div class="lbl">Expect</div><pre>⭐ Run Main Lint the Dockerfile
+✅  Success - Main Lint the Dockerfile
+⭐ Run Main Build the image
+| built localhost:5001/eta-api:d4d0a47
+✅  Success - Main Build the image
+⭐ Run Main Smoke test
+| PASS  home page contains: eta-api
+| FAIL  home page is missing: Owned by team checkout
+❌  Failure - Main Smoke test
+🏁  Job failed
+… (3 more lines)</pre><div class="lbl">Type · Undo it</div><pre>cd repos/eta-api &amp;&amp; git reset -q --hard HEAD~1 &amp;&amp; git log --oneline | head -3</pre><div class="lbl">Expect</div><pre>88d43fe Create eta-api from the golden path</pre></div><div class="lbl">Explain</div><ul><li>The smoke test printed <b>FAIL</b> for the owner line, the step failed, and the pipeline <b>stopped</b>. The SBOM and push steps never ran. The registry has no new tag: <b>a change that breaks the page can never reach the cluster</b>.</li><li>This is what a <b>pipeline</b> is for. A human reviewer might skim past a deleted line; the test does not.</li><li>The last command removes the bad commit so the next step starts clean.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The smoke test shows <b>FAIL</b>, the job failed, and the registry still lists exactly one tag.</p></section><section class="step" id="l9"><div class="meta"><b>Step 9</b> · Slide 14, ~4 min · run from devex-lab/</div><h3>Break it again: a policy violation</h3><div class="cue"><b>Open with Priya:</b> Wednesday 13:00. A teammate adds USER root because a permission error was annoying.</div><div class="say"><div class="lbl">Say</div><p>Commit a Dockerfile that runs as root, and see the lint step stop it.</p></div><div class="do"><div class="lbl">Type · A risky commit</div><pre>cd repos/eta-api
+printf 'USER root\n' &gt;&gt; Dockerfile
+git -c user.name=priya -c user.email=priya@fastbite.example commit -qam "Run as root, it is simpler"
+act push --bind -W .github/workflows/ci.yaml -P ubuntu-latest=ghcr.io/catthehacker/ubuntu:act-latest --pull=false 2&gt;&amp;1 | grep -E "Run Main|Success - Main|Failure - Main|PASS|FAIL|built |pushed |components|Job (succeeded|failed)" | sed -E "s/^\[ci\/pipeline\] +//; s/ \[[0-9.]+(ms|s)\]$//"
+echo "exit code: ${PIPESTATUS[0]}"
+echo "--- what hadolint said:"
+docker run --rm -i ghcr.io/hadolint/hadolint:v2.15.1 &lt; Dockerfile | sed -E 's/\x1b\[[0-9;]*m//g'</pre><div class="lbl">Expect</div><pre>⭐ Run Main Lint the Dockerfile
+❌  Failure - Main Lint the Dockerfile
+🏁  Job failed
+exit code: 1
+--- what hadolint said:
+-:3 DL3002 warning: Last USER should not be root
+-:3 DL3066 info: Non-numeric user-id may not be resolvable by host system</pre><div class="lbl">Type · Undo it</div><pre>cd repos/eta-api &amp;&amp; git reset -q --hard HEAD~1 &amp;&amp; git log --oneline | head -3 &amp;&amp; tail -2 Dockerfile</pre><div class="lbl">Expect</div><pre>88d43fe Create eta-api from the golden path
+FROM quay.io/nginx/nginx-unprivileged:1.31.10-alpine
+COPY site/ /usr/share/nginx/html/</pre></div><div class="lbl">Explain</div><ul><li>The <b>very first step</b> failed: <code>hadolint</code> reported rule <b>DL3002</b>, “Last USER should not be root”. Nothing was built, tested or pushed. Failing early is cheaper than failing late.</li><li>Module 1 made the cluster refuse a root pod. This catches it <b>one stage earlier</b>, in the developer's own pull request, with a message that says what to change. The cluster check remains as the last line of defence.</li><li>Policy in a pipeline and policy in the cluster are <b>two layers</b>, not duplicates. Module 12 adds a third at admission.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The pipeline fails in the <b>Lint</b> step, hadolint lists <b>DL3002</b>, and after the undo the Dockerfile ends with the <code>COPY</code> line.</p></section><section class="step" id="l10"><div class="meta"><b>Step 10</b> · Slide 15, ~7 min · run from devex-lab/</div><h3>Deploy the tested image, as Priya</h3><div class="cue"><b>Open with Priya:</b> Wednesday 14:00. The pipeline built and published; now someone has to put the tested image in front of customers. Priya does it herself.</div><div class="say"><div class="lbl">Say</div><p>Run the pipeline on the clean commit again, then deploy exactly the image it recorded.</p></div><div class="do"><div class="lbl">Type · Pipeline, then deploy by digest</div><pre>cd repos/eta-api
+start=$SECONDS
+act push --bind -W .github/workflows/ci.yaml -P ubuntu-latest=ghcr.io/catthehacker/ubuntu:act-latest --pull=false 2&gt;&amp;1 | grep -E "Run Main|Success - Main|Failure - Main|PASS|FAIL|built |pushed |components|Job (succeeded|failed)" | sed -E "s/^\[ci\/pipeline\] +//; s/ \[[0-9.]+(ms|s)\]$//"
+mid=$SECONDS
+./deploy.sh --as=priya --as-group=team-checkout 2&gt;&amp;1 | grep -v "Waiting for"
+end=$SECONDS
+echo "pipeline $((mid-start)) s + deploy $((end-mid)) s = $((end-start)) s from commit to running"
+echo "image running in the cluster:"
+kubectl -n checkout get deploy eta-api -o jsonpath='{.spec.template.spec.containers[0].image}'; echo</pre><div class="lbl">Expect</div><pre>⭐ Run Main Lint the Dockerfile
+✅  Success - Main Lint the Dockerfile
+⭐ Run Main Build the image
+| built localhost:5001/eta-api:88d43fe
+✅  Success - Main Build the image
+⭐ Run Main Smoke test
+| PASS  home page contains: eta-api
+| PASS  home page contains: Owned by team checkout
+✅  Success - Main Smoke test
+⭐ Run Main Software bill of materials
+… (13 more lines)</pre><div class="lbl">Type · Open the service</div><pre>(kubectl -n checkout port-forward svc/eta-api 18081:80 &gt; /dev/null 2&gt;&amp;1 &amp;)
+sleep 3
+curl -s localhost:18081
+pkill -f "[p]ort-forward svc/eta-api" || true</pre><div class="lbl">Expect</div><pre>&lt;!doctype html&gt;
+&lt;title&gt;eta-api&lt;/title&gt;
+&lt;h1&gt;eta-api&lt;/h1&gt;
+&lt;p&gt;Tells a customer when their food arrives.&lt;/p&gt;
+&lt;p&gt;Owned by team checkout.&lt;/p&gt;</pre></div><div class="lbl">Explain</div><ul><li><b>A finding from this run:</b> the pipeline ran twice on the <b>same commit</b> and published two <b>different digests</b>. Builds are not bit-for-bit repeatable (the build records timestamps), and the <b>tag</b> now points at the newer one. That is exactly why we deploy the digest in <code>image.txt</code>: a tag can be moved, a digest cannot.</li><li><code>deploy.sh</code> ran as <b>Priya</b>, with her own namespace-only permissions. The Deployment is accepted by the cluster's restricted pod rules because the template made it that way.</li><li><b>Look at who needed cluster access:</b> only the deploy step. The pipeline itself never held a kubeconfig. That is deliberate, and a problem too: <b>somebody still has to run deploy.sh</b>. Module 8 replaces that person with GitOps.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The pipeline succeeds again, the deployment rolls out, the image shown is a <code>@sha256:</code> reference <b>different from step 7's</b>, and the page shows the service's heading and owner.</p></section><section class="step" id="l11"><div class="meta"><b>Step 11</b> · Slide 16, ~5 min · run from devex-lab/</div><h3>Measure it, record it, clean up</h3><div class="say"><div class="lbl">Say</div><p>Update the inventory and snapshot, and remove the demo service.</p></div><div class="do"><div class="lbl">Type · Is it running?</div><pre>kubectl -n checkout get pods -l app=eta-api --no-headers | awk '{print "pod:", $1, $2, $3}'</pre><div class="lbl">Expect</div><pre>pod: eta-api-645899fd57-fvc6b 1/1 Running</pre><div class="lbl">Type · Update the inventory and snapshot</div><pre>sed -i 's/^build_test,\(.*\),planned$/build_test,\1,built/; s/^artifact_storage,\(.*\),planned$/artifact_storage,\1,built/' ../arch-lab/capabilities.csv
+(cd ../arch-lab &amp;&amp; ./coverage.sh)
+built=$(awk -F, 'NR&gt;1 &amp;&amp; $5=="built"' ../arch-lab/capabilities.csv | wc -l); total=$(($(wc -l &lt; ../arch-lab/capabilities.csv)-1))
+kubectl -n platform-system patch configmap platform-architecture --type merge \
+  -p "{\"data\":{\"capabilities_built\":\"$built/$total\",\"ci_pipeline\":\"workflow in golden path: lint, build, smoke test, SBOM, push by digest\",\"next_slice\":\"deliver_verify\"}}"
+kubectl -n platform-system get cm platform-architecture -o jsonpath='{.data}'; echo</pre><div class="lbl">Expect</div><pre>developer-control      2/4 built  [##..]
+integration-delivery   2/3 built  [##.]
+monitoring-logging     0/1 built  [.]
+resource               3/4 built  [###.]
+security               1/2 built  [#.]
+configmap/platform-architecture patched
+{"capabilities_built":"8/14","ci_pipeline":"workflow in golden path: lint, build, smoke test, SBOM, push by digest","data_service":"Database XRD platform.fastbite.io/v1alpha1 (Crossplane)","developer_role":"fastbite-developer","golden_path_template":"fastbite-service (Backstage scaffolder + custom action fastbite:publish:folder)","netpol_enforced":"false","next_slice":"deliver_verify","portal":"Backstage (create-app 0.9.4), 16 catalog entities","teams_onboarded":"checkout,payments,catalog"}</pre><div class="lbl">Type · Remove the demo service</div><pre>kubectl delete -n checkout deploy/eta-api svc/eta-api serviceaccount/eta-api | cut -c1-80
+kubectl -n checkout get deploy</pre><div class="lbl">Expect</div><pre>deployment.apps "eta-api" deleted from checkout namespace
+service "eta-api" deleted from checkout namespace
+serviceaccount "eta-api" deleted from checkout namespace
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+cart-api   2/2     2            2           10h
+cart-db    1/1     1            1           10h</pre></div><div class="lbl">Explain</div><ul><li><b>Lead time for changes</b> is one of the five DORA numbers from Module 2. With a pipeline you can measure it from the commit itself. Step 10 printed it: <b>seconds</b> from commit to running, and nobody had to ask for anything. Compare that with the days of waiting Module 2's survey found.</li><li>The inventory moves again: <code>build_test</code> and <code>artifact_storage</code> are built, so <code>integration-delivery</code> goes from 0/3 to 2/3.</li><li>The registry keeps running for Module 8, which deploys from it.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Coverage shows <code>integration-delivery</code> at <b>2/3</b>, the snapshot names the pipeline, and only <code>cart-api</code> and <code>cart-db</code> remain in <code>checkout</code>.</p></section><h2 id="notes">Part 3: Teaching notes</h2><div class="card"><h3>Where students get stuck</h3><div class="warn">Students use tags out of habit. Return to the digest slide whenever one appears.</div><div class="warn">The pipeline does not scan for vulnerabilities. The 'What this did not do' slide says so; do not oversell.</div><div class="warn">Do not give CI cluster credentials 'just to make it work'. That is the module's main design point.</div></div><div class="card"><h3>Questions you will be asked</h3><dl class="faq"><dt>Why run the pipeline locally with act?</dt><dd>So the lab is repeatable and free. The workflow file is the same one that runs on a hosted runner.</dd><dt>Why does CI not deploy?</dt><dd>Because then a compromised pipeline owns production. Module 8 moves deployment to a pull model.</dd><dt>Why does the digest differ between builds of the same commit?</dt><dd>Image metadata includes timestamps. This is why you record and deploy the digest the pipeline produced.</dd></dl></div><div class="card"><h3>How to close</h3><p>Show commit-to-running time. <i>"Seven seconds, tested, by digest. But a person still ran deploy.sh. Next module removes that person."</i></p><h3>Homework</h3><p>Check one pipeline of yours: can it reach production credentials?</p></div></main></div></body></html>
