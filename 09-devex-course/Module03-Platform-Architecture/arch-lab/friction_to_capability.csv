@@ -1,0 +1,11 @@
+area,capability
+deploy_yaml,golden_paths
+finding_docs,portal
+ci_wait,build_test
+env_setup,dev_environments
+local_test_speed,dev_environments
+oncall_toil,observability
+unclear_ownership,portal
+code_review_wait,(team practice)
+interruptions,(team practice)
+meeting_load,(team practice)

@@ -1,0 +1,15 @@
+capability,cncf_domain,plane,module,status
+golden_paths,Golden path templates and docs,developer-control,1,built
+portal,Web portals,developer-control,5,planned
+cli_api,APIs and CLIs,developer-control,10,planned
+dev_environments,Development environments,developer-control,9,planned
+build_test,Automation for building and testing,integration-delivery,7,planned
+deliver_verify,Automation for delivering and verifying,integration-delivery,8,planned
+artifact_storage,Artifact storage,integration-delivery,7,planned
+compute,Infrastructure services (compute),resource,1,built
+tenancy,Infrastructure services (team tenancy),resource,3,built
+data,Data services,resource,4,planned
+messaging,Messaging and event services,resource,-,later
+observability,Observability,monitoring-logging,11,planned
+identity_secrets,Identity and secret management,security,12,planned
+policy,Security services (policy enforcement),security,1,built

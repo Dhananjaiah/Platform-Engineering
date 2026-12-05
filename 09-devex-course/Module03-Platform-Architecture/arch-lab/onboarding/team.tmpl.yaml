@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${TEAM}
+  labels:
+    team: ${TEAM}
+    pod-security.kubernetes.io/enforce: restricted
+    platform.fastbite.io/managed-by: onboard-team
+    platform.fastbite.io/plane: resource
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: ${TEAM}-quota
+  namespace: ${TEAM}
+  labels: {platform.fastbite.io/managed-by: onboard-team, platform.fastbite.io/plane: resource}
+spec:
+  hard: {pods: "10", requests.cpu: 500m, requests.memory: 512Mi, limits.cpu: "1", limits.memory: 1Gi}
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: ${TEAM}-defaults
+  namespace: ${TEAM}
+  labels: {platform.fastbite.io/managed-by: onboard-team, platform.fastbite.io/plane: resource}
+spec:
+  limits:
+    - type: Container
+      defaultRequest: {cpu: 50m, memory: 64Mi}
+      default: {cpu: 200m, memory: 128Mi}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: ${TEAM}
+  labels: {platform.fastbite.io/managed-by: onboard-team, platform.fastbite.io/plane: security}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team-developers
+  namespace: ${TEAM}
+  labels: {platform.fastbite.io/managed-by: onboard-team, platform.fastbite.io/plane: security}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: ${ROLE}}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: team-${TEAM}}

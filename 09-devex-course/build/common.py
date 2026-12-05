@@ -61,7 +61,7 @@ def lab_page(mod):
             if blk["type"] == "cmd":
                 parts.append(f'<div class="code"><div class="code-bar"><span>{esc(blk.get("label","Terminal"))}</span>'
                              f'<button class="copy" type="button">Copy</button></div><pre><code>{esc(blk["cmd"])}</code></pre></div>')
-                if blk.get("out") is not None:
+                if blk.get("out"):
                     parts.append(f'<div class="output real"><div class="output-label">Output</div><pre>{esc(blk["out"])}</pre></div>')
             elif blk["type"] == "file":
                 parts.append(f'<div class="code"><div class="code-bar"><span>{esc(blk["name"])}</span>'
@@ -140,10 +140,12 @@ def flow(*items):
 class Lab:
     """Collects lab steps; every command block is executed for real as it is declared."""
     def __init__(self, workdir):
-        self.dir = pathlib.Path(workdir); self.dir.mkdir(parents=True, exist_ok=True)
+        self.dir = pathlib.Path(workdir)   # created lazily, so a student's first `ls` matches the page
         self.steps = []
 
-    def run(self, cmd, **kw): return run(cmd, self.dir, **kw)
+    def run(self, cmd, **kw):
+        self.dir.mkdir(parents=True, exist_ok=True)
+        return run(cmd, self.dir, **kw)
 
     def step(self, title, goal, tags, blocks, why=None, check=None, story=None, folder="devex-lab/"):
         out = []
@@ -153,5 +155,6 @@ class Lab:
             # a student's terminal keeps its directory between blocks; each block here is a fresh shell,
             # so only the block that creates the lab folder runs from its parent
             cwd = self.dir.parent if opts.pop("from_parent", False) else self.dir
+            cwd.mkdir(parents=True, exist_ok=True)
             out.append(dict(type="cmd", label=label, cmd=cmd, out=run(cmd, cwd, **opts)))
         self.steps.append(dict(title=title, goal=goal, tags=tags, blocks=out, why=why, check=check, story=story, folder=folder))
