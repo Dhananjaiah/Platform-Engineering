@@ -49,3 +49,8 @@ Two real failures during the build became part of the lab's lessons: the Kuberne
 - `git daemon` runs on the host and the cluster reaches it through the kind network gateway. A daemon left over from an earlier build still bound the port and served a **stale** repository: the build script stops any old daemon first.
 - The sandbox's global Git config sets `push.negotiate=true`, which prints a harmless failure on the first push to an empty repository. The build overrides it for the run so the lab output matches a normal machine.
 - The Argo CD UI screenshot needs the page to finish loading: the script waits for the login form instead of sleeping.
+
+## Module 9 additions
+- The hidden setup recreates Module 8's end state: Argo CD (Helm), the registry, the bare configuration repository, the Git-server Service and EndpointSlice, and the `checkout` project. The Git daemon is started again by the lab's first step.
+- Argo CD, Redis and the nginx base image are loaded into the nodes because nodes have no internet. The service images are built in the lab and pulled by the nodes through the registry mapping.
+- The build overrides `push.negotiate` for the run, as in Module 8.

@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata: {name: previews, namespace: argocd}
+spec:
+  description: Short-lived preview environments
+  sourceRepos: ['git://gitserver.argocd.svc:9418/*']
+  destinations: [{namespace: 'preview-*', server: 'https://kubernetes.default.svc'}]
+  clusterResourceWhitelist: [{group: '', kind: Namespace}]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata: {name: previews, namespace: argocd}
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: git://gitserver.argocd.svc:9418/fastbite-config.git
+        revision: main
+        requeueAfterSeconds: 15
+        directories: [{path: 'previews/*'}]
+  template:
+    metadata:
+      name: 'preview-{{.path.basename}}'
+      finalizers: [resources-finalizer.argocd.argoproj.io]
+    spec:
+      project: previews
+      source:
+        repoURL: git://gitserver.argocd.svc:9418/fastbite-config.git
+        targetRevision: main
+        path: '{{.path.path}}'
+      destination: {server: 'https://kubernetes.default.svc', namespace: 'preview-{{.path.basename}}'}
+      syncPolicy: {automated: {prune: true, selfHeal: true}}

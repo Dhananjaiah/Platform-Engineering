@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 9 Lab — Developer Environments</title><style>:root{--paper:#faf8f4;--card:#fff;--ink:#1f2328;--mute:#69707a;--rule:#e4dfd5;--brand:#0f766e;--brand-d:#0b4f4a;--amber:#b45309;--amber-bg:#fff7e6;--ok:#15803d;--ok-bg:#ecf8f0;--term:#12171d;--term-bar:#1d252e;--term-ink:#d7e3ea;--out-bg:#f1efe9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--brand)}p,li,.goal,.ct{overflow-wrap:anywhere}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efece4;padding:1px 6px;border-radius:5px}
+header.top{background:#10231f;color:#e8f4f1;border-bottom:6px solid var(--brand)}
+header.top .in{max-width:1180px;margin:0 auto;padding:40px 28px 30px}
+.eyebrow{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#6ee7d8}
+header.top h1{margin:8px 0 10px;font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:800}
+header.top p{margin:0;max-width:760px;color:#bcd7d2}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid #2f5a53;border-radius:6px;padding:3px 11px;font:12.5px ui-monospace,Menlo,monospace;color:#9fd8cf}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:26px 16px 40px 28px;border-right:1px solid var(--rule)}
+nav.side .grp{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+nav.side a{display:flex;gap:10px;padding:6px 0;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px dashed var(--rule)}
+nav.side a:hover{color:var(--brand)}nav.side .n{flex:0 0 20px;color:var(--brand);font-weight:800}
+main{padding:30px 34px 100px;min-width:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:4px 14px 14px 4px;border-left:5px solid var(--brand);padding:20px 26px;margin-bottom:26px}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--brand-d)}.rules{margin:0;padding-left:20px}
+.step{position:relative;margin:0 0 34px;padding:0 0 0 76px;scroll-margin-top:14px}
+.step::before{content:"";position:absolute;left:27px;top:62px;bottom:-34px;width:2px;background:var(--rule)}
+.step:last-of-type::before{display:none}
+.step-num{position:absolute;left:0;top:0;width:56px;height:56px;border:3px solid var(--brand);border-radius:16px 16px 16px 4px;display:grid;place-items:center;font:800 24px ui-monospace,Menlo,monospace;color:var(--brand);background:var(--paper)}
+.step-top{display:block}.step-top h2{margin:2px 0 6px;font-size:22px;line-height:1.25;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font:12px ui-monospace,Menlo,monospace;color:var(--mute);border:1px solid var(--rule);border-radius:4px;padding:0 8px}
+.goal{margin:14px 0 6px;font-size:16px}.folder{font-size:12.5px;color:var(--mute);margin:0 0 4px}
+.story{background:var(--amber-bg);border:1px dashed #e3b45f;border-radius:10px;padding:10px 16px;margin:14px 0}
+.story-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.code{margin:12px 0 0;border-radius:10px 10px 0 0;overflow:hidden;background:var(--term);box-shadow:0 1px 0 #000 inset}
+.code-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 8px 5px 14px;background:var(--term-bar);color:#8fa3b0;font:12px ui-monospace,Menlo,monospace}
+.code-bar span::before{content:"$ ";color:#6ee7d8}
+.copy{background:transparent;color:#c7d8e0;border:1px solid #3a4856;border-radius:5px;padding:2px 10px;font:12px ui-monospace,Menlo,monospace;cursor:pointer}
+.copy:hover{background:#2a3643}.copy.done{color:#6ee7d8;border-color:#6ee7d8}
+.code pre{margin:0;padding:13px 16px;color:var(--term-ink);overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.output{margin:0 0 6px;background:var(--out-bg);border:1px solid var(--rule);border-top:0;border-radius:0 0 10px 10px}
+.output-label{font:800 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px 14px 0}
+.output.real .output-label::after{content:"  ·  real captured output";color:var(--ok);letter-spacing:.04em;text-transform:none;font-weight:700}
+.output pre{margin:0;padding:6px 14px 12px;overflow-x:auto;font:12.7px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2d3339}
+.code + .code{margin-top:18px}
+.why{margin:18px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--brand)}
+.why-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-d)}.why ul{margin:6px 0;padding-left:18px}.why li{margin:5px 0}
+.check{margin-top:16px;display:flex;gap:12px;align-items:baseline;background:var(--ok-bg);border:1px solid #bfe3cb;border-radius:8px;padding:9px 14px}
+.check>span{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+@media(max-width:820px){.wrap{display:block}nav.side{display:none}main{padding:20px 16px 80px}.step{padding-left:0}.step::before{display:none}.step-num{position:static;margin-bottom:8px}}
+
+.file{display:none}
+.story{background:#fff8e8;border:1px solid #f0dcae;border-left:5px solid #e0a526;border-radius:8px;padding:12px 18px;margin:14px 0}
+.story .story-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#a06d00}
+.output.real .output-label::after{content:" · captured from a real run";color:var(--good);text-transform:none;letter-spacing:0;font-weight:600}
+.file{margin:12px 0;border-radius:8px;overflow:hidden;background:var(--code)}
+</style></head><body>
+<header class="top"><div class="in"><div class="eyebrow">Platform Engineering &amp; DevEx · Module 9</div><h1>Module 9 Lab — Developer Environments</h1>
+<p>Give developers somewhere to try a change before it reaches anyone else: a fast personal environment for the inner loop, and a preview environment for every pull request that cleans up after itself.</p><div class="meta"><span>Level: intermediate</span><span>~100 min</span><span>Needs: Modules 1–8, Docker, Git</span><span>Uses: Argo CD 3.6.4 (ApplicationSet), registry, kubectl</span></div></div></header>
+<div class="wrap"><nav class="side"><div class="grp">Lab steps</div><a href="#step-1"><span class="n">1</span><span>Check what Module 8 left behind</span></a><a href="#step-2"><span class="n">2</span><span>Build three versions of the service</span></a><a href="#step-3"><span class="n">3</span><span>The shared staging environment, from Git</span></a><a href="#step-4"><span class="n">4</span><span>The slow loop, measured</span></a><a href="#step-5"><span class="n">5</span><span>A personal environment, in one command</span></a><a href="#step-6"><span class="n">6</span><span>The inner loop: edit, run, look</span></a><a href="#step-7"><span class="n">7</span><span>Compare the two loops</span></a><a href="#step-8"><span class="n">8</span><span>The platform side: a recipe and a rule for previews</span></a><a href="#step-9"><span class="n">9</span><span>Priya opens a preview</span></a><a href="#step-10"><span class="n">10</span><span>A second preview shows a fault the first one cannot</span></a><a href="#step-11"><span class="n">11</span><span>A preview cannot reach outside its boundary</span></a><a href="#step-12"><span class="n">12</span><span>Previews must not live forever</span></a><a href="#step-13"><span class="n">13</span><span>Record the capability, and clean up</span></a></nav><main>
+<div class="card"><h2>The story so far</h2><p>Priya's changes now ship safely, but she cannot <i>try</i> anything without pushing it to the one shared staging environment. Marco builds two answers: a <b>personal namespace</b> she can use in seconds, and a <b>preview environment</b> that appears when a pull request opens and disappears when it is done.</p><p><b>What is real:</b> every timing, every namespace, the ApplicationSet that makes the previews, the refused attempt to reach <code>payments</code>, and the janitor all ran for real in this lab. Two simplifications: a <b>folder in Git stands in for a pull request</b> (the course has no Git host), and the janitor is run by hand instead of on a schedule.</p></div>
+<section class="step" id="step-1"><div class="step-top"><div class="step-num">1</div><div><h2>Check what Module 8 left behind</h2><div class="tags"><span>Slide 3</span><span>~4 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Friday 09:00.</b> Priya's service ships safely now. But she still cannot <i>try</i> anything. To see a change she has to push it all the way to the shared environment. Marco's question for the day: where does a change live before it is ready?</div><p class="goal"><b>Goal:</b> Confirm Argo CD, the registry and the Git repository are still there, and start the Git server again.</p><div class="folder">Run from: <code>folder that holds gitops-lab/ and arch-lab/</code></div><div class="code"><div class="code-bar"><span>Look around</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n argocd get pods --no-headers | awk '{print $1, $3}'
+curl -s localhost:5001/v2/ &amp;&amp; echo " &lt;- registry answers"
+kubectl -n checkout describe resourcequota checkout-quota | grep limits.cpu
+ls gitops-lab/gitserver</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>argocd-application-controller-0 Running
+argocd-applicationset-controller-847dfbb46b-zcd78 Running
+argocd-redis-78585bd56d-q7js7 Running
+argocd-redis-secret-init-7n9b5 Completed
+argocd-repo-server-995fd56f7-v7w94 Running
+argocd-server-b67798849-8zm29 Running
+{} &lt;- registry answers
+limits.cpu       650m   1
+fastbite-config.git</pre></div><div class="code"><div class="code-bar"><span>Start the Git server and test it from inside the cluster</span><button class="copy" type="button">Copy</button></div><pre><code>setsid nohup git daemon --reuseaddr --listen=0.0.0.0 --port=9418 --base-path=$PWD/gitops-lab/gitserver --export-all $PWD/gitops-lab/gitserver &gt; git-daemon.log 2&gt;&amp;1 &lt; /dev/null &amp;
+sleep 2
+kubectl -n argocd exec deploy/argocd-repo-server -c repo-server -- git ls-remote git://gitserver.argocd.svc:9418/fastbite-config.git</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>c34d2a6e766433223d427fde0e4f0f3a04673f6f	HEAD
+c34d2a6e766433223d427fde0e4f0f3a04673f6f	refs/heads/main</pre></div><div class="code"><div class="code-bar"><span>Create this module's lab folder</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p devenv-lab &amp;&amp; cd devenv-lab &amp;&amp; echo "now in: $(basename "$PWD")"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>now in: devenv-lab</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Module 8's pieces are all still here: <b>Argo CD</b> running, the registry answering, the configuration repository on disk. The Git server was stopped at the end of Module 8, so you start it again. It is read-only and serves from your machine.</li><li>The quota line matters again: the <code>checkout</code> team already uses <b>650m of 1 CPU</b>. Environments are not free. Every preview you create takes real capacity, which is why this module sets a quota on each one.</li><li>The last command runs <b>inside Argo CD's own pod</b>, which proves the cluster can read the repository.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Argo CD pods are <b>Running</b>, the registry answers, and <code>git ls-remote</code> prints a hash for <code>refs/heads/main</code> from inside the cluster.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Build three versions of the service</h2><div class="tags"><span>Slide 4</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Make three small images so each environment has something different to show.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the build script</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p app
+cat &gt; app/build.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./build.sh &lt;version&gt; [broken]   build and push one version of eta-api; record its digest in ../digests.txt
+set -euo pipefail
+ver="$1"; mode="${2:-ok}"
+mkdir -p site
+cat &gt; site/index.html &lt;&lt;HTML
+&lt;!doctype html&gt;
+&lt;h1&gt;eta-api&lt;/h1&gt;
+&lt;p&gt;Version $ver. Owned by team checkout.&lt;/p&gt;
+HTML
+if [ "$mode" = broken ]; then answer='return 503 "ETA service unavailable\n"'; else answer='return 200 "ETA 25 minutes\n"'; fi
+cat &gt; default.conf &lt;&lt;CONF
+server {
+  listen 8080;
+  location / { root /usr/share/nginx/html; }
+  location = /eta { default_type text/plain; $answer; }
+}
+CONF
+cat &gt; Dockerfile &lt;&lt;'DOCKER'
+FROM quay.io/nginx/nginx-unprivileged:1.31.10-alpine
+COPY site/ /usr/share/nginx/html/
+COPY default.conf /etc/nginx/conf.d/default.conf
+DOCKER
+docker build -q -t localhost:5001/eta-api:$ver . &gt; /dev/null
+docker push -q localhost:5001/eta-api:$ver &gt; /dev/null
+digest=$(docker inspect --format '{{index .RepoDigests 0}}' localhost:5001/eta-api:$ver)
+echo "$ver $digest" &gt;&gt; ../digests.txt
+echo "$ver $digest"
+EOF
+chmod +x app/build.sh</code></pre></div><div class="code"><div class="code-bar"><span>Build and push</span><button class="copy" type="button">Copy</button></div><pre><code>cd app
+./build.sh v1
+./build.sh v2
+./build.sh v3 broken
+cd ..
+curl -s localhost:5001/v2/eta-api/tags/list; echo</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>v1 localhost:5001/eta-api@sha256:51786d13bcd5137abb2e4f19c9e7f11bb573f57acd3d824e77203aa3878dd498
+v2 localhost:5001/eta-api@sha256:88eec9974467ef28db6351852ef293cb41945b37f689b4b65180e969b0cc8d2a
+v3 localhost:5001/eta-api@sha256:b9b3dfdea1bf57a810108bbc6a295a22a5d6c9fc84c18bd6858f2941aefdb0e5
+{"name":"eta-api","tags":["v1","v2","v3"]}</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The same three versions as Module 8: <b>v1</b> and <b>v2</b> are fine; <b>v3</b> starts and shows its home page but answers HTTP 503 on <code>/eta</code>. A reviewer looking at the home page would never notice. Later you will see a preview expose it.</li><li>Each digest is written to <code>digests.txt</code>. Every environment in this module runs a <b>digest</b>, never a tag, as in Module 7.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Three lines print, each with an <code>@sha256:</code> digest, and the registry lists tags <code>v1</code>, <code>v2</code> and <code>v3</code>.</div></div></section><section class="step" id="step-3"><div class="step-top"><div class="step-num">3</div><div><h2>The shared staging environment, from Git</h2><div class="tags"><span>Slide 5</span><span>~6 min</span></div></div></div><p class="goal"><b>Goal:</b> Run version 1 in the checkout namespace through Argo CD, as Module 8 taught. This is where changes go today.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Describe staging in Git and register it</span><button class="copy" type="button">Copy</button></div><pre><code>git clone -q ../gitops-lab/gitserver/fastbite-config.git config
+mkdir -p config/apps/eta-api-staging
+cat &gt; config/apps/eta-api-staging/deployment.yaml &lt;&lt;'EOF'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eta-api
+  labels: {app: eta-api, team: checkout}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: eta-api}
+  template:
+    metadata:
+      labels: {app: eta-api, team: checkout}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: eta-api
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 2}
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {cpu: 50m, memory: 64Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: eta-api}
+spec:
+  selector: {app: eta-api}
+  ports: [{port: 80, targetPort: 8080}]
+EOF
+V1=$(awk '$1=="v1" {print $2}' digests.txt | sed 's/.*@//')
+cat &gt; config/apps/eta-api-staging/kustomization.yaml &lt;&lt;EOF
+resources: [deployment.yaml]
+images:
+  - name: eta-api
+    newName: localhost:5001/eta-api
+    digest: $V1
+EOF
+git -C config add -A
+git -C config -c user.name=priya -c user.email=priya@fastbite.example commit -qm "Staging runs eta-api v1"
+git -C config push -q origin main
+cat &gt; staging-app.yaml &lt;&lt;EOF
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: {name: eta-api-staging, namespace: argocd}
+spec:
+  project: checkout
+  source: {repoURL: 'git://gitserver.argocd.svc:9418/fastbite-config.git', targetRevision: main, path: apps/eta-api-staging}
+  destination: {server: 'https://kubernetes.default.svc', namespace: checkout}
+  syncPolicy: {automated: {prune: true, selfHeal: true}}
+EOF
+kubectl apply -f staging-app.yaml
+for i in $(seq 1 60); do
+  s=$(kubectl -n argocd get app eta-api-staging -o jsonpath='{.status.sync.status}/{.status.health.status}' 2&gt;/dev/null)
+  [ "$s" = "Synced/Healthy" ] &amp;&amp; break; sleep 2
+done
+echo "staging: $s"
+kubectl -n checkout get deploy eta-api</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>application.argoproj.io/eta-api-staging created
+staging: Synced/Healthy
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+eta-api   1/1     1            1           4s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>This is <b>one environment shared by the whole team</b>. It runs <code>eta-api</code> from Git through Argo CD, with one replica to respect the quota.</li><li>Nothing new here: it is Module 8 in a smaller package. The point of this module is what Priya does <i>before</i> her change is good enough to go here.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The line <code>staging: Synced/Healthy</code> prints and the Deployment <code>eta-api</code> shows <code>1/1</code> ready.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>The slow loop, measured</h2><div class="tags"><span>Slide 5</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Friday 09:30.</b> Priya wants to check one wording change. Her only option is to push it to staging and wait. She watches the clock.</div><p class="goal"><b>Goal:</b> Ship two small changes to staging the only way available today, and time each one.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the release script</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p .
+cat &gt; stage.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./stage.sh &lt;version&gt;   release to the shared staging environment the slow way: through Git and Argo CD
+set -euo pipefail
+ver="$1"; start=$SECONDS
+(cd app &amp;&amp; ./build.sh "$ver" &gt; /dev/null)
+digest=$(awk -v v="$ver" '$1==v {print $2}' digests.txt | tail -1 | sed 's/.*@//')
+sed -i "s#digest: .*#digest: $digest#" config/apps/eta-api-staging/kustomization.yaml
+git -C config -c user.name=priya -c user.email=priya@fastbite.example commit -qam "Staging: $ver"
+git -C config push -q origin main
+want=$(git -C config rev-parse HEAD)
+for i in $(seq 1 90); do
+  got=$(kubectl -n argocd get app eta-api-staging -o jsonpath='{.status.sync.revision} {.status.sync.status}' 2&gt;/dev/null)
+  [ "$got" = "$want Synced" ] &amp;&amp; break; sleep 1
+done
+kubectl -n checkout rollout status deploy/eta-api --timeout=120s &gt; /dev/null
+t=$((SECONDS-start)); echo "slow $t" &gt;&gt; timings.txt
+echo "$ver is live in staging after $t s (build, commit, Argo CD sync, rollout)"
+EOF
+chmod +x stage.sh</code></pre></div><div class="code"><div class="code-bar"><span>Change, ship, and wait</span><button class="copy" type="button">Copy</button></div><pre><code>./stage.sh v2
+./stage.sh v1
+echo; echo "recorded so far:"; cat timings.txt</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>v2 is live in staging after 25 s (build, commit, Argo CD sync, rollout)
+v1 is live in staging after 16 s (build, commit, Argo CD sync, rollout)
+
+recorded so far:
+slow 25
+slow 16</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Each run does what a normal change does: <b>build the image, commit, wait for Argo CD to sync, wait for the new pod to be ready</b>. The printed time is from the moment Priya starts until the change is live.</li><li>Two things add to the time that have nothing to do with her code: Argo CD's polling interval (15 s here, <b>three minutes by default</b>) and the rollout itself.</li><li>Remember this number. It is the cost of every single "does this work?" question if staging is the only place to ask it.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Both runs print a time in seconds, and <code>timings.txt</code> lists two <code>slow</code> lines.</div></div></section><section class="step" id="step-5"><div class="step-top"><div class="step-num">5</div><div><h2>A personal environment, in one command</h2><div class="tags"><span>Slide 6</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Friday 10:00.</b> Marco gives Priya her own corner of the cluster. She did not file anything.</div><p class="goal"><b>Goal:</b> Give Priya a private namespace with safe limits, without a ticket.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the platform's self-service script</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p .
+cat &gt; devenv.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./devenv.sh up &lt;name&gt; | down &lt;name&gt; | list      the platform's self-service for personal environments
+set -euo pipefail
+cmd="${1:-list}"; name="${2:-}"
+case "$cmd" in
+  up)
+    ns="dev-$name"
+    kubectl apply -f - &gt; /dev/null &lt;&lt;YAML
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: $ns
+  labels:
+    platform.fastbite.io/kind: personal-environment
+    platform.fastbite.io/owner: $name
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: personal-quota, namespace: $ns}
+spec:
+  hard: {limits.cpu: 200m, limits.memory: 256Mi, requests.cpu: 100m, requests.memory: 128Mi, pods: "6"}
+YAML
+    echo "ready: namespace $ns (restricted pods, 200m CPU, 6 pods)" ;;
+  down)
+    kubectl delete namespace "dev-$name" --wait=false | cut -c1-60 ;;
+  list)
+    kubectl get ns -l platform.fastbite.io/kind=personal-environment -L platform.fastbite.io/owner ;;
+esac
+EOF
+chmod +x devenv.sh</code></pre></div><div class="code"><div class="code-bar"><span>Create the environment</span><button class="copy" type="button">Copy</button></div><pre><code>./devenv.sh up priya
+./devenv.sh list
+kubectl -n dev-priya describe resourcequota personal-quota | grep -E "limits.cpu|pods"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>ready: namespace dev-priya (restricted pods, 200m CPU, 6 pods)
+NAME        STATUS   AGE   OWNER
+dev-priya   Active   0s    priya
+limits.cpu       0     200m
+pods             0     6</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>A personal environment is just a <b>namespace with rules attached</b>: pods must follow the <code>restricted</code> security profile, and a quota caps it at 200m CPU and 6 pods, so one developer cannot take the cluster.</li><li>The label <code>platform.fastbite.io/owner</code> records whose it is. That is what lets the platform list them, count them, and remove abandoned ones later.</li><li>In a real company this script sits behind the portal's template from Module 6. Here it is a script so you can read every line.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>ready: namespace dev-priya</code> prints, the list shows <code>dev-priya</code> with owner <code>priya</code>, and the quota shows <code>200m</code> and <code>6</code> pods.</div></div></section><section class="step" id="step-6"><div class="step-top"><div class="step-num">6</div><div><h2>The inner loop: edit, run, look</h2><div class="tags"><span>Slide 7</span><span>~9 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Friday 10:20.</b> Priya changes a line, runs one command, and sees it on a real cluster before she has finished her coffee.</div><p class="goal"><b>Goal:</b> Run Priya's change in her own namespace, straight from her machine, and time it.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the dev manifest and the loop script</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p dev
+cat &gt; dev/eta-api.yaml &lt;&lt;'EOF'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eta-api
+  labels: {app: eta-api}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: eta-api}
+  template:
+    metadata:
+      labels: {app: eta-api}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: IMAGE
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 1}
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {cpu: 50m, memory: 64Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: eta-api}
+spec:
+  selector: {app: eta-api}
+  ports: [{port: 80, targetPort: 8080}]
+EOF
+mkdir -p .
+cat &gt; inner.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./inner.sh &lt;version&gt; &lt;namespace&gt;   the inner loop: build, push, run in your own namespace, check it
+set -euo pipefail
+ver="$1"; ns="$2"
+start=$SECONDS
+(cd app &amp;&amp; ./build.sh "$ver" &gt; /dev/null)
+ref=$(awk -v v="$ver" '$1==v {print $2}' digests.txt | tail -1)
+sed "s#IMAGE#$ref#" dev/eta-api.yaml | kubectl -n "$ns" apply -f - &gt; /dev/null
+kubectl -n "$ns" rollout status deploy/eta-api --timeout=120s &gt; /dev/null
+t=$((SECONDS-start)); echo "inner $t" &gt;&gt; timings.txt
+echo "$ver is running in $ns after $t s"
+EOF
+chmod +x inner.sh
+mkdir -p .
+cat &gt; peek.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./peek.sh &lt;namespace&gt; &lt;local-port&gt;   look at an environment's home page and /eta, then close the tunnel
+ns="$1"; port="$2"
+kubectl -n "$ns" port-forward svc/eta-api "$port":80 &gt; /dev/null 2&gt;&amp;1 &amp;
+pf=$!
+for i in $(seq 1 20); do curl -s -o /dev/null "localhost:$port" &amp;&amp; break; sleep 0.5; done
+curl -s "localhost:$port" | grep -o "Version [a-z0-9]*"
+curl -s -o /dev/null -w "/eta -&gt; HTTP %{http_code}\n" "localhost:$port/eta"
+kill $pf; wait $pf 2&gt;/dev/null || true
+EOF
+chmod +x peek.sh</code></pre></div><div class="code"><div class="code-bar"><span>Three edits in a row</span><button class="copy" type="button">Copy</button></div><pre><code>./inner.sh dev1 dev-priya
+./inner.sh dev2 dev-priya
+./inner.sh dev3 dev-priya
+./peek.sh dev-priya 18090</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>dev1 is running in dev-priya after 2 s
+dev2 is running in dev-priya after 3 s
+dev3 is running in dev-priya after 3 s
+Version dev3
+/eta -&gt; HTTP 200</pre></div><div class="code"><div class="code-bar"><span>What happens when she asks for too much</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n dev-priya scale deploy/eta-api --replicas=6 | cut -c1-60
+sleep 5
+kubectl -n dev-priya get deploy eta-api
+kubectl -n dev-priya get rs -o jsonpath='{range .items[*]}{.status.conditions[?(@.type=="ReplicaFailure")].message}{"\n"}{end}' | grep exceeded | head -1 | sed -E 's/.*(exceeded quota: [^,]*), requested: limits.cpu=([^,]*),.*used: limits.cpu=([^,]*),.*limited: limits.cpu=([^,]*),.*/\1: asked for \2 more CPU, \3 of \4 already used/'
+kubectl -n dev-priya scale deploy/eta-api --replicas=1 | cut -c1-60</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>deployment.apps/eta-api scaled
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+eta-api   4/6     4            4           14s
+exceeded quota: personal-quota: asked for 50m more CPU, 200m of 200m already used
+deployment.apps/eta-api scaled</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>There is <b>no Git commit and no Argo CD</b> in this loop. The script builds the image, pushes it to the registry, applies the manifest to <code>dev-priya</code>, and waits for the pod. Priya sees her change in seconds, <b>in a real cluster</b>, with real networking and the same security rules as production.</li><li>Look at the times against the last step. The inner loop is much shorter because it removes the waiting that is only there to protect <b>shared</b> environments.</li><li>The last block shows the quota doing its job: asking for six pods stops at the limit, and the message names the quota. <b>A private place still has rules.</b> The scale is put back to one.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Three <code>dev</code> runs print times in seconds, the page shows <code>Version dev3</code> with <code>/eta -> HTTP 200</code>, and the quota message appears.</div></div></section><section class="step" id="step-7"><div class="step-top"><div class="step-num">7</div><div><h2>Compare the two loops</h2><div class="tags"><span>Slide 8</span><span>~3 min</span></div></div></div><p class="goal"><b>Goal:</b> Put the measured numbers next to each other.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Summarise</span><button class="copy" type="button">Copy</button></div><pre><code>awk '{n[$1]++; s[$1]+=$2; if (!($1 in m) || $2&lt;m[$1]) m[$1]=$2; if ($2&gt;M[$1]) M[$1]=$2}
+END {for (k in n) printf "%-6s %d runs, average %.0f s (fastest %d s, slowest %d s)\n", (k=="slow"?"staging":"inner"), n[k], s[k]/n[k], m[k], M[k]}' timings.txt | sort</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>inner  3 runs, average 3 s (fastest 2 s, slowest 3 s)
+staging 2 runs, average 20 s (fastest 16 s, slowest 25 s)</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Both loops include building the image. The difference is everything after it: <b>the Git commit, Argo CD's polling, and the rollout through a shared environment</b>.</li><li>The inner loop is not a replacement. It answers "does my code work?" The staging path answers "is it safe to ship?" A good platform gives developers <b>both</b>, and makes the first one fast.</li><li>These are measured on this machine. Your numbers will differ; the <b>shape</b> will not.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Two lines print: one for staging and one for the inner loop, with the inner loop clearly faster.</div></div></section><section class="step" id="step-8"><div class="step-top"><div class="step-num">8</div><div><h2>The platform side: a recipe and a rule for previews</h2><div class="tags"><span>Slides 10–11</span><span>~9 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Friday 11:00.</b> Marco wants every pull request to get its own copy of the service. He does not want to create them. He wants a folder in Git to be enough.</div><p class="goal"><b>Goal:</b> Write the preview template once, and tell Argo CD to make one environment for every folder under <code>previews/</code>.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the template, the project and the ApplicationSet</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p config/apps/eta-api-preview config/previews
+printf 'One folder per preview environment. Argo CD makes a namespace for each.\n' &gt; config/previews/README.md
+cat &gt; config/apps/eta-api-preview/namespace.yaml &lt;&lt;'EOF'
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: preview
+  labels:
+    platform.fastbite.io/kind: preview
+    pod-security.kubernetes.io/enforce: restricted
+EOF
+cat &gt; config/apps/eta-api-preview/quota.yaml &lt;&lt;'EOF'
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: preview-quota}
+spec:
+  hard: {limits.cpu: 100m, limits.memory: 128Mi, pods: "3"}
+EOF
+sed -n '/^apiVersion: apps\/v1/,$p' config/apps/eta-api-staging/deployment.yaml &gt; config/apps/eta-api-preview/app.yaml
+cat &gt; config/apps/eta-api-preview/kustomization.yaml &lt;&lt;'EOF'
+resources: [namespace.yaml, quota.yaml, app.yaml]
+EOF
+git -C config add -A
+git -C config -c user.name=marco -c user.email=marco@fastbite.example commit -qm "Add the preview environment template"
+git -C config push -q origin main
+cat &gt; previews.yaml &lt;&lt;'EOF'
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata: {name: previews, namespace: argocd}
+spec:
+  description: Short-lived preview environments
+  sourceRepos: ['git://gitserver.argocd.svc:9418/*']
+  destinations: [{namespace: 'preview-*', server: 'https://kubernetes.default.svc'}]
+  clusterResourceWhitelist: [{group: '', kind: Namespace}]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata: {name: previews, namespace: argocd}
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: git://gitserver.argocd.svc:9418/fastbite-config.git
+        revision: main
+        requeueAfterSeconds: 15
+        directories: [{path: 'previews/*'}]
+  template:
+    metadata:
+      name: 'preview-{{.path.basename}}'
+      finalizers: [resources-finalizer.argocd.argoproj.io]
+    spec:
+      project: previews
+      source:
+        repoURL: git://gitserver.argocd.svc:9418/fastbite-config.git
+        targetRevision: main
+        path: '{{.path.path}}'
+      destination: {server: 'https://kubernetes.default.svc', namespace: 'preview-{{.path.basename}}'}
+      syncPolicy: {automated: {prune: true, selfHeal: true}}
+EOF
+kubectl apply -f previews.yaml
+sleep 6
+kubectl -n argocd get applicationset previews
+echo "applications created so far: $(kubectl -n argocd get applications --no-headers | grep -c preview-)"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>appproject.argoproj.io/previews created
+applicationset.argoproj.io/previews created
+NAME       AGE
+previews   6s
+applications created so far: 0</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>The template</b> (<code>apps/eta-api-preview</code>) is what every preview contains: a <b>namespace</b> with the restricted profile, a <b>quota</b> of 100m CPU and 3 pods, and the app. Safe by default, as in Module 6.</li><li><b>The ApplicationSet</b> is a factory. Its <code>git</code> generator lists the folders under <code>previews/</code>; for each folder it makes an Argo CD application named <code>preview-&lt;folder&gt;</code> that deploys into the namespace <code>preview-&lt;folder&gt;</code>. No folders yet, so <b>zero applications</b>.</li><li><b>The project</b> <code>previews</code> is the boundary from Module 8 again: previews may only deploy into namespaces that start with <code>preview-</code>.</li><li>The <b>finalizer</b> in the template means: when an application goes away, Argo CD deletes what it created, including the namespace.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The ApplicationSet <code>previews</code> is listed and the count of preview applications is <code>0</code>.</div></div></section><section class="step" id="step-9"><div class="step-top"><div class="step-num">9</div><div><h2>Priya opens a preview</h2><div class="tags"><span>Slide 12</span><span>~7 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Friday 11:30.</b> Priya opens a pull request. A reviewer can now see her change running before reading a line of code.</div><p class="goal"><b>Goal:</b> Create a preview for a pull request by adding one folder to Git, and time how long until it works.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the preview script</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p .
+cat &gt; preview.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./preview.sh open &lt;name&gt; &lt;version&gt; [ttl-hours] | close &lt;name&gt; | list
+# A preview environment is a folder in Git. Argo CD's ApplicationSet turns each folder into a namespace.
+set -euo pipefail
+cmd="${1:-list}"; name="${2:-}"
+git_ () { git -C config -c user.name=priya -c user.email=priya@fastbite.example "$@"; }
+case "$cmd" in
+  open)
+    ver="$3"; ttl="${4:-8}"
+    digest=$(awk -v v="$ver" '$1==v {print $2}' digests.txt | tail -1 | sed 's/.*@//')
+    mkdir -p "config/previews/$name"
+    cat &gt; "config/previews/$name/kustomization.yaml" &lt;&lt;YAML
+namespace: preview-$name
+resources: [../../apps/eta-api-preview]
+images:
+  - name: eta-api
+    newName: localhost:5001/eta-api
+    digest: $digest
+YAML
+    echo $(( $(date +%s) + ttl * 3600 )) &gt; "config/previews/$name/expires"
+    git_ add -A; git_ commit -qm "Open preview $name ($ver, ${ttl}h)"; git_ push -q origin main
+    echo "opened preview-$name: $ver, expires in ${ttl}h" ;;
+  close)
+    git_ rm -rq "previews/$name"; git_ commit -qm "Close preview $name"; git_ push -q origin main
+    echo "closed preview-$name" ;;
+  list)
+    now=$(date +%s)
+    for d in config/previews/*/; do
+      [ -d "$d" ] || continue
+      n=$(basename "$d"); left=$(( ($(cat "$d/expires") - now) / 60 ))
+      echo "preview-$n  expires in ${left} min"
+    done ;;
+esac
+EOF
+chmod +x preview.sh
+mkdir -p .
+cat &gt; janitor.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./janitor.sh   close every preview whose time is up (the platform runs this on a schedule)
+set -euo pipefail
+now=$(date +%s); removed=0
+git -C config pull -q --rebase origin main
+for d in config/previews/*/; do
+  [ -d "$d" ] || continue
+  n=$(basename "$d")
+  if [ "$(cat "$d/expires")" -lt "$now" ]; then
+    git -C config rm -rq "previews/$n"; echo "expired: preview-$n"; removed=$((removed+1))
+  fi
+done
+if [ "$removed" -gt 0 ]; then
+  git -C config -c user.name=platform-bot -c user.email=bot@fastbite.example commit -qm "Janitor: close $removed expired preview(s)"
+  git -C config push -q origin main
+else echo "nothing expired"; fi
+EOF
+chmod +x janitor.sh</code></pre></div><div class="code"><div class="code-bar"><span>Open preview pr-101 with version 2</span><button class="copy" type="button">Copy</button></div><pre><code>start=$SECONDS
+./preview.sh open pr-101 v2 8
+for i in $(seq 1 120); do
+  r=$(kubectl -n preview-pr-101 get deploy eta-api -o jsonpath='{.status.readyReplicas}' 2&gt;/dev/null)
+  [ "$r" = "1" ] &amp;&amp; break; sleep 1
+done
+echo "preview ready $((SECONDS-start)) s after the push"
+kubectl get ns preview-pr-101 -L platform.fastbite.io/kind | cut -c1-90
+kubectl -n argocd get application preview-pr-101 --no-headers | awk '{print $1, $2, $3}'
+./peek.sh preview-pr-101 18101</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>opened preview-pr-101: v2, expires in 8h
+preview ready 13 s after the push
+NAME             STATUS   AGE   KIND
+preview-pr-101   Active   4s    preview
+preview-pr-101 Synced Healthy
+Version v2
+/eta -&gt; HTTP 200</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Priya did <b>one thing</b>: <code>preview.sh open</code> wrote a folder, with a digest and an expiry time, committed it and pushed. The ApplicationSet saw the new folder, made an application, Argo CD created the <b>namespace, quota and app</b>, and the pod came up.</li><li>Nobody ran <code>kubectl</code> to make it. <b>The folder in Git is the environment.</b> Delete the folder and the environment goes away, as you will see.</li><li>The expiry is a number of seconds written to a file in the folder. The janitor, later in the module, reads it.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The ready time prints, the namespace <code>preview-pr-101</code> exists, the application is <code>Synced</code> and <code>Healthy</code>, and the page shows <code>Version v2</code> with <code>/eta -> HTTP 200</code>.</div></div></section><section class="step" id="step-10"><div class="step-top"><div class="step-num">10</div><div><h2>A second preview shows a fault the first one cannot</h2><div class="tags"><span>Slide 13</span><span>~7 min</span></div></div></div><p class="goal"><b>Goal:</b> Open a preview with the faulty version 3, and compare both environments side by side.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Open pr-102 with version 3</span><button class="copy" type="button">Copy</button></div><pre><code>./preview.sh open pr-102 v3 8
+for i in $(seq 1 120); do
+  r=$(kubectl -n preview-pr-102 get deploy eta-api -o jsonpath='{.status.readyReplicas}' 2&gt;/dev/null)
+  [ "$r" = "1" ] &amp;&amp; break; sleep 1
+done
+echo "--- pr-101"; ./peek.sh preview-pr-101 18101
+echo "--- pr-102"; ./peek.sh preview-pr-102 18102
+echo "--- staging, untouched"; ./peek.sh checkout 18103
+kubectl get ns -l platform.fastbite.io/kind=preview --no-headers | awk '{print $1}'</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>opened preview-pr-102: v3, expires in 8h
+--- pr-101
+Version v2
+/eta -&gt; HTTP 200
+--- pr-102
+Version v3
+/eta -&gt; HTTP 503
+--- staging, untouched
+Version v1
+/eta -&gt; HTTP 200
+preview-pr-101
+preview-pr-102</pre></div><figure class="shot"><img src="img/argocd-previews.png" alt="Argo CD showing the two preview applications created by the ApplicationSet" style="max-width:100%;border:1px solid #d5dde4;border-radius:8px"><figcaption>Argo CD: one application per folder, made by the ApplicationSet. Screenshot taken during this lab.</figcaption></figure><div class="why"><div class="why-label">What just happened</div><ul><li>Two previews run <b>at the same time</b>, each in its own namespace, each with its own copy of the service. <b>pr-101</b> is healthy. <b>pr-102</b> shows its home page, but <code>/eta</code> returns <b>HTTP 503</b>.</li><li>A reviewer who only looked at the page would approve it. A reviewer who has a <b>live environment</b> and a check finds the fault <b>before the code is merged</b>. That is the value of a preview.</li><li><b>Staging was not touched.</b> It still runs the version it had. Previews are isolated from it, and from each other.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Three sections print: pr-101 with <code>HTTP 200</code>, pr-102 with <code>HTTP 503</code>, staging unchanged, then two preview namespaces are listed.</div></div></section><section class="step" id="step-11"><div class="step-top"><div class="step-num">11</div><div><h2>A preview cannot reach outside its boundary</h2><div class="tags"><span>Slide 14</span><span>~6 min</span></div></div></div><p class="goal"><b>Goal:</b> Try to make a preview write into the <code>payments</code> namespace, and see who stops it.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Try it</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p config/previews/pr-evil
+cat &gt; config/previews/pr-evil/kustomization.yaml &lt;&lt;'EOF'
+resources: [stolen.yaml]
+EOF
+cat &gt; config/previews/pr-evil/stolen.yaml &lt;&lt;'EOF'
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: not-yours, namespace: payments}
+data: {note: "a preview tried to write into payments"}
+EOF
+echo $(( $(date +%s) + 3600 )) &gt; config/previews/pr-evil/expires
+git -C config add -A
+git -C config -c user.name=priya -c user.email=priya@fastbite.example commit -qm "Open preview pr-evil"
+git -C config push -q origin main
+for i in $(seq 1 40); do
+  m=$(kubectl -n argocd get application preview-pr-evil -o jsonpath='{.status.operationState.message}' 2&gt;/dev/null)
+  echo "$m" | grep -q "not permitted" &amp;&amp; break; sleep 1
+done
+echo "$m" | sed 's/\. Retrying.*//'
+echo "in payments: $(kubectl -n payments get configmap not-yours --no-headers 2&gt;&amp;1 | cut -c1-60)"
+./preview.sh close pr-evil
+sleep 20
+kubectl -n argocd get application preview-pr-evil --no-headers | awk '{print "closed, but the application is still there:", $1, $2, $3}'
+kubectl -n argocd patch application preview-pr-evil --type merge -p '{"metadata":{"finalizers":null}}' | cut -c1-60
+sleep 3
+echo "applications named pr-evil left: $(kubectl -n argocd get applications --no-headers | grep -c pr-evil)"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>one or more synchronization tasks are not valid: namespace payments is not permitted in project 'previews'
+in payments: Error from server (NotFound): configmaps "not-yours" not fou
+closed preview-pr-evil
+closed, but the application is still there: preview-pr-evil OutOfSync Missing
+application.argoproj.io/preview-pr-evil patched
+applications named pr-evil left: 0</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The folder <code>pr-evil</code> contains a ConfigMap aimed at <code>payments</code>. The ApplicationSet happily makes an application for it, because it makes one for <b>every</b> folder.</li><li>But the <b>project</b> says previews may only touch <code>preview-*</code> namespaces. Argo CD <b>refuses</b> to apply the resource and the message names the project. Nothing appears in <code>payments</code>.</li><li>That is the same idea as Modules 3 and 8: a mistake, or an attack from inside a pull request, is stopped by a <b>rule the platform owns</b>, not by everyone remembering.</li><li><b>A real finding:</b> closing the folder does <i>not</i> remove the refused application. Its finalizer waits to delete resources that were never created, so it hangs. Because nothing was ever applied, it is safe to clear the finalizer by hand, which the last two commands do. A platform that allows previews should watch for applications stuck like this.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The message says the resource <b>is not permitted in project 'previews'</b>, and <code>not-yours</code> is <b>not found</b> in <code>payments</code>. The last line shows <code>0</code> applications left after the manual clean-up.</div></div></section><section class="step" id="step-12"><div class="step-top"><div class="step-num">12</div><div><h2>Previews must not live forever</h2><div class="tags"><span>Slide 15</span><span>~8 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Friday 14:00.</b> Three days later nobody remembers pr-101. The platform does, and removes it.</div><p class="goal"><b>Goal:</b> Make one preview expire, run the janitor, and watch the environment disappear. Then close the other by hand.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>List previews and age one past its time</span><button class="copy" type="button">Copy</button></div><pre><code>./preview.sh list
+echo $(( $(date +%s) - 60 )) &gt; config/previews/pr-101/expires
+git -C config -c user.name=priya -c user.email=priya@fastbite.example commit -qam "Pretend pr-101 expired"
+git -C config push -q origin main
+echo "--- after pr-101 expires"
+./preview.sh list</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>preview-pr-101  expires in 478 min
+preview-pr-102  expires in 478 min
+--- after pr-101 expires
+preview-pr-101  expires in -1 min
+preview-pr-102  expires in 478 min</pre></div><div class="code"><div class="code-bar"><span>Run the janitor and watch the namespace go</span><button class="copy" type="button">Copy</button></div><pre><code>start=$SECONDS
+./janitor.sh
+for i in $(seq 1 90); do kubectl get ns preview-pr-101 &gt; /dev/null 2&gt;&amp;1 || break; sleep 1; done
+echo "preview-pr-101 gone $((SECONDS-start)) s after the janitor ran"
+kubectl get ns -l platform.fastbite.io/kind=preview --no-headers | awk '{print $1}'</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>expired: preview-pr-101
+preview-pr-101 gone 17 s after the janitor ran
+preview-pr-102</pre></div><div class="code"><div class="code-bar"><span>Close the other one by hand</span><button class="copy" type="button">Copy</button></div><pre><code>start=$SECONDS
+./preview.sh close pr-102
+for i in $(seq 1 90); do kubectl get ns preview-pr-102 &gt; /dev/null 2&gt;&amp;1 || break; sleep 1; done
+for i in $(seq 1 60); do kubectl -n argocd get applications --no-headers | grep -q preview- || break; sleep 1; done
+echo "preview-pr-102 gone $((SECONDS-start)) s after closing"
+echo "previews left: $(kubectl get ns -l platform.fastbite.io/kind=preview --no-headers | wc -l)"
+echo "applications left: $(kubectl -n argocd get applications --no-headers | grep -c preview-)" </code></pre></div><div class="output real"><div class="output-label">Output</div><pre>closed preview-pr-102
+preview-pr-102 gone 29 s after closing
+No resources found
+previews left: 0
+applications left: 0</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Every preview folder holds an <b>expiry time</b>. The janitor reads it, and for each expired folder <b>removes the folder from Git</b>. The ApplicationSet then deletes the application, and Argo CD deletes the namespace and everything in it.</li><li>The janitor made its own commit as <code>platform-bot</code>. <b>Cleaning up is also a Git operation</b>, so it has a history and can be audited.</li><li>Previews that live forever are the usual way this goes wrong. They cost CPU, they run old code, and nobody remembers them. <b>The default must be that they die.</b> In a real platform the janitor runs on a schedule.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">After the expiry <code>./preview.sh list</code> shows a negative time, the namespace <code>preview-pr-101</code> is gone, closing pr-102 removes it too, and <b>0 previews and 0 applications</b> remain.</div></div></section><section class="step" id="step-13"><div class="step-top"><div class="step-num">13</div><div><h2>Record the capability, and clean up</h2><div class="tags"><span>Slide 17</span><span>~5 min</span></div></div></div><p class="goal"><b>Goal:</b> Update the inventory and snapshot, then remove everything this module created.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Inventory and snapshot</span><button class="copy" type="button">Copy</button></div><pre><code>sed -i 's/^dev_environments,\(.*\),planned$/dev_environments,\1,built/' ../arch-lab/capabilities.csv
+(cd ../arch-lab &amp;&amp; ./coverage.sh)
+built=$(awk -F, 'NR&gt;1 &amp;&amp; $5=="built"' ../arch-lab/capabilities.csv | wc -l); total=$(($(wc -l &lt; ../arch-lab/capabilities.csv)-1))
+kubectl -n platform-system patch configmap platform-architecture --type merge \
+  -p "{\"data\":{\"capabilities_built\":\"$built/$total\",\"dev_environments\":\"personal namespaces (devenv.sh) + per-folder previews (Argo CD ApplicationSet), quota per environment, janitor\",\"next_slice\":\"cli_api\"}}"
+kubectl -n platform-system get cm platform-architecture -o jsonpath='{.data.dev_environments}'; echo</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>developer-control      3/4 built  [###.]
+integration-delivery   3/3 built  [###]
+monitoring-logging     0/1 built  [.]
+resource               3/4 built  [###.]
+security               1/2 built  [#.]
+configmap/platform-architecture patched
+personal namespaces (devenv.sh) + per-folder previews (Argo CD ApplicationSet), quota per environment, janitor</pre></div><div class="code"><div class="code-bar"><span>Remove the demo environments</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n argocd delete applicationset previews | cut -c1-60
+kubectl -n argocd patch app eta-api-staging --type merge -p '{"metadata":{"finalizers":["resources-finalizer.argocd.argoproj.io"]}}' &gt; /dev/null 2&gt;&amp;1
+kubectl -n argocd delete app eta-api-staging | cut -c1-60
+./devenv.sh down priya
+for i in $(seq 1 60); do kubectl get ns dev-priya &gt; /dev/null 2&gt;&amp;1 || break; sleep 1; done
+pkill -f "[g]it daemon" || true
+kubectl get ns --no-headers | awk '{print $1}' | grep -E "preview|dev-" || echo "no preview or personal environments left"
+kubectl -n checkout get deploy</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>applicationset.argoproj.io "previews" deleted from argocd na
+application.argoproj.io "eta-api-staging" deleted from argoc
+namespace "dev-priya" deleted
+no preview or personal environments left
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+cart-api   2/2     2            2           6m58s
+cart-db    1/1     1            1           5m23s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>developer-control</code> moves again, and the snapshot in the cluster now records <b>how developers get environments</b>.</li><li>Everything the module created is removed: the ApplicationSet, the staging application, the personal namespace. Argo CD, the registry and the Git repository stay for later modules.</li><li>Next, Module 10 gives developers a <b>CLI and an API</b> so they do not have to remember any of these scripts.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Coverage shows <code>developer-control</code> at <b>3/4</b>, and only <code>cart-api</code> and <code>cart-db</code> remain in <code>checkout</code>.</div></div></section>
+<div class="card"><h2>Clean up</h2><p>The previews, the staging application, the ApplicationSet and the personal namespace are removed and the Git server is stopped. <b>Keep</b> Argo CD, the registry and <code>gitops-lab/</code>; later modules reuse them.</p></div>
+<div class="card"><h2>What you built</h2><ul class="rules"><li>Measured the <b>slow loop</b> (through Git and a shared staging) against the <b>inner loop</b> (a personal namespace).</li><li>A <b>personal environment</b> in one command, with a quota and the restricted security profile.</li><li><b>Preview environments</b> made by an Argo CD ApplicationSet from folders in Git, isolated from each other and from staging.</li><li>A faulty version <b>found in a preview</b>, before merge.</li><li>A <b>project boundary</b> that refused a preview writing into <code>payments</code>.</li><li>A <b>janitor</b> so nothing lives forever. The inventory records <code>dev_environments</code> as built.</li></ul></div>
+</main></div><script>document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.closest('.code').querySelector('pre').innerText;
+    var ok = function () { b.textContent = 'copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'copy'; b.classList.remove('done'); }, 1400); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, function () { legacy(text); ok(); }); }
+    else { legacy(text); ok(); }
+  });
+  b.textContent = 'copy';
+});
+function legacy(t) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); }
+</script></body></html>

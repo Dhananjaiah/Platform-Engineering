@@ -98,4 +98,17 @@ NOTES = {
        ("Why a canary and not a rolling update?","A rolling update replaces everything once readiness passes. A canary lets measurement decide.")],
   closing="Open the Argo CD screenshot of the Degraded canary. <i>\"Customers never saw v3. The platform made that decision.\"</i>",
   homework="Draw your own team's deploy path: where is the one manual step?"),
+9: dict(
+  folder="Module09-Developer-Environments", short="Developer Environments", minutes=90,
+  objective="Students can explain the two loops (inner and outer), give developers a safe personal environment, create preview environments from Git, and make sure nothing lives forever.",
+  hook="Ask: <i>\"How long does it take you to find out whether a one-line change works?\"</i> Write the answers on the board. The lab measures it.",
+  prep=["Module 8's Argo CD, registry and Git repository are present (step 1 checks)", "The Git server must be started again in step 1", "Have the Module 8 timings in mind: the slow loop includes Argo CD's polling"],
+  flow=[("0-15 min","Slides 1-9: two loops, the cost of waiting, personal environments"),("15-40 min","Lab steps 1-7: staging, the slow loop, personal namespace, inner loop, comparison"),("40-75 min","Slides 10-15 and lab steps 8-12: ApplicationSet, previews, the faulty version, the boundary, the janitor"),("75-90 min","Step 13 and the quiz")],
+  pitfalls=["The inner loop is not a replacement for the pipeline. Say it twice: one answers 'does it work?', the other 'is it safe to ship?'.","A folder in Git stands in for a pull request because the course has no Git host. A real setup uses the pull request generator.","Do not skip the janitor step. Previews that live forever are how this goes wrong in real companies.","The inner-loop and slow-loop numbers are from this machine. Tell students to compare the shape, not the seconds."],
+  faq=[("Why not just run the app on a laptop?","You can, and often should for unit work. A real cluster adds real networking, real security rules and real quotas, which is what breaks later."),
+       ("What does a preview environment cost?","In this lab, 100m CPU and three pods each. The quota is what keeps the cost bounded."),
+       ("How is this different from staging?","Staging is one shared copy. A preview is one copy per change, so reviewers see the change on its own."),
+       ("Can a preview see production data?","Not in this lab. Real previews need their own data; Module 12 covers secrets and policy.")],
+  closing="Show the screenshot of the two preview applications and then the empty list after the janitor. <i>\"Environments appear when they are needed and disappear when they are not.\"</i>",
+  homework="Estimate how many open pull requests your team has at once, and multiply by the cost of one preview."),
 }
