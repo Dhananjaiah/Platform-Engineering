@@ -21,7 +21,7 @@ startup — and one growing artifact: the `fastbite-platform` cluster. Every mod
 | 4 | Infrastructure Foundations (OpenTofu, Crossplane) | ✅ built & verified | [slides](Module04-Infrastructure-Foundations/Slides.html) | [lab](Module04-Infrastructure-Foundations/demo.html) |
 | 5 | Backstage: Your Developer Portal | ✅ built & verified | [slides](Module05-Backstage-Portal/Slides.html) | [lab](Module05-Backstage-Portal/demo.html) |
 | 6 | Software Templates & Golden Paths | ✅ built & verified | [slides](Module06-Templates-Golden-Paths/Slides.html) | [lab](Module06-Templates-Golden-Paths/demo.html) |
-| 7 | CI/CD Platform | planned | | |
+| 7 | CI/CD: A Pipeline in Every Golden Path | ✅ built & verified | [slides](Module07-CICD-Pipelines/Slides.html) | [lab](Module07-CICD-Pipelines/demo.html) |
 | 8 | GitOps & Progressive Delivery (Argo CD, Rollouts) | planned | | |
 | 9 | Developer Environments & Preview Envs | planned | | |
 | 10 | Platform APIs & Self-Service (CRDs, CLI) | planned | | |

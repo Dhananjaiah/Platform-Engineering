@@ -1,0 +1,33 @@
+name: ci
+on: [push]
+env:
+  REGISTRY: localhost:5001
+  NAME: eta-api
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      # On GitHub, put a checkout step here first. Locally, act mounts your folder.
+      - name: Lint the Dockerfile
+        run: docker run --rm -i ghcr.io/hadolint/hadolint:v2.15.1 < Dockerfile
+      - name: Build the image
+        run: |
+          echo "IMAGE=$REGISTRY/$NAME:$(git rev-parse --short HEAD)" > build.env
+          . ./build.env
+          docker build -q -t "$IMAGE" . > /dev/null
+          echo "built $IMAGE"
+      - name: Smoke test
+        run: . ./build.env && ./tests/smoke.sh "$IMAGE"
+      - name: Software bill of materials
+        run: |
+          . ./build.env
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            -e SYFT_CHECK_FOR_APP_UPDATE=false ghcr.io/anchore/syft:v1.57.2 -q "$IMAGE" -o cyclonedx-json > sbom.json
+          python3 -c "import json; print(len(json.load(open('sbom.json'))['components']), 'components in the SBOM')"
+      - name: Push and record the digest
+        run: |
+          . ./build.env
+          docker push -q "$IMAGE" > /dev/null
+          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE")
+          echo "$digest" > image.txt
+          echo "pushed $digest"

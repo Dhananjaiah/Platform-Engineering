@@ -58,3 +58,10 @@ Every lab installs exactly these. The build aborts if the tools on the machine d
 - **Not claimed:** no statement about how other companies define or measure golden paths. The "paved road" wording is a teaching analogy.
 - **Real findings kept as lessons:** the generated ServiceAccount was refused by the Module 3 developer role (fixed in the role file); a `( cd x && cmd & )` shell pattern keeps stdout open and hung the build (the lab uses `--directory` instead).
 - **Simplification:** the publish step writes to a local folder and the catalog registration is manual, because the course has no Git host. Timings (0.5 to 0.6 s to scaffold) are from this machine.
+
+## Sources read for Module 7 (checked 2026-12-05)
+- **Versions:** `act` v0.2.99 (Go module proxy; its source requires Go 1.26.11, which the Go tool downloaded automatically), runner image `ghcr.io/catthehacker/ubuntu:act-latest`, `hadolint` v2.15.1, `syft` v1.57.2 (CycloneDX 1.7 output), Distribution registry 3.1.3 (`registry:3`), Docker engine 29.9.3 on the build host.
+- **Read vs measured:** none of these tools' documentation pages were read this session. Versions come from the Go module proxy and the tools' own `--version` output; behaviour was **measured** by running them: act's need for `--bind` to see the workspace, hadolint's DL3002 and its non-zero exit on warnings, that a failing step stops later steps, the registry pattern for kind nodes, and that **two runs on the same commit produced two different digests** (so the lab deploys the recorded digest and says tags can move).
+- **Not done, and why:** no vulnerability scanner. Trivy 0.77.0 was tried, but its database download failed behind the build sandbox's TLS-intercepting proxy. The lab says vulnerability matching is deferred to Module 12 rather than showing an unverified command.
+- **Not claimed:** the workflow has no `actions/checkout` step (act cannot fetch actions offline); the file says to add one on GitHub. I did not verify any GitHub-hosted action versions.
+- **Simplifications:** the pipeline runs locally with act, the registry is plain HTTP, and deploy is a manual script (Module 8 replaces it).

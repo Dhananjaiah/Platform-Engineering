@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ${{ values.name }}
+  namespace: ${{ values.team }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${{ values.name }}
+  namespace: ${{ values.team }}
+  labels: {app: ${{ values.name }}, team: ${{ values.team }}}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: ${{ values.name }}}
+  template:
+    metadata:
+      labels: {app: ${{ values.name }}, team: ${{ values.team }}}
+    spec:
+      serviceAccountName: ${{ values.name }}
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: __IMAGE__
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /, port: 8080}, initialDelaySeconds: 10}
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ${{ values.name }}
+  namespace: ${{ values.team }}
+spec:
+  selector: {app: ${{ values.name }}}
+  ports: [{port: 80, targetPort: 8080}]

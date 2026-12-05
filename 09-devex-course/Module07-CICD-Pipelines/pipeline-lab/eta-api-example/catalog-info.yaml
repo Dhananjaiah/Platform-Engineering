@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: eta-api
+  description: Tells a customer when their food arrives.
+  annotations:
+    fastbite.io/namespace: checkout
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/team-checkout
+  system: fastbite-ordering

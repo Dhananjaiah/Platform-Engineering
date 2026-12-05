@@ -37,3 +37,9 @@ Two real failures during the build became part of the lab's lessons: the Kuberne
 - Same Node 24 and npm-registry setup as Module 5. The build re-scaffolds a fresh Backstage app (about 2 minutes) to recreate the Module 5 state; nothing is read from a previous run's temp folders.
 - The "Git host" is `python3 -m http.server` on localhost:8099 serving the generated folders.
 - Scaffolding speed (0.5 s) and Ready time depend on the machine.
+
+## Module 7 additions
+- The registry image `registry:3` comes from `mirror.gcr.io/library/registry:3` because Docker Hub rate-limits the host. `PE_REWRITE` swaps the name at run time; the page shows `registry:3`.
+- act, hadolint, syft and the runner image are pulled from `ghcr.io`, which the host can reach. act is built from the Go proxy because GitHub release downloads are not available to the sandbox.
+- Trivy could not download its database (TLS interception by the sandbox proxy), so it is not used.
+- The Docker daemon stops between turns; restart it with `dockerd` before rebuilding. The registry container has `--restart=always` and returns with it.
