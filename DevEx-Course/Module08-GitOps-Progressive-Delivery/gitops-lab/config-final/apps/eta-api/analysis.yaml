@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata: {name: eta-endpoint}
+spec:
+  metrics:
+    - name: eta-endpoint
+      interval: 5s
+      count: 3
+      failureLimit: 0
+      provider:
+        job:
+          spec:
+            backoffLimit: 0
+            template:
+              spec:
+                restartPolicy: Never
+                securityContext:
+                  runAsNonRoot: true
+                  seccompProfile: {type: RuntimeDefault}
+                containers:
+                  - name: probe
+                    image: quay.io/nginx/nginx-unprivileged:1.31.10-alpine
+                    command: [wget, -q, -T, "3", -O, /dev/null, "http://eta-api-canary/eta"]
+                    resources:
+                      requests: {cpu: 10m, memory: 16Mi}
+                      limits: {cpu: 50m, memory: 32Mi}
+                    securityContext:
+                      allowPrivilegeEscalation: false
+                      capabilities: {drop: [ALL]}

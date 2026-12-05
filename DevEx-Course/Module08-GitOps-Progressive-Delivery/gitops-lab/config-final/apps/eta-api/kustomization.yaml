@@ -1,0 +1,5 @@
+resources: [rollout.yaml, services.yaml, analysis.yaml]
+images:
+  - name: eta-api
+    newName: localhost:5001/eta-api
+    digest: sha256:3fba237080b4d4db859b0ee4bc6783574a3411ffac4a3e5665f0dc774ed7f015

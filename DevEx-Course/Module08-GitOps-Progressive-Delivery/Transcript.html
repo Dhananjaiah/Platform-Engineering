@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 8 Transcript: GitOps and Progressive Delivery</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Calibri,Arial,sans-serif;color:#17212b;background:#f3f6f8;line-height:1.6}
+header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:36px 6vw}header h1{margin:.1em 0;font-size:2em}header p{margin:.3em 0;opacity:.92;max-width:900px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78em;font-weight:800;opacity:.85}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:24px 6vw;max-width:1400px;margin:auto}
+nav{position:sticky;top:12px;align-self:start;font-size:.88em}nav a{display:block;padding:5px 9px;color:#21295c;text-decoration:none;border-radius:6px}nav a:hover{background:#e3edf2}nav .g{font-weight:800;margin:12px 0 4px;color:#1c7293;text-transform:uppercase;font-size:.78em;letter-spacing:.1em}
+main{min-width:0}.card{background:#fff;border:1px solid #dfe6ec;border-radius:12px;padding:20px 26px;margin:0 0 18px}
+h2{color:#21295c;margin:.1em 0 .5em}h3{margin:.2em 0;color:#21295c}
+.slide,.step{background:#fff;border:1px solid #dfe6ec;border-left:6px solid #1c7293;border-radius:12px;padding:16px 24px;margin:0 0 16px}
+.step{border-left-color:#2f8f57}.meta{font-size:.8em;color:#586776;margin-bottom:6px}.meta b{color:#21295c}
+.say{background:#eef6fa;border-radius:8px;padding:10px 16px;margin:8px 0}.say p{margin:.5em 0}.say .lbl,.lbl{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c7293}
+.cue{background:#fff8e8;border-left:4px solid #e0a526;padding:8px 14px;margin:8px 0;font-size:.92em;border-radius:0 8px 8px 0}
+.do{background:#eaf6ee;border-radius:8px;padding:10px 16px;margin:8px 0}.do .lbl{color:#2f8f57}
+pre{background:#1d232b;color:#e8f1f5;border-radius:8px;padding:10px 14px;font-size:.82em;overflow:auto;margin:.4em 0;white-space:pre-wrap}
+code{background:#eef2f5;padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e9ee;padding:6px 10px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;margin-top:10px}.faq dd{margin:2px 0 0 0}
+.warn{background:#fdeeee;border-left:4px solid #b34242;padding:8px 14px;margin:6px 0;border-radius:0 8px 8px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}nav{position:static}}
+@media print{nav{display:none}.wrap{display:block}}
+</style></head><body>
+<header><div class="eyebrow">Platform Engineering &amp; DevEx · Instructor transcript</div><h1>Module 8 Transcript: GitOps and Progressive Delivery</h1><p>Students can deploy through Git with Argo CD, watch it heal drift, roll back with git revert, and release a canary that analysis aborts automatically.</p></header><div class="wrap"><nav><div class="g">Module</div><a href="#overview">Overview</a><a href="#slides">1 · Slide script</a><a href="#lab">2 · Lab walkthrough</a><a href="#notes">3 · Teaching notes</a><div class="g">Slides</div><a href="#s1">1. GitOps and Progressive Deliv</a><a href="#s2">2. Who deployed that, and how d</a><a href="#s3">3. What you will do in this mod</a><a href="#s4">4. Push versus pull</a><a href="#s5">5. What gets installed</a><a href="#s6">6. Two controllers, a few secon</a><a href="#s7">7. Desired state lives in Git</a><a href="#s8">8. Three versions, three digest</a><a href="#s9">9. Watch this folder, keep the </a><a href="#s10">10. A project says where an appl</a><a href="#s11">11. A Deployment that can be car</a><a href="#s12">12. Change it by hand. Git wins.</a><a href="#s13">13. Both are Git operations</a><a href="#s14">14. Half the pods first, then me</a><a href="#s15">15. The good release finishes</a><a href="#s16">16. The faulty release stops its</a><a href="#s17">17. Fix it where it was made: in</a><a href="#s18">18. The inventory moves again</a><a href="#s19">19. What this lab did not do</a><a href="#s20">20. Quiz</a><a href="#s21">21. Module 9: Developer Environm</a><div class="g">Lab steps</div><a href="#l1">1. Check what Modules 3, 4 and </a><a href="#l2">2. Install Argo CD with Helm 4</a><a href="#l3">3. Install Argo Rollouts</a><a href="#l4">4. Make a Git repository for th</a><a href="#l5">5. Build three versions of the </a><a href="#l6">6. Describe what should run, in</a><a href="#l7">7. Tell Argo CD to watch it, in</a><a href="#l8">8. Change the cluster by hand, </a><a href="#l9">9. Release by commit, roll back</a><a href="#l10">10. Describe a gradual release</a><a href="#l11">11. Release the good version gra</a><a href="#l12">12. Release the broken version a</a><a href="#l13">13. Fix the repository: revert t</a><a href="#l14">14. Record the capability, and c</a></nav><main><div class="card" id="overview"><h2>Overview</h2><p><b>Objective.</b> Students can deploy through Git with Argo CD, watch it heal drift, roll back with git revert, and release a canary that analysis aborts automatically.</p><p><b>Plan for about 90 minutes.</b> The slide script below takes roughly 13 minutes spoken; the rest is lab time.</p><h3>Before you start</h3><ul><li>Cluster, registry and Module 7 state present</li><li>Argo CD and Argo Rollouts are installed by the lab; allow install time</li><li>A local git daemon serves the repo to the cluster</li></ul><h3>How to open</h3><p>Ask: <i>"Who deployed what to production last Tuesday, and how would you undo it?"</i> In GitOps the answer is a Git log.</p><h3>Run of show</h3><table><tr><td><b>0–20 min</b></td><td>Slides: pull vs push, GitOps principles, canary</td></tr><tr><td><b>20–50 min</b></td><td>Lab: install Argo CD and Rollouts, repo, first sync, drift, revert</td></tr><tr><td><b>50–80 min</b></td><td>Lab: canary release, bad version aborted</td></tr><tr><td><b>80–90 min</b></td><td>Record, clean up, quiz</td></tr></table></div><h2 id="slides">Part 1: Slide script</h2><p>Say it in your own words. The blue box is what to say; the yellow box is what to do. Times are rough speaking estimates.</p><section class="slide" id="s1"><div class="meta"><b>Slide 1</b> · Platform Engineering &amp; DevEx · Module 8 · about 0:28</div><h3>GitOps and Progressive Delivery</h3><div class="cue">Pause on this slide for a few seconds. Say who the course is for and what they will have built by the end of the module.</div><div class="say"><div class="lbl">Say</div><p>Replace the person who runs deploy.sh. Let measurement decide what reaches customers.</p><p>Argo CD v3.6 · Argo Rollouts v1.10</p></div></section><section class="slide" id="s2"><div class="meta"><b>Slide 2</b> · Thursday, 09:30 · about 0:41</div><h3>Who deployed that, and how do we undo it?</h3><div class="cue">Tell this as a story, not a slide. Slow down, use Priya's name, and let the problem feel real before you offer any solution.</div><div class="say"><div class="lbl">Say</div><p>Last week's pipeline ends with a person running <code>deploy.sh</code>. Priya's team asks Marco three questions:</p><p>Who deployed version 2, and when?</p><p>What exactly was running before?</p><p>Can we put it back without anyone typing into the cluster?</p><p>Today the answer to all three is <b>a Git log</b>.</p></div></section><section class="slide" id="s3"><div class="meta"><b>Slide 3</b> · Agenda · about 0:44</div><h3>What you will do in this module</h3><div class="say"><div class="lbl">Say</div><p>Install <b>Argo CD</b> and <b>Argo Rollouts</b> with Helm</p><p>Make a Git repository the <b>source of truth</b> for the cluster</p><p>Break the cluster by hand and watch Git <b>win</b></p><p>Release by <b>commit</b>; roll back by <b>revert</b></p><p>Release <b>gradually</b>, and watch a faulty version stop itself</p><p>Adds <code>deliver_verify</code>. The delivery chain reaches 3 of 3.</p></div></section><section class="slide" id="s4"><div class="meta"><b>Slide 4</b> · Concepts · about 0:47</div><h3>Push versus pull</h3><div class="cue">Compare the two columns. Read the left, pause, then the right. Let the contrast do the talking.</div><div class="say"><div class="lbl">Say</div><p><b>Push (Module 7)</b> — A script or pipeline holds cluster credentials and pushes the change in. Credentials live outside the cluster Nothing notices later drift History is in a chat log</p><p><b>Pull (GitOps)</b> — An agent inside the cluster reads Git and makes reality match. The cluster is never reached from outside Drift is corrected continuously History is Git history</p></div></section><section class="slide" id="s5"><div class="meta"><b>Slide 5</b> · Argo CD · about 0:46</div><h3>What gets installed</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="say"><div class="lbl">Say</div><p>The path is: Git repository → repo-server reads it → application-controller compares → Cluster.</p><p>Installed with <b>Helm 4</b>, the same tool as Module 4, with versions pinned</p><p>It checks Git every <b>15 seconds</b> here (the default is three minutes) so the lab is quick</p><p>The web UI is served over plain HTTP, reached only through a local port-forward</p></div></section><section class="slide" id="s6"><div class="meta"><b>Slide 6</b> · Install · about 0:37</div><h3>Two controllers, a few seconds apart</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>NAME: argocd
+…</pre><p><b>Argo CD</b>: reads Git, applies what it finds, reports Synced or OutOfSync</p><p><b>Argo Rollouts</b>: adds a <code>Rollout</code> resource that releases gradually (later slides)</p><p>Both are just Deployments in the cluster. The platform ships them like any other software.</p></div></section><section class="slide" id="s7"><div class="meta"><b>Slide 7</b> · The repository · about 0:40</div><h3>Desired state lives in Git</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>fastbite-config.git (bare, shared copy)
+  README.md
+  apps/eta-api/
+    kustomization.yaml   ← one line names the image digest
+    deployment.yaml
+    service.yaml</pre><p>A real company hosts this on GitHub, GitLab or Gitea. The lab serves it with <code>git daemon</code>, <b>read-only</b></p><p>Argo CD only needs to <b>read</b>. A compromised cluster cannot rewrite history.</p><p>Priya needs access to the <b>repository</b>, not the cluster</p></div></section><section class="slide" id="s8"><div class="meta"><b>Slide 8</b> · Identity · about 0:36</div><h3>Three versions, three digests</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>v1  sha256:bcab9dd2…   the first release
+v2  sha256:3fba2370…   a visible change
+v3  sha256:f4a8c3c3…   passes its health checks, but /eta is broken</pre><p>Module 7's lesson again: we deploy a <b>digest</b>, never a tag</p><p>v3 is the interesting one: it <b>starts</b> and answers its home page. Nothing in a normal deploy catches it.</p></div></section><section class="slide" id="s9"><div class="meta"><b>Slide 9</b> · Argo CD application · about 0:35</div><h3>Watch this folder, keep the cluster equal to it</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>kind: Application
+spec:
+  project: checkout
+  source: {repoURL: git://gitserver…, path: apps/eta-api}
+  destination: {namespace: checkout}
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}</pre><p><b>automated</b>: no one clicks Sync</p><p><b>prune</b>: delete what was removed from Git</p><p><b>selfHeal</b>: undo changes made by hand</p><p>First sync took 10 s from the application being created.</p></div></section><section class="slide" id="s10"><div class="meta"><b>Slide 10</b> · The boundary · about 0:35</div><h3>A project says where an application may deploy</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>application destination server 'https://kubernetes.default.svc' and namespace 'payments' do not match any of the allowed destinations in project 'chec
+…</pre><p>The <b>checkout</b> project may deploy only into the <b>checkout</b> namespace</p><p>An application aimed at <code>payments</code> is <b>refused</b>, not warned about</p><p>Same idea as Module 3's guardrails, applied to delivery</p></div></section><section class="slide" id="s11"><div class="meta"><b>Slide 11</b> · Argo Rollouts · about 0:40</div><h3>A Deployment that can be careful</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="say"><div class="lbl">Say</div><p>The path is: Deployment: replace everything → Rollout: replace in steps → Measure between steps.</p><p>A <code>Rollout</code> looks like a Deployment with a <b>strategy</b></p><p>A normal rolling update continues as soon as pods report <b>ready</b></p><p>A rollout can stop and ask a question first</p></div></section><section class="slide" id="s12"><div class="meta"><b>Slide 12</b> · Drift · about 0:38</div><h3>Change it by hand. Git wins.</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>scale to 5 replicas   → back to 2 after about 455 ms
+delete the Service   → back after about 8 s</pre><p>Module 4's OpenTofu noticed drift only <b>when someone ran it</b></p><p>Argo CD checks continuously and corrects it: <b>self-heal</b></p><p>The hurried <code>kubectl edit</code> at 3 a.m. disappears. If it was right, it goes through Git.</p></div></section><section class="slide" id="s13"><div class="meta"><b>Slide 13</b> · Release and rollback · about 0:35</div><h3>Both are Git operations</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>Argo CD applied 0739305
+image now: localhost:5001/eta-api@sha256:bcab9dd2…
+0739305 Revert "Release v2"
+88eea21 Release v2
+9a8d575 Run eta-api v1
+f14eca5 Start the configuration repository</pre><p><b>Release</b>: edit one line, commit, push</p><p><b>Rollback</b>: <code>git revert</code>, a new commit that undoes the last. History stays honest.</p><p>No "which version was running before?" Git remembers.</p></div></section><section class="slide" id="s14"><div class="meta"><b>Slide 14</b> · The design · about 0:46</div><h3>Half the pods first, then measure</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="say"><div class="lbl">Say</div><p>The path is: Send v-new to a few pods → Run the analysis → Pass: continue → Fail: abort.</p><p>The <b>analysis</b> is a small Job that calls <code>/eta</code> on the <b>new</b> pods three times</p><p>One failure is enough (<code>failureLimit: 0</code>)</p><p>A <b>second Service</b> points only at the new pods, so the check reaches them and not the old ones</p></div></section><section class="slide" id="s15"><div class="meta"><b>Slide 15</b> · Lab result · about 0:35</div><h3>The good release finishes</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>pushed 6b8086f: Release v2 (canary)
+Argo CD applied 6b8086f
+  0s  Progressing (step 0)
+  4s  Progressing (step 1)
+ 31s  Progressing (step 2)
+ 33s  Healthy (step 3)
+analysis run: Successful</pre><p>Step 1 sends v2 to the first pods; the analysis runs and <b>passes</b></p><p>It promotes in about 33 seconds, with no human at the keyboard</p></div></section><section class="slide" id="s16"><div class="meta"><b>Slide 16</b> · Lab result · about 0:45</div><h3>The faulty release stops itself</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>pushed 8b12302: Release v3 (has a hidden fault)
+Argo CD applied 8b12302
+  0s  Progressing (step 0)
+  2s  Progressing (step 1)
+  8s  Degraded (step 0)
+analysis run: …-3-1 Failed
+eta-api   Synced        Degraded
+--- what do customers see?
+&lt;p&gt;Version v2. Owned by team checkout.&lt;/p&gt;
+/eta -&gt; HTTP 200
+eta-api   Synced        Degraded</pre><p>v3 <b>passed</b> its readiness probe and its home page. Only the analysis found the fault.</p><p>After about 8 seconds the rollout aborted. <b>Customers still saw v2.</b></p><p>Argo CD says <b>Synced</b> (Git matches) but <b>Degraded</b> (the release failed). Two different questions.</p></div></section><section class="slide" id="s17"><div class="meta"><b>Slide 17</b> · Recovery · about 0:33</div><h3>Fix it where it was made: in Git</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>f14eca5 Start the configuration repository
+Argo CD applied b658513
+rollout: Healthy</pre><p>The aborted state is stable and safe, but Git still <b>says</b> v3</p><p>A <code>git revert</code> makes Git tell the truth again, and the application returns to Healthy</p></div></section><section class="slide" id="s18"><div class="meta"><b>Slide 18</b> · Result · about 0:33</div><h3>The inventory moves again</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>integration-delivery   3/3 built  [###]</pre><p><b>integration-delivery</b> reaches <b>3/3</b>: build, store, and now deliver</p><p>The platform's <b>delivery chain is complete</b>: commit → pipeline → registry → Git → cluster</p><p>Recorded in the <code>platform-architecture</code> ConfigMap</p></div></section><section class="slide" id="s19"><div class="meta"><b>Slide 19</b> · Honest limits · about 0:48</div><h3>What this lab did not do</h3><div class="say"><div class="lbl">Say</div><p><b>One cluster, one repository.</b> Real platforms promote through staging to production, often with an ApplicationSet.</p><p><b>No secrets.</b> Nothing in this repository is secret. Secrets in Git need a different tool (Module 12).</p><p><b>The analysis is one probe.</b> Real analysis reads error rates and latency from metrics (Module 11).</p><p><b>Timings vary</b> by machine and cluster load; read them as a shape, not a benchmark.</p></div></section><section class="slide" id="s20"><div class="meta"><b>Slide 20</b> · Check yourself · about 1:08</div><h3>Quiz</h3><div class="cue">Give the room about a minute per question before revealing answers. Ask for reasons, not just letters. A wrong answer with a reason is useful.</div><div class="say"><div class="lbl">Say</div><p>1. Why does Argo CD pull from Git instead of CI pushing to the cluster? a) It is faster · b) Credentials stay inside the cluster, and drift is corrected continuously · c) Git is required by Kubernetes Answer: b</p><p>2. How do you roll back a release in GitOps? a) kubectl rollout undo · b) git revert, then let Argo CD sync · c) Delete the pod Answer: b</p><p>3. v3 passed its readiness probe. Why was it still aborted? a) Argo CD was rebooted · b) The analysis called a path that readiness does not check · c) The registry rejected it Answer: b</p></div></section><section class="slide" id="s21"><div class="meta"><b>Slide 21</b> · Next · about 0:29</div><h3>Module 9: Developer Environments</h3><div class="cue">Pause on this slide for a few seconds. Say who the course is for and what they will have built by the end of the module.</div><div class="say"><div class="lbl">Say</div><p>Give Priya a safe place to try a change before it reaches Git.</p><p>Adds the next slice to the inventory.</p></div></section><h2 id="lab">Part 2: Lab walkthrough</h2><p>Run these on screen while students follow the lab page. Every command and output below is the real captured run. When your output differs in timings or hashes, that is normal; say so.</p><section class="step" id="l1"><div class="meta"><b>Step 1</b> · Slide 3, ~4 min · run from folder that holds portal-lab/ and arch-lab/</div><h3>Check what Modules 3, 4 and 7 left behind</h3><div class="cue"><b>Open with Priya:</b> Thursday 09:00. Last week Priya's service reached the cluster because she ran deploy.sh. Today she is on leave, and a customer-facing fix still has to ship. Marco wants shipping to not depend on anyone being at a keyboard.</div><div class="say"><div class="lbl">Say</div><p>Confirm the registry, the team namespace and how much of its quota is already in use.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>curl -s localhost:5001/v2/ &amp;&amp; echo " &lt;- registry answers"
+kubectl -n checkout get deploy
+kubectl -n checkout describe resourcequota checkout-quota | grep -E "limits.cpu|requests.cpu"
+git --version</pre><div class="lbl">Expect</div><pre>{} &lt;- registry answers
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+cart-api   2/2     2            2           2m55s
+cart-db    1/1     1            1           80s
+limits.cpu       650m   1
+requests.cpu     150m   500m
+git version 2.43.0</pre><div class="lbl">Type · Create this module's lab folder</div><pre>mkdir -p gitops-lab &amp;&amp; cd gitops-lab &amp;&amp; echo "now in: $(basename "$PWD")"</pre><div class="lbl">Expect</div><pre>now in: gitops-lab</pre></div><div class="lbl">Explain</div><ul><li>Module 7's registry is still running, and <code>checkout</code> still runs <code>cart-api</code> and <code>cart-db</code>.</li><li>Look at the quota: <b>650m of 1 CPU</b> in limits is already used. Everything this module deploys must fit in the other 350m. A canary release briefly runs extra pods, so the quota matters.</li><li>You also need <b>Git</b>. It is the heart of this module.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The registry answers, <code>cart-api</code> and <code>cart-db</code> are listed, and the quota shows <code>650m</code> used for limits.</p></section><section class="step" id="l2"><div class="meta"><b>Step 2</b> · Slides 5–6, ~5 min · run from devex-lab/</div><h3>Install Argo CD with Helm 4</h3><div class="say"><div class="lbl">Say</div><p>Put a GitOps controller in the cluster.</p></div><div class="do"><div class="lbl">Type · Install</div><pre>helm install argocd oci://ghcr.io/argoproj/argo-helm/argo-cd --version 10.20.4 \
+  --namespace argocd --create-namespace \
+  --set dex.enabled=false --set notifications.enabled=false \
+  --set-string 'configs.cm.timeout\.reconciliation=15s' \
+  --set-string 'configs.cm.timeout\.reconciliation\.jitter=2s' \
+  --set-string 'configs.params.server\.insecure=true' \
+  --wait --timeout 4m 2&gt;&amp;1 | grep -E "^(NAME|NAMESPACE|STATUS|REVISION|CHART)"</pre><div class="lbl">Expect</div><pre>NAME: argocd
+NAMESPACE: argocd
+STATUS: deployed
+REVISION: 1</pre><div class="lbl">Type · Check</div><pre>kubectl -n argocd get pods &amp;&amp; helm list -n argocd -o json | python3 -c "import json,sys; d=json.load(sys.stdin)[0]; print('chart', d['chart'], '| app', d['app_version'])"</pre><div class="lbl">Expect</div><pre>NAME                                                READY   STATUS      RESTARTS   AGE
+argocd-application-controller-0                     1/1     Running     0          14s
+argocd-applicationset-controller-847dfbb46b-tl4zx   1/1     Running     0          14s
+argocd-redis-78585bd56d-l6wq5                       1/1     Running     0          14s
+argocd-redis-secret-init-bqjtr                      0/1     Completed   0          18s
+argocd-repo-server-995fd56f7-z649h                  1/1     Running     0          14s
+argocd-server-b67798849-fvccl                       1/1     Running     0          14s
+chart argo-cd-10.20.4 | app v3.6.4</pre></div><div class="lbl">Explain</div><ul><li><b>Argo CD</b> runs inside the cluster and keeps it equal to what is in Git. Chart <code>10.20.4</code> installs Argo CD <b>v3.6.4</b>; the second command prints both so you can check.</li><li><code>timeout.reconciliation=15s</code> makes Argo CD look at Git every 15 seconds (the default is 3 minutes) so the lab is quick. The jitter spreads checks out so many apps do not all hit Git at once; we cut it to 2 s.</li><li><code>server.insecure</code> serves the web UI over plain HTTP, which is fine for a lab reached only through a local port-forward.</li><li>Dex (single sign-on) and notifications are switched off to keep the install small; Module 12 returns to identity.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Five or six Argo CD pods are <b>Running</b>, and the chart line shows <code>argo-cd-10.20.4</code> with app <code>v3.6.4</code>.</p></section><section class="step" id="l3"><div class="meta"><b>Step 3</b> · Slide 11, ~3 min · run from devex-lab/</div><h3>Install Argo Rollouts</h3><div class="say"><div class="lbl">Say</div><p>Add the controller that performs gradual releases.</p></div><div class="do"><div class="lbl">Type · Install</div><pre>helm install argo-rollouts oci://ghcr.io/argoproj/argo-helm/argo-rollouts --version 2.43.12 \
+  --namespace argo-rollouts --create-namespace --wait --timeout 3m 2&gt;&amp;1 | grep -E "^(NAME|NAMESPACE|STATUS)"</pre><div class="lbl">Expect</div><pre>NAME: argo-rollouts
+NAMESPACE: argo-rollouts
+STATUS: deployed</pre><div class="lbl">Type · Check</div><pre>kubectl -n argo-rollouts get pods; kubectl get crd | grep -E 'rollouts|analysis' | awk '{print $1}'</pre><div class="lbl">Expect</div><pre>NAME                             READY   STATUS    RESTARTS   AGE
+argo-rollouts-78bf9b9d5b-7q2bq   1/1     Running   0          1s
+argo-rollouts-78bf9b9d5b-dflbb   1/1     Running   0          1s
+analysisruns.argoproj.io
+analysistemplates.argoproj.io
+clusteranalysistemplates.argoproj.io
+rollouts.argoproj.io</pre></div><div class="lbl">Explain</div><ul><li><b>Argo Rollouts</b> (v1.10.2 from chart 2.43.12) adds a <code>Rollout</code> kind that works like a Deployment but releases <b>in steps</b>, can measure each step, and <b>rolls back by itself</b> when a measurement fails. It also adds <code>AnalysisTemplate</code>, the description of what to measure.</li><li>Why install it now, before you need it: a <b>Rollout</b> manifest can only be applied once its kind exists. Order matters in GitOps, as you will see.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The controller pods are Running, and the CRD list includes <code>rollouts.argoproj.io</code> and <code>analysistemplates.argoproj.io</code>.</p></section><section class="step" id="l4"><div class="meta"><b>Step 4</b> · Slides 4, 7, ~7 min · run from gitops-lab/</div><h3>Make a Git repository for the cluster's desired state</h3><div class="cue"><b>Open with Priya:</b> Thursday 09:30. Marco creates one repository that will describe what should run, and nothing else.</div><div class="say"><div class="lbl">Say</div><p>Create the configuration repository, serve it, and prove the cluster can read it.</p></div><div class="do"><div class="lbl">Type · Create the repository and a working copy</div><pre>git init -q --bare -b main gitserver/fastbite-config.git
+git init -q -b main config
+cd config
+printf '# Fastbite configuration\\n\\nWhat should run in the cluster. Argo CD keeps the cluster equal to this repository.\\n' &gt; README.md
+git add README.md
+git -c user.name=marco -c user.email=marco@fastbite.example commit -qm "Start the configuration repository"
+git remote add origin ../gitserver/fastbite-config.git
+git push -q origin main
+cd ..
+git ls-remote gitserver/fastbite-config.git</pre><div class="lbl">Expect</div><pre>f14eca5ffede040de07eed03a4b29baafa553008	HEAD
+f14eca5ffede040de07eed03a4b29baafa553008	refs/heads/main</pre><div class="lbl">Type · Serve it with git daemon</div><pre>setsid nohup git daemon --reuseaddr --listen=0.0.0.0 --port=9418 --base-path=$PWD/gitserver --export-all $PWD/gitserver &gt; git-daemon.log 2&gt;&amp;1 &lt; /dev/null &amp;
+sleep 2
+git ls-remote git://127.0.0.1/fastbite-config.git</pre><div class="lbl">Expect</div><pre>f14eca5ffede040de07eed03a4b29baafa553008	HEAD
+f14eca5ffede040de07eed03a4b29baafa553008	refs/heads/main</pre><div class="lbl">Type · Give the cluster a stable name for it, then test from inside</div><pre>GW=$(docker network inspect kind --format '{{(index .IPAM.Config 0).Gateway}}')
+echo "the cluster reaches this machine at $GW"
+kubectl apply -f - &lt;&lt;EOF
+apiVersion: v1
+kind: Service
+metadata: {name: gitserver, namespace: argocd}
+spec: {ports: [{port: 9418}]}
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: gitserver
+  namespace: argocd
+  labels: {kubernetes.io/service-name: gitserver}
+addressType: IPv4
+ports: [{port: 9418, protocol: TCP}]
+endpoints: [{addresses: ["$GW"]}]
+EOF
+sleep 3
+kubectl -n argocd exec deploy/argocd-repo-server -c repo-server -- git ls-remote git://gitserver.argocd.svc:9418/fastbite-config.git</pre><div class="lbl">Expect</div><pre>the cluster reaches this machine at 172.18.0.1
+service/gitserver created
+endpointslice.discovery.k8s.io/gitserver created
+f14eca5ffede040de07eed03a4b29baafa553008	HEAD
+f14eca5ffede040de07eed03a4b29baafa553008	refs/heads/main</pre></div><div class="lbl">Explain</div><ul><li><b>GitOps in one sentence:</b> the desired state of the cluster lives in Git, and software inside the cluster makes reality match it. Nobody runs <code>kubectl apply</code> to release.</li><li>We use a <b>bare</b> repository (the shared copy) and a <b>clone</b> called <code>config</code> (your working copy). A real company would host the shared copy on GitHub, GitLab or Gitea; the course has no Git host, so <code>git daemon</code> serves it read-only from your machine.</li><li>Argo CD only needs to <b>read</b>. The daemon is read-only by default, so even a compromised cluster cannot change your repository. You push from your clone directly.</li><li>The Service and EndpointSlice give your machine a cluster-internal name, <code>gitserver.argocd.svc</code>. <code>docker network inspect</code> finds your machine's address on the kind network. (On Docker Desktop, use <code>host.docker.internal</code> instead.)</li><li>The last command runs <b>inside Argo CD's own pod</b>, so you know the cluster can reach it before you ask Argo CD to.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The final <code>git ls-remote</code> prints a commit hash for <code>HEAD</code> and <code>refs/heads/main</code> from <b>inside</b> the cluster.</p></section><section class="step" id="l5"><div class="meta"><b>Step 5</b> · Slide 8, ~6 min · run from devex-lab/</div><h3>Build three versions of the service</h3><div class="say"><div class="lbl">Say</div><p>Make v1, v2 and a deliberately broken v3, and record their digests.</p></div><div class="do"><div class="lbl">Type · Write the build script</div><pre>mkdir -p app
+cat &gt; app/build.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./build.sh &lt;version&gt; [broken]   build and push one version of eta-api; record its digest in ../digests.txt
+set -euo pipefail
+ver="$1"; mode="${2:-ok}"
+mkdir -p site
+cat &gt; site/index.html &lt;&lt;HTML
+&lt;!doctype html&gt;
+&lt;h1&gt;eta-api&lt;/h1&gt;
+&lt;p&gt;Version $ver. Owned by team checkout.&lt;/p&gt;
+HTML
+if [ "$mode" = broken ]; then answer='return 503 "ETA service unavailable\n"'; else answer='return 200 "ETA 25 minutes\n"'; fi
+cat &gt; default.conf &lt;&lt;CONF
+server {
+  listen 8080;
+  location / { root /usr/share/nginx/html; }
+  location = /eta { default_type text/plain; $answer; }
+}
+CONF
+cat &gt; Dockerfile &lt;&lt;'DOCKER'
+FROM quay.io/nginx/nginx-unprivileged:1.31.10-alpine
+COPY site/ /usr/share/nginx/html/
+COPY default.conf /etc/nginx/conf.d/default.conf
+DOCKER
+docker build -q -t localhost:5001/eta-api:$ver . &gt; /dev/null
+docker push -q localhost:5001/eta-api:$ver &gt; /dev/null
+digest=$(docker inspect --format '{{index .RepoDigests 0}}' localhost:5001/eta-api:$ver)
+echo "$ver $digest" &gt;&gt; ../digests.txt
+echo "$ver $digest"
+EOF
+chmod +x app/build.sh</pre><div class="lbl">Type · Build and push three versions</div><pre>cd app
+./build.sh v1
+./build.sh v2
+./build.sh v3 broken
+cd ..
+curl -s localhost:5001/v2/eta-api/tags/list; echo</pre><div class="lbl">Expect</div><pre>v1 localhost:5001/eta-api@sha256:bcab9dd2f4ac57835eed0439f8790a592a6f7d4ddd850b6069bd3b53aa6b66bf
+v2 localhost:5001/eta-api@sha256:3fba237080b4d4db859b0ee4bc6783574a3411ffac4a3e5665f0dc774ed7f015
+v3 localhost:5001/eta-api@sha256:f4a8c3c3aa7d4b684f4a0b0248e2caa65f427021ff0426f160ef892a2d15b90f
+{"name":"eta-api","tags":["v1","v2","v3"]}</pre></div><div class="lbl">Explain</div><ul><li>Module 7's pipeline builds these in real life. Here a short script does the same by hand so you control what each version contains.</li><li>Every version serves a page that names its version, and answers <code>/eta</code>. <b>v1 and v2 answer correctly. v3 answers HTTP 503 on /eta</b>, while its home page still looks fine. That is the kind of fault a home-page smoke test (Module 7) does not catch.</li><li>Each digest is saved in <code>digests.txt</code>. Releases will point at digests, never at tags.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Three lines print, one per version, each with an <code>@sha256:</code> digest, and the registry lists tags <code>v1</code>, <code>v2</code>, <code>v3</code>.</p></section><section class="step" id="l6"><div class="meta"><b>Step 6</b> · Slide 9, ~6 min · run from devex-lab/</div><h3>Describe what should run, in Git</h3><div class="say"><div class="lbl">Say</div><p>Write the desired state of <code>eta-api</code> version 1 and commit it. Nothing is deployed yet.</p></div><div class="do"><div class="lbl">Type · Write the manifests and commit them</div><pre>mkdir -p config/apps/eta-api
+cat &gt; config/apps/eta-api/deployment.yaml &lt;&lt;'EOF'
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: eta-api}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eta-api
+  labels: {app: eta-api, team: checkout}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: eta-api}
+  template:
+    metadata:
+      labels: {app: eta-api, team: checkout}
+    spec:
+      serviceAccountName: eta-api
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: eta-api
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /, port: 8080}, initialDelaySeconds: 10}
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {cpu: 50m, memory: 64Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: eta-api}
+spec:
+  selector: {app: eta-api}
+  ports: [{port: 80, targetPort: 8080}]
+EOF
+V1=$(awk '$1=="v1" {print $2}' digests.txt | sed 's/.*@//')
+cat &gt; config/apps/eta-api/kustomization.yaml &lt;&lt;EOF
+resources: [deployment.yaml]
+images:
+  - name: eta-api
+    newName: localhost:5001/eta-api
+    digest: $V1
+EOF
+cd config
+git add -A
+git -c user.name=priya -c user.email=priya@fastbite.example commit -qm "Run eta-api v1"
+git push -q origin main
+git log --oneline</pre><div class="lbl">Expect</div><pre>9a8d575 Run eta-api v1
+f14eca5 Start the configuration repository</pre></div><div class="lbl">Explain</div><ul><li>Two files: the <b>Deployment</b> (the same safe defaults as every golden-path service) and a <b>kustomization</b> that says which image to use. The Deployment only says <code>image: eta-api</code>. The kustomization turns that into <code>localhost:5001/eta-api@sha256:…</code>.</li><li><b>That one line is the release.</b> A release is now a commit that changes a digest. The history of Git is the history of what ran.</li><li>Check the cluster: nothing changed. A commit does not deploy by itself until something is told to watch it. That comes next.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>git log</code> shows two commits, and <code>kubectl -n checkout get deploy</code> still lists only <code>cart-api</code> and <code>cart-db</code>.</p></section><section class="step" id="l7"><div class="meta"><b>Step 7</b> · Slides 9–10, ~9 min · run from devex-lab/</div><h3>Tell Argo CD to watch it, inside a boundary</h3><div class="cue"><b>Open with Priya:</b> Thursday 10:15. Marco hands Argo CD the keys, but only to one namespace.</div><div class="say"><div class="lbl">Say</div><p>Create a project for the checkout team, then an Application that deploys from the repository.</p></div><div class="do"><div class="lbl">Type · Create the project and the application</div><pre>cat &gt; eta-api-app.yaml &lt;&lt;'EOF'
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata: {name: checkout, namespace: argocd}
+spec:
+  description: Everything the checkout team deploys
+  sourceRepos: ['git://gitserver.argocd.svc:9418/*']
+  destinations: [{namespace: checkout, server: 'https://kubernetes.default.svc'}]
+  clusterResourceWhitelist: []
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: {name: eta-api, namespace: argocd}
+spec:
+  project: checkout
+  source: {repoURL: 'git://gitserver.argocd.svc:9418/fastbite-config.git', targetRevision: main, path: apps/eta-api}
+  destination: {server: 'https://kubernetes.default.svc', namespace: checkout}
+  syncPolicy: {automated: {prune: true, selfHeal: true}}
+EOF
+start=$SECONDS
+kubectl apply -f eta-api-app.yaml
+for i in $(seq 1 60); do
+  s=$(kubectl -n argocd get app eta-api -o jsonpath='{.status.sync.status}/{.status.health.status}' 2&gt;/dev/null)
+  [ "$s" = "Synced/Healthy" ] &amp;&amp; break; sleep 2
+done
+echo "$s after $((SECONDS-start)) s"
+kubectl -n checkout get deploy eta-api
+kubectl -n checkout get deploy eta-api -o jsonpath='{.spec.template.spec.containers[0].image}'; echo</pre><div class="lbl">Expect</div><pre>appproject.argoproj.io/checkout created
+application.argoproj.io/eta-api created
+Synced/Healthy after 10 s
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+eta-api   2/2     2            2           8s
+localhost:5001/eta-api@sha256:bcab9dd2f4ac57835eed0439f8790a592a6f7d4ddd850b6069bd3b53aa6b66bf</pre><div class="lbl">Type · Try to escape the boundary</div><pre>cat &gt; payments-app.yaml &lt;&lt;'EOF'
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: {name: sneaky, namespace: argocd}
+spec:
+  project: checkout
+  source: {repoURL: 'git://gitserver.argocd.svc:9418/fastbite-config.git', targetRevision: main, path: apps/eta-api}
+  destination: {server: 'https://kubernetes.default.svc', namespace: payments}
+EOF
+kubectl apply -f payments-app.yaml
+sleep 8
+kubectl -n argocd get app sneaky -o jsonpath='{.status.conditions[*].message}'; echo
+kubectl -n argocd delete app sneaky | cut -c1-70</pre><div class="lbl">Expect</div><pre>application.argoproj.io/sneaky created
+application destination server 'https://kubernetes.default.svc' and namespace 'payments' do not match any of the allowed destinations in project 'checkout'
+application.argoproj.io "sneaky" deleted from argocd namespace</pre></div><div class="lbl">Explain</div><ul><li><b>Two objects.</b> The <b>AppProject</b> is the boundary: the checkout team may deploy only from this repository, only into the <code>checkout</code> namespace, and may not create cluster-wide objects. The <b>Application</b> is the link: this folder of this repository → this namespace.</li><li><code>automated</code> with <code>prune</code> and <code>selfHeal</code> means: apply new commits by itself, <b>delete</b> things that were removed from Git, and <b>undo</b> manual changes.</li><li>Look at what you did <b>not</b> do: you never ran <code>kubectl apply</code> on the Deployment. Argo CD read Git and created it, and it is running, from the digest, in seconds.</li><li>The second command tries to point an application at the <code>payments</code> namespace. <b>Argo CD refuses</b>, and the message names the project. A team's application cannot reach another team's namespace by editing YAML.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The first block prints <code>Synced/Healthy</code> and the image is an <code>@sha256:</code> reference. The second prints a message that the destination <b>is not permitted</b> in project <code>checkout</code>.</p></section><section class="step" id="l8"><div class="meta"><b>Step 8</b> · Slide 12, ~5 min · run from devex-lab/</div><h3>Change the cluster by hand, and watch Git win</h3><div class="say"><div class="lbl">Say</div><p>Scale the Deployment and delete its Service. Compare with Modules 4 and 7.</p></div><div class="do"><div class="lbl">Type · Meddle</div><pre>echo "--- someone scales the Deployment by hand to 5"
+kubectl -n checkout scale deploy/eta-api --replicas=5 | cut -c1-70
+start=$(date +%s%N)
+for i in $(seq 1 100); do
+  [ "$(kubectl -n checkout get deploy eta-api -o jsonpath='{.spec.replicas}')" = 2 ] &amp;&amp; break
+  sleep 0.1
+done
+echo "replicas back to 2 after about $(( ($(date +%s%N) - start) / 1000000 )) ms: Argo CD put it back"
+echo "--- someone deletes the Service"
+kubectl -n checkout delete svc eta-api | cut -c1-70
+for i in $(seq 1 30); do
+  kubectl -n checkout get svc eta-api &gt; /dev/null 2&gt;&amp;1 &amp;&amp; { echo "Service back after about $((i*2)) s: nobody ran anything"; break; }
+  sleep 2
+done
+kubectl -n argocd get app eta-api</pre><div class="lbl">Expect</div><pre>--- someone scales the Deployment by hand to 5
+deployment.apps/eta-api scaled
+replicas back to 2 after about 455 ms: Argo CD put it back
+--- someone deletes the Service
+service "eta-api" deleted from checkout namespace
+Service back after about 8 s: nobody ran anything
+NAME      SYNC STATUS   HEALTH STATUS
+eta-api   Synced        Healthy</pre></div><div class="lbl">Explain</div><ul><li><b>Drift</b> is the cluster no longer matching what you declared. Module 4's OpenTofu only noticed when someone ran it. <b>Argo CD checks continuously</b>, sees the difference, and corrects it.</li><li>This is the <code>selfHeal</code> setting. It is also a <b>safety net for people</b>: a hurried <code>kubectl edit</code> at 3 a.m. disappears. If the change was actually right, it must go through Git.</li><li>Think about what this does for Priya's <b>access</b>. She no longer needs write access to the cluster at all. Only the repository.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The replicas return to <code>2</code> within about a second, the Service reappears, and the application ends <b>Synced / Healthy</b>.</p></section><section class="step" id="l9"><div class="meta"><b>Step 9</b> · Slide 13, ~7 min · run from devex-lab/</div><h3>Release by commit, roll back by revert</h3><div class="cue"><b>Open with Priya:</b> Thursday 11:00. v2 goes out with a commit. A teammate notices a typo in the release note and Marco reverts it. No one touches the cluster.</div><div class="say"><div class="lbl">Say</div><p>Ship v2, then undo it. Both are Git operations.</p></div><div class="do"><div class="lbl">Type · Write the release script and wait script</div><pre>mkdir -p .
+cat &gt; release.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./release.sh &lt;version&gt; "&lt;message&gt;"   point the config repo at that version's digest, commit, push
+set -euo pipefail
+ver="$1"; msg="$2"
+digest=$(awk -v v="$ver" '$1==v {print $2}' digests.txt | tail -1 | sed 's/.*@//')
+sed -i "s#digest: .*#digest: $digest#" config/apps/eta-api/kustomization.yaml
+git -C config -c user.name=priya -c user.email=priya@fastbite.example commit -qam "$msg"
+git -C config push -q origin main
+echo "pushed $(git -C config rev-parse --short HEAD): $msg"
+EOF
+chmod +x release.sh
+mkdir -p .
+cat &gt; wait-synced.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./wait-synced.sh   wait until Argo CD has applied the newest commit
+want=$(git -C config rev-parse HEAD)
+for i in $(seq 1 60); do
+  got=$(kubectl -n argocd get app eta-api -o jsonpath='{.status.sync.revision} {.status.sync.status}' 2&gt;/dev/null)
+  [ "$got" = "$want Synced" ] &amp;&amp; { echo "Argo CD applied ${want:0:7}"; exit 0; }
+  sleep 2
+done
+echo "timed out waiting for Argo CD"; exit 1
+EOF
+chmod +x wait-synced.sh
+mkdir -p .
+cat &gt; watch-rollout.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./watch-rollout.sh   print each change of the rollout's phase until it settles
+start=$SECONDS; last=""; seen=0
+for i in $(seq 1 90); do
+  s=$(kubectl -n checkout get rollout eta-api -o jsonpath='{.status.phase} (step {.status.currentStepIndex})')
+  if [ "$s" != "$last" ]; then printf '%3ss  %s\n' $((SECONDS-start)) "$s"; last="$s"; fi
+  case "$s" in Progressing*) seen=1;; esac
+  case "$s" in Degraded*) exit 0;; "Healthy (step 3)") [ $seen = 1 ] &amp;&amp; exit 0;; esac
+  sleep 2
+done
+EOF
+chmod +x watch-rollout.sh</pre><div class="lbl">Type · Release v2</div><pre>./release.sh v2 "Release v2"
+./wait-synced.sh
+for i in $(seq 1 40); do
+  kubectl -n checkout rollout status deploy/eta-api --timeout=1s &gt; /dev/null 2&gt;&amp;1 &amp;&amp; break; sleep 2
+done
+echo "image now: $(kubectl -n checkout get deploy eta-api -o jsonpath='{.spec.template.spec.containers[0].image}' | sed 's/sha256:\(.\{8\}\).*/sha256:\1…/')"
+git -C config log --oneline</pre><div class="lbl">Expect</div><pre>pushed 88eea21: Release v2
+Argo CD applied 88eea21
+image now: localhost:5001/eta-api@sha256:3fba2370…
+88eea21 Release v2
+9a8d575 Run eta-api v1
+f14eca5 Start the configuration repository</pre><div class="lbl">Type · Roll back</div><pre>git -C config -c user.name=priya -c user.email=priya@fastbite.example revert --no-edit HEAD &gt; /dev/null
+git -C config push -q origin main
+./wait-synced.sh
+for i in $(seq 1 40); do
+  kubectl -n checkout rollout status deploy/eta-api --timeout=1s &gt; /dev/null 2&gt;&amp;1 &amp;&amp; break; sleep 2
+done
+echo "image now: $(kubectl -n checkout get deploy eta-api -o jsonpath='{.spec.template.spec.containers[0].image}' | sed 's/sha256:\(.\{8\}\).*/sha256:\1…/')"
+git -C config log --oneline</pre><div class="lbl">Expect</div><pre>Argo CD applied 0739305
+image now: localhost:5001/eta-api@sha256:bcab9dd2…
+0739305 Revert "Release v2"
+88eea21 Release v2
+9a8d575 Run eta-api v1
+f14eca5 Start the configuration repository</pre></div><div class="lbl">Explain</div><ul><li><code>release.sh</code> is only <b>a text edit, a commit and a push</b>. In a real company, Module 7's pipeline would do this as its last step, which is the usual way CI hands over to GitOps. It also means a release has an <b>author, a time, a message and a review</b>, like any code change.</li><li>The <b>rollback</b> is <code>git revert</code>: a new commit that undoes the last one. History stays honest (the bad release stays visible), and Argo CD rolls the cluster back by the same mechanism that rolled it forward.</li><li>No special rollback procedure, no "which version was running before?". <b>Git remembers.</b></li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>After the release the image digest changes; after the revert it returns to the first digest, and <code>git log</code> shows four commits including a <code>Revert</code> commit.</p></section><section class="step" id="l10"><div class="meta"><b>Step 10</b> · Slides 11, 14, ~10 min · run from devex-lab/</div><h3>Describe a gradual release</h3><div class="cue"><b>Open with Priya:</b> Thursday 13:00. A release that breaks customers is the one thing Marco cannot undo after the fact. So he teaches the cluster to notice before everyone is on it.</div><div class="say"><div class="lbl">Say</div><p>Replace the Deployment with a Rollout that sends the new version to half the pods first, measures it, and only then finishes.</p></div><div class="do"><div class="lbl">Type · Write the rollout, services and the measurement</div><pre>cd config/apps/eta-api
+git rm -q deployment.yaml
+cat &gt; rollout.yaml &lt;&lt;'EOF'
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: eta-api}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: eta-api
+  labels: {app: eta-api, team: checkout}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: eta-api}
+  strategy:
+    canary:
+      stableService: eta-api
+      canaryService: eta-api-canary
+      steps:
+        - setWeight: 50
+        - analysis:
+            templates: [{templateName: eta-endpoint}]
+        - setWeight: 100
+  template:
+    metadata:
+      labels: {app: eta-api, team: checkout}
+    spec:
+      serviceAccountName: eta-api
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: eta-api
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /, port: 8080}, initialDelaySeconds: 10}
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {cpu: 50m, memory: 64Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+EOF
+cat &gt; services.yaml &lt;&lt;'EOF'
+apiVersion: v1
+kind: Service
+metadata: {name: eta-api}
+spec:
+  selector: {app: eta-api}
+  ports: [{port: 80, targetPort: 8080}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: eta-api-canary}
+spec:
+  selector: {app: eta-api}
+  ports: [{port: 80, targetPort: 8080}]
+EOF
+cat &gt; analysis.yaml &lt;&lt;'EOF'
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata: {name: eta-endpoint}
+spec:
+  metrics:
+    - name: eta-endpoint
+      interval: 5s
+      count: 3
+      failureLimit: 0
+      provider:
+        job:
+          spec:
+            backoffLimit: 0
+            template:
+              spec:
+                restartPolicy: Never
+                securityContext:
+                  runAsNonRoot: true
+                  seccompProfile: {type: RuntimeDefault}
+                containers:
+                  - name: probe
+                    image: quay.io/nginx/nginx-unprivileged:1.31.10-alpine
+                    command: [wget, -q, -T, "3", -O, /dev/null, "http://eta-api-canary/eta"]
+                    resources:
+                      requests: {cpu: 10m, memory: 16Mi}
+                      limits: {cpu: 50m, memory: 32Mi}
+                    securityContext:
+                      allowPrivilegeEscalation: false
+                      capabilities: {drop: [ALL]}
+EOF
+sed -i 's/resources: \[deployment.yaml\]/resources: [rollout.yaml, services.yaml, analysis.yaml]/' kustomization.yaml
+git -C ../.. add -A
+git -C ../.. -c user.name=marco -c user.email=marco@fastbite.example commit -qm "Release eta-api gradually: canary with a measurement"
+git -C ../.. push -q origin main
+cd ../../..
+./wait-synced.sh
+kubectl -n checkout get rollout,analysistemplate
+kubectl -n checkout get deploy</pre><div class="lbl">Expect</div><pre>Argo CD applied 794e438
+NAME                          DESIRED   CURRENT   UP-TO-DATE   AVAILABLE   AGE
+rollout.argoproj.io/eta-api   2         2         2                        2s
+
+NAME                                        AGE
+analysistemplate.argoproj.io/eta-endpoint   2s
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+cart-api   2/2     2            2           4m54s
+cart-db    1/1     1            1           3m19s</pre></div><div class="lbl">Explain</div><ul><li><b>A Rollout is a Deployment with a plan.</b> The plan (<code>steps</code>): send the new version to <b>half</b> the pods, <b>measure</b> it, and only then go to 100%. The canary pods are reachable on their own Service, <code>eta-api-canary</code>, so you can test them directly.</li><li><b>The measurement</b> is an <b>AnalysisTemplate</b>. It runs a small Job three times, five seconds apart. The Job asks the canary pods for <code>/eta</code>. If any attempt fails (<code>failureLimit: 0</code>), the release is <b>aborted</b>. The Job runs under the same restricted pod rules as everything else.</li><li>Look at how the change arrived: you <b>committed</b>, and Argo CD removed the Deployment and created the Rollout. <b>Argo CD now knows how to show a Rollout's health</b> too.</li><li>Quota check: two pods plus one extra canary pod plus the measurement Job stays inside the 350m left.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>A <code>rollout/eta-api</code> and an <code>analysistemplate/eta-endpoint</code> exist, and the <code>deploy</code> list no longer includes <code>eta-api</code>.</p></section><section class="step" id="l11"><div class="meta"><b>Step 11</b> · Slide 15, ~6 min · run from devex-lab/</div><h3>Release the good version gradually</h3><div class="cue"><b>Open with Priya:</b> Thursday 13:30. Priya's colleague ships v2. Half the pods, three measurements, all good, the rest follow.</div><div class="say"><div class="lbl">Say</div><p>Release v2 through the canary and watch each step.</p></div><div class="do"><div class="lbl">Type · Release v2</div><pre>./release.sh v2 "Release v2 (canary)"
+./wait-synced.sh
+./watch-rollout.sh
+kubectl -n checkout get analysisrun --no-headers | awk '{print "analysis run:", $2}'
+(kubectl -n checkout port-forward svc/eta-api 18082:80 &gt; /dev/null 2&gt;&amp;1 &amp; echo $! &gt; /tmp/pf-eta.pid)
+sleep 3
+curl -s localhost:18082 | grep Version
+curl -s -o /dev/null -w "/eta -&gt; HTTP %{http_code}\n" localhost:18082/eta
+kill $(cat /tmp/pf-eta.pid) || true</pre><div class="lbl">Expect</div><pre>pushed 6b8086f: Release v2 (canary)
+Argo CD applied 6b8086f
+  0s  Progressing (step 0)
+  4s  Progressing (step 1)
+ 31s  Progressing (step 2)
+ 33s  Healthy (step 3)
+analysis run: Successful
+&lt;p&gt;Version v2. Owned by team checkout.&lt;/p&gt;
+/eta -&gt; HTTP 200</pre></div><div class="lbl">Explain</div><ul><li>Read the timeline: <b>Progressing</b> at step 0 (half the pods run v2), the measurement runs three times, then step 2 (finish the move), then <b>Healthy</b>. No one pressed a button after the commit.</li><li>The analysis run is <b>Successful</b>, the home page reports <b>v2</b>, and <code>/eta</code> answers <b>200</b>. This is the happy path, and it takes under a minute.</li><li>The <b>timeline is real</b>: seconds are measured from when the rollout started changing.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The phase goes Progressing, then Healthy, the analysis run is <code>Successful</code>, and the page says <b>Version v2</b>.</p></section><section class="step" id="l12"><div class="meta"><b>Step 12</b> · Slide 16, ~7 min · run from devex-lab/</div><h3>Release the broken version and watch it stop itself</h3><div class="cue"><b>Open with Priya:</b> Thursday 14:30. A change goes out that the smoke test could not catch. This time the cluster measures it and says no.</div><div class="say"><div class="lbl">Say</div><p>Release v3, which fails <code>/eta</code>, and see what customers experience.</p></div><div class="do"><div class="lbl">Type · Release v3</div><pre>./release.sh v3 "Release v3 (has a hidden fault)"
+./wait-synced.sh
+./watch-rollout.sh
+kubectl -n checkout get analysisrun --no-headers | awk '{print "analysis run:", $1, $2}' | sed 's/eta-api-[a-z0-9]*-/…-/'
+kubectl -n argocd get app eta-api
+echo "--- what do customers see?"
+(kubectl -n checkout port-forward svc/eta-api 18082:80 &gt; /dev/null 2&gt;&amp;1 &amp; echo $! &gt; /tmp/pf-eta.pid)
+sleep 3
+curl -s localhost:18082 | grep Version
+curl -s -o /dev/null -w "/eta -&gt; HTTP %{http_code}\n" localhost:18082/eta
+kill $(cat /tmp/pf-eta.pid) || true</pre><div class="lbl">Expect</div><pre>pushed 8b12302: Release v3 (has a hidden fault)
+Argo CD applied 8b12302
+  0s  Progressing (step 0)
+  2s  Progressing (step 1)
+  8s  Degraded (step 0)
+analysis run: …-3-1 Failed
+analysis run: …-2-1 Successful
+NAME      SYNC STATUS   HEALTH STATUS
+eta-api   Synced        Degraded
+--- what do customers see?
+… (2 more lines)</pre></div><div class="lbl">Explain</div><ul><li>v3's home page looks fine, so its pod passes the readiness probe and Module 7's smoke test would have passed. The <b>measurement</b> asked a better question and got <b>HTTP 503</b>. The rollout was <b>aborted</b> and the extra pod removed.</li><li><b>Customers never saw v3.</b> The stable Service still points at v2: the page says <b>v2</b> and <code>/eta</code> answers 200. Half the pods ran v3 for a few seconds, and only the measurement Job (not a customer) talked to them, because the canary has its own Service.</li><li>Look at Argo CD: <b>Synced</b> but <b>Degraded</b>. Synced means the cluster matches Git. Degraded means Git asks for something that is failing. The <b>desired state in Git is still broken</b>. The cluster protected itself but <b>it did not fix the repository</b>, which is what the next step does.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The phase ends <b>Degraded</b>, the newest analysis run is <b>Failed</b>, Argo CD shows <code>Synced</code> with <code>Degraded</code>, and customers still see <b>v2</b> with <code>/eta</code> returning 200.</p></section><section class="step" id="l13"><div class="meta"><b>Step 13</b> · Slide 17, ~4 min · run from devex-lab/</div><h3>Fix the repository: revert the bad release</h3><div class="say"><div class="lbl">Say</div><p>Make Git say what the cluster is already doing, and look at the history.</p></div><div class="do"><div class="lbl">Type · Revert v3</div><pre>git -C config -c user.name=priya -c user.email=priya@fastbite.example revert --no-edit HEAD &gt; /dev/null
+git -C config push -q origin main
+./wait-synced.sh
+for i in $(seq 1 30); do
+  p=$(kubectl -n checkout get rollout eta-api -o jsonpath='{.status.phase}')
+  [ "$p" = Healthy ] &amp;&amp; break; sleep 2
+done
+echo "rollout: $p"
+kubectl -n argocd get app eta-api
+git -C config log --oneline</pre><div class="lbl">Expect</div><pre>Argo CD applied b658513
+rollout: Healthy
+NAME      SYNC STATUS   HEALTH STATUS
+eta-api   Synced        Healthy
+b658513 Revert "Release v3 (has a hidden fault)"
+8b12302 Release v3 (has a hidden fault)
+6b8086f Release v2 (canary)
+794e438 Release eta-api gradually: canary with a measurement
+0739305 Revert "Release v2"
+88eea21 Release v2
+… (2 more lines)</pre></div><div class="lbl">Explain</div><ul><li>The same tool as before: <code>git revert</code>. Now <b>Git, the cluster and the customers agree</b>: v2, Healthy.</li><li>Read the log. It is a <b>complete, honest record</b> of what Fastbite tried to run: v1, v2, a revert, a canary conversion, v2 again, the bad v3, and the revert. Argo CD's job and the pipeline's job and your auditor's job are all answered by one history.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The rollout is <b>Healthy</b>, Argo CD is <b>Synced / Healthy</b>, and the log ends with a <code>Revert</code> commit for v3.</p></section><section class="step" id="l14"><div class="meta"><b>Step 14</b> · Slide 18, ~5 min · run from devex-lab/</div><h3>Record the capability, and clean up</h3><div class="say"><div class="lbl">Say</div><p>Update the inventory and snapshot, then remove the demo application and stop the Git daemon.</p></div><div class="do"><div class="lbl">Type · Inventory and snapshot</div><pre>sed -i 's/^deliver_verify,\(.*\),planned$/deliver_verify,\1,built/' ../arch-lab/capabilities.csv
+(cd ../arch-lab &amp;&amp; ./coverage.sh)
+built=$(awk -F, 'NR&gt;1 &amp;&amp; $5=="built"' ../arch-lab/capabilities.csv | wc -l); total=$(($(wc -l &lt; ../arch-lab/capabilities.csv)-1))
+kubectl -n platform-system patch configmap platform-architecture --type merge \
+  -p "{\"data\":{\"capabilities_built\":\"$built/$total\",\"delivery\":\"GitOps: Argo CD v3.6.4; progressive: Argo Rollouts v1.10.2 (canary + analysis)\",\"next_slice\":\"dev_environments\"}}"
+kubectl -n platform-system get cm platform-architecture -o jsonpath='{.data.delivery}'; echo</pre><div class="lbl">Expect</div><pre>developer-control      2/4 built  [##..]
+integration-delivery   3/3 built  [###]
+monitoring-logging     0/1 built  [.]
+resource               3/4 built  [###.]
+security               1/2 built  [#.]
+configmap/platform-architecture patched
+GitOps: Argo CD v3.6.4; progressive: Argo Rollouts v1.10.2 (canary + analysis)</pre><div class="lbl">Type · Remove the demo application</div><pre>kubectl -n argocd patch app eta-api --type merge -p '{"metadata":{"finalizers":["resources-finalizer.argocd.argoproj.io"]}}' | cut -c1-60
+kubectl -n argocd delete app eta-api | cut -c1-60
+sleep 6
+pkill -f "[g]it daemon" || true
+kubectl -n checkout get deploy,rollout,svc</pre><div class="lbl">Expect</div><pre>Warning: metadata.finalizers: "resources-finalizer.argocd.argoproj.io": prefer a domain-qualified finalizer name including a path (/) to avoid accidental conflicts with other finalizer writers
+application.argoproj.io/eta-api patched
+application.argoproj.io "eta-api" deleted from argocd namesp
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/cart-api   2/2     2            2           7m2s
+deployment.apps/cart-db    1/1     1            1           5m27s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/cart-api   ClusterIP   10.96.246.83    &lt;none&gt;        80/TCP     7m2s
+service/cart-db    ClusterIP   10.96.216.186   &lt;none&gt;        5432/TCP   5m20s</pre></div><div class="lbl">Explain</div><ul><li><code>integration-delivery</code> reaches <b>3/3</b>: build, artifact storage, and now delivery. The platform's <b>delivery chain is complete</b>.</li><li>The finalizer makes Argo CD delete what it created when the application is removed. Without it, deleting an Application leaves its resources running.</li><li>Argo CD and Argo Rollouts stay installed, and the Git repository stays on disk. Start the daemon again with the command from step 4 when you need it.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Coverage shows <code>integration-delivery</code> at <b>3/3</b>, the snapshot names Argo CD, and only <code>cart-api</code>, <code>cart-db</code> and their Services remain in <code>checkout</code>.</p></section><h2 id="notes">Part 3: Teaching notes</h2><div class="card"><h3>Where students get stuck</h3><div class="warn">The broken version passes the readiness probe and smoke test. That is the point: only the analysis step catches it.</div><div class="warn">Self-heal will undo manual changes; students will fight it. Let them, then explain.</div><div class="warn">The project boundary refuses an application aimed at another team's namespace. Show it.</div></div><div class="card"><h3>Questions you will be asked</h3><dl class="faq"><dt>Argo CD or Flux?</dt><dd>Both implement the same idea. The course uses Argo CD; Flux is a valid alternative.</dd><dt>Is rollback really just git revert?</dt><dd>Yes for the desired state. Data changes still need their own plan.</dd><dt>Why a canary and not a rolling update?</dt><dd>A rolling update replaces everything once readiness passes. A canary lets measurement decide.</dd></dl></div><div class="card"><h3>How to close</h3><p>Open the Argo CD screenshot of the Degraded canary. <i>"Customers never saw v3. The platform made that decision."</i></p><h3>Homework</h3><p>Draw your own team's deploy path: where is the one manual step?</p></div></main></div></body></html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 3 Transcript: Platform Architecture</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Calibri,Arial,sans-serif;color:#17212b;background:#f3f6f8;line-height:1.6}
+header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:36px 6vw}header h1{margin:.1em 0;font-size:2em}header p{margin:.3em 0;opacity:.92;max-width:900px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78em;font-weight:800;opacity:.85}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:24px 6vw;max-width:1400px;margin:auto}
+nav{position:sticky;top:12px;align-self:start;font-size:.88em}nav a{display:block;padding:5px 9px;color:#21295c;text-decoration:none;border-radius:6px}nav a:hover{background:#e3edf2}nav .g{font-weight:800;margin:12px 0 4px;color:#1c7293;text-transform:uppercase;font-size:.78em;letter-spacing:.1em}
+main{min-width:0}.card{background:#fff;border:1px solid #dfe6ec;border-radius:12px;padding:20px 26px;margin:0 0 18px}
+h2{color:#21295c;margin:.1em 0 .5em}h3{margin:.2em 0;color:#21295c}
+.slide,.step{background:#fff;border:1px solid #dfe6ec;border-left:6px solid #1c7293;border-radius:12px;padding:16px 24px;margin:0 0 16px}
+.step{border-left-color:#2f8f57}.meta{font-size:.8em;color:#586776;margin-bottom:6px}.meta b{color:#21295c}
+.say{background:#eef6fa;border-radius:8px;padding:10px 16px;margin:8px 0}.say p{margin:.5em 0}.say .lbl,.lbl{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c7293}
+.cue{background:#fff8e8;border-left:4px solid #e0a526;padding:8px 14px;margin:8px 0;font-size:.92em;border-radius:0 8px 8px 0}
+.do{background:#eaf6ee;border-radius:8px;padding:10px 16px;margin:8px 0}.do .lbl{color:#2f8f57}
+pre{background:#1d232b;color:#e8f1f5;border-radius:8px;padding:10px 14px;font-size:.82em;overflow:auto;margin:.4em 0;white-space:pre-wrap}
+code{background:#eef2f5;padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e9ee;padding:6px 10px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;margin-top:10px}.faq dd{margin:2px 0 0 0}
+.warn{background:#fdeeee;border-left:4px solid #b34242;padding:8px 14px;margin:6px 0;border-radius:0 8px 8px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}nav{position:static}}
+@media print{nav{display:none}.wrap{display:block}}
+</style></head><body>
+<header><div class="eyebrow">Platform Engineering &amp; DevEx · Instructor transcript</div><h1>Module 3 Transcript: Platform Architecture</h1><p>Students can pick the thinnest viable platform from evidence, record it as an ADR, onboard teams as code, and test guardrails rather than assume them.</p></header><div class="wrap"><nav><div class="g">Module</div><a href="#overview">Overview</a><a href="#slides">1 · Slide script</a><a href="#lab">2 · Lab walkthrough</a><a href="#notes">3 · Teaching notes</a><div class="g">Slides</div><a href="#s1">1. Platform Architecture and Re</a><a href="#s2">2. A new team, a ticket, three </a><a href="#s3">3. What you will do in this mod</a><a href="#s4">4. What is a platform?</a><a href="#s5">5. The five planes</a><a href="#s6">6. What lives where</a><a href="#s7">7. 13 platform capability domai</a><a href="#s8">8. Our inventory: 3 of 14 built</a><a href="#s9">9. The thinnest viable platform</a><a href="#s10">10. Let the survey choose the ne</a><a href="#s11">11. Many teams, one cluster: fiv</a><a href="#s12">12. One command replaces the tic</a><a href="#s13">13. The quota says no — precisel</a><a href="#s14">14. Built-in roles are not a sec</a><a href="#s15">15. An accepted policy is not an</a><a href="#s16">16. Ask the cluster what the pla</a><a href="#s17">17. CNCF Platform Engineering Ma</a><a href="#s18">18. Quiz</a><a href="#s19">19. Module 4: Infrastructure Fou</a><div class="g">Lab steps</div><a href="#l1">1. Check what Modules 1 and 2 l</a><a href="#l2">2. Write the capability invento</a><a href="#l3">3. Choose the thinnest viable p</a><a href="#l4">4. Record the decision as an AD</a><a href="#l5">5. Build team onboarding as cod</a><a href="#l6">6. Deploy the checkout team's f</a><a href="#l7">7. Test the guardrails: quota a</a><a href="#l8">8. Test access control — and fi</a><a href="#l9">9. Close the gap with a purpose</a><a href="#l10">10. Test whether the network pol</a><a href="#l11">11. Map the cluster back onto th</a></nav><main><div class="card" id="overview"><h2>Overview</h2><p><b>Objective.</b> Students can pick the thinnest viable platform from evidence, record it as an ADR, onboard teams as code, and test guardrails rather than assume them.</p><p><b>Plan for about 75 minutes.</b> The slide script below takes roughly 13 minutes spoken; the rest is lab time.</p><h3>Before you start</h3><ul><li>Cluster from Module 1 running</li><li>The scorecard from Module 2 saved in the cluster</li></ul><h3>How to open</h3><p>Tell the three-day-ticket story from slide 2, then ask: <i>"What would you have built first?"</i> Collect answers; the survey data will probably disagree with the loudest voice.</p><h3>Run of show</h3><table><tr><td><b>0–15 min</b></td><td>Slides 1–10: planes, capability domains, thinnest viable platform</td></tr><tr><td><b>15–45 min</b></td><td>Lab steps 1–6: inventory, the choice, the ADR, onboarding as code</td></tr><tr><td><b>45–70 min</b></td><td>Lab steps 7–10: guardrails, access gap, the unenforced NetworkPolicy</td></tr><tr><td><b>70–75 min</b></td><td>Step 11 and the quiz</td></tr></table></div><h2 id="slides">Part 1: Slide script</h2><p>Say it in your own words. The blue box is what to say; the yellow box is what to do. Times are rough speaking estimates.</p><section class="slide" id="s1"><div class="meta"><b>Slide 1</b> · Platform Engineering &amp; DevEx · Module 3 · about 0:29</div><h3>Platform Architecture and Reference Design</h3><div class="cue">Pause on this slide for a few seconds. Say who the course is for and what they will have built by the end of the module.</div><div class="say"><div class="lbl">Say</div><p>The five planes, the thinnest viable platform, and multi-team tenancy you can test.</p><p>Running example: the checkout team joins Fastbite</p></div></section><section class="slide" id="s2"><div class="meta"><b>Slide 2</b> · Thursday, 09:15 · about 0:56</div><h3>A new team, a ticket, three days</h3><div class="cue">Tell this as a story, not a slide. Slow down, use Priya's name, and let the problem feel real before you offer any solution.</div><div class="say"><div class="lbl">Say</div><p>The <b>checkout</b> team joins Fastbite. Their lead files a ticket: namespace, quota, access, network rules.</p><p>The old process: <b>three days, four people</b>. Marco opens a terminal instead.</p><p>By lunch, checkout has a safe environment — and so do the two teams that already existed. By 15:00 Marco has found two flaws in his own work.</p><p><b>Question for this module:</b> what does a platform consist of, how much of it should you build first, and how do you prove its guardrails work?</p></div></section><section class="slide" id="s3"><div class="meta"><b>Slide 3</b> · Agenda · about 0:45</div><h3>What you will do in this module</h3><div class="say"><div class="lbl">Say</div><p>Define a platform and map its <b>capabilities onto five planes</b></p><p>Choose the <b>thinnest viable platform</b> from your Module 2 evidence</p><p>Build <b>team onboarding as code</b>: Pod Security, quota, defaults, RBAC, network policy</p><p><b>Test</b> each guardrail — and fix what fails</p><p>Self-assess with the CNCF <b>maturity model</b></p><p><b>Lab prerequisite:</b> the cluster and ConfigMaps from Modules 1 and 2.</p></div></section><section class="slide" id="s4"><div class="meta"><b>Slide 4</b> · Definition · about 0:47</div><h3>What is a platform?</h3><div class="say"><div class="lbl">Say</div><p>“An integrated collection of <b>capabilities</b> defined and presented according to the needs of the platform’s users.”</p><p>CNCF Platforms White Paper</p><p>A <b>cross-cutting layer</b> giving a consistent way to acquire typical capabilities — through portals, templates, self-service APIs</p><p>Not always built by you: “the thinnest reasonable layer that provides consistency”</p><p>Aimed at <b>internal</b> users — so it is a product with customers</p></div></section><section class="slide" id="s5"><div class="meta"><b>Slide 5</b> · Reference architecture · about 0:52</div><h3>The five planes</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="say"><div class="lbl">Say</div><p>The path is: Developer control → Integration &amp;amp; delivery → Resource → Monitoring &amp;amp; logging → Security.</p><p>A way to <b>draw the map</b>: where each capability lives, and what must be wired to what.</p><p><b>Honest note:</b> the five-plane model comes from platform vendors and community groups (Humanitec, platformengineering.org and others). It is a widely used convention, <b>not</b> a standard from a standards body. Use it as a drawing aid, not a rulebook.</p></div></section><section class="slide" id="s6"><div class="meta"><b>Slide 6</b> · The five planes · about 0:27</div><h3>What lives where</h3><div class="say"><div class="lbl">Say</div><p>The platform team’s job is to <b>wire the planes together</b>, not just run tools on each.</p></div></section><section class="slide" id="s7"><div class="meta"><b>Slide 7</b> · CNCF Platforms White Paper · about 0:49</div><h3>13 platform capability domains</h3><div class="cue">Compare the two columns. Read the left, pause, then the right. Let the contrast do the talking.</div><div class="say"><div class="lbl">Say</div><p><b></b> — Web portals APIs and CLIs Golden path templates and docs Build and test automation Delivery and verification automation Development environments Observability</p><p><b></b> — Infrastructure services Data services Messaging and event services Identity and secret management Security services Artifact storage</p><p><b>Check the date:</b> this paper’s measurement section cites “the four DORA metrics.” DORA now defines <b>five</b> (Module 2). Always check how old a reference is.</p></div></section><section class="slide" id="s8"><div class="meta"><b>Slide 8</b> · Lab result · about 0:37</div><h3>Our inventory: 3 of 14 built on day one</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>developer-control      1/4 built  [#...]
+integration-delivery   0/3 built  [...]
+monitoring-logging     0/1 built  [.]
+resource               1/4 built  [#...]
+security               1/2 built  [#.]</pre><p>Only <b>golden paths</b>, <b>compute</b> and <b>policy</b> exist (Module 1). The rest are candidates, not commitments. <code>messaging</code> is marked <code>later</code> deliberately — a platform that offers everything is a platform nobody can run.</p></div></section><section class="slide" id="s9"><div class="meta"><b>Slide 9</b> · Principle · about 0:50</div><h3>The thinnest viable platform (TVP)</h3><div class="say"><div class="lbl">Say</div><p>Provide “just enough capability without unnecessary complexity.”</p><p>Team Topologies (Skelton &amp; Pais)</p><p>You are still <b>on a platform</b> — you simply do not make it thicker than necessary</p><p>The authors say a TVP “could be just a wiki page if that’s all you need”</p><p>The CNCF white paper agrees: the thinnest reasonable layer, consistent across <b>provided</b> implementations</p><p><b>Rule:</b> every capability you build must answer to measured pain.</p></div></section><section class="slide" id="s10"><div class="meta"><b>Slide 10</b> · Lab result · about 0:38</div><h3>Let the survey choose the next slice</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>pain  friction          capability       status
+3.97  deploy_yaml       golden_paths     built
+3.73  ci_wait           build_test       planned
+3.70  env_setup         dev_environments planned
+3.60  finding_docs      portal           planned</pre><p><b>Built already:</b> the top pain. <b>Next by data:</b> build automation. <b>Course order:</b> portal first, because later modules attach to it. A real team makes — and <b>records in an ADR</b> — exactly this trade-off.</p></div></section><section class="slide" id="s11"><div class="meta"><b>Slide 11</b> · Tenancy · about 0:41</div><h3>Many teams, one cluster: five guardrails</h3><div class="cue">Compare the two columns. Read the left, pause, then the right. Let the contrast do the talking.</div><div class="say"><div class="lbl">Say</div><p><b>Prevent harm</b> — Pod Security restricted NetworkPolicy default-deny RBAC — own namespace only</p><p><b>Prevent waste</b> — ResourceQuota — hard team ceiling LimitRange — defaults for careless manifests</p><p>A guardrail is <b>automatic and preventive</b> — it acts at admission, before anything runs. An incident report is not a guardrail.</p></div></section><section class="slide" id="s12"><div class="meta"><b>Slide 12</b> · Onboarding as code · about 0:44</div><h3>One command replaces the ticket</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><p>The path is: onboard-team.sh checkout → 1 template → 5 objects, labelled by plane → Team ready in seconds.</p><pre>for t in checkout payments catalog; do ./onboard-team.sh $t; done</pre><p>Same command <b>retrofits existing teams</b> — platforms improve what exists, not only greenfield</p><p>Uses <b>server-side apply</b> with a named field manager (Helm 4’s default too): the server tracks who owns which field</p></div></section><section class="slide" id="s13"><div class="meta"><b>Slide 13</b> · Lab result · about 0:39</div><h3>The quota says no — precisely</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>cart-api   5/8 ready
+exceeded quota: checkout-quota,
+  requested: limits.cpu=200m,
+  used: limits.cpu=1, limited: limits.cpu=1</pre><p>8 replicas asked; <b>5</b> created — the CPU limit quota is the tight one</p><p>A pod with <b>no resource settings</b> still got <code>50m/64Mi</code> requests and <code>200m/128Mi</code> limits from the LimitRange</p><p><b>Surprise:</b> terminating pods still count against quota until gone</p></div></section><section class="slide" id="s14"><div class="meta"><b>Slide 14</b> · Lab finding · about 0:47</div><h3>Built-in roles are not a security design</h3><div class="cue">Compare the two columns. Read the left, pause, then the right. Let the contrast do the talking.</div><div class="say"><div class="lbl">Say</div><p><b>With edit</b> — create deployments (own ns): yes create deployments (other): no create rolebindings: no delete networkpolicies: YES ← gap</p><p><b>With fastbite-developer</b> — create deployments (own ns): yes create deployments (other): no delete networkpolicies: no ✓</p><p>The team could remove its own guardrail. Fix: a role listing <b>exactly</b> what developers need. Test with <code>kubectl auth can-i --as … --as-group …</code>.</p></div></section><section class="slide" id="s15"><div class="meta"><b>Slide 15</b> · Lab finding · about 0:50</div><h3>An accepted policy is not an enforced policy</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>same namespace   -&gt; ALLOWED  (expected)
+other namespace  -&gt; ALLOWED  (policy NOT enforced)</pre><p>The API server <b>accepts</b> a NetworkPolicy whatever network plugin runs. <b>Enforcement is the plugin’s job.</b></p><p>On the cluster where this output was captured, the request went straight through. Sources disagree on kind’s default plugin, so <b>we test, not trust</b>.</p><p>Your result may differ — that is fine. <b>Not checking</b> is the unsafe outcome.</p><p>Module 12 installs an enforcing plugin and re-runs the same test.</p></div></section><section class="slide" id="s16"><div class="meta"><b>Slide 16</b> · Queryable architecture · about 0:37</div><h3>Ask the cluster what the platform is</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>kubectl get ns,resourcequota,limitrange,networkpolicy,rolebinding -A \
+  -l platform.fastbite.io/plane=security,platform.fastbite.io/managed-by=onboard-team</pre><p>Every object carries a <b>plane label</b> — the architecture diagram is queryable, not just a picture</p><p><code>tenancy</code> flips to <b>built</b>: resource plane 1/4 → <b>2/4</b>; capabilities built <b>4/14</b></p><p><code>netpol_enforced: false</code> is recorded <b>as measured</b> in <code>platform-architecture</code></p></div></section><section class="slide" id="s17"><div class="meta"><b>Slide 17</b> · Self-assessment · about 0:36</div><h3>CNCF Platform Engineering Maturity Model</h3><div class="say"><div class="lbl">Say</div><p>Four levels: <b>Provisional → Operational → Scalable → Optimizing</b>. Five aspects, each scored <b>independently</b>:</p><p>The model says <b>not</b> to label an organisation “Level 1” or “Level 4”. <b>Exercise:</b> pick a level per aspect for your own team.</p></div></section><section class="slide" id="s18"><div class="meta"><b>Slide 18</b> · Check yourself · about 1:08</div><h3>Quiz</h3><div class="cue">Give the room about a minute per question before revealing answers. Ask for reasons, not just letters. A wrong answer with a reason is useful.</div><div class="say"><div class="lbl">Say</div><p>1. The five-plane model is… a) A CNCF standard · b) A community/vendor convention for drawing the map · c) A Kubernetes API Answer: b</p><p>2. A deny-all NetworkPolicy was applied, yet traffic still flowed. Most likely reason? a) Wrong YAML · b) The network plugin does not enforce policies · c) Policies only work in the default namespace Answer: b — the API accepts the object regardless; enforcement is the plugin’s job</p><p>3. Why does edit fail as a team role in this design? a) It cannot deploy · b) It lets the team delete its own NetworkPolicy · c) It is cluster-wide Answer: b</p></div></section><section class="slide" id="s19"><div class="meta"><b>Slide 19</b> · Next · about 0:27</div><h3>Module 4: Infrastructure Foundations</h3><div class="cue">Pause on this slide for a few seconds. Say who the course is for and what they will have built by the end of the module.</div><div class="say"><div class="lbl">Say</div><p>Databases and cloud resources as self-service: Terraform and Crossplane.</p><p>Adds the <code>data</code> capability to the inventory.</p></div></section><h2 id="lab">Part 2: Lab walkthrough</h2><p>Run these on screen while students follow the lab page. Every command and output below is the real captured run. When your output differs in timings or hashes, that is normal; say so.</p><section class="step" id="l1"><div class="meta"><b>Step 1</b> · Slide 3, ~2 min · run from folder that holds pe-lab/ and devex-lab/</div><h3>Check what Modules 1 and 2 left behind</h3><div class="cue"><b>Open with Priya:</b> Thursday 09:15. A brand-new team, checkout, joins Fastbite. Their lead files a ticket for a namespace, quotas, access and network rules. In the old days that took three days and four people. Marco opens a terminal instead.</div><div class="say"><div class="lbl">Say</div><p>Confirm the cluster, your scorecard and the two earlier lab folders are in place. This module reads all of them.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>ls
+kubectl -n platform-system get cm
+kubectl -n platform-system get cm devex-scorecard -o jsonpath='{.data.top_friction}'; echo</pre><div class="lbl">Expect</div><pre>devex-lab
+pe-lab
+NAME                DATA   AGE
+devex-scorecard     6      0s
+kube-root-ca.crt    1      57s
+platform-baseline   4      57s
+deploy_yaml</pre><div class="lbl">Type · Create this module's lab folder</div><pre>mkdir -p arch-lab &amp;&amp; cd arch-lab &amp;&amp; echo "now in: $(basename "$PWD")"</pre><div class="lbl">Expect</div><pre>now in: arch-lab</pre></div><div class="lbl">Explain</div><ul><li>Your folder should contain <code>pe-lab/</code> (Module 1), <code>devex-lab/</code> (Module 2) and, after this step, <code>arch-lab/</code>. Later commands refer to the others as <code>../pe-lab</code> and <code>../devex-lab</code>.</li><li>The scorecard's <code>top_friction</code> — the number-one pain from Module 2 — is the starting point for every decision in this module.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>ls</code> shows <code>pe-lab</code> and <code>devex-lab</code>, and the scorecard prints <code>deploy_yaml</code>.</p></section><section class="step" id="l2"><div class="meta"><b>Step 2</b> · Slides 5–8, ~6 min · run from devex-lab/</div><h3>Write the capability inventory</h3><div class="say"><div class="lbl">Say</div><p>List every capability the platform should offer, which of the five planes it lives on, and whether it exists yet.</p></div><div class="do"><div class="lbl">Type · Create the inventory</div><pre>cat &gt; capabilities.csv &lt;&lt;'EOF'
+capability,cncf_domain,plane,module,status
+golden_paths,Golden path templates and docs,developer-control,1,built
+portal,Web portals,developer-control,5,planned
+cli_api,APIs and CLIs,developer-control,10,planned
+dev_environments,Development environments,developer-control,9,planned
+build_test,Automation for building and testing,integration-delivery,7,planned
+deliver_verify,Automation for delivering and verifying,integration-delivery,8,planned
+artifact_storage,Artifact storage,integration-delivery,7,planned
+compute,Infrastructure services (compute),resource,1,built
+tenancy,Infrastructure services (team tenancy),resource,3,planned
+data,Data services,resource,4,planned
+messaging,Messaging and event services,resource,-,later
+observability,Observability,monitoring-logging,11,planned
+identity_secrets,Identity and secret management,security,12,planned
+policy,Security services (policy enforcement),security,1,built
+EOF
+wc -l capabilities.csv</pre><div class="lbl">Expect</div><pre>15 capabilities.csv</pre><div class="lbl">Type · Create the coverage report</div><pre>cat &gt; coverage.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# Coverage per plane: how many of its capabilities are built.
+awk -F, 'NR&gt;1 { t[$3]++; if ($5=="built") b[$3]++ }
+  END { for (p in t) { bar=""; for (i=0;i&lt;t[p];i++) bar = bar (i&lt;b[p] ? "#" : ".")
+        printf "%-22s %d/%d built  [%s]\n", p, b[p]+0, t[p], bar } }' capabilities.csv | sort
+EOF
+chmod +x coverage.sh &amp;&amp; ./coverage.sh</pre><div class="lbl">Expect</div><pre>developer-control      1/4 built  [#...]
+integration-delivery   0/3 built  [...]
+monitoring-logging     0/1 built  [.]
+resource               1/4 built  [#...]
+security               1/2 built  [#.]</pre></div><div class="lbl">Explain</div><ul><li>The <b>domain names</b> come from the CNCF Platforms White Paper's list of 13 platform capabilities. The <b>plane</b> column uses the five-plane reference architecture popularised by platform vendors and community groups — a useful way to draw the map, not an official standard.</li><li>Only three capabilities are built today: golden paths and compute and policy (Module 1). Everything else is a candidate, not a commitment. The <code>messaging</code> row is marked <code>later</code> on purpose — a platform that offers everything is a platform nobody can run.</li><li><code>tenancy</code> is not in the CNCF list as its own item; it is how infrastructure services become safe for many teams. We add it because it is what the checkout team needs <b>today</b>.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The report shows five planes. <code>developer-control</code> and <code>resource</code> and <code>security</code> each have something built; <code>monitoring-logging</code> and <code>integration-delivery</code> have <b>0</b>.</p></section><section class="step" id="l3"><div class="meta"><b>Step 3</b> · Slides 9–10, ~5 min · run from devex-lab/</div><h3>Choose the thinnest viable platform from data</h3><div class="say"><div class="lbl">Say</div><p>Join your Module 2 survey to the capability list and let the evidence say what to build next.</p></div><div class="do"><div class="lbl">Type · Map each friction to a capability</div><pre>cat &gt; friction_to_capability.csv &lt;&lt;'EOF'
+area,capability
+deploy_yaml,golden_paths
+finding_docs,portal
+ci_wait,build_test
+env_setup,dev_environments
+local_test_speed,dev_environments
+oncall_toil,observability
+unclear_ownership,portal
+code_review_wait,(team practice)
+interruptions,(team practice)
+meeting_load,(team practice)
+EOF
+cat friction_to_capability.csv | head -3</pre><div class="lbl">Expect</div><pre>area,capability
+deploy_yaml,golden_paths
+finding_docs,portal</pre><div class="lbl">Type · Rank unaddressed pain</div><pre>cat &gt; next-slice.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# Highest-pain friction areas, the capability that addresses each, and whether it is built.
+awk -F, 'FILENAME=="friction_to_capability.csv" &amp;&amp; FNR&gt;1 { cap[$1]=$2; next }
+         FILENAME=="capabilities.csv"            &amp;&amp; FNR&gt;1 { st[$1]=$5; next }
+         FILENAME=="../devex-lab/survey.csv" &amp;&amp; FNR==1 { for(i=2;i&lt;=NF;i++) n[i]=$i; next }
+         FILENAME=="../devex-lab/survey.csv" { for(i=2;i&lt;=NF;i++) s[i]+=$i; c++ }
+         END { for(i=2;i&lt;=NF;i++) { a=n[i]; k=cap[a]; status=(k ~ /^\(/) ? "n/a" : st[k]
+                printf "%.2f %-18s %-18s %s\n", s[i]/c, a, k, status } }' \
+  friction_to_capability.csv capabilities.csv ../devex-lab/survey.csv | sort -nr
+EOF
+chmod +x next-slice.sh
+echo "pain  friction            capability         status"; ./next-slice.sh</pre><div class="lbl">Expect</div><pre>pain  friction            capability         status
+3.97 deploy_yaml        golden_paths       built
+3.73 ci_wait            build_test         planned
+3.70 env_setup          dev_environments   planned
+3.60 finding_docs       portal             planned
+3.47 oncall_toil        observability      planned
+3.27 code_review_wait   (team practice)    n/a
+3.17 interruptions      (team practice)    n/a
+3.10 unclear_ownership  portal             planned
+3.07 local_test_speed   dev_environments   planned
+… (1 more lines)</pre></div><div class="lbl">Explain</div><ul><li>The survey from Module 2 is now an <b>input</b>, not a report. <code>deploy_yaml</code> (the worst pain) is already <code>built</code> — Module 1's golden path. The top unbuilt capability is whatever appears next with status <code>planned</code>.</li><li>That is the <b>thinnest viable platform</b> idea from Team Topologies: build just enough to remove the pain you can prove, and no thicker. The CNCF white paper agrees: a platform can be 'the thinnest reasonable layer', and even a wiki page of links can qualify.</li><li>Notice the trade-off in this course's own outline: the data puts build automation first, but we teach the portal (Module 5) earlier because later modules plug into it. A real platform team makes — and writes down — exactly this kind of call. That is what an ADR is for (next step).</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The first row is <code>deploy_yaml … built</code> and the highest <code>planned</code> row below it is <code>ci_wait → build_test</code>.</p></section><section class="step" id="l4"><div class="meta"><b>Step 4</b> · Slide 10, ~3 min · run from devex-lab/</div><h3>Record the decision as an ADR</h3><div class="say"><div class="lbl">Say</div><p>Write down what you chose, what you rejected, and why, so the reasoning outlives the meeting.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>top=$(kubectl -n platform-system get cm devex-scorecard -o jsonpath='{.data.top_friction}')
+cat &gt; adr-0001-thin-platform.md &lt;&lt;EOF
+# ADR 0001: Start with the thinnest viable platform
+
+Status: accepted
+Date: $(date +%F)
+
+## Context
+Module 2 measured developer friction. The worst pain is \`$top\`, already removed by the Module 1 golden path.
+A new team (checkout) needs a safe environment now.
+
+## Decision
+Build, in order: (1) team tenancy as code, (2) build automation, (3) a developer portal.
+Do not build messaging, data services or a service mesh yet — no measured pain requires them.
+
+## Consequences
+- Every team gets the same guardrails on day one (quota, Pod Security, RBAC, network policy).
+- The portal arrives after CI even though the survey ranks CI higher, because later modules attach to it.
+- Revisit after the next survey. If pain moves, the order moves.
+EOF
+cat adr-0001-thin-platform.md</pre><div class="lbl">Expect</div><pre># ADR 0001: Start with the thinnest viable platform
+
+Status: accepted
+Date: 2026-12-05
+
+## Context
+Module 2 measured developer friction. The worst pain is `deploy_yaml`, already removed by the Module 1 golden path.
+A new team (checkout) needs a safe environment now.
+
+## Decision
+… (7 more lines)</pre></div><div class="lbl">Explain</div><ul><li>An <b>Architecture Decision Record</b> is short on purpose: context, decision, consequences. The <b>rejected</b> options are as valuable as the chosen ones — they stop the same debate re-opening every quarter.</li><li>The backslashes before the backticks stop the shell from running <code>$top</code> as a command inside the heredoc; <code>$top</code> itself is filled in from the cluster.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The ADR prints with the friction name <code>deploy_yaml</code> filled in under <b>Context</b>.</p></section><section class="step" id="l5"><div class="meta"><b>Step 5</b> · Slides 11–12, ~8 min · run from devex-lab/</div><h3>Build team onboarding as code</h3><div class="cue"><b>Open with Priya:</b> Thursday 10:30. Marco turns the ticket into a template. The checkout team is ready in seconds. Then he does something the ticket process never did: he runs the same command against the two teams that already existed, and brings them up to the same standard.</div><div class="say"><div class="lbl">Say</div><p>Replace the ticket with a template: one command gives any team a namespace with quota, defaults, access and network rules.</p></div><div class="do"><div class="lbl">Type · Create the onboarding template</div><pre>mkdir -p onboarding &amp;&amp; cat &gt; onboarding/team.tmpl.yaml &lt;&lt;'EOF'
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${TEAM}
+  labels:
+    team: ${TEAM}
+    pod-security.kubernetes.io/enforce: restricted
+    platform.fastbite.io/managed-by: onboard-team
+    platform.fastbite.io/plane: resource
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: ${TEAM}-quota
+  namespace: ${TEAM}
+  labels: {platform.fastbite.io/managed-by: onboard-team, platform.fastbite.io/plane: resource}
+spec:
+  hard: {pods: "10", requests.cpu: 500m, requests.memory: 512Mi, limits.cpu: "1", limits.memory: 1Gi}
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: ${TEAM}-defaults
+  namespace: ${TEAM}
+  labels: {platform.fastbite.io/managed-by: onboard-team, platform.fastbite.io/plane: resource}
+spec:
+  limits:
+    - type: Container
+      defaultRequest: {cpu: 50m, memory: 64Mi}
+      default: {cpu: 200m, memory: 128Mi}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: ${TEAM}
+  labels: {platform.fastbite.io/managed-by: onboard-team, platform.fastbite.io/plane: security}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team-developers
+  namespace: ${TEAM}
+  labels: {platform.fastbite.io/managed-by: onboard-team, platform.fastbite.io/plane: security}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: ${ROLE}}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: team-${TEAM}}
+EOF
+cat &gt; onboard-team.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# usage: onboard-team.sh &lt;team&gt;      (set ROLE to choose the ClusterRole; default: edit)
+set -euo pipefail
+export TEAM=$1 ROLE=${ROLE:-edit}
+envsubst &lt; "$(dirname "$0")/onboarding/team.tmpl.yaml" \
+  | kubectl apply --server-side --field-manager=fastbite-platform --force-conflicts -f -
+EOF
+chmod +x onboard-team.sh
+wc -l onboarding/team.tmpl.yaml onboard-team.sh</pre><div class="lbl">Expect</div><pre>53 onboarding/team.tmpl.yaml
+   6 onboard-team.sh
+  59 total</pre><div class="lbl">Type · Onboard the new team — and retrofit the two existing ones</div><pre>for t in checkout payments catalog; do echo "== $t"; ./onboard-team.sh $t; done</pre><div class="lbl">Expect</div><pre>== checkout
+namespace/checkout serverside-applied
+resourcequota/checkout-quota serverside-applied
+limitrange/checkout-defaults serverside-applied
+networkpolicy.networking.k8s.io/default-deny-ingress serverside-applied
+rolebinding.rbac.authorization.k8s.io/team-developers serverside-applied
+== payments
+namespace/payments serverside-applied
+resourcequota/payments-quota serverside-applied
+limitrange/payments-defaults serverside-applied
+… (8 more lines)</pre></div><div class="lbl">Explain</div><ul><li>One file defines the <b>resource-plane</b> and <b>security-plane</b> basics: a namespace enforcing Pod Security <code>restricted</code>, a <b>ResourceQuota</b> (a hard ceiling for the whole team), a <b>LimitRange</b> (defaults for careless manifests), a <b>NetworkPolicy</b> (default-deny between namespaces) and a <b>RoleBinding</b> (the team's group gets access to its own namespace only).</li><li><code>--server-side</code> is Kubernetes' <b>server-side apply</b>; <code>--field-manager</code> names this tool as the owner of the fields it sets. Helm 4 uses server-side apply by default for the same reason: when several tools touch one object, the server can tell who owns what — client-side apply cannot.</li><li><code>checkout</code> is created. <code>payments</code> and <code>catalog</code> already existed from Module 1 and were <b>retrofitted</b> — the same command is safe to re-run. Platforms must improve what already exists, not only greenfield.</li><li>Every object carries <code>platform.fastbite.io/plane</code> so you can ask the cluster which plane an object belongs to (step 10).</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Each of the three teams prints <code>serverside-applied</code> lines for namespace, resourcequota, limitrange, networkpolicy and rolebinding.</p></section><section class="step" id="l6"><div class="meta"><b>Step 6</b> · Slide 12, ~3 min · run from devex-lab/</div><h3>Deploy the checkout team's first service</h3><div class="say"><div class="lbl">Say</div><p>Use the Module 1 golden path inside the new tenancy, then see the quota track it.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>../pe-lab/golden/deploy.sh cart-api checkout quay.io/nginx/nginx-unprivileged:1.31.10-alpine 8080
+kubectl -n checkout get deploy,pods
+kubectl -n checkout describe resourcequota checkout-quota | sed -n '1,16p'</pre><div class="lbl">Expect</div><pre>Warning: resource namespaces/checkout is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+namespace/checkout configured
+serviceaccount/cart-api created
+deployment.apps/cart-api created
+service/cart-api created
+poddisruptionbudget.policy/cart-api created
+Waiting for deployment "cart-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "cart-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "cart-api" successfully rolled out
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+… (14 more lines)</pre></div><div class="lbl">Explain</div><ul><li>The golden path and the tenancy template are <b>independent products</b> that compose: the template makes the safe room; the path puts a safe service in it.</li><li><b>About the warning:</b> <code>checkout</code> was created by <b>server-side</b> apply (the onboarding script), and the Module 1 script re-applies the namespace with <b>client-side</b> apply, which expects a saved 'last-applied' note that server-side apply never writes. kubectl patches it automatically, so nothing breaks — but it is the same two-tools-one-object drift you met in Module 2. Module 8 (GitOps) removes it by giving each object exactly one owner.</li><li>The quota's <code>Used</code> column is the live bill: two pods at 50m/64Mi requests and 200m/128Mi limits each. The limits quota is the tight one — it will hit its ceiling first.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>cart-api</code> is <b>2/2</b> and the quota shows <code>limits.cpu 400m / 1</code> and <code>pods 2 / 10</code>.</p></section><section class="step" id="l7"><div class="meta"><b>Step 7</b> · Slide 13, ~5 min · run from devex-lab/</div><h3>Test the guardrails: quota and defaults</h3><div class="say"><div class="lbl">Say</div><p>Try to exceed the team's quota, and apply a sloppy manifest with no resource settings. See the platform contain both.</p></div><div class="do"><div class="lbl">Type · Scale past the quota</div><pre>kubectl -n checkout scale deploy/cart-api --replicas=8
+sleep 6
+kubectl -n checkout get deploy cart-api
+kubectl -n checkout get events --field-selector reason=FailedCreate -o custom-columns=MESSAGE:.message | head -3 | cut -c1-230
+kubectl -n checkout scale deploy/cart-api --replicas=2 &gt;/dev/null
+# terminating pods still count against the quota: wait until it is released
+until [ "$(kubectl -n checkout get resourcequota checkout-quota -o jsonpath='{.status.used.pods}')" = 2 ]; do sleep 1; done
+kubectl -n checkout get resourcequota checkout-quota</pre><div class="lbl">Expect</div><pre>deployment.apps/cart-api scaled
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+cart-api   5/8     5            5           6s
+MESSAGE
+Error creating: pods "cart-api-bd47fc87d-m4jv8" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
+Error creating: pods "cart-api-bd47fc87d-lvvj8" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
+NAME             REQUEST                                                             LIMIT                                          AGE
+checkout-quota   pods: 2/10, requests.cpu: 100m/500m, requests.memory: 128Mi/512Mi   limits.cpu: 400m/1, limits.memory: 256Mi/1Gi   9s</pre><div class="lbl">Type · Apply a manifest with no resources</div><pre>cat &gt; sloppy.yaml &lt;&lt;'EOF'
+apiVersion: v1
+kind: Pod
+metadata: {name: sloppy, namespace: checkout, labels: {app: sloppy}}
+spec:
+  securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+  containers:
+    - name: app
+      image: quay.io/nginx/nginx-unprivileged:1.31.10-alpine
+      securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+EOF
+kubectl apply -f sloppy.yaml
+kubectl -n checkout get pod sloppy -o jsonpath='{.spec.containers[0].resources}'; echo
+kubectl -n checkout delete pod sloppy --now &gt;/dev/null</pre><div class="lbl">Expect</div><pre>pod/sloppy created
+{"limits":{"cpu":"200m","memory":"128Mi"},"requests":{"cpu":"50m","memory":"64Mi"}}</pre></div><div class="lbl">Explain</div><ul><li>Asking for 8 replicas, the Deployment controller creates only as many pods as the <b>quota</b> allows (5 at 200m CPU limit each) and records a <code>FailedCreate</code> event naming the exact limit. The platform said no — politely, precisely, with no human involved.</li><li><b>Watch the last two lines.</b> After scaling back down, the loop waits until the quota shows <code>pods: 2</code>. Pods that are terminating still count against the quota until they are fully gone — if you apply something immediately, it can be rejected for quota you thought you had freed. That is a real surprise worth knowing before you debug it in production.</li><li>The sloppy pod has <b>no resource settings</b>, yet the API server filled in <code>requests</code> and <code>limits</code> from the <b>LimitRange</b>. Without defaults, a quota would reject it outright (a quota on CPU requires every pod to declare CPU). Defaults make quotas usable.</li><li>Both controls are <b>automatic and preventive</b>: they run at admission, before anything is scheduled. That is the difference between a guardrail and an incident report.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>You see <code>exceeded quota: checkout-quota</code>, the deployment short of 8 ready pods, and the sloppy pod's resources printed with <code>200m</code>/<code>128Mi</code> limits and <code>50m</code>/<code>64Mi</code> requests.</p></section><section class="step" id="l8"><div class="meta"><b>Step 8</b> · Slide 14, ~5 min · run from devex-lab/</div><h3>Test access control — and find a gap</h3><div class="cue"><b>Open with Priya:</b> Thursday 13:30. Priya asks, as a joke, whether she could delete the network rule. Marco laughs, then checks. She can. The guardrail he shipped three hours ago is removable by the people it constrains.</div><div class="say"><div class="lbl">Say</div><p>Impersonate a checkout developer and ask Kubernetes what they may do. Check the answers against what the team should be allowed.</p></div><div class="do"><div class="lbl">Type · Ask what priya can do</div><pre>who="--as=priya --as-group=team-checkout"
+echo "create deployments in checkout : $(kubectl auth can-i create deployments -n checkout $who)"
+echo "create deployments in payments : $(kubectl auth can-i create deployments -n payments $who)"
+echo "list nodes (cluster-wide)      : $(kubectl auth can-i list nodes $who)"
+echo "create rolebindings in checkout: $(kubectl auth can-i create rolebindings -n checkout $who)"
+echo "delete networkpolicies in checkout: $(kubectl auth can-i delete networkpolicies -n checkout $who)"
+echo "delete resourcequotas in checkout : $(kubectl auth can-i delete resourcequotas -n checkout $who)"</pre><div class="lbl">Expect</div><pre>create deployments in checkout : yes
+create deployments in payments : no
+Warning: resource 'nodes' is not namespace scoped
+
+list nodes (cluster-wide)      : no
+create rolebindings in checkout: no
+delete networkpolicies in checkout: yes
+delete resourcequotas in checkout : no</pre></div><div class="lbl">Explain</div><ul><li><code>--as</code> and <code>--as-group</code> make the API server evaluate a request <b>as that identity</b>, without needing their credentials. It is the safest way to test RBAC.</li><li>The first four answers are right: the team can run its own workloads, cannot touch another team's namespace or the cluster, and cannot grant itself more access.</li><li><b>The fifth answer is a gap.</b> The built-in <code>edit</code> role lets a team delete its own NetworkPolicy — the very guardrail we just installed. The quota is safe (the team cannot delete it), the network rule is not. Built-in roles are convenient defaults, not a security design. The next step closes the gap.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Four answers match expectations; <code>delete networkpolicies in checkout</code> prints <b>yes</b> — the gap.</p></section><section class="step" id="l9"><div class="meta"><b>Step 9</b> · Slide 14, ~4 min · run from devex-lab/</div><h3>Close the gap with a purpose-built role</h3><div class="say"><div class="lbl">Say</div><p>Replace <code>edit</code> with a role that grants exactly what developers need, and re-run onboarding for every team.</p></div><div class="do"><div class="lbl">Type · Create the role and re-onboard</div><pre>cat &gt; onboarding/developer-role.yaml &lt;&lt;'EOF'
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: fastbite-developer
+  labels: {platform.fastbite.io/managed-by: onboard-team, platform.fastbite.io/plane: security}
+rules:
+  - apiGroups: [""]
+    resources: [pods, pods/log, services, configmaps, persistentvolumeclaims]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [""]
+    resources: [events]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments, replicasets, statefulsets]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [batch]
+    resources: [jobs, cronjobs]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [policy]
+    resources: [poddisruptionbudgets]
+    verbs: [get, list, watch, create, update, patch, delete]
+EOF
+kubectl apply --server-side --field-manager=fastbite-platform -f onboarding/developer-role.yaml
+sed -i 's/ROLE=${ROLE:-edit}/ROLE=${ROLE:-fastbite-developer}/; s/default: edit/default: fastbite-developer/' onboard-team.sh
+# a RoleBinding's roleRef cannot be changed in place, so delete the old bindings first
+for t in checkout payments catalog; do kubectl -n $t delete rolebinding team-developers --ignore-not-found &gt;/dev/null; ./onboard-team.sh $t &gt;/dev/null; done
+who="--as=priya --as-group=team-checkout"
+echo "create deployments in checkout    : $(kubectl auth can-i create deployments -n checkout $who)"
+echo "delete networkpolicies in checkout: $(kubectl auth can-i delete networkpolicies -n checkout $who)"
+echo "create deployments in payments    : $(kubectl auth can-i create deployments -n payments $who)"</pre><div class="lbl">Expect</div><pre>clusterrole.rbac.authorization.k8s.io/fastbite-developer serverside-applied
+create deployments in checkout    : yes
+delete networkpolicies in checkout: no
+create deployments in payments    : no</pre></div><div class="lbl">Explain</div><ul><li><code>fastbite-developer</code> lists <b>exactly</b> the verbs and resources a developer needs: workloads, services, config, jobs, disruption budgets, and read-only events. NetworkPolicy, ResourceQuota, LimitRange and RoleBinding are <b>absent</b>, so the team cannot weaken its own guardrails.</li><li>A <code>RoleBinding</code>'s <code>roleRef</code> is <b>immutable</b>, which is why the old bindings are deleted before onboarding re-runs. Knowing which fields cannot change in place is exactly the kind of detail that makes an upgrade script fail at 2 a.m.</li><li>The same <code>onboard-team.sh</code> now applies the fixed role to <b>all three teams</b> — one change, no tickets. That is the payoff of tenancy as code.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>create deployments in checkout: yes</code>, <code>delete networkpolicies in checkout: no</code>, <code>create deployments in payments: no</code>.</p></section><section class="step" id="l10"><div class="meta"><b>Step 10</b> · Slide 15, ~5 min · run from devex-lab/</div><h3>Test whether the network policy is actually enforced</h3><div class="cue"><b>Open with Priya:</b> Thursday 15:00. Marco writes a probe. The request goes straight through. The guardrail he thought he had was only a request. It goes on the Module 12 list.</div><div class="say"><div class="lbl">Say</div><p>A NetworkPolicy is only a request. Check whether your cluster's network plugin honours it.</p></div><div class="do"><div class="lbl">Type · Create the test script</div><pre>cat &gt; netpol-test.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# Is traffic from another namespace into 'checkout' blocked? exit 0 = blocked (enforced), 1 = allowed (not enforced)
+IMG=$1
+kubectl -n default delete pod np-probe --ignore-not-found --now &gt;/dev/null 2&gt;&amp;1
+kubectl -n default run np-probe --image="$IMG" --restart=Never --command -- wget -q -T4 -O /dev/null http://cart-api.checkout &gt;/dev/null
+for i in $(seq 1 40); do
+  phase=$(kubectl -n default get pod np-probe -o jsonpath='{.status.phase}')
+  case $phase in Succeeded|Failed) break;; esac; sleep 1
+done
+kubectl -n default delete pod np-probe --now &gt;/dev/null 2&gt;&amp;1
+if [ "$phase" = Succeeded ]; then
+  echo "default -&gt; checkout: ALLOWED. The policy exists but this cluster does NOT enforce it."; exit 1
+else
+  echo "default -&gt; checkout: BLOCKED. This cluster enforces NetworkPolicy."; exit 0
+fi
+EOF
+chmod +x netpol-test.sh</pre><div class="lbl">Type · Run both checks</div><pre>echo "same namespace (cart-api -&gt; itself):"
+kubectl -n checkout exec deploy/cart-api -- wget -q -T4 -O /dev/null http://cart-api &amp;&amp; echo "  ALLOWED (expected: same-namespace traffic is permitted)"
+echo "other namespace:"
+./netpol-test.sh quay.io/nginx/nginx-unprivileged:1.31.10-alpine; echo "exit code: $?"</pre><div class="lbl">Expect</div><pre>same namespace (cart-api -&gt; itself):
+  ALLOWED (expected: same-namespace traffic is permitted)
+other namespace:
+default -&gt; checkout: ALLOWED. The policy exists but this cluster does NOT enforce it.
+exit code: 1</pre></div><div class="lbl">Explain</div><ul><li>The API server <b>accepts</b> a NetworkPolicy no matter what network plugin is installed. Enforcement is the plugin's job. A cluster whose plugin ignores policies shows <b>zero errors</b> and <b>zero protection</b>.</li><li><b>Read your own result.</b> In the environment where this page's output was captured, kind's default network plugin did <b>not</b> block the request — the policy was accepted but not enforced. If your run prints <code>BLOCKED</code>, your cluster enforces policies. Either answer is a valid learning outcome; the unsafe outcome is never checking.</li><li>Sources disagree on whether kind's default plugin enforces policies, so you test instead of trusting. Module 12 (Security) installs a plugin that enforces policy and re-runs this exact script until it prints <code>BLOCKED</code>.</li><li>In a real platform, this test belongs in CI for the cluster itself: <b>every guardrail needs a test that proves it works</b>.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Same-namespace traffic is allowed. The other-namespace line tells you honestly whether your cluster enforces policy (it is not enforced in the captured run).</p></section><section class="step" id="l11"><div class="meta"><b>Step 11</b> · Slides 16–17, ~5 min · run from devex-lab/</div><h3>Map the cluster back onto the five planes and record the architecture</h3><div class="say"><div class="lbl">Say</div><p>Ask the cluster what the platform consists of, mark tenancy as built, and save the architecture snapshot.</p></div><div class="do"><div class="lbl">Type · List what onboarding created, by plane</div><pre>for plane in resource security; do
+  echo "== plane: $plane"
+  kubectl get ns,resourcequota,limitrange,networkpolicy,rolebinding -A \
+    -l platform.fastbite.io/plane=$plane,platform.fastbite.io/managed-by=onboard-team \
+    --no-headers -o custom-columns=KIND:.kind,NAMESPACE:.metadata.namespace,NAME:.metadata.name
+done</pre><div class="lbl">Expect</div><pre>== plane: resource
+Namespace       &lt;none&gt;     catalog
+Namespace       &lt;none&gt;     checkout
+Namespace       &lt;none&gt;     payments
+ResourceQuota   catalog    catalog-quota
+ResourceQuota   checkout   checkout-quota
+ResourceQuota   payments   payments-quota
+LimitRange      catalog    catalog-defaults
+LimitRange      checkout   checkout-defaults
+LimitRange      payments   payments-defaults
+… (7 more lines)</pre><div class="lbl">Type · Update the inventory and save a snapshot</div><pre>sed -i 's/^tenancy,\(.*\),planned$/tenancy,\1,built/' capabilities.csv
+./coverage.sh
+./netpol-test.sh quay.io/nginx/nginx-unprivileged:1.31.10-alpine &gt;/dev/null; enforced=$([ $? -eq 0 ] &amp;&amp; echo true || echo false)
+built=$(awk -F, 'NR&gt;1 &amp;&amp; $5=="built"' capabilities.csv | wc -l); total=$(($(wc -l &lt; capabilities.csv)-1))
+kubectl -n platform-system create configmap platform-architecture \
+  --from-literal=capabilities_built="$built/$total" \
+  --from-literal=teams_onboarded="checkout,payments,catalog" \
+  --from-literal=developer_role="fastbite-developer" \
+  --from-literal=netpol_enforced="$enforced" \
+  --from-literal=next_slice="build_test"
+kubectl -n platform-system get cm platform-architecture -o jsonpath='{.data}'; echo</pre><div class="lbl">Expect</div><pre>developer-control      1/4 built  [#...]
+integration-delivery   0/3 built  [...]
+monitoring-logging     0/1 built  [.]
+resource               2/4 built  [##..]
+security               1/2 built  [#.]
+configmap/platform-architecture created
+{"capabilities_built":"4/14","developer_role":"fastbite-developer","netpol_enforced":"false","next_slice":"build_test","teams_onboarded":"checkout,payments,catalog"}</pre></div><div class="lbl">Explain</div><ul><li>The labels you put on every object let the cluster itself answer 'what does the resource plane consist of?' — the architecture diagram is <b>queryable</b>, not just a slide.</li><li>The inventory's <code>tenancy</code> row flips to <code>built</code>, so the <code>resource</code> plane's coverage rises. The coverage report is how the platform team shows progress against the map.</li><li><code>netpol_enforced</code> is recorded <b>as measured</b>, not as hoped. Module 12 will flip it to <code>true</code> — and the scorecard will prove it.</li><li>You now have three ConfigMaps side by side in <code>platform-system</code>: <b>baseline</b> (Module 1), <b>scorecard</b> (Module 2), <b>architecture</b> (Module 3).</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>kubectl -n platform-system get cm</code> lists <code>platform-baseline</code>, <code>devex-scorecard</code> and <code>platform-architecture</code>; the resource plane's coverage is higher than in step 2.</p></section><h2 id="notes">Part 3: Teaching notes</h2><div class="card"><h3>Where students get stuck</h3><div class="warn">Steps 8–10 are the heart of the module: the gaps are real. Pause on each failure and ask the room what they expected.</div><div class="warn">The NetworkPolicy is accepted but not enforced by this cluster's default CNI. Do not hide that: Module 12 installs an enforcing one.</div><div class="warn">Resist adding more domains to the inventory. The point is choosing one slice.</div></div><div class="card"><h3>Questions you will be asked</h3><dl class="faq"><dt>Why not build all 14 capabilities?</dt><dd>Because you will build the wrong ones. Each module adds one slice the data supports.</dd><dt>Why a custom role instead of the built-in edit role?</dt><dd>Step 8 shows what the built-in role allows that you did not intend. The lab finds it, then fixes it.</dd><dt>What is an ADR for?</dt><dd>So the next engineer can read why a decision was made, not only what was decided.</dd></dl></div><div class="card"><h3>How to close</h3><p>Show the architecture ConfigMap: <i>"The platform describes itself, and every module updates this record."</i></p><h3>Homework</h3><p>Fill your own capability inventory with built / planned / missing. Do not fix anything yet.</p></div></main></div></body></html>

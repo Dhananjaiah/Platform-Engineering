@@ -1,0 +1,38 @@
+# 09 - DevEx Course: Platform Engineering & Developer Experience (Udemy)
+
+> Part of the [Platform-Engineering](../README.md) repo. Modules 00-08 are the Staff-interview track (markdown, hand-typed labs); this folder is the **Udemy course** track: beginner-friendly HTML slides and labs, one running story, one growing cluster.
+
+## Build an Internal Developer Platform
+
+A hands-on course for Udemy. One running story — **Priya's first weeks at Fastbite**, a 40-developer food-delivery
+startup — and one growing artifact: the `fastbite-platform` cluster. Every module has:
+
+- **`Slides.html`** — a keyboard-driven deck (← → to move, Ctrl+P for PDF) built around the day's story
+- **`demo.html`** — a step-by-step lab with copy-ready commands and **real captured output**
+- (coming per module) a lecture script and quiz
+
+## Modules
+
+| # | Module | Status | Slides | Lab |
+|---|---|---|---|---|
+| 1 | The Platform Engineering Mindset | ✅ built & verified (rebuilt on pinned versions, 2026-12-04) | [slides](Module01-Platform-Mindset/Slides.html) | [lab](Module01-Platform-Mindset/demo.html) |
+| 2 | DevEx Fundamentals (DORA, SPACE, friction audit) | ✅ built & verified | [slides](Module02-DevEx-Fundamentals/Slides.html) | [lab](Module02-DevEx-Fundamentals/demo.html) |
+| 3 | Platform Architecture & Reference Design | ✅ built & verified | [slides](Module03-Platform-Architecture/Slides.html) | [lab](Module03-Platform-Architecture/demo.html) |
+| 4 | Infrastructure Foundations (OpenTofu, Crossplane) | ✅ built & verified | [slides](Module04-Infrastructure-Foundations/Slides.html) | [lab](Module04-Infrastructure-Foundations/demo.html) |
+| 5 | Backstage: Your Developer Portal | ✅ built & verified | [slides](Module05-Backstage-Portal/Slides.html) | [lab](Module05-Backstage-Portal/demo.html) |
+| 6 | Software Templates & Golden Paths | ✅ built & verified | [slides](Module06-Templates-Golden-Paths/Slides.html) | [lab](Module06-Templates-Golden-Paths/demo.html) |
+| 7 | CI/CD: A Pipeline in Every Golden Path | ✅ built & verified | [slides](Module07-CICD-Pipelines/Slides.html) | [lab](Module07-CICD-Pipelines/demo.html) |
+| 8 | GitOps & Progressive Delivery (Argo CD, Rollouts) | ✅ built & verified | [slides](Module08-GitOps-Progressive-Delivery/Slides.html) | [lab](Module08-GitOps-Progressive-Delivery/demo.html) |
+| 9 | Developer Environments & Preview Envs | planned | | |
+| 10 | Platform APIs & Self-Service (CRDs, CLI) | planned | | |
+| 11 | Observability as a Platform Capability | planned | | |
+| 12 | Security, Policy & Compliance | planned | | |
+| 13 | Operating the Platform as a Product | planned | | |
+| 14 | AI in Platform Engineering & DevEx | planned | | |
+| 15 | Capstone | planned | | |
+| 16 | Career & Next Steps | planned | | |
+
+**Versions:** every tool is pinned to the current stable release, checked against official sources — see [VERSIONS.md](VERSIONS.md). Builds abort if your tools differ.
+
+Rebuild any module with `python3 build/m01_lab.py` (needs Docker, kind, kubectl, helm; set `PE_BIN` to a directory holding them if they are not on `PATH`). Open `Module01-Platform-Mindset/demo.html` in a browser to start. See [SANDBOX-NOTES.md](SANDBOX-NOTES.md) for how the
+labs were verified.

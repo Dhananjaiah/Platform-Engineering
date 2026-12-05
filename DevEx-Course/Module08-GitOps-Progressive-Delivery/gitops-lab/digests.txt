@@ -1,0 +1,3 @@
+v1 localhost:5001/eta-api@sha256:bcab9dd2f4ac57835eed0439f8790a592a6f7d4ddd850b6069bd3b53aa6b66bf
+v2 localhost:5001/eta-api@sha256:3fba237080b4d4db859b0ee4bc6783574a3411ffac4a3e5665f0dc774ed7f015
+v3 localhost:5001/eta-api@sha256:f4a8c3c3aa7d4b684f4a0b0248e2caa65f427021ff0426f160ef892a2d15b90f

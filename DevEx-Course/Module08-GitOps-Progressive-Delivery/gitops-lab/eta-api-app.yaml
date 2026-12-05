@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata: {name: checkout, namespace: argocd}
+spec:
+  description: Everything the checkout team deploys
+  sourceRepos: ['git://gitserver.argocd.svc:9418/*']
+  destinations: [{namespace: checkout, server: 'https://kubernetes.default.svc'}]
+  clusterResourceWhitelist: []
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: {name: eta-api, namespace: argocd}
+spec:
+  project: checkout
+  source: {repoURL: 'git://gitserver.argocd.svc:9418/fastbite-config.git', targetRevision: main, path: apps/eta-api}
+  destination: {server: 'https://kubernetes.default.svc', namespace: checkout}
+  syncPolicy: {automated: {prune: true, selfHeal: true}}
