@@ -1,0 +1,74 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: fastbite-service
+  title: Fastbite service (golden path)
+  description: A web service with the safe defaults built in, ready to deploy.
+spec:
+  owner: group:default/platform-team
+  type: service
+  parameters:
+    - title: About the service
+      required: [name, description, team]
+      properties:
+        name:
+          title: Service name
+          type: string
+          pattern: '^[a-z][a-z0-9-]{2,30}$'
+          description: Lower-case letters, digits and dashes.
+        description:
+          title: What does it do?
+          type: string
+        team:
+          title: Owning team
+          type: string
+          pattern: '^[a-z][a-z0-9]{2,20}$'
+          description: The team name without the team- prefix, for example checkout.
+    - title: Options
+      properties:
+        database:
+          title: Needs a PostgreSQL database
+          type: boolean
+          default: false
+        newTeam:
+          title: This team is new, create its catalog entry too
+          type: boolean
+          default: false
+  steps:
+    - id: service
+      name: Create the service files
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+          description: ${{ parameters.description }}
+          team: ${{ parameters.team }}
+          database: ${{ parameters.database }}
+    - id: database
+      name: Add the database request
+      if: ${{ parameters.database }}
+      action: fetch:template
+      input:
+        url: ./skeleton-db
+        targetPath: ./k8s
+        values:
+          name: ${{ parameters.name }}
+          team: ${{ parameters.team }}
+    - id: team
+      name: Add the team to the catalog
+      if: ${{ parameters.newTeam }}
+      action: fetch:template
+      input:
+        url: ./skeleton-team
+        values:
+          team: ${{ parameters.team }}
+    - id: publish
+      name: Publish
+      action: fastbite:publish:folder
+      input:
+        name: ${{ parameters.name }}
+  output:
+    links:
+      - title: Where the files are
+        url: file://${{ steps.publish.output.path }}

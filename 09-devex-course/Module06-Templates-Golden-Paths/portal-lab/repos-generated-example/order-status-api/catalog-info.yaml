@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: order-status-api
+  description: Shows a customer where their order is.
+  annotations:
+    fastbite.io/namespace: checkout
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/team-checkout
+  system: fastbite-ordering

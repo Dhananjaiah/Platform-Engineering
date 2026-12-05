@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 6 Lab — Software Templates and Golden Paths</title><style>:root{--paper:#faf8f4;--card:#fff;--ink:#1f2328;--mute:#69707a;--rule:#e4dfd5;--brand:#0f766e;--brand-d:#0b4f4a;--amber:#b45309;--amber-bg:#fff7e6;--ok:#15803d;--ok-bg:#ecf8f0;--term:#12171d;--term-bar:#1d252e;--term-ink:#d7e3ea;--out-bg:#f1efe9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--brand)}p,li,.goal,.ct{overflow-wrap:anywhere}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efece4;padding:1px 6px;border-radius:5px}
+header.top{background:#10231f;color:#e8f4f1;border-bottom:6px solid var(--brand)}
+header.top .in{max-width:1180px;margin:0 auto;padding:40px 28px 30px}
+.eyebrow{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#6ee7d8}
+header.top h1{margin:8px 0 10px;font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:800}
+header.top p{margin:0;max-width:760px;color:#bcd7d2}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid #2f5a53;border-radius:6px;padding:3px 11px;font:12.5px ui-monospace,Menlo,monospace;color:#9fd8cf}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:26px 16px 40px 28px;border-right:1px solid var(--rule)}
+nav.side .grp{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+nav.side a{display:flex;gap:10px;padding:6px 0;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px dashed var(--rule)}
+nav.side a:hover{color:var(--brand)}nav.side .n{flex:0 0 20px;color:var(--brand);font-weight:800}
+main{padding:30px 34px 100px;min-width:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:4px 14px 14px 4px;border-left:5px solid var(--brand);padding:20px 26px;margin-bottom:26px}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--brand-d)}.rules{margin:0;padding-left:20px}
+.step{position:relative;margin:0 0 34px;padding:0 0 0 76px;scroll-margin-top:14px}
+.step::before{content:"";position:absolute;left:27px;top:62px;bottom:-34px;width:2px;background:var(--rule)}
+.step:last-of-type::before{display:none}
+.step-num{position:absolute;left:0;top:0;width:56px;height:56px;border:3px solid var(--brand);border-radius:16px 16px 16px 4px;display:grid;place-items:center;font:800 24px ui-monospace,Menlo,monospace;color:var(--brand);background:var(--paper)}
+.step-top{display:block}.step-top h2{margin:2px 0 6px;font-size:22px;line-height:1.25;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font:12px ui-monospace,Menlo,monospace;color:var(--mute);border:1px solid var(--rule);border-radius:4px;padding:0 8px}
+.goal{margin:14px 0 6px;font-size:16px}.folder{font-size:12.5px;color:var(--mute);margin:0 0 4px}
+.story{background:var(--amber-bg);border:1px dashed #e3b45f;border-radius:10px;padding:10px 16px;margin:14px 0}
+.story-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.code{margin:12px 0 0;border-radius:10px 10px 0 0;overflow:hidden;background:var(--term);box-shadow:0 1px 0 #000 inset}
+.code-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 8px 5px 14px;background:var(--term-bar);color:#8fa3b0;font:12px ui-monospace,Menlo,monospace}
+.code-bar span::before{content:"$ ";color:#6ee7d8}
+.copy{background:transparent;color:#c7d8e0;border:1px solid #3a4856;border-radius:5px;padding:2px 10px;font:12px ui-monospace,Menlo,monospace;cursor:pointer}
+.copy:hover{background:#2a3643}.copy.done{color:#6ee7d8;border-color:#6ee7d8}
+.code pre{margin:0;padding:13px 16px;color:var(--term-ink);overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.output{margin:0 0 6px;background:var(--out-bg);border:1px solid var(--rule);border-top:0;border-radius:0 0 10px 10px}
+.output-label{font:800 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px 14px 0}
+.output.real .output-label::after{content:"  ·  real captured output";color:var(--ok);letter-spacing:.04em;text-transform:none;font-weight:700}
+.output pre{margin:0;padding:6px 14px 12px;overflow-x:auto;font:12.7px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2d3339}
+.code + .code{margin-top:18px}
+.why{margin:18px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--brand)}
+.why-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-d)}.why ul{margin:6px 0;padding-left:18px}.why li{margin:5px 0}
+.check{margin-top:16px;display:flex;gap:12px;align-items:baseline;background:var(--ok-bg);border:1px solid #bfe3cb;border-radius:8px;padding:9px 14px}
+.check>span{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+@media(max-width:820px){.wrap{display:block}nav.side{display:none}main{padding:20px 16px 80px}.step{padding-left:0}.step::before{display:none}.step-num{position:static;margin-bottom:8px}}
+
+.file{display:none}
+.story{background:#fff8e8;border:1px solid #f0dcae;border-left:5px solid #e0a526;border-radius:8px;padding:12px 18px;margin:14px 0}
+.story .story-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#a06d00}
+.output.real .output-label::after{content:" · captured from a real run";color:var(--good);text-transform:none;letter-spacing:0;font-weight:600}
+.file{margin:12px 0;border-radius:8px;overflow:hidden;background:var(--code)}
+</style></head><body>
+<header class="top"><div class="in"><div class="eyebrow">Platform Engineering &amp; DevEx · Module 6</div><h1>Module 6 Lab — Software Templates and Golden Paths</h1>
+<p>Turn the one good service into a template. A developer fills in a four-question form and gets a safe, catalogued, deployable service, and you write the custom step that makes it work.</p><div class="meta"><span>Level: intermediate</span><span>~100 min</span><span>Needs: Modules 1–5, Node.js 24</span><span>Uses: Backstage scaffolder, TypeScript</span></div></div></header>
+<div class="wrap"><nav class="side"><div class="grp">Lab steps</div><a href="#step-1"><span class="n">1</span><span>Check what Module 5 left behind</span></a><a href="#step-2"><span class="n">2</span><span>Read a template the way the scaffolder does</span></a><a href="#step-3"><span class="n">3</span><span>Write the golden-path skeleton</span></a><a href="#step-4"><span class="n">4</span><span>Write the template: the form and the steps</span></a><a href="#step-5"><span class="n">5</span><span>Extend the scaffolder with your own action</span></a><a href="#step-6"><span class="n">6</span><span>Register the template and restart the portal</span></a><a href="#step-7"><span class="n">7</span><span>Try to break the form</span></a><a href="#step-8"><span class="n">8</span><span>Create the service from the template</span></a><a href="#step-9"><span class="n">9</span><span>Deploy it as Priya, and find a gap</span></a><a href="#step-10"><span class="n">10</span><span>Fix the dangling owner for good</span></a><a href="#step-11"><span class="n">11</span><span>Record the result and clean up</span></a></nav><main>
+<div class="card"><h2>The story so far</h2><p>Priya's team needs a new service. Marco wants the safe way to be the <b>only easy way</b>: a <b>golden path</b>. He builds a Backstage template with the Module 1 security defaults, the Module 4 database as an option, and the catalog entry from Module 5 created automatically.</p><p><b>What is real:</b> the template, the custom action, the task runs, the rejections, the deployment as Priya and the catalog results all ran for real in this lab. The <i>publish</i> step writes to a local folder because the course has no Git host; the template code is otherwise what you would use. The people and team names are fictional.</p></div>
+<section class="step" id="step-1"><div class="step-top"><div class="step-num">1</div><div><h2>Check what Module 5 left behind</h2><div class="tags"><span>Slide 3</span><span>~3 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 09:00.</b> Priya's team wants a new service, <code>order-status-api</code>. Last time, a developer copied cart-api's YAML and forgot the security settings. Marco wants the safe way to be the <b>only</b> easy way.</div><p class="goal"><b>Goal:</b> Confirm the portal project, the catalog files and the running services.</p><div class="folder">Run from: <code>portal-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>ls
+ls catalog
+kubectl get deploy -A -l team
+kubectl auth can-i create deployments -n checkout --as=priya --as-group=team-checkout</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>catalog
+check-orphans.py
+fastbite-portal
+gen-catalog.py
+cluster.yaml
+draft.yaml
+org.yaml
+NAMESPACE   NAME           READY   UP-TO-DATE   AVAILABLE   AGE
+catalog     menu-api       2/2     2            2           114m
+checkout    cart-api       2/2     2            2           113m
+payments    payments-api   2/2     2            2           114m
+yes</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>You should still have <code>portal-lab/</code> from Module 5 with the <code>fastbite-portal</code> app, the <code>catalog/</code> files, the generator and the orphan checker.</li><li>The cluster still has the services from Modules 1–4. Priya's permission to create Deployments in her own namespace (Module 3) is what the template's output will rely on.</li><li><b>Node 24</b> is still required, as in Module 5.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">You see <code>fastbite-portal</code>, <code>catalog</code>, <code>gen-catalog.py</code> and <code>check-orphans.py</code>, and the last command prints <code>yes</code>.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Read a template the way the scaffolder does</h2><div class="tags"><span>Slides 4–5</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Look at the example template Backstage ships, and see the three parts of every template.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>grep -n "^kind:\|^  parameters:\|^  steps:\|^  output:\|action:" fastbite-portal/examples/template/template.yaml
+echo "--- the files the template copies:"
+ls fastbite-portal/examples/template/content</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>3:kind: Template
+14:  parameters:
+39:  steps:
+43:      action: fetch:template
+54:      action: publish:github
+63:      action: catalog:register
+71:      action: notification:send
+81:  output:
+--- the files the template copies:
+catalog-info.yaml
+index.js
+package.json</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>A template is just a catalog entity of <code>kind: Template</code>. It has <b>parameters</b> (the form a developer fills in), <b>steps</b> (actions the scaffolder runs) and <b>output</b> (links shown at the end).</li><li>The example's last two actions publish to <b>GitHub</b> and register the result. We have no GitHub here, so we will build our own publish step in a few minutes. That is a skill you will need anyway: every company has a step the built-in actions do not cover.</li><li>The files in <code>content/</code> are the <b>skeleton</b>: ordinary files with <code>${{ values.name }}</code> placeholders.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">You can name the three sections, and see <code>fetch:template</code> and <code>publish:github</code> among the actions.</div></div></section><section class="step" id="step-3"><div class="step-top"><div class="step-num">3</div><div><h2>Write the golden-path skeleton</h2><div class="tags"><span>Slides 6–7</span><span>~8 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 09:20.</b> Marco turns the one good example into a skeleton. Everything Priya must get right is already right.</div><p class="goal"><b>Goal:</b> Create the files every new Fastbite service starts with, safe defaults included.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Create the skeleton files</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p templates/fastbite-service/skeleton
+cat &gt; templates/fastbite-service/skeleton/catalog-info.yaml &lt;&lt;'EOF'
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.name }}
+  description: ${{ values.description }}
+  annotations:
+    fastbite.io/namespace: ${{ values.team }}
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/team-${{ values.team }}
+  system: fastbite-ordering
+{%- if values.database %}
+  dependsOn: [resource:default/${{ values.name }}-db]
+{%- endif %}
+EOF
+mkdir -p templates/fastbite-service/skeleton/k8s
+cat &gt; templates/fastbite-service/skeleton/k8s/app.yaml &lt;&lt;'EOF'
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ${{ values.name }}-site
+  namespace: ${{ values.team }}
+data:
+  index.html: |
+    &lt;h1&gt;${{ values.name }}&lt;/h1&gt;
+    &lt;p&gt;${{ values.description }}&lt;/p&gt;
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ${{ values.name }}
+  namespace: ${{ values.team }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${{ values.name }}
+  namespace: ${{ values.team }}
+  labels: {app: ${{ values.name }}, team: ${{ values.team }}}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: ${{ values.name }}}
+  template:
+    metadata:
+      labels: {app: ${{ values.name }}, team: ${{ values.team }}}
+    spec:
+      serviceAccountName: ${{ values.name }}
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: quay.io/nginx/nginx-unprivileged:1.31.10-alpine
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /, port: 8080}, initialDelaySeconds: 10}
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: site, mountPath: /usr/share/nginx/html}
+      volumes:
+        - name: site
+          configMap: {name: ${{ values.name }}-site}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ${{ values.name }}
+  namespace: ${{ values.team }}
+spec:
+  selector: {app: ${{ values.name }}}
+  ports: [{port: 80, targetPort: 8080}]
+EOF
+mkdir -p templates/fastbite-service/skeleton-db
+cat &gt; templates/fastbite-service/skeleton-db/database.yaml &lt;&lt;'EOF'
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Database
+metadata:
+  name: ${{ values.name }}-db
+  namespace: ${{ values.team }}
+spec:
+  size: small
+EOF
+mkdir -p templates/fastbite-service/skeleton-team
+cat &gt; templates/fastbite-service/skeleton-team/team.yaml &lt;&lt;'EOF'
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-${{ values.team }}
+  description: The ${{ values.team }} team.
+spec:
+  type: team
+  parent: engineering
+  children: []
+EOF
+find templates -type f | sort; wc -l templates/fastbite-service/skeleton/k8s/app.yaml</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>templates/fastbite-service/skeleton-db/database.yaml
+templates/fastbite-service/skeleton-team/team.yaml
+templates/fastbite-service/skeleton/catalog-info.yaml
+templates/fastbite-service/skeleton/k8s/app.yaml
+60 templates/fastbite-service/skeleton/k8s/app.yaml</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>k8s/app.yaml</code> is Module 1's golden path as a template: <b>non-root</b>, <b>no privilege escalation</b>, all capabilities dropped, <b>resource requests and limits</b>, probes, and its own ServiceAccount. A developer who generates a service gets these without knowing they exist.</li><li><code>catalog-info.yaml</code> is the service's <b>catalog entry</b>, with the owner filled in from the form. Because the entry is created with the service, the dangling-owner problem from Module 5 cannot start here.</li><li>Two <b>optional</b> pieces live in separate folders: <code>skeleton-db/</code> asks for a Database through the Module 4 API, and <code>skeleton-team/</code> creates the team's catalog entry. The template switches them on with an <code>if</code>.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>find</code> lists four skeleton files, and <code>app.yaml</code> is about 60 lines.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Write the template: the form and the steps</h2><div class="tags"><span>Slides 8–9</span><span>~7 min</span></div></div></div><p class="goal"><b>Goal:</b> Describe what a developer is asked, and what the scaffolder does with the answers.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Create template.yaml</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p templates/fastbite-service
+cat &gt; templates/fastbite-service/template.yaml &lt;&lt;'EOF'
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: fastbite-service
+  title: Fastbite service (golden path)
+  description: A web service with the safe defaults built in, ready to deploy.
+spec:
+  owner: group:default/platform-team
+  type: service
+  parameters:
+    - title: About the service
+      required: [name, description, team]
+      properties:
+        name:
+          title: Service name
+          type: string
+          pattern: '^[a-z][a-z0-9-]{2,30}$'
+          description: Lower-case letters, digits and dashes.
+        description:
+          title: What does it do?
+          type: string
+        team:
+          title: Owning team
+          type: string
+          pattern: '^[a-z][a-z0-9]{2,20}$'
+          description: The team name without the team- prefix, for example checkout.
+    - title: Options
+      properties:
+        database:
+          title: Needs a PostgreSQL database
+          type: boolean
+          default: false
+        newTeam:
+          title: This team is new, create its catalog entry too
+          type: boolean
+          default: false
+  steps:
+    - id: service
+      name: Create the service files
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+          description: ${{ parameters.description }}
+          team: ${{ parameters.team }}
+          database: ${{ parameters.database }}
+    - id: database
+      name: Add the database request
+      if: ${{ parameters.database }}
+      action: fetch:template
+      input:
+        url: ./skeleton-db
+        targetPath: ./k8s
+        values:
+          name: ${{ parameters.name }}
+          team: ${{ parameters.team }}
+    - id: team
+      name: Add the team to the catalog
+      if: ${{ parameters.newTeam }}
+      action: fetch:template
+      input:
+        url: ./skeleton-team
+        values:
+          team: ${{ parameters.team }}
+    - id: publish
+      name: Publish
+      action: fastbite:publish:folder
+      input:
+        name: ${{ parameters.name }}
+  output:
+    links:
+      - title: Where the files are
+        url: file://${{ steps.publish.output.path }}
+EOF
+wc -l templates/fastbite-service/template.yaml</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>74 templates/fastbite-service/template.yaml</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>The form</b> asks for only four things: a name, a description, the owning team, and two yes/no options. Everything else is decided by the platform. Fewer questions means less to get wrong.</li><li><b>The rules live in the form.</b> <code>pattern</code> limits names to lower-case letters, digits and dashes. The server enforces this, not just the web page, as you will see in step 8.</li><li><b>Steps run in order.</b> <code>fetch:template</code> fills the skeleton. The database and team steps run only when their <code>if</code> is true. The last step, <code>fastbite:publish:folder</code>, does not exist yet; step 5 builds it.</li><li><code>spec.owner</code> is the <b>platform team</b>: the people who maintain this template and answer for it.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The file is about 74 lines and defines one <code>parameters</code> block and four steps.</div></div></section><section class="step" id="step-5"><div class="step-top"><div class="step-num">5</div><div><h2>Extend the scaffolder with your own action</h2><div class="tags"><span>Slide 10</span><span>~8 min</span></div></div></div><p class="goal"><b>Goal:</b> Write the missing publish step as a small TypeScript module, and register it in the back end.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the action, install its two libraries, wire it in, type-check</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p fastbite-portal/packages/backend/src
+cat &gt; fastbite-portal/packages/backend/src/fastbite.ts &lt;&lt;'EOF'
+import { createBackendModule } from '@backstage/backend-plugin-api';
+import {
+  createTemplateAction,
+  scaffolderActionsExtensionPoint,
+} from '@backstage/plugin-scaffolder-node';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// Stand-in for "publish to a Git repository": copy the finished files into a folder.
+const publishFolder = createTemplateAction({
+  id: 'fastbite:publish:folder',
+  description: 'Copies the generated files to the folder named in FASTBITE_REPOS_DIR.',
+  schema: {
+    input: { name: z =&gt; z.string().describe('Folder name for the new repository') },
+    output: { path: z =&gt; z.string().describe('Where the files were written') },
+  },
+  async handler(ctx) {
+    const root = process.env.FASTBITE_REPOS_DIR;
+    if (!root) throw new Error('FASTBITE_REPOS_DIR is not set');
+    const target = path.join(root, ctx.input.name);
+    if (fs.existsSync(target)) throw new Error(`${target} already exists; refusing to overwrite`);
+    fs.cpSync(ctx.workspacePath, target, { recursive: true });
+    ctx.logger.info(`Published ${ctx.input.name} to ${target}`);
+    ctx.output('path', target);
+  },
+});
+
+export default createBackendModule({
+  pluginId: 'scaffolder',
+  moduleId: 'fastbite',
+  register(env) {
+    env.registerInit({
+      deps: { scaffolder: scaffolderActionsExtensionPoint },
+      async init({ scaffolder }) {
+        scaffolder.addActions(publishFolder);
+      },
+    });
+  },
+});
+EOF
+cd fastbite-portal
+yarn --cwd packages/backend add @backstage/plugin-scaffolder-node @backstage/backend-plugin-api &gt; /dev/null 2&gt;&amp;1
+grep -n "scaffolder-node\|backend-plugin-api" packages/backend/package.json
+sed -i "s#^backend.add(import('@backstage/plugin-scaffolder-backend-module-github'));#&amp;\nbackend.add(import('./fastbite'));#" packages/backend/src/index.ts
+grep -n "fastbite" packages/backend/src/index.ts
+yarn tsc &gt; ../tsc.log 2&gt;&amp;1 &amp;&amp; echo "type check passed" || { tail -8 ../tsc.log; false; }</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>20:    "@backstage/backend-plugin-api": "^1.12.0",
+41:    "@backstage/plugin-scaffolder-node": "^1.0.1",
+19:backend.add(import('./fastbite'));
+type check passed</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>An <b>action</b> is a function with a name (<code>fastbite:publish:folder</code>), a typed <b>input and output</b>, and a handler. This one copies the finished files into a folder. On a real team the same slot holds <code>publish:github</code> or your company's Git host.</li><li>It <b>refuses to overwrite</b> an existing folder. A template that silently replaces someone's work is a bad template.</li><li><code>createBackendModule</code> plugs the action into the scaffolder plugin. The two libraries it needs were added with <code>yarn add</code>; the last command is the type checker, and a clean run means the code is sound.</li><li>Everything a template can do is limited by its <b>actions</b>. This is where a platform team puts its own conventions: registering in an inventory, opening a ticket, creating a cloud project.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Both library names appear in <code>package.json</code>, <code>index.ts</code> mentions <code>./fastbite</code>, and the last line is <b>type check passed</b>.</div></div></section><section class="step" id="step-6"><div class="step-top"><div class="step-num">6</div><div><h2>Register the template and restart the portal</h2><div class="tags"><span>Slide 11</span><span>~7 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 10:15.</b> The template is a catalog entry like everything else. Priya will find it under <b>Create</b>.</div><p class="goal"><b>Goal:</b> Tell the catalog where the template lives, then run the portal with your new action.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Update app-config.local.yaml</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; fastbite-portal/app-config.local.yaml &lt;&lt;EOF
+backend:
+  reading:
+    allow:                   # the catalog may read files from our local "git server"
+      - host: localhost:8099
+  auth:
+    externalAccess:
+      - type: static
+        options:
+          token: \${PORTAL_TOKEN}
+          subject: lab-curl
+catalog:
+  rules:
+    - allow: [Component, System, API, Resource, Location, Group, User, Template]
+  locations:
+    - type: file
+      target: $PWD/catalog/cluster.yaml
+    - type: file
+      target: $PWD/catalog/org.yaml
+    - type: file
+      target: $PWD/templates/fastbite-service/template.yaml
+EOF
+</code></pre></div><div class="code"><div class="code-bar"><span>Add three small helper scripts</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p .
+cat &gt; api.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./api.sh &lt;path&gt; [curl options]   e.g.  ./api.sh catalog/entities
+source "$(dirname "$0")/.portal-env"
+path="$1"; shift
+curl -s -H "Authorization: Bearer $PORTAL_TOKEN" -H 'Content-Type: application/json' "$@" "localhost:7007/api/$path"
+EOF
+mkdir -p .
+cat &gt; register.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./register.sh &lt;repo-folder&gt; &lt;file&gt;   e.g.  ./register.sh order-status-api catalog-info.yaml
+./api.sh catalog/locations -X POST \
+  -d "{\"type\":\"url\",\"target\":\"http://localhost:8099/$1/$2\"}" | python3 -c "
+import json,sys; print('registered', json.load(sys.stdin)['location']['target'])"
+EOF
+mkdir -p .
+cat &gt; scaffold.py &lt;&lt;'EOF'
+#!/usr/bin/env python3
+"""Ask the portal to run a template: scaffold.py &lt;template-name&gt; &lt;values.json&gt;"""
+import json, os, re, sys, time, urllib.request, urllib.error
+
+BASE = "http://localhost:7007/api/scaffolder/v2"
+HEAD = {"Authorization": "Bearer " + os.environ["PORTAL_TOKEN"], "Content-Type": "application/json"}
+
+def call(method, path, body=None):
+    req = urllib.request.Request(BASE + path, method=method, headers=HEAD,
+                                 data=json.dumps(body).encode() if body is not None else None)
+    return json.load(urllib.request.urlopen(req))
+
+template, values_file = sys.argv[1], sys.argv[2]
+values = json.load(open(values_file))
+start = time.time()
+try:
+    task = call("POST", "/tasks", {"templateRef": f"template:default/{template}", "values": values})
+except urllib.error.HTTPError as e:                       # the form's rules rejected the input
+    for err in json.load(e).get("errors", []):
+        print(f"REJECTED  {'/'.join(map(str, err['path'])) or '(form)'}: {err['message']}")
+    sys.exit(2)
+
+while call("GET", f"/tasks/{task['id']}")["status"] in ("open", "processing"):
+    time.sleep(0.5)
+status = call("GET", f"/tasks/{task['id']}")["status"]
+for ev in call("GET", f"/tasks/{task['id']}/events"):
+    msg = re.sub(r"\x1b\[[0-9;]*m", "", ev.get("body", {}).get("message", ""))
+    if re.match(r"(Beginning step|Skipping step|Run completed)", msg) or re.search(r"Published|Error:|Writing file", msg):
+        print(msg.split("\n")[0][:150])
+print(f"status: {status}, {time.time() - start:.1f} s")
+sys.exit(0 if status == "completed" else 1)
+EOF
+chmod +x api.sh register.sh scaffold.py</code></pre></div><div class="code"><div class="code-bar"><span>Start the portal and a tiny local file server</span><button class="copy" type="button">Copy</button></div><pre><code>source .portal-env
+mkdir -p repos
+setsid nohup python3 -m http.server 8099 --bind 127.0.0.1 --directory repos &gt; repos-server.log 2&gt;&amp;1 &lt; /dev/null &amp;
+export FASTBITE_REPOS_DIR=$PWD/repos
+cd fastbite-portal
+setsid nohup yarn start &gt; ../portal.log 2&gt;&amp;1 &lt; /dev/null &amp;
+cd ..
+for i in $(seq 1 70); do
+  sleep 4
+  curl -s -H "Authorization: Bearer $PORTAL_TOKEN" "localhost:7007/api/catalog/entities?filter=kind=template" 2&gt;/dev/null | grep -q fastbite-service &amp;&amp; { echo "portal ready after about $((i*4)) seconds"; break; }
+done</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>portal ready after about 12 seconds</pre></div><div class="code"><div class="code-bar"><span>Check the template and the action</span><button class="copy" type="button">Copy</button></div><pre><code>./api.sh "catalog/entities?filter=kind=template" | python3 -c "
+import json,sys
+for e in json.load(sys.stdin): print('template:', e['metadata']['name'], '| owner:', e['spec']['owner'])"
+echo "--- is our action registered?"
+./api.sh scaffolder/v2/actions | python3 -c "
+import json,sys
+ids=[a['id'] for a in json.load(sys.stdin)]
+print(len(ids), 'actions;', 'fastbite:publish:folder' in ids and 'ours is there' or 'ours is MISSING')"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>template: fastbite-service | owner: group:default/platform-team
+--- is our action registered?
+41 actions; ours is there</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The config changed in three ways: <code>Template</code> joined the kinds the catalog accepts, the template file is a new location, and <code>backend.reading.allow</code> lets the catalog read from <code>localhost:8099</code>. We also dropped the hand-written draft <code>loyalty-api</code> from Module 5. The template will create it properly.</li><li><b>The little file server</b> stands in for Git hosting. The catalog only registers <b>URL</b> locations from outside, never file paths, so we serve the generated folders over HTTP. A real company registers the repository's URL the same way.</li><li><b>Three helpers</b> keep later commands short: <code>api.sh</code> calls the portal API with the token, <code>scaffold.py</code> asks the scaffolder to run a template and prints its log, <code>register.sh</code> registers a catalog file by URL.</li><li><code>FASTBITE_REPOS_DIR</code> tells our action where to write. It is an environment variable, not a template input, so a developer cannot point the output somewhere else.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The portal starts, the template list shows <code>fastbite-service</code>, and the action check prints <b>ours is there</b>.</div></div></section><section class="step" id="step-7"><div class="step-top"><div class="step-num">7</div><div><h2>Try to break the form</h2><div class="tags"><span>Slide 12</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Send requests the rules should refuse, before sending a good one.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Two bad requests</span><button class="copy" type="button">Copy</button></div><pre><code>source .portal-env
+echo '{"name":"Order API!","description":"x","team":"checkout"}' &gt; bad.json
+./scaffold.py fastbite-service bad.json
+echo "exit code: $?"
+echo '{"description":"x","team":"checkout"}' &gt; missing.json
+./scaffold.py fastbite-service missing.json
+echo "exit code: $?"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>REJECTED  name: does not match pattern "^[a-z][a-z0-9-]{2,30}$"
+exit code: 2
+REJECTED  (form): requires property "name"
+exit code: 2</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Both were refused <b>by the server</b> before any step ran. The form's rules are not decoration: a script, a pipeline or an AI assistant that calls the API gets the same checks as someone using the web page.</li><li>This is a <b>guardrail at the front door</b>. A developer cannot create a service called <code>Order API!</code> or leave out the name, whichever way they ask.</li><li>Exit code <b>2</b> means rejected. Remember it for step 9.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The first request prints a <b>pattern</b> rejection for <code>name</code>, the second prints a <b>required property</b> rejection, and both exit with code 2.</div></div></section><section class="step" id="step-8"><div class="step-top"><div class="step-num">8</div><div><h2>Create the service from the template</h2><div class="tags"><span>Slide 13</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 11:00.</b> Priya fills in the form. Under a second later, her repository exists.</div><p class="goal"><b>Goal:</b> Run the golden path for real and look at what it produced.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Run the template</span><button class="copy" type="button">Copy</button></div><pre><code>source .portal-env
+export PORTAL_TOKEN
+cat &gt; order-status.json &lt;&lt;'EOF'
+{"name":"order-status-api","description":"Shows a customer where their order is.","team":"checkout","database":false,"newTeam":false}
+EOF
+./scaffold.py fastbite-service order-status.json</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Beginning step Create the service files
+info: Writing file catalog-info.yaml to template output path with mode 33188.
+info: Writing file k8s/app.yaml to template output path with mode 33188.
+Beginning step Add the database request
+Skipping step database because its if condition was false
+Beginning step Add the team to the catalog
+Skipping step team because its if condition was false
+Beginning step Publish
+info: Published order-status-api to ./repos/order-status-api
+Run completed with status: completed
+status: completed, 0.6 s</pre></div><div class="code"><div class="code-bar"><span>Look at the result</span><button class="copy" type="button">Copy</button></div><pre><code>find repos/order-status-api -type f | sort
+echo "--- the generated catalog entry:"
+cat repos/order-status-api/catalog-info.yaml</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>repos/order-status-api/catalog-info.yaml
+repos/order-status-api/k8s/app.yaml
+--- the generated catalog entry:
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: order-status-api
+  description: Shows a customer where their order is.
+  annotations:
+    fastbite.io/namespace: checkout
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/team-checkout
+  system: fastbite-ordering</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Four steps ran: fill the skeleton, <b>skip</b> the database, <b>skip</b> the team entry, publish. The log tells you which, and why.</li><li>A complete, safe service now exists in <code>repos/order-status-api</code>. The team name and service name were filled in everywhere. The owner in <code>catalog-info.yaml</code> is <code>group:default/team-checkout</code>.</li><li>The time printed is how long the portal took from request to finished. Compare it with the <b>days</b> Module 2's survey said new services take.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The log ends with <b>Run completed with status: completed</b> and <code>status: completed</code>, and <code>find</code> lists <code>catalog-info.yaml</code> and <code>k8s/app.yaml</code>.</div></div></section><section class="step" id="step-9"><div class="step-top"><div class="step-num">9</div><div><h2>Deploy it as Priya, and find a gap</h2><div class="tags"><span>Slide 14</span><span>~8 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 11:20.</b> Marco deploys as Priya, not as himself. The first try fails in a way only a real user would hit.</div><p class="goal"><b>Goal:</b> Apply the generated manifests with Priya's permissions, not an admin's.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>First attempt</span><button class="copy" type="button">Copy</button></div><pre><code>who="--as=priya --as-group=team-checkout"
+kubectl apply -f repos/order-status-api/k8s/ $who 2&gt;&amp;1 | cut -c1-210
+sleep 8
+kubectl -n checkout get deploy order-status-api
+kubectl -n checkout get events --field-selector reason=FailedCreate -o custom-columns=OBJECT:.involvedObject.name,MESSAGE:.message | grep '^order-status' | tail -1 | cut -c1-200</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>configmap/order-status-api-site created
+serviceaccount/order-status-api created
+deployment.apps/order-status-api created
+service/order-status-api created
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+order-status-api   1/1     1            1           8s
+order-status-api-5b55748ff7   Error creating: pods "order-status-api-5b55748ff7-" is forbidden: error looking up service account checkout/order-status-api: serviceaccount "order-status-api" not found</pre></div><div class="code"><div class="code-bar"><span>Fix the role (the file is the source of truth)</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt;&gt; ../arch-lab/onboarding/developer-role.yaml &lt;&lt;'EOF'
+  - apiGroups: [""]
+    resources: [serviceaccounts]
+    verbs: [get, list, watch, create, update, patch, delete]
+EOF
+kubectl apply --server-side --field-manager=fastbite-platform --force-conflicts -f ../arch-lab/onboarding/developer-role.yaml
+echo "priya can create serviceaccounts in checkout: $(kubectl auth can-i create serviceaccounts -n checkout --as=priya --as-group=team-checkout)"
+echo "priya can create serviceaccounts in payments: $(kubectl auth can-i create serviceaccounts -n payments --as=priya --as-group=team-checkout)"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>clusterrole.rbac.authorization.k8s.io/fastbite-developer serverside-applied
+priya can create serviceaccounts in checkout: yes
+priya can create serviceaccounts in payments: no</pre></div><div class="code"><div class="code-bar"><span>Apply again</span><button class="copy" type="button">Copy</button></div><pre><code>who="--as=priya --as-group=team-checkout"
+start=$SECONDS
+kubectl apply -f repos/order-status-api/k8s/ $who
+kubectl -n checkout rollout status deploy/order-status-api --timeout=120s
+echo "ready $((SECONDS-start)) s after the apply"
+kubectl -n checkout get deploy,svc order-status-api</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>configmap/order-status-api-site unchanged
+serviceaccount/order-status-api unchanged
+deployment.apps/order-status-api unchanged
+service/order-status-api unchanged
+deployment "order-status-api" successfully rolled out
+ready 0 s after the apply
+NAME                               READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/order-status-api   1/1     1            1           9s
+
+NAME                       TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/order-status-api   ClusterIP   10.96.67.193   &lt;none&gt;        80/TCP    9s</pre></div><div class="code"><div class="code-bar"><span>Open the service</span><button class="copy" type="button">Copy</button></div><pre><code>(kubectl -n checkout port-forward svc/order-status-api 18080:80 &gt; /dev/null 2&gt;&amp;1 &amp;)
+sleep 3
+curl -s localhost:18080
+pkill -f "[p]ort-forward svc/order-status-api" || true</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>&lt;h1&gt;order-status-api&lt;/h1&gt;
+&lt;p&gt;Shows a customer where their order is.&lt;/p&gt;</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>The golden path and the role disagreed.</b> The template creates a ServiceAccount. Module 3's <code>fastbite-developer</code> role did not allow that, so Priya's apply was <b>half-done</b>: the ConfigMap, Deployment and Service were created, but the Deployment's pod could not start without its ServiceAccount. The event names the exact problem.</li><li><b>Why test as the developer?</b> An admin would never have seen this. The first real user would have, on day one.</li><li><b>The fix is in the role file</b>, then applied. A role can only be trusted if the file and the cluster agree. We granted ServiceAccounts in <b>her namespace only</b>; the second check proves she still cannot create them in <code>payments</code>.</li><li>Once the ServiceAccount existed, Kubernetes <b>retried by itself</b>: no one restarted anything.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The first attempt names a <b>forbidden</b> ServiceAccount and the Deployment is <code>0/1</code>. After the fix, <b>ready N s</b> prints, and the page returns the service's heading.</div></div></section><section class="step" id="step-10"><div class="step-top"><div class="step-num">10</div><div><h2>Fix the dangling owner for good</h2><div class="tags"><span>Slide 15</span><span>~7 min</span></div></div></div><p class="goal"><b>Goal:</b> Create <code>loyalty-api</code> with a brand-new team, register everything, and re-run Module 5's check.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Create the service for a new team</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; loyalty.json &lt;&lt;'EOF'
+{"name":"loyalty-api","description":"Points and rewards for regular customers.","team":"loyalty","database":false,"newTeam":true}
+EOF
+source .portal-env; export PORTAL_TOKEN
+./scaffold.py fastbite-service loyalty.json
+ls repos/loyalty-api</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Beginning step Create the service files
+info: Writing file catalog-info.yaml to template output path with mode 33188.
+info: Writing file k8s/app.yaml to template output path with mode 33188.
+Beginning step Add the database request
+Skipping step database because its if condition was false
+Beginning step Add the team to the catalog
+info: Writing file team.yaml to template output path with mode 33188.
+Beginning step Publish
+info: Published loyalty-api to ./repos/loyalty-api
+Run completed with status: completed
+status: completed, 0.5 s
+catalog-info.yaml
+k8s
+team.yaml</pre></div><div class="code"><div class="code-bar"><span>Register the files and check for dangling owners</span><button class="copy" type="button">Copy</button></div><pre><code>./register.sh order-status-api catalog-info.yaml
+./register.sh loyalty-api catalog-info.yaml
+sleep 6
+echo "--- before the team entry is registered:"
+source .portal-env; export PORTAL_TOKEN
+python3 check-orphans.py || true
+./register.sh loyalty-api team.yaml
+sleep 6
+echo "--- after:"
+python3 check-orphans.py</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>registered http://localhost:8099/order-status-api/catalog-info.yaml
+registered http://localhost:8099/loyalty-api/catalog-info.yaml
+--- before the team entry is registered:
+MISSING  component:default/loyalty-api  --ownedBy--&gt;  group:default/team-loyalty
+1 dangling relation(s)
+registered http://localhost:8099/loyalty-api/team.yaml
+--- after:
+0 dangling relation(s)</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>With <code>newTeam: true</code> the template ran the extra step and wrote <b>two</b> files: <code>catalog-info.yaml</code> (the service) and <code>team.yaml</code> (the team <code>team-loyalty</code>).</li><li>The check proves it. Registered alone, the service still points at a team the catalog has never heard of: <b>1 dangling relation</b>. Once <code>team.yaml</code> is registered too, it reports <b>0</b>.</li><li><b>The principle:</b> a mistake that is possible by hand should be <b>impossible by template</b>. Module 5 found the gap. This module closed it at the source.</li><li>Registration is a separate step here because our stand-in Git host cannot notify the catalog. With a real Git provider, new files are discovered automatically.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The first check lists <code>loyalty-api</code> as dangling; the second prints <b>0 dangling relation(s)</b>.</div></div></section><section class="step" id="step-11"><div class="step-top"><div class="step-num">11</div><div><h2>Record the result and clean up</h2><div class="tags"><span>Slide 16</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Write the new capability into the cluster snapshot, then stop everything and remove the demo service.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Snapshot</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n platform-system patch configmap platform-architecture --type merge \
+  -p '{"data":{"golden_path_template":"fastbite-service (Backstage scaffolder + custom action fastbite:publish:folder)"}}'
+kubectl -n platform-system get cm platform-architecture -o jsonpath='{.data.golden_path_template}'; echo</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>configmap/platform-architecture patched (no change)
+fastbite-service (Backstage scaffolder + custom action fastbite:publish:folder)</pre></div><div class="code"><div class="code-bar"><span>Stop the portal and remove the demo service</span><button class="copy" type="button">Copy</button></div><pre><code>pkill -f "[y]arn start"; pkill -f "[b]ackstage-cli"; pkill -f "[h]ttp.server 8099"; sleep 3
+kubectl delete -f repos/order-status-api/k8s/ --ignore-not-found | cut -c1-80
+pgrep -f "[b]ackstage-cli" &gt; /dev/null &amp;&amp; echo "portal still running" || echo "portal stopped"
+kubectl -n checkout get deploy</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>configmap "order-status-api-site" deleted from checkout namespace
+serviceaccount "order-status-api" deleted from checkout namespace
+deployment.apps "order-status-api" deleted from checkout namespace
+service "order-status-api" deleted from checkout namespace
+portal stopped
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+cart-api   2/2     2            2           114m
+cart-db    1/1     1            1           112m</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The cluster snapshot now names the template, so anyone (or any script) can see how services are meant to be created here.</li><li>The demo service is removed so the <code>checkout</code> quota is free for later modules. The generated repository folders stay on disk.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The snapshot line names <code>fastbite-service</code>, the portal stops, and only <code>cart-api</code> and <code>cart-db</code> remain in <code>checkout</code>.</div></div></section>
+<div class="card"><h2>Clean up</h2><p>The portal and file server are stopped and the demo service is deleted. Keep <code>portal-lab/</code>: Module 7 adds a pipeline to the generated services.</p></div>
+<div class="card"><h2>What you built</h2><ul class="rules"><li>A <b>golden-path template</b> with a form, optional steps and the safe defaults built in.</li><li>A <b>custom scaffolder action</b> in TypeScript, wired into the Backstage back end.</li><li>Server-side <b>rejection</b> of bad input, and refusal to overwrite existing work.</li><li>A service deployed as a <b>developer, not an admin</b>, which exposed a gap between template and role.</li><li>A <b>dangling owner</b> fixed at the source, proved by Module 5's check.</li></ul></div>
+</main></div><script>document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.closest('.code').querySelector('pre').innerText;
+    var ok = function () { b.textContent = 'copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'copy'; b.classList.remove('done'); }, 1400); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, function () { legacy(text); ok(); }); }
+    else { legacy(text); ok(); }
+  });
+  b.textContent = 'copy';
+});
+function legacy(t) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); }
+</script></body></html>

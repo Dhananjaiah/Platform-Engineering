@@ -51,3 +51,10 @@ Every lab installs exactly these. The build aborts if the tools on the machine d
 - **What was read vs measured:** the Backstage documentation pages were **not** read this session. Everything the lab and slides assert about Backstage was **measured** by running it: the generated project layout, the back-end plugin list, that the catalog API rejects anonymous calls, the static `externalAccess` token setup, relation computation, the `validate-entity` endpoint and its naming-rule message, and that a dangling `owner` is accepted.
 - **Not claimed:** no statement about Backstage's governance, adoption or roadmap.
 - **Sample data:** Priya, Marco and the draft `loyalty-api` are fictional; services, teams, the database and all counts come from the live cluster.
+
+## Sources read for Module 6 (checked 2026-12-05)
+- **Versions:** Backstage app from create-app 0.9.4 (release 1.57.0); `@backstage/plugin-scaffolder-node` 1.0.1; Node 24.23.0. Template apiVersion `scaffolder.backstage.io/v1beta3`.
+- **Read vs measured:** as in Module 5, the Backstage docs pages were **not** read. Behaviour was **measured**: the template parameter validation (HTTP 400 with the failing rule), `if:` on steps, `fetch:template` placeholders, the custom action API, and that registration by API accepts only `url` locations (a `file` location is refused with "must be of an allowed type [url]"). **API change found while building:** `scaffolderActionsExtensionPoint` is exported from the main `@backstage/plugin-scaffolder-node` entry in this version, not from `/alpha`; older tutorials show the alpha path.
+- **Not claimed:** no statement about how other companies define or measure golden paths. The "paved road" wording is a teaching analogy.
+- **Real findings kept as lessons:** the generated ServiceAccount was refused by the Module 3 developer role (fixed in the role file); a `( cd x && cmd & )` shell pattern keeps stdout open and hung the build (the lab uses `--directory` instead).
+- **Simplification:** the publish step writes to a local folder and the catalog registration is manual, because the course has no Git host. Timings (0.5 to 0.6 s to scaffold) are from this machine.

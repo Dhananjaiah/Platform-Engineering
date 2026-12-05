@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: loyalty-api
+  description: Points and rewards for regular customers.
+  annotations:
+    fastbite.io/namespace: loyalty
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/team-loyalty
+  system: fastbite-ordering

@@ -32,3 +32,8 @@ Two real failures during the build became part of the lab's lessons: the Kuberne
 - Backstage needs Node 24.15+ and the sandbox shipped Node 22. Node 24.23.0 was downloaded from nodejs.org and linked over the Node 22 binaries (build-time only).
 - Dependencies came from the npm registry through the sandbox proxy; the first scaffold took about 2 minutes, later runs less because of caching.
 - Screenshots are taken with Playwright against the portal running on localhost during the build, and stored in `Module05-Backstage-Portal/img/`.
+
+## Module 6 additions
+- Same Node 24 and npm-registry setup as Module 5. The build re-scaffolds a fresh Backstage app (about 2 minutes) to recreate the Module 5 state; nothing is read from a previous run's temp folders.
+- The "Git host" is `python3 -m http.server` on localhost:8099 serving the generated folders.
+- Scaffolding speed (0.5 s) and Ready time depend on the machine.

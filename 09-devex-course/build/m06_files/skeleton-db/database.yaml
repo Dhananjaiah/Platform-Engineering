@@ -1,0 +1,7 @@
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Database
+metadata:
+  name: ${{ values.name }}-db
+  namespace: ${{ values.team }}
+spec:
+  size: small
