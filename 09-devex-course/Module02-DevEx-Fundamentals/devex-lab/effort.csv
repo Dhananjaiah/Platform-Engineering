@@ -1,0 +1,11 @@
+area,effort_1_to_5
+ci_wait,3
+local_test_speed,4
+code_review_wait,2
+env_setup,3
+finding_docs,2
+unclear_ownership,2
+deploy_yaml,1
+interruptions,4
+meeting_load,5
+oncall_toil,4

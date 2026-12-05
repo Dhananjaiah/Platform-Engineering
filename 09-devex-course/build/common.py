@@ -99,7 +99,7 @@ DECK_CSS = """
 .slide.title{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;justify-content:center}.slide.title h1,.slide.title .kicker{color:#fff}
 .slide.story{background:#fff8e8;border:6px solid #e0a526}.story .kicker{color:#a06d00}
 .slide ul{margin:.2em 0;padding-left:1.2em}.slide li{margin:.35em 0}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:3%;flex:1;align-items:stretch}.cols>div{background:#f5f7f9;border:1px solid #dfe6ec;border-radius:10px;padding:2.5% 3%}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3%;align-items:start}.cols>div{background:#f5f7f9;border:1px solid #dfe6ec;border-radius:10px;padding:2.5% 3%}
 .cols .bad{background:#fdeeee;border-color:#f1c9c9}.cols .good{background:#eaf6ee;border-color:#cfe9d8}
 .cols h3{margin:0 0 .4em;font-size:1em}
 pre{background:#1d232b;color:#e8f1f5;border-radius:8px;padding:2% 3%;font-size:.72em;overflow:hidden;margin:.4em 0;line-height:1.5}
@@ -134,3 +134,24 @@ def flow(*items):
         if k: parts.append('<span class="a">→</span>')
         parts.append(f'<span class="b {c}">{esc(label)}</span>')
     return f'<div class="flow">{"".join(parts)}</div>'
+
+
+# ---------------------------------------------------------------- step helper for module builders
+class Lab:
+    """Collects lab steps; every command block is executed for real as it is declared."""
+    def __init__(self, workdir):
+        self.dir = pathlib.Path(workdir); self.dir.mkdir(parents=True, exist_ok=True)
+        self.steps = []
+
+    def run(self, cmd, **kw): return run(cmd, self.dir, **kw)
+
+    def step(self, title, goal, tags, blocks, why=None, check=None, story=None, folder="devex-lab/"):
+        out = []
+        for b in blocks:
+            label, cmd = b[0], b[1]
+            opts = dict(b[2]) if len(b) > 2 else {}
+            # a student's terminal keeps its directory between blocks; each block here is a fresh shell,
+            # so only the block that creates the lab folder runs from its parent
+            cwd = self.dir.parent if opts.pop("from_parent", False) else self.dir
+            out.append(dict(type="cmd", label=label, cmd=cmd, out=run(cmd, cwd, **opts)))
+        self.steps.append(dict(title=title, goal=goal, tags=tags, blocks=out, why=why, check=check, story=story, folder=folder))

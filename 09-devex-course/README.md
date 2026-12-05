@@ -16,7 +16,7 @@ startup — and one growing artifact: the `fastbite-platform` cluster. Every mod
 | # | Module | Status | Slides | Lab |
 |---|---|---|---|---|
 | 1 | The Platform Engineering Mindset | ✅ built & verified (rebuilt on pinned versions, 2026-12-04) | [slides](Module01-Platform-Mindset/Slides.html) | [lab](Module01-Platform-Mindset/demo.html) |
-| 2 | DevEx Fundamentals (DORA, SPACE, friction audit) | next | | |
+| 2 | DevEx Fundamentals (DORA, SPACE, friction audit) | ✅ built & verified | [slides](Module02-DevEx-Fundamentals/Slides.html) | [lab](Module02-DevEx-Fundamentals/demo.html) |
 | 3 | Platform Architecture & Reference Design | planned | | |
 | 4 | Infrastructure Foundations (Terraform, Crossplane) | planned | | |
 | 5 | Developer Portal with Backstage | planned | | |

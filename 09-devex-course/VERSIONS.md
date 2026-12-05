@@ -24,3 +24,9 @@ Every lab installs exactly these. The build aborts if the tools on the machine d
 - **Helm 4** (helm.sh overview/blog): course teaches Helm 4 only; renamed flags above.
 - **Ingress NGINX retirement + Gateway API v1.6** (kubernetes.io blog): HTTP routing modules use Gateway API.
 - Release-note pages for 1.36/1.37 could only be read partially; items taken from them are limited to those the sources state directly.
+
+## Sources read for Module 2 (checked 2026-12-05)
+- **DORA metrics** — dora.dev/guides/dora-metrics (updated Jan 2026) and dora.dev/insights/dora-metrics-history: five metrics (change lead time, deployment frequency, failed deployment recovery time, change fail rate, deployment rework rate); MTTR renamed/narrowed in 2023, rework rate added in 2024. **The guide publishes no performance-tier thresholds**, so the course quotes none; it teaches comparing a service with its own history and warns against metrics as targets (Goodhart's law), as the page does.
+- **DevEx framework** — Noda, Storey, Forsgren, Greiler, ACM Queue: three dimensions (feedback loops, cognitive load, flow state). Confirmed from secondary summaries and the ACM Queue listing; the full paper text was not read, so no publication year is stated on the slides.
+- **SPACE** — Forsgren, Storey et al., "The SPACE of Developer Productivity", ACM Queue / CACM 2021: Satisfaction & well-being, Performance, Activity, Communication & collaboration, Efficiency & flow. Confirmed from search results to the ACM pages; full text not read.
+- **Sample data:** the Module 2 developer survey (30 fictional developers) is generated with a fixed seed and is labelled as sample data on the page and slides. All deployment, rollout and DORA numbers are measured on the lab cluster.

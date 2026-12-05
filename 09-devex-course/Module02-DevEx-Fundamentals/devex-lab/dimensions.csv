@@ -1,0 +1,11 @@
+area,dimension
+ci_wait,feedback_loops
+local_test_speed,feedback_loops
+code_review_wait,feedback_loops
+env_setup,cognitive_load
+finding_docs,cognitive_load
+unclear_ownership,cognitive_load
+deploy_yaml,cognitive_load
+interruptions,flow_state
+meeting_load,flow_state
+oncall_toil,flow_state

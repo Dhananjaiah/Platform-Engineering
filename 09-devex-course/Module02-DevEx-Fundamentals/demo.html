@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 Lab — DevEx Fundamentals: Measure Before You Build</title><style>:root{--paper:#faf8f4;--card:#fff;--ink:#1f2328;--mute:#69707a;--rule:#e4dfd5;--brand:#0f766e;--brand-d:#0b4f4a;--amber:#b45309;--amber-bg:#fff7e6;--ok:#15803d;--ok-bg:#ecf8f0;--term:#12171d;--term-bar:#1d252e;--term-ink:#d7e3ea;--out-bg:#f1efe9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--brand)}p,li,.goal,.ct{overflow-wrap:anywhere}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efece4;padding:1px 6px;border-radius:5px}
+header.top{background:#10231f;color:#e8f4f1;border-bottom:6px solid var(--brand)}
+header.top .in{max-width:1180px;margin:0 auto;padding:40px 28px 30px}
+.eyebrow{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#6ee7d8}
+header.top h1{margin:8px 0 10px;font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:800}
+header.top p{margin:0;max-width:760px;color:#bcd7d2}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid #2f5a53;border-radius:6px;padding:3px 11px;font:12.5px ui-monospace,Menlo,monospace;color:#9fd8cf}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:26px 16px 40px 28px;border-right:1px solid var(--rule)}
+nav.side .grp{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+nav.side a{display:flex;gap:10px;padding:6px 0;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px dashed var(--rule)}
+nav.side a:hover{color:var(--brand)}nav.side .n{flex:0 0 20px;color:var(--brand);font-weight:800}
+main{padding:30px 34px 100px;min-width:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:4px 14px 14px 4px;border-left:5px solid var(--brand);padding:20px 26px;margin-bottom:26px}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--brand-d)}.rules{margin:0;padding-left:20px}
+.step{position:relative;margin:0 0 34px;padding:0 0 0 76px;scroll-margin-top:14px}
+.step::before{content:"";position:absolute;left:27px;top:62px;bottom:-34px;width:2px;background:var(--rule)}
+.step:last-of-type::before{display:none}
+.step-num{position:absolute;left:0;top:0;width:56px;height:56px;border:3px solid var(--brand);border-radius:16px 16px 16px 4px;display:grid;place-items:center;font:800 24px ui-monospace,Menlo,monospace;color:var(--brand);background:var(--paper)}
+.step-top{display:block}.step-top h2{margin:2px 0 6px;font-size:22px;line-height:1.25;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font:12px ui-monospace,Menlo,monospace;color:var(--mute);border:1px solid var(--rule);border-radius:4px;padding:0 8px}
+.goal{margin:14px 0 6px;font-size:16px}.folder{font-size:12.5px;color:var(--mute);margin:0 0 4px}
+.story{background:var(--amber-bg);border:1px dashed #e3b45f;border-radius:10px;padding:10px 16px;margin:14px 0}
+.story-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.code{margin:12px 0 0;border-radius:10px 10px 0 0;overflow:hidden;background:var(--term);box-shadow:0 1px 0 #000 inset}
+.code-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 8px 5px 14px;background:var(--term-bar);color:#8fa3b0;font:12px ui-monospace,Menlo,monospace}
+.code-bar span::before{content:"$ ";color:#6ee7d8}
+.copy{background:transparent;color:#c7d8e0;border:1px solid #3a4856;border-radius:5px;padding:2px 10px;font:12px ui-monospace,Menlo,monospace;cursor:pointer}
+.copy:hover{background:#2a3643}.copy.done{color:#6ee7d8;border-color:#6ee7d8}
+.code pre{margin:0;padding:13px 16px;color:var(--term-ink);overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.output{margin:0 0 6px;background:var(--out-bg);border:1px solid var(--rule);border-top:0;border-radius:0 0 10px 10px}
+.output-label{font:800 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px 14px 0}
+.output.real .output-label::after{content:"  ·  real captured output";color:var(--ok);letter-spacing:.04em;text-transform:none;font-weight:700}
+.output pre{margin:0;padding:6px 14px 12px;overflow-x:auto;font:12.7px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2d3339}
+.code + .code{margin-top:18px}
+.why{margin:18px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--brand)}
+.why-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-d)}.why ul{margin:6px 0;padding-left:18px}.why li{margin:5px 0}
+.check{margin-top:16px;display:flex;gap:12px;align-items:baseline;background:var(--ok-bg);border:1px solid #bfe3cb;border-radius:8px;padding:9px 14px}
+.check>span{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+@media(max-width:820px){.wrap{display:block}nav.side{display:none}main{padding:20px 16px 80px}.step{padding-left:0}.step::before{display:none}.step-num{position:static;margin-bottom:8px}}
+
+.file{display:none}
+.story{background:#fff8e8;border:1px solid #f0dcae;border-left:5px solid #e0a526;border-radius:8px;padding:12px 18px;margin:14px 0}
+.story .story-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#a06d00}
+.output.real .output-label::after{content:" · captured from a real run";color:var(--good);text-transform:none;letter-spacing:0;font-weight:600}
+.file{margin:12px 0;border-radius:8px;overflow:hidden;background:var(--code)}
+</style></head><body>
+<header class="top"><div class="in"><div class="eyebrow">Platform Engineering &amp; DevEx · Module 2</div><h1>Module 2 Lab — DevEx Fundamentals: Measure Before You Build</h1>
+<p>Turn “it feels slow” into numbers. You deploy real changes, break one on purpose, compute all five DORA metrics from the evidence, then rank developer friction into a backlog.</p><div class="meta"><span>Level: beginner</span><span>~50 min</span><span>Needs: Module 1 cluster</span><span>Uses: git, kubectl, awk, python3</span></div></div></header>
+<div class="wrap"><nav class="side"><div class="grp">Lab steps</div><a href="#step-1"><span class="n">1</span><span>Check what Module 1 left behind</span></a><a href="#step-2"><span class="n">2</span><span>Set up a deploy ledger and a source repo</span></a><a href="#step-3"><span class="n">3</span><span>Ship four normal changes</span></a><a href="#step-4"><span class="n">4</span><span>Break a deploy on purpose, then recover</span></a><a href="#step-5"><span class="n">5</span><span>Compute the five DORA metrics</span></a><a href="#step-6"><span class="n">6</span><span>Collect friction data from developers</span></a><a href="#step-7"><span class="n">7</span><span>Turn friction into a prioritised backlog</span></a><a href="#step-8"><span class="n">8</span><span>Save the scorecard in the cluster</span></a></nav><main>
+<div class="card"><h2>The story so far</h2><p>Module 1 ended with a golden path and a hunch. Now Fastbite's engineering director wants proof. In this lab Priya and Marco build the simplest honest measurement system they can: a git repo, a deploy ledger, a survey. It runs on the <code>fastbite-platform</code> cluster you built in Module 1.</p><p><b>What is real and what is sample:</b> the deployments, rollouts, timings and DORA numbers are real, measured on your cluster. The 30-developer survey is <b>sample data</b>, because no real company exists. The scripts are real and work on your own data.</p></div>
+<section class="step" id="step-1"><div class="step-top"><div class="step-num">1</div><div><h2>Check what Module 1 left behind</h2><div class="tags"><span>Slide 3</span><span>~2 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 10:00.</b> Marco's manager asks a fair question: <i>“We built a golden path. Are developers actually faster?”</i> Marco has a feeling. He needs numbers. He asks Priya, who has a fresh pair of eyes, to help measure.</div><p class="goal"><b>Goal:</b> Confirm the cluster, the <code>menu-api</code> service and the baseline you recorded are still there.</p><div class="folder">Run from: <code>anywhere</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl config current-context
+kubectl -n catalog get deploy menu-api
+kubectl -n platform-system get cm platform-baseline -o jsonpath='{.data}'; echo</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>kind-fastbite-platform
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+menu-api   2/2     2            2           8s
+{"golden_path_inputs":"4","manual_k8s_objects":"5","manual_yaml_lines":"73","measured_on":"2026-12-05"}</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Everything in this module measures the <b>same cluster</b> from Module 1. If these commands fail, run the Module 1 lab first.</li><li><code>platform-baseline</code> is the 'before' number set. By the end you will add a <code>devex-scorecard</code> next to it.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">You see <code>kind-fastbite-platform</code>, <code>menu-api 2/2</code>, and the baseline JSON with <code>manual_yaml_lines</code>.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Set up a deploy ledger and a source repo</h2><div class="tags"><span>Slide 7</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Create a small git repo for <code>menu-api</code> and a ledger file that records every deployment. These two things give you all five DORA metrics.</p><div class="folder">Run from: <code>devex-lab/ (created by the first command)</code></div><div class="code"><div class="code-bar"><span>Create the workspace</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p devex-lab &amp;&amp; cd devex-lab
+git init -q menu-api-src
+git -C menu-api-src config user.name "Priya"
+git -C menu-api-src config user.email "priya@fastbite.example"
+echo 'deployed_at,commit_at,sha,planned,succeeded' &gt; deploys.csv
+echo 'failed_at,recovered_at' &gt; recoveries.csv
+cat deploys.csv recoveries.csv</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>deployed_at,commit_at,sha,planned,succeeded
+failed_at,recovered_at</pre></div><div class="code"><div class="code-bar"><span>Create helper functions</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; lib.sh &lt;&lt;'EOF'
+# commit &lt;message&gt;   -&gt; makes a real commit, prints its short sha
+commit()      { ( cd menu-api-src &amp;&amp; echo "$1" &gt;&gt; changes.txt &amp;&amp; git add -A &amp;&amp; git commit -qm "$1" &amp;&amp; git rev-parse --short HEAD ); }
+# commit_time &lt;sha&gt;  -&gt; the commit's real timestamp (epoch seconds)
+commit_time() { git -C menu-api-src show -s --format=%ct "$1"; }
+# ship &lt;sha&gt;         -&gt; deploy that commit, wait for the rollout, append a ledger row
+ship() {
+  local sha=$1 ok=0
+  kubectl -n catalog set env deploy/menu-api APP_COMMIT="$sha" &gt;/dev/null
+  kubectl -n catalog rollout status deploy/menu-api --timeout=60s &gt;/dev/null 2&gt;&amp;1 &amp;&amp; ok=1
+  echo "$(date +%s),$(commit_time "$sha"),$sha,1,$ok" &gt;&gt; deploys.csv
+}
+EOF
+cat lib.sh</code></pre></div><div class="output real"><div class="output-label">Output</div><pre># commit &lt;message&gt;   -&gt; makes a real commit, prints its short sha
+commit()      { ( cd menu-api-src &amp;&amp; echo "$1" &gt;&gt; changes.txt &amp;&amp; git add -A &amp;&amp; git commit -qm "$1" &amp;&amp; git rev-parse --short HEAD ); }
+# commit_time &lt;sha&gt;  -&gt; the commit's real timestamp (epoch seconds)
+commit_time() { git -C menu-api-src show -s --format=%ct "$1"; }
+# ship &lt;sha&gt;         -&gt; deploy that commit, wait for the rollout, append a ledger row
+ship() {
+  local sha=$1 ok=0
+  kubectl -n catalog set env deploy/menu-api APP_COMMIT="$sha" &gt;/dev/null
+  kubectl -n catalog rollout status deploy/menu-api --timeout=60s &gt;/dev/null 2&gt;&amp;1 &amp;&amp; ok=1
+  echo "$(date +%s),$(commit_time "$sha"),$sha,1,$ok" &gt;&gt; deploys.csv
+}</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>Change lead time</b> needs two timestamps: when the commit was made (from git) and when it was running in production (from the rollout). <code>ship</code> records both.</li><li>The ledger has one row per deployment, with two flags: <code>planned</code> (a normal release or an incident response?) and <code>succeeded</code>. Those two flags are all that change fail rate and rework rate need.</li><li>This is deliberately small. DORA's own guidance says building precise pipelines for these numbers may not be worth it at first — a ledger you actually keep beats a dashboard nobody trusts.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>deploys.csv</code> and <code>recoveries.csv</code> each show a header row, and <code>lib.sh</code> defines <code>commit</code>, <code>commit_time</code> and <code>ship</code>.</div></div></section><section class="step" id="step-3"><div class="step-top"><div class="step-num">3</div><div><h2>Ship four normal changes</h2><div class="tags"><span>Slides 5–6</span><span>~3 min</span></div></div></div><p class="goal"><b>Goal:</b> Make four real commits and deploy each to the cluster. Each commit waits a little longer before shipping, like code waiting for review.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>source lib.sh
+for n in 1 2 3 4; do
+  sha=$(commit "feature change $n")
+  sleep $((n * 2))            # stand-in for review and CI wait
+  ship "$sha"
+  echo "shipped $sha"
+done
+echo; cat deploys.csv</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>shipped c70ed59
+shipped dd34307
+shipped 9ac94aa
+shipped b06c762
+
+deployed_at,commit_at,sha,planned,succeeded
+1796439633,1796439628,c70ed59,1,1
+1796439639,1796439633,dd34307,1,1
+1796439647,1796439639,9ac94aa,1,1
+1796439657,1796439647,b06c762,1,1</pre></div><div class="code"><div class="code-bar"><span>Cross-check against what Kubernetes itself recorded</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog get rs -l app=menu-api \
+  -o custom-columns=REVISION:.metadata.annotations.deployment\\.kubernetes\\.io/revision,CREATED:.metadata.creationTimestamp,DESIRED:.spec.replicas \
+  --sort-by=.metadata.creationTimestamp</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>REVISION   CREATED                DESIRED
+1          2026-12-05T03:00:20Z   0
+2          2026-12-05T03:00:30Z   0
+3          2026-12-05T03:00:37Z   0
+4          2026-12-05T03:00:45Z   0
+5          2026-12-05T03:00:55Z   2</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Every <code>ship</code> changes an environment variable, which changes the pod template, which makes the Deployment create a <b>new ReplicaSet</b> and roll over to it. Each ReplicaSet is a permanent record of a deployment.</li><li>The ledger's <code>deployed_at</code> and the ReplicaSet <code>creationTimestamp</code> agree. Kubernetes gives you <b>deployment frequency for free</b>; it cannot give you lead time, because it has never seen your commit.</li><li>The gap grows by two seconds per row because of the <code>sleep</code>. In a real team that gap is hours or days of review, CI and approval — usually the biggest part of lead time.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>deploys.csv</code> has 4 rows, each with <code>planned=1</code> and <code>succeeded=1</code>, and the ReplicaSet list shows the matching new revisions.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Break a deploy on purpose, then recover</h2><div class="tags"><span>Slide 8</span><span>~4 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 14:30.</b> Priya ships a deliberate typo to see what happens. Nothing breaks for users. The dashboard Marco has never had finally has something to show — one failed deployment and one recovery.</div><p class="goal"><b>Goal:</b> Ship a change with a typo in the image tag. Watch the rollout fail safely, roll back, and record both events.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Ship the bad change</span><button class="copy" type="button">Copy</button></div><pre><code>source lib.sh
+sha=$(commit "bad change: typo in image tag")
+failed_at=$(date +%s)
+kubectl -n catalog set image deploy/menu-api app=quay.io/nginx/nginx-unprivileged:1.31.10-alpine-typo &gt;/dev/null
+kubectl -n catalog rollout status deploy/menu-api --timeout=20s
+echo "rollout exit code: $?"
+echo "$(date +%s),$(commit_time $sha),$sha,1,0" &gt;&gt; deploys.csv     # planned deploy, FAILED
+echo $failed_at &gt; .failed_at</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Waiting for deployment "menu-api" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+rollout exit code: 1</pre></div><div class="code"><div class="code-bar"><span>Is the service still up?</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog get pods -l app=menu-api
+kubectl -n catalog port-forward svc/menu-api 8082:80 &gt;/dev/null 2&gt;&amp;1 &amp;
+pf=$!; sleep 3; curl -s -o /dev/null -w 'menu-api answers: HTTP %{http_code}\n' localhost:8082/; kill $pf</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>NAME                        READY   STATUS             RESTARTS   AGE
+menu-api-78797dcf6f-74tcd   1/1     Running            0          22s
+menu-api-78797dcf6f-7fh8g   1/1     Running            0          21s
+menu-api-87c899b44-btv8q    0/1     ImagePullBackOff   0          20s
+menu-api answers: HTTP 200</pre></div><div class="code"><div class="code-bar"><span>Roll back and record the recovery</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog rollout undo deploy/menu-api
+kubectl -n catalog rollout status deploy/menu-api --timeout=60s
+recovered_at=$(date +%s)
+echo "$(cat .failed_at),$recovered_at" &gt;&gt; recoveries.csv
+echo "$recovered_at,$(cat .failed_at),rollback,0,1" &gt;&gt; deploys.csv   # UNPLANNED deploy that succeeded
+echo; cat deploys.csv; echo; cat recoveries.csv</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Warning: resource deployments/menu-api was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/menu-api rolled back
+deployment "menu-api" successfully rolled out
+
+deployed_at,commit_at,sha,planned,succeeded
+1796439633,1796439628,c70ed59,1,1
+1796439639,1796439633,dd34307,1,1
+1796439647,1796439639,9ac94aa,1,1
+1796439657,1796439647,b06c762,1,1
+1796439677,1796439657,df8d675,1,0
+1796439681,1796439657,rollback,0,1
+
+failed_at,recovered_at
+1796439657,1796439681</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The new pod can never pull <code>…-typo</code>, so it sits in <code>ErrImagePull</code>/<code>ImagePullBackOff</code>. The rollout does not finish and <code>rollout status</code> exits non-zero after 20 seconds.</li><li>Because the template sets <code>maxUnavailable: 0</code>, the <b>two old pods keep serving</b>. A failed deployment here is a failed <i>change</i>, not an outage. That is the golden path's safety net working.</li><li><code>rollout undo</code> is the recovery. We measure <b>failed deployment recovery time</b> from the moment the bad change started to the moment the good version was running again.</li><li><b>You will see a warning</b> that the Deployment was 'previously managed with kubectl apply'. It is real. Module 1 created it with <code>apply</code>; <code>set env</code>, <code>set image</code> and <code>rollout undo</code> change it behind <code>apply</code>'s back, so the saved 'last applied' copy drifts from reality. Module 8 (GitOps) removes this whole class of problem by making Git the only way a change reaches the cluster.</li><li>The rollback is itself a deployment: <b>unplanned</b> (it exists only because of the failure) and <b>successful</b>. That row is what <b>deployment rework rate</b> counts.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The first status ends with a timeout error and <code>rollout exit code: 1</code>; <code>menu-api answers: HTTP 200</code>; and <code>deploys.csv</code> now has 6 data rows (4 normal, 1 failed, 1 rollback).</div></div></section><section class="step" id="step-5"><div class="step-top"><div class="step-num">5</div><div><h2>Compute the five DORA metrics</h2><div class="tags"><span>Slides 5–6</span><span>~5 min</span></div></div></div><p class="goal"><b>Goal:</b> Turn the ledger into the five metrics DORA defines today.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Create the calculator</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; dora.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# Reads deploys.csv and recoveries.csv. Output: the five DORA software delivery metrics.
+awk -F, 'NR&gt;1 {
+  n++; if ($1&lt;first||first==0) first=$1; if ($1&gt;last) last=$1
+  if ($5==0) failed++
+  if ($4==0) unplanned++
+  if ($4==1 &amp;&amp; $5==1) lt[++k]=$1-$2          # lead time: planned, successful deploys only
+}
+END {
+  # median of lead times
+  for (i=1;i&lt;=k;i++) for (j=i+1;j&lt;=k;j++) if (lt[j]&lt;lt[i]) {t=lt[i];lt[i]=lt[j];lt[j]=t}
+  med = (k%2) ? lt[(k+1)/2] : (lt[k/2]+lt[k/2+1])/2
+  span = last-first; if (span&lt;1) span=1
+  printf "THROUGHPUT\n"
+  printf "  Change lead time (median)        : %d s   (%d planned, successful deploys)\n", med, k
+  printf "  Deployment frequency             : %d deploys in %d s  (%.1f per minute)\n", n, span, n/(span/60)
+  printf "INSTABILITY\n"
+  printf "  Change fail rate                 : %d of %d = %.1f%%\n", failed, n, failed/n*100
+  printf "  Deployment rework rate           : %d of %d = %.1f%%\n", unplanned, n, unplanned/n*100
+}' deploys.csv
+awk -F, 'NR&gt;1 {d=$2-$1; s+=d; c++} END {if (c) printf "  Failed deployment recovery time  : %.0f s   (%d incident)\n", s/c, c; else print "  Failed deployment recovery time  : n/a (no incidents)"}' recoveries.csv
+EOF
+chmod +x dora.sh &amp;&amp; ./dora.sh</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>THROUGHPUT
+  Change lead time (median)        : 7 s   (4 planned, successful deploys)
+  Deployment frequency             : 6 deploys in 48 s  (7.5 per minute)
+INSTABILITY
+  Change fail rate                 : 1 of 6 = 16.7%
+  Deployment rework rate           : 1 of 6 = 16.7%
+  Failed deployment recovery time  : 24 s   (1 incident)</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>These are the <b>five metrics on dora.dev today</b>: change lead time, deployment frequency and failed deployment recovery time (throughput); change fail rate and deployment rework rate (instability). Older material lists four and calls recovery 'MTTR' — DORA renamed and narrowed it in 2023 and added rework rate in 2024.</li><li>Lead time uses only <b>planned, successful</b> deploys, so a rollback does not make your lead time look better.</li><li>Change fail rate and rework rate are both <code>1 of 6</code> here because one failure caused one rollback. In real life they diverge: a failed change fixed with a feature flag has no rework deploy, and a hotfix for a bug that slipped through unnoticed counts as rework without being a 'failed deployment'.</li><li><b>Do not compare these numbers to anyone else's.</b> The scale here is seconds on a laptop; the numbers are only useful against <i>your own</i> history. dora.dev also warns against turning the metrics into targets — people then optimise the number instead of the outcome.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Five metric lines print: lead time (a few seconds), frequency, change fail rate <b>16.7%</b>, rework rate <b>16.7%</b>, and a recovery time.</div></div></section><section class="step" id="step-6"><div class="step-top"><div class="step-num">6</div><div><h2>Collect friction data from developers</h2><div class="tags"><span>Slides 9, 12–13</span><span>~5 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Thursday 11:00.</b> Marco asks 30 developers a ten-question survey. The first surprise: the thing Priya complained about on Monday — writing deployment YAML — is the single worst friction in the company.</div><p class="goal"><b>Goal:</b> Generate a <b>sample</b> survey of 30 fictional Fastbite developers and rate ten friction areas, grouped by the three DevEx dimensions.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Create the sample survey generator</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; make_survey.py &lt;&lt;'EOF'
+# SAMPLE DATA: 30 fictional developers rate each friction area 1 (no pain) to 5 (severe).
+# Seeded, so every student gets the identical file. Real surveys replace this file.
+import csv, random
+random.seed(2026)
+areas = {  # area: (DevEx dimension, typical pain 1-5)
+    "ci_wait":           ("feedback_loops", 3.9),
+    "local_test_speed":  ("feedback_loops", 3.0),
+    "code_review_wait":  ("feedback_loops", 3.4),
+    "env_setup":         ("cognitive_load", 3.8),
+    "finding_docs":      ("cognitive_load", 3.5),
+    "unclear_ownership": ("cognitive_load", 3.1),
+    "deploy_yaml":       ("cognitive_load", 4.2),
+    "interruptions":     ("flow_state", 3.3),
+    "meeting_load":      ("flow_state", 2.8),
+    "oncall_toil":       ("flow_state", 3.6),
+}
+with open("survey.csv", "w", newline="") as f:
+    w = csv.writer(f, lineterminator="\n"); w.writerow(["dev"] + list(areas))
+    for i in range(1, 31):
+        w.writerow([f"dev{i:02d}"] + [min(5, max(1, round(random.gauss(m, 1.0)))) for _, m in areas.values()])
+with open("dimensions.csv", "w") as f:
+    f.write("area,dimension\n" + "\n".join(f"{a},{d}" for a, (d, _) in areas.items()) + "\n")
+EOF
+python3 make_survey.py
+head -4 survey.csv; wc -l survey.csv</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>dev,ci_wait,local_test_speed,code_review_wait,env_setup,finding_docs,unclear_ownership,deploy_yaml,interruptions,meeting_load,oncall_toil
+dev01,5,4,1,4,4,4,3,3,3,2
+dev02,4,1,3,2,4,4,5,4,1,4
+dev03,3,2,4,5,5,3,5,1,2,4
+31 survey.csv</pre></div><div class="code"><div class="code-bar"><span>Score each area: depth and breadth</span><button class="copy" type="button">Copy</button></div><pre><code>echo "area               mean    %&gt;=4"
+awk -F, 'NR==1 {for(i=2;i&lt;=NF;i++) name[i]=$i; next}
+  {for(i=2;i&lt;=NF;i++){ sum[i]+=$i; if($i&gt;=4) hi[i]++ } n++}
+  END {for(i=2;i&lt;=NF;i++) printf "%-18s %6.2f %7.0f%%\n", name[i], sum[i]/n, hi[i]/n*100}' survey.csv | sort -k2 -nr</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>area               mean    %&gt;=4
+deploy_yaml          3.97      73%
+ci_wait              3.73      63%
+env_setup            3.70      53%
+finding_docs         3.60      57%
+oncall_toil          3.47      50%
+code_review_wait     3.27      40%
+interruptions        3.17      40%
+unclear_ownership    3.10      33%
+local_test_speed     3.07      43%
+meeting_load         2.57      23%</pre></div><div class="code"><div class="code-bar"><span>Roll up to the three DevEx dimensions</span><button class="copy" type="button">Copy</button></div><pre><code>awk -F, 'NR==FNR { if (FNR&gt;1) dim[$1]=$2; next }
+  FNR==1 { for(i=2;i&lt;=NF;i++) name[i]=$i; next }
+  { for(i=2;i&lt;=NF;i++){ s[dim[name[i]]]+=$i; c[dim[name[i]]]++ } }
+  END { for (d in s) printf "%-16s mean pain %.2f / 5\n", d, s[d]/c[d] }' dimensions.csv survey.csv | sort</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>cognitive_load   mean pain 3.59 / 5
+feedback_loops   mean pain 3.36 / 5
+flow_state       mean pain 3.07 / 5</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>This data is sample data</b> I generated with a fixed random seed — you cannot survey fictional developers. The <i>method</i> is real: replace <code>survey.csv</code> with an export from your own survey and everything below works unchanged.</li><li>Each area belongs to one of the three <b>DevEx framework</b> dimensions: <b>feedback loops</b> (how fast you learn if a change works), <b>cognitive load</b> (how much you must hold in your head), and <b>flow state</b> (how often you can work uninterrupted).</li><li>Two numbers per area: <b>depth</b> (mean pain) and <b>breadth</b> (share of developers rating it 4 or 5). A problem that is severe for three people differs from a mild problem for everyone.</li><li>Perception data and system data answer different questions. DORA tells you <i>what</i> the delivery system does; the survey tells you <i>why it feels slow</i>. You need both.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>deploy_yaml</code> is at or near the top of the ranking, and you get one pain score for each of the three dimensions.</div></div></section><section class="step" id="step-7"><div class="step-top"><div class="step-num">7</div><div><h2>Turn friction into a prioritised backlog</h2><div class="tags"><span>Slide 14</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Combine pain with a rough effort estimate to rank what the platform team should fix first.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; effort.csv &lt;&lt;'EOF'
+area,effort_1_to_5
+ci_wait,3
+local_test_speed,4
+code_review_wait,2
+env_setup,3
+finding_docs,2
+unclear_ownership,2
+deploy_yaml,1
+interruptions,4
+meeting_load,5
+oncall_toil,4
+EOF
+awk -F, 'NR==FNR { if (FNR&gt;1) eff[$1]=$2; next }
+  FNR==1 { for(i=2;i&lt;=NF;i++) name[i]=$i; next }
+  { for(i=2;i&lt;=NF;i++){ sum[i]+=$i; if($i&gt;=4) hi[i]++ } n++ }
+  END { for(i=2;i&lt;=NF;i++){ mean=sum[i]/n; breadth=hi[i]/n; score=mean*breadth*10/eff[name[i]]
+        printf "%6.2f  %-18s pain %.2f  breadth %3.0f%%  effort %d\n", score, name[i], mean, breadth*100, eff[name[i]] } }' effort.csv survey.csv | sort -nr | head -5</code></pre></div><div class="output real"><div class="output-label">Output</div><pre> 29.09  deploy_yaml        pain 3.97  breadth  73%  effort 1
+ 10.20  finding_docs       pain 3.60  breadth  57%  effort 2
+  7.88  ci_wait            pain 3.73  breadth  63%  effort 3
+  6.58  env_setup          pain 3.70  breadth  53%  effort 3
+  6.53  code_review_wait   pain 3.27  breadth  40%  effort 2</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>score = mean pain × breadth × 10 ÷ effort</code>. Pain and breadth say how much the problem hurts; effort says how cheaply you can fix it. The result favours <b>cheap fixes to widespread pain</b>.</li><li><code>deploy_yaml</code> wins because it is both painful and cheap to fix — which is exactly what Module 1's golden path already started. Module 6 turns it into a self-service template.</li><li>The effort column is a <b>human estimate</b> from the platform team. The ranking is a conversation starter, not an answer: change the numbers and see whether the top three survive.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Five rows are printed in descending score order, and <code>deploy_yaml</code> is first.</div></div></section><section class="step" id="step-8"><div class="step-top"><div class="step-num">8</div><div><h2>Save the scorecard in the cluster</h2><div class="tags"><span>Slide 16</span><span>~3 min</span></div></div></div><p class="goal"><b>Goal:</b> Store the DORA numbers and top friction next to the Module 1 baseline, so Module 11 can chart them.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>read -r lead freq &lt;&lt;&lt;"$(./dora.sh | awk -F: '/lead time/ {gsub(/ s.*/,"",$2); l=$2+0} /frequency/ {split($2,a," "); f=a[1]} END {print l, f}')"
+cfr=$(./dora.sh | awk '/Change fail rate/ {print $NF}')
+rec=$(./dora.sh | awk '/recovery time/ {print $(NF-3)}')
+top=$(awk -F, 'NR==1{for(i=2;i&lt;=NF;i++)n[i]=$i;next}{for(i=2;i&lt;=NF;i++)s[i]+=$i}END{m=0;for(i=2;i&lt;=NF;i++)if(s[i]&gt;m){m=s[i];t=n[i]}print t}' survey.csv)
+kubectl -n platform-system create configmap devex-scorecard \
+  --from-literal=lead_time_median_s="$lead" \
+  --from-literal=deploys_in_window="$freq" \
+  --from-literal=change_fail_rate="$cfr" \
+  --from-literal=recovery_time_s="$rec" \
+  --from-literal=top_friction="$top" \
+  --from-literal=data_note="DORA values measured on the lab cluster; survey is sample data"
+echo; echo "--- baseline (Module 1) ---"; kubectl -n platform-system get cm platform-baseline -o jsonpath='{.data}'; echo
+echo "--- scorecard (Module 2) ---";  kubectl -n platform-system get cm devex-scorecard -o jsonpath='{.data}'; echo</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>configmap/devex-scorecard created
+
+--- baseline (Module 1) ---
+{"golden_path_inputs":"4","manual_k8s_objects":"5","manual_yaml_lines":"73","measured_on":"2026-12-05"}
+--- scorecard (Module 2) ---
+{"change_fail_rate":"16.7%","data_note":"DORA values measured on the lab cluster; survey is sample data","deploys_in_window":"6","lead_time_median_s":"7","recovery_time_s":"24","top_friction":"deploy_yaml"}</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>A ConfigMap is a convenient, version-able place to keep a few facts. In Module 11 a dashboard reads these; in Module 13 they feed the platform's roadmap.</li><li>Two data sets now sit side by side: the <b>baseline</b> (how hard it is to <i>start</i>) and the <b>scorecard</b> (how well delivery <i>runs</i>). Neither is a target. Together they are your 'before' picture for everything the platform changes next.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>kubectl get cm -n platform-system</code> now lists both <code>platform-baseline</code> and <code>devex-scorecard</code>.</div></div></section>
+<div class="card"><h2>Clean up</h2><p><b>Keep the cluster and the two ConfigMaps</b> — Module 3 and Module 11 read them. Nothing to delete. To start the lab over, remove the <code>devex-lab</code> folder and run <code>kubectl -n platform-system delete cm devex-scorecard</code>.</p></div>
+<div class="card"><h2>What you built</h2><ul class="rules"><li>A <b>deploy ledger</b> and helper scripts that capture change lead time, frequency, fail rate, rework rate and recovery time.</li><li>Evidence that a failed rollout on the golden path is a <b>safe</b> failure (old pods keep serving).</li><li>A <b>friction survey</b> pipeline mapped to the three DevEx dimensions.</li><li>A <b>prioritised backlog</b> and a <code>devex-scorecard</code> stored in the cluster.</li></ul></div>
+</main></div><script>document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.closest('.code').querySelector('pre').innerText;
+    var ok = function () { b.textContent = 'copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'copy'; b.classList.remove('done'); }, 1400); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, function () { legacy(text); ok(); }); }
+    else { legacy(text); ok(); }
+  });
+  b.textContent = 'copy';
+});
+function legacy(t) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); }
+</script></body></html>
