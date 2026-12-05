@@ -38,3 +38,10 @@ Every lab installs exactly these. The build aborts if the tools on the machine d
 - **Five-plane reference architecture** — vendor/community sources (Humanitec, platformengineering.org, The New Stack, DevOps.com). **No standards-body definition exists**; the slides say so.
 - **NetworkPolicy enforcement on kind** — sources conflict (kindnet docs claim support; minikube/Datadog/Medium say not enforced). **Measured instead:** in the sandbox that produced the captured output, a default-deny policy did not block cross-namespace traffic. The lab teaches the test, not a claim; Module 12 will install an enforcing plugin and re-test. Students' results may differ and the page says so.
 - **Kubernetes behaviours demonstrated and observed first-hand:** quota counts terminating pods; `edit` ClusterRole permits deleting NetworkPolicies; RoleBinding `roleRef` is immutable; server-side vs client-side apply warning.
+
+## Sources read for Module 4 (checked 2026-12-05)
+- **Versions:** OpenTofu 1.13.11, Crossplane 2.5.0, `function-go-templating` v0.9.2, `function-auto-ready` v0.6.0, providers `kubernetes` 3.6.0 and `random` 3.9.1 (a 4.0.0 pre-release exists and is not used), `postgres:18-alpine` (ran as PostgreSQL 18.7). Terraform v1.17.3 is mentioned for comparison only; it was not run.
+- **Crossplane v2 model** (docs.crossplane.io): XRD `apiextensions.crossplane.io/v2` with `scope: Namespaced`; Compositions are `mode: Pipeline` only; Functions are `pkg.crossplane.io/v1`. The Crossplane provider install flow and `crossplane render` were **not read or used**; the lab uses functions only.
+- **Not confirmed:** the licences of OpenTofu and Terraform, so the slides make no licence claim.
+- **Measured in the lab:** all line counts (177+3 for OpenTofu, 36+116 for Crossplane, 7 for the developer's request), the 7 s time to Ready, the quota arithmetic (650m used, 500m requested, 1 CPU limit), and the drift and self-healing behaviour.
+- **Simplification flagged in the lab:** the Crossplane password is derived from the resource UID so the composition is stable; Module 12 replaces it with a proper secret manager.

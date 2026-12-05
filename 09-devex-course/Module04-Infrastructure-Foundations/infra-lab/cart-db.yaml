@@ -1,0 +1,7 @@
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Database
+metadata:
+  name: cart-db
+  namespace: checkout
+spec:
+  size: small

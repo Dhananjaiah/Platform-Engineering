@@ -15,3 +15,15 @@ The build ran in a cloud sandbox that differs from a normal laptop in three ways
 Two cosmetic normalisations are applied to captured output: the shim node image name is shown as
 `kindest/node:v1.37.0`, and kind's cgroup-v1 deprecation notice is dropped. On a normal cgroup-v2 machine neither appears.
 Timings (for example "cluster time: 1s") are real but depend on hardware.
+
+## Module 4 additions
+Module 4 needs images and packages nodes cannot fetch. `build/sandbox_prep.py` prepares them at build time only:
+
+| Need | Workaround |
+|---|---|
+| `postgres` and Crossplane core images | Pulled on the host (mirror.gcr.io), retagged, imported into every node |
+| Crossplane function packages (OCI) | A `kind-registry` container on the kind network; packages pushed there and imported into the nodes |
+| Package names in the lab | `PE_REWRITE` in `build/common.py` swaps the public package name for the local registry address before a command runs, and swaps it back in the captured output, so students see `xpkg.crossplane.io/crossplane-contrib/...` |
+
+Also: a plan to expose the sandbox's authenticated egress proxy to the container network was **declined by the environment's policy**; it was not retried or worked around. The local registry is the replacement.
+Two real failures during the build became part of the lab's lessons: the Kubernetes provider required `run_as_non_root = true` at the container level for the `restricted` profile, and an old event can pollute an event listing, so the lab filters events by object.

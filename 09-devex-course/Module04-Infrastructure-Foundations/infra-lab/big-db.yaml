@@ -1,0 +1,4 @@
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Database
+metadata: {name: big-db, namespace: checkout}
+spec: {size: medium}

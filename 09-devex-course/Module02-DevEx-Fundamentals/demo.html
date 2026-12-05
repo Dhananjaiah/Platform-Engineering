@@ -61,7 +61,7 @@ main{padding:30px 34px 100px;min-width:0}
 kubectl -n catalog get deploy menu-api
 kubectl -n platform-system get cm platform-baseline -o jsonpath='{.data}'; echo</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>kind-fastbite-platform
 NAME       READY   UP-TO-DATE   AVAILABLE   AGE
-menu-api   2/2     2            2           7s
+menu-api   2/2     2            2           9s
 {"golden_path_inputs":"4","manual_k8s_objects":"5","manual_yaml_lines":"73","measured_on":"2026-12-05"}</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Everything in this module measures the <b>same cluster</b> from Module 1. If these commands fail, run the Module 1 lab first.</li><li><code>platform-baseline</code> is the 'before' number set. By the end you will add a <code>devex-scorecard</code> next to it.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">You see <code>kind-fastbite-platform</code>, <code>menu-api 2/2</code>, and the baseline JSON with <code>manual_yaml_lines</code>.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Set up a deploy ledger and a source repo</h2><div class="tags"><span>Slide 7</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Create a small git repo for <code>menu-api</code> and a ledger file that records every deployment. These two things give you all five DORA metrics.</p><div class="folder">Run from: <code>devex-lab/ (created by the first command)</code></div><div class="code"><div class="code-bar"><span>Create the workspace</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p devex-lab &amp;&amp; cd devex-lab
 git init -q menu-api-src
 git -C menu-api-src config user.name "Priya"
@@ -99,23 +99,23 @@ for n in 1 2 3 4; do
   ship "$sha"
   echo "shipped $sha"
 done
-echo; cat deploys.csv</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>shipped 392431e
-shipped 9256395
-shipped 793bc1b
-shipped 6948d46
+echo; cat deploys.csv</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>shipped efc596e
+shipped 9178fd1
+shipped be5150d
+shipped d53f78f
 
 deployed_at,commit_at,sha,planned,succeeded
-1796440323,1796440318,392431e,1,1
-1796440329,1796440323,9256395,1,1
-1796440337,1796440329,793bc1b,1,1
-1796440347,1796440337,6948d46,1,1</pre></div><div class="code"><div class="code-bar"><span>Cross-check against what Kubernetes itself recorded</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog get rs -l app=menu-api \
+1796442142,1796442133,efc596e,1,1
+1796442153,1796442142,9178fd1,1,1
+1796442161,1796442153,be5150d,1,1
+1796442176,1796442161,d53f78f,1,1</pre></div><div class="code"><div class="code-bar"><span>Cross-check against what Kubernetes itself recorded</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog get rs -l app=menu-api \
   -o custom-columns=REVISION:.metadata.annotations.deployment\\.kubernetes\\.io/revision,CREATED:.metadata.creationTimestamp,DESIRED:.spec.replicas \
   --sort-by=.metadata.creationTimestamp</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>REVISION   CREATED                DESIRED
-1          2026-12-05T03:11:51Z   0
-2          2026-12-05T03:12:01Z   0
-3          2026-12-05T03:12:07Z   0
-4          2026-12-05T03:12:15Z   0
-5          2026-12-05T03:12:25Z   2</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Every <code>ship</code> changes an environment variable, which changes the pod template, which makes the Deployment create a <b>new ReplicaSet</b> and roll over to it. Each ReplicaSet is a permanent record of a deployment.</li><li>The ledger's <code>deployed_at</code> and the ReplicaSet <code>creationTimestamp</code> agree. Kubernetes gives you <b>deployment frequency for free</b>; it cannot give you lead time, because it has never seen your commit.</li><li>The gap grows by two seconds per row because of the <code>sleep</code>. In a real team that gap is hours or days of review, CI and approval — usually the biggest part of lead time.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>deploys.csv</code> has 4 rows, each with <code>planned=1</code> and <code>succeeded=1</code>, and the ReplicaSet list shows the matching new revisions.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Break a deploy on purpose, then recover</h2><div class="tags"><span>Slide 8</span><span>~4 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 14:30.</b> Priya ships a deliberate typo to see what happens. Nothing breaks for users. The dashboard Marco has never had finally has something to show — one failed deployment and one recovery.</div><p class="goal"><b>Goal:</b> Ship a change with a typo in the image tag. Watch the rollout fail safely, roll back, and record both events.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Ship the bad change</span><button class="copy" type="button">Copy</button></div><pre><code>source lib.sh
+1          2026-12-05T03:42:04Z   0
+2          2026-12-05T03:42:16Z   0
+3          2026-12-05T03:42:26Z   0
+4          2026-12-05T03:42:39Z   0
+5          2026-12-05T03:42:49Z   2</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Every <code>ship</code> changes an environment variable, which changes the pod template, which makes the Deployment create a <b>new ReplicaSet</b> and roll over to it. Each ReplicaSet is a permanent record of a deployment.</li><li>The ledger's <code>deployed_at</code> and the ReplicaSet <code>creationTimestamp</code> agree. Kubernetes gives you <b>deployment frequency for free</b>; it cannot give you lead time, because it has never seen your commit.</li><li>The gap grows by two seconds per row because of the <code>sleep</code>. In a real team that gap is hours or days of review, CI and approval — usually the biggest part of lead time.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>deploys.csv</code> has 4 rows, each with <code>planned=1</code> and <code>succeeded=1</code>, and the ReplicaSet list shows the matching new revisions.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Break a deploy on purpose, then recover</h2><div class="tags"><span>Slide 8</span><span>~4 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 14:30.</b> Priya ships a deliberate typo to see what happens. Nothing breaks for users. The dashboard Marco has never had finally has something to show — one failed deployment and one recovery.</div><p class="goal"><b>Goal:</b> Ship a change with a typo in the image tag. Watch the rollout fail safely, roll back, and record both events.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Ship the bad change</span><button class="copy" type="button">Copy</button></div><pre><code>source lib.sh
 sha=$(commit "bad change: typo in image tag")
 failed_at=$(date +%s)
 kubectl -n catalog set image deploy/menu-api app=quay.io/nginx/nginx-unprivileged:1.31.10-alpine-typo &gt;/dev/null
@@ -127,9 +127,9 @@ error: timed out waiting for the condition
 rollout exit code: 1</pre></div><div class="code"><div class="code-bar"><span>Is the service still up?</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog get pods -l app=menu-api
 kubectl -n catalog port-forward svc/menu-api 8082:80 &gt;/dev/null 2&gt;&amp;1 &amp;
 pf=$!; sleep 3; curl -s -o /dev/null -w 'menu-api answers: HTTP %{http_code}\n' localhost:8082/; kill $pf</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>NAME                        READY   STATUS             RESTARTS   AGE
-menu-api-74cc569d7d-fvhnn   1/1     Running            0          22s
-menu-api-74cc569d7d-ws52d   1/1     Running            0          22s
-menu-api-b99cb79dc-7rc82    0/1     ImagePullBackOff   0          20s
+menu-api-766f89f4db-9rw6r   1/1     Running            0          22s
+menu-api-766f89f4db-m57z6   1/1     Running            0          28s
+menu-api-854f99fdcf-np2j6   0/1     ImagePullBackOff   0          20s
 menu-api answers: HTTP 200</pre></div><div class="code"><div class="code-bar"><span>Roll back and record the recovery</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog rollout undo deploy/menu-api
 kubectl -n catalog rollout status deploy/menu-api --timeout=60s
 recovered_at=$(date +%s)
@@ -140,15 +140,15 @@ deployment.apps/menu-api rolled back
 deployment "menu-api" successfully rolled out
 
 deployed_at,commit_at,sha,planned,succeeded
-1796440323,1796440318,392431e,1,1
-1796440329,1796440323,9256395,1,1
-1796440337,1796440329,793bc1b,1,1
-1796440347,1796440337,6948d46,1,1
-1796440368,1796440347,0ca3a2f,1,0
-1796440371,1796440348,rollback,0,1
+1796442142,1796442133,efc596e,1,1
+1796442153,1796442142,9178fd1,1,1
+1796442161,1796442153,be5150d,1,1
+1796442176,1796442161,d53f78f,1,1
+1796442197,1796442176,448db76,1,0
+1796442200,1796442177,rollback,0,1
 
 failed_at,recovered_at
-1796440348,1796440371</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The new pod can never pull <code>…-typo</code>, so it sits in <code>ErrImagePull</code>/<code>ImagePullBackOff</code>. The rollout does not finish and <code>rollout status</code> exits non-zero after 20 seconds.</li><li>Because the template sets <code>maxUnavailable: 0</code>, the <b>two old pods keep serving</b>. A failed deployment here is a failed <i>change</i>, not an outage. That is the golden path's safety net working.</li><li><code>rollout undo</code> is the recovery. We measure <b>failed deployment recovery time</b> from the moment the bad change started to the moment the good version was running again.</li><li><b>You will see a warning</b> that the Deployment was 'previously managed with kubectl apply'. It is real. Module 1 created it with <code>apply</code>; <code>set env</code>, <code>set image</code> and <code>rollout undo</code> change it behind <code>apply</code>'s back, so the saved 'last applied' copy drifts from reality. Module 8 (GitOps) removes this whole class of problem by making Git the only way a change reaches the cluster.</li><li>The rollback is itself a deployment: <b>unplanned</b> (it exists only because of the failure) and <b>successful</b>. That row is what <b>deployment rework rate</b> counts.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The first status ends with a timeout error and <code>rollout exit code: 1</code>; <code>menu-api answers: HTTP 200</code>; and <code>deploys.csv</code> now has 6 data rows (4 normal, 1 failed, 1 rollback).</div></div></section><section class="step" id="step-5"><div class="step-top"><div class="step-num">5</div><div><h2>Compute the five DORA metrics</h2><div class="tags"><span>Slides 5–6</span><span>~5 min</span></div></div></div><p class="goal"><b>Goal:</b> Turn the ledger into the five metrics DORA defines today.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Create the calculator</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; dora.sh &lt;&lt;'EOF'
+1796442177,1796442200</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The new pod can never pull <code>…-typo</code>, so it sits in <code>ErrImagePull</code>/<code>ImagePullBackOff</code>. The rollout does not finish and <code>rollout status</code> exits non-zero after 20 seconds.</li><li>Because the template sets <code>maxUnavailable: 0</code>, the <b>two old pods keep serving</b>. A failed deployment here is a failed <i>change</i>, not an outage. That is the golden path's safety net working.</li><li><code>rollout undo</code> is the recovery. We measure <b>failed deployment recovery time</b> from the moment the bad change started to the moment the good version was running again.</li><li><b>You will see a warning</b> that the Deployment was 'previously managed with kubectl apply'. It is real. Module 1 created it with <code>apply</code>; <code>set env</code>, <code>set image</code> and <code>rollout undo</code> change it behind <code>apply</code>'s back, so the saved 'last applied' copy drifts from reality. Module 8 (GitOps) removes this whole class of problem by making Git the only way a change reaches the cluster.</li><li>The rollback is itself a deployment: <b>unplanned</b> (it exists only because of the failure) and <b>successful</b>. That row is what <b>deployment rework rate</b> counts.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The first status ends with a timeout error and <code>rollout exit code: 1</code>; <code>menu-api answers: HTTP 200</code>; and <code>deploys.csv</code> now has 6 data rows (4 normal, 1 failed, 1 rollback).</div></div></section><section class="step" id="step-5"><div class="step-top"><div class="step-num">5</div><div><h2>Compute the five DORA metrics</h2><div class="tags"><span>Slides 5–6</span><span>~5 min</span></div></div></div><p class="goal"><b>Goal:</b> Turn the ledger into the five metrics DORA defines today.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Create the calculator</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; dora.sh &lt;&lt;'EOF'
 #!/usr/bin/env bash
 # Reads deploys.csv and recoveries.csv. Output: the five DORA software delivery metrics.
 awk -F, 'NR&gt;1 {
@@ -172,8 +172,8 @@ END {
 awk -F, 'NR&gt;1 {d=$2-$1; s+=d; c++} END {if (c) printf "  Failed deployment recovery time  : %.0f s   (%d incident)\n", s/c, c; else print "  Failed deployment recovery time  : n/a (no incidents)"}' recoveries.csv
 EOF
 chmod +x dora.sh &amp;&amp; ./dora.sh</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>THROUGHPUT
-  Change lead time (median)        : 7 s   (4 planned, successful deploys)
-  Deployment frequency             : 6 deploys in 48 s  (7.5 per minute)
+  Change lead time (median)        : 10 s   (4 planned, successful deploys)
+  Deployment frequency             : 6 deploys in 58 s  (6.2 per minute)
 INSTABILITY
   Change fail rate                 : 1 of 6 = 16.7%
   Deployment rework rate           : 1 of 6 = 16.7%
@@ -262,7 +262,7 @@ echo "--- scorecard (Module 2) ---";  kubectl -n platform-system get cm devex-sc
 --- baseline (Module 1) ---
 {"golden_path_inputs":"4","manual_k8s_objects":"5","manual_yaml_lines":"73","measured_on":"2026-12-05"}
 --- scorecard (Module 2) ---
-{"change_fail_rate":"16.7%","data_note":"DORA values measured on the lab cluster; survey is sample data","deploys_in_window":"6","lead_time_median_s":"7","recovery_time_s":"23","top_friction":"deploy_yaml"}</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>A ConfigMap is a convenient, version-able place to keep a few facts. In Module 11 a dashboard reads these; in Module 13 they feed the platform's roadmap.</li><li>Two data sets now sit side by side: the <b>baseline</b> (how hard it is to <i>start</i>) and the <b>scorecard</b> (how well delivery <i>runs</i>). Neither is a target. Together they are your 'before' picture for everything the platform changes next.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>kubectl get cm -n platform-system</code> now lists both <code>platform-baseline</code> and <code>devex-scorecard</code>.</div></div></section>
+{"change_fail_rate":"16.7%","data_note":"DORA values measured on the lab cluster; survey is sample data","deploys_in_window":"6","lead_time_median_s":"10","recovery_time_s":"23","top_friction":"deploy_yaml"}</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>A ConfigMap is a convenient, version-able place to keep a few facts. In Module 11 a dashboard reads these; in Module 13 they feed the platform's roadmap.</li><li>Two data sets now sit side by side: the <b>baseline</b> (how hard it is to <i>start</i>) and the <b>scorecard</b> (how well delivery <i>runs</i>). Neither is a target. Together they are your 'before' picture for everything the platform changes next.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>kubectl get cm -n platform-system</code> now lists both <code>platform-baseline</code> and <code>devex-scorecard</code>.</div></div></section>
 <div class="card"><h2>Clean up</h2><p><b>Keep the cluster and the two ConfigMaps</b> — Module 3 and Module 11 read them. Nothing to delete. To start the lab over, remove the <code>devex-lab</code> folder and run <code>kubectl -n platform-system delete cm devex-scorecard</code>.</p></div>
 <div class="card"><h2>What you built</h2><ul class="rules"><li>A <b>deploy ledger</b> and helper scripts that capture change lead time, frequency, fail rate, rework rate and recovery time.</li><li>Evidence that a failed rollout on the golden path is a <b>safe</b> failure (old pods keep serving).</li><li>A <b>friction survey</b> pipeline mapped to the three DevEx dimensions.</li><li>A <b>prioritised backlog</b> and a <code>devex-scorecard</code> stored in the cluster.</li></ul></div>
 </main></div><script>document.querySelectorAll('.copy').forEach(function (b) {

@@ -1,0 +1,116 @@
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: database-postgres
+spec:
+  compositeTypeRef:
+    apiVersion: platform.fastbite.io/v1alpha1
+    kind: Database
+  mode: Pipeline
+  pipeline:
+    - step: render
+      functionRef:
+        name: function-go-templating
+      input:
+        apiVersion: gotemplating.fn.crossplane.io/v1beta1
+        kind: GoTemplate
+        source: Inline
+        inline:
+          template: |
+            {{- $xr := .observed.composite.resource }}
+            {{- $name := $xr.metadata.name }}
+            {{- $ns := $xr.metadata.namespace }}
+            {{- $size := $xr.spec.size | default "small" }}
+            {{- $cpu := "250m" }}
+            {{- $mem := "256Mi" }}
+            {{- if eq $size "medium" }}
+            {{- $cpu = "500m" }}
+            {{- $mem = "512Mi" }}
+            {{- end }}
+            {{- $pw := sha256sum (printf "%s-fastbite" $xr.metadata.uid) | trunc 24 }}
+            {{- $obs := .observed.resources | default (dict) }}
+            {{- $dep := index $obs "deployment" | default (dict) }}
+            {{- $ready := "False" }}
+            {{- if eq (dig "resource" "status" "availableReplicas" 0 $dep | int) 1 }}
+            {{- $ready = "True" }}
+            {{- end }}
+            ---
+            apiVersion: v1
+            kind: Secret
+            metadata:
+              name: {{ $name }}-credentials
+              namespace: {{ $ns }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: credentials
+                gotemplating.fn.crossplane.io/ready: "True"
+            stringData:
+              username: app
+              password: {{ $pw }}
+              database: app
+            ---
+            apiVersion: apps/v1
+            kind: Deployment
+            metadata:
+              name: {{ $name }}
+              namespace: {{ $ns }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: deployment
+                gotemplating.fn.crossplane.io/ready: {{ $ready | quote }}
+            spec:
+              replicas: 1
+              selector:
+                matchLabels: {app: {{ $name }}}
+              template:
+                metadata:
+                  labels: {app: {{ $name }}, platform.fastbite.io/managed-by: crossplane}
+                spec:
+                  securityContext:
+                    runAsNonRoot: true
+                    runAsUser: 70
+                    runAsGroup: 70
+                    fsGroup: 70
+                    seccompProfile: {type: RuntimeDefault}
+                  containers:
+                    - name: postgres
+                      image: postgres:18-alpine
+                      ports: [{containerPort: 5432}]
+                      env:
+                        - {name: POSTGRES_USER, valueFrom: {secretKeyRef: {name: {{ $name }}-credentials, key: username}}}
+                        - {name: POSTGRES_PASSWORD, valueFrom: {secretKeyRef: {name: {{ $name }}-credentials, key: password}}}
+                        - {name: POSTGRES_DB, valueFrom: {secretKeyRef: {name: {{ $name }}-credentials, key: database}}}
+                      resources:
+                        requests: {cpu: 50m, memory: 128Mi}
+                        limits: {cpu: {{ $cpu }}, memory: {{ $mem }}}
+                      readinessProbe:
+                        exec: {command: [pg_isready, -U, app]}
+                        periodSeconds: 5
+                      securityContext:
+                        allowPrivilegeEscalation: false
+                        capabilities: {drop: [ALL]}
+                      volumeMounts:
+                        - {name: data, mountPath: /var/lib/postgresql}
+                        - {name: run, mountPath: /var/run/postgresql}
+                  volumes:
+                    - {name: data, emptyDir: {}}
+                    - {name: run, emptyDir: {}}
+            ---
+            apiVersion: v1
+            kind: Service
+            metadata:
+              name: {{ $name }}
+              namespace: {{ $ns }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: service
+                gotemplating.fn.crossplane.io/ready: "True"
+            spec:
+              selector: {app: {{ $name }}}
+              ports: [{port: 5432, targetPort: 5432}]
+            ---
+            apiVersion: {{ $xr.apiVersion }}
+            kind: {{ $xr.kind }}
+            status:
+              endpoint: {{ $name }}.{{ $ns }}.svc:5432
+              credentialsSecret: {{ $name }}-credentials
+    - step: auto-ready
+      functionRef:
+        name: function-auto-ready

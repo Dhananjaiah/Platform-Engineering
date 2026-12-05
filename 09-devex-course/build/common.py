@@ -23,9 +23,14 @@ def esc(s): return html.escape(s, quote=False)
 
 def run(cmd, cwd, max_lines=40, allow_fail=False, timeout=420):
     """Run a bash snippet for real; return trimmed combined output. Fails the build on non-zero exit."""
-    p = subprocess.run(["bash", "-lc", "set -o pipefail\n" + cmd], cwd=cwd, env=ENV,
+    # sandbox-only path rewrite (see SANDBOX-NOTES.md): run against a local mirror, show the public name
+    rw = [tuple(x.split("=", 1)) for x in os.environ.get("PE_REWRITE", "").split(";") if "=" in x]
+    run_cmd = cmd
+    for a, b in rw: run_cmd = run_cmd.replace(a, b)
+    p = subprocess.run(["bash", "-lc", "set -o pipefail\n" + run_cmd], cwd=cwd, env=ENV,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=timeout)
     out = p.stdout.replace(str(cwd), ".")
+    for a, b in rw: out = out.replace(b, a)
     # Sandbox normalisation (see SANDBOX-NOTES.md): hide the shimmed node image name and the cgroup-v1 notice
     out = out.replace("idp-node:local", "kindest/node:v1.37.0")
     out = "\n".join(l for l in out.splitlines() if not l.startswith("cgroup v1 is deprecated")).rstrip()
