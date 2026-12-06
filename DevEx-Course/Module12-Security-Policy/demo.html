@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 12 Lab — Security and Policy</title><style>:root{--paper:#faf8f4;--card:#fff;--ink:#1f2328;--mute:#69707a;--rule:#e4dfd5;--brand:#0f766e;--brand-d:#0b4f4a;--amber:#b45309;--amber-bg:#fff7e6;--ok:#15803d;--ok-bg:#ecf8f0;--term:#12171d;--term-bar:#1d252e;--term-ink:#d7e3ea;--out-bg:#f1efe9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--brand)}p,li,.goal,.ct{overflow-wrap:anywhere}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efece4;padding:1px 6px;border-radius:5px}
+header.top{background:#10231f;color:#e8f4f1;border-bottom:6px solid var(--brand)}
+header.top .in{max-width:1180px;margin:0 auto;padding:40px 28px 30px}
+.eyebrow{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#6ee7d8}
+header.top h1{margin:8px 0 10px;font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:800}
+header.top p{margin:0;max-width:760px;color:#bcd7d2}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid #2f5a53;border-radius:6px;padding:3px 11px;font:12.5px ui-monospace,Menlo,monospace;color:#9fd8cf}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:26px 16px 40px 28px;border-right:1px solid var(--rule)}
+nav.side .grp{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+nav.side a{display:flex;gap:10px;padding:6px 0;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px dashed var(--rule)}
+nav.side a:hover{color:var(--brand)}nav.side .n{flex:0 0 20px;color:var(--brand);font-weight:800}
+main{padding:30px 34px 100px;min-width:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:4px 14px 14px 4px;border-left:5px solid var(--brand);padding:20px 26px;margin-bottom:26px}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--brand-d)}.rules{margin:0;padding-left:20px}
+.step{position:relative;margin:0 0 34px;padding:0 0 0 76px;scroll-margin-top:14px}
+.step::before{content:"";position:absolute;left:27px;top:62px;bottom:-34px;width:2px;background:var(--rule)}
+.step:last-of-type::before{display:none}
+.step-num{position:absolute;left:0;top:0;width:56px;height:56px;border:3px solid var(--brand);border-radius:16px 16px 16px 4px;display:grid;place-items:center;font:800 24px ui-monospace,Menlo,monospace;color:var(--brand);background:var(--paper)}
+.step-top{display:block}.step-top h2{margin:2px 0 6px;font-size:22px;line-height:1.25;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font:12px ui-monospace,Menlo,monospace;color:var(--mute);border:1px solid var(--rule);border-radius:4px;padding:0 8px}
+.goal{margin:14px 0 6px;font-size:16px}.folder{font-size:12.5px;color:var(--mute);margin:0 0 4px}
+.story{background:var(--amber-bg);border:1px dashed #e3b45f;border-radius:10px;padding:10px 16px;margin:14px 0}
+.story-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.code{margin:12px 0 0;border-radius:10px 10px 0 0;overflow:hidden;background:var(--term);box-shadow:0 1px 0 #000 inset}
+.code-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 8px 5px 14px;background:var(--term-bar);color:#8fa3b0;font:12px ui-monospace,Menlo,monospace}
+.code-bar span::before{content:"$ ";color:#6ee7d8}
+.copy{background:transparent;color:#c7d8e0;border:1px solid #3a4856;border-radius:5px;padding:2px 10px;font:12px ui-monospace,Menlo,monospace;cursor:pointer}
+.copy:hover{background:#2a3643}.copy.done{color:#6ee7d8;border-color:#6ee7d8}
+.code pre{margin:0;padding:13px 16px;color:var(--term-ink);overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.output{margin:0 0 6px;background:var(--out-bg);border:1px solid var(--rule);border-top:0;border-radius:0 0 10px 10px}
+.output-label{font:800 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px 14px 0}
+.output.real .output-label::after{content:"  ·  real captured output";color:var(--ok);letter-spacing:.04em;text-transform:none;font-weight:700}
+.output pre{margin:0;padding:6px 14px 12px;overflow-x:auto;font:12.7px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2d3339}
+.code + .code{margin-top:18px}
+.why{margin:18px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--brand)}
+.why-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-d)}.why ul{margin:6px 0;padding-left:18px}.why li{margin:5px 0}
+.check{margin-top:16px;display:flex;gap:12px;align-items:baseline;background:var(--ok-bg);border:1px solid #bfe3cb;border-radius:8px;padding:9px 14px}
+.check>span{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+@media(max-width:820px){.wrap{display:block}nav.side{display:none}main{padding:20px 16px 80px}.step{padding-left:0}.step::before{display:none}.step-num{position:static;margin-bottom:8px}}
+
+.file{display:none}
+.story{background:#fff8e8;border:1px solid #f0dcae;border-left:5px solid #e0a526;border-radius:8px;padding:12px 18px;margin:14px 0}
+.story .story-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#a06d00}
+.output.real .output-label::after{content:" · captured from a real run";color:var(--good);text-transform:none;letter-spacing:0;font-weight:600}
+.file{margin:12px 0;border-radius:8px;overflow:hidden;background:var(--code)}
+</style></head><body>
+<header class="top"><div class="in"><div class="eyebrow">Platform Engineering &amp; DevEx · Module 12</div><h1>Module 12 Lab — Security and Policy</h1>
+<p>Test what the platform really enforces: try to break out as a developer, find the one secret that was guessable, scan the images, write a rule for what may run, and check whether the network policy does anything.</p><div class="meta"><span>Level: intermediate</span><span>~100 min</span><span>Needs: Modules 1–4, 10, Docker, kubectl</span><span>Uses: grype v0.122.1, ValidatingAdmissionPolicy, NetworkPolicy, Crossplane 2.5.0</span></div></div></header>
+<div class="wrap"><nav class="side"><div class="grp">Lab steps</div><a href="#step-1"><span class="n">1</span><span>Check what Module 4 left behind</span></a><a href="#step-2"><span class="n">2</span><span>Try to break out, as Priya</span></a><a href="#step-3"><span class="n">3</span><span>Find the weak spot: the database password</span></a><a href="#step-4"><span class="n">4</span><span>Fix it: a random password that stays put</span></a><a href="#step-5"><span class="n">5</span><span>Scan the images for known vulnerabilities</span></a><a href="#step-6"><span class="n">6</span><span>Policy as code: only approved images</span></a><a href="#step-7"><span class="n">7</span><span>Limit who can talk to the database, and test it</span></a><a href="#step-8"><span class="n">8</span><span>Record the capability, and clean up</span></a></nav><main>
+<div class="card"><h2>The story so far</h2><p>A customer's security team sends Fastbite a questionnaire. Marco does not want to answer from memory. He <b>tests each answer as the person it is meant to stop</b>, finds one real weakness, closes it, and writes down what is still open.</p></div>
+<section class="step" id="step-1"><div class="step-top"><div class="step-num">1</div><div><h2>Check what Module 4 left behind</h2><div class="tags"><span>Slide 3</span><span>~3 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 09:00.</b> A customer's security team sends Fastbite a questionnaire: who can read our data, how are secrets stored, what stops a bad image? Marco has two days to answer, and wants answers he has <b>tested</b>.</div><p class="goal"><b>Goal:</b> Confirm the Database API and the team namespaces are there, and see what the cluster already enforces.</p><div class="folder">Run from: <code>folder that holds arch-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n checkout get database,deploy
+kubectl get ns checkout payments -L pod-security.kubernetes.io/enforce
+kubectl get netpol -A --no-headers | awk '{print $1, $2}'</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>NAME                                    SYNCED   READY   RESPONSIVE   COMPOSITION         AGE
+database.platform.fastbite.io/cart-db   True     True    True         database-postgres   52s
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/cart-api   2/2     2            2           2m27s
+deployment.apps/cart-db    1/1     1            1           51s
+NAME       STATUS   AGE     ENFORCE
+checkout   Active   2m27s   restricted
+payments   Active   3m33s   restricted
+catalog default-deny-ingress
+checkout default-deny-ingress
+payments default-deny-ingress</pre></div><div class="code"><div class="code-bar"><span>Create this module's lab folder</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p sec-lab &amp;&amp; cd sec-lab &amp;&amp; echo "now in: $(basename "$PWD")"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>now in: sec-lab</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Two controls already exist from earlier modules: <b>team namespaces</b> with Pod Security set to <code>restricted</code>, and a <b>default-deny network policy</b> (Module 3). This module looks for what is <b>still missing</b>.</li><li>Security work starts with a question, not a tool: <i>what could go wrong here, and who could do it?</i></li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>cart-db</code> is listed as a Database, and both namespaces show <code>restricted</code>.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Try to break out, as Priya</h2><div class="tags"><span>Slides 5–6</span><span>~5 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 09:20.</b> Question 1 on the questionnaire: "Can a developer escalate their own privileges?" Marco does not answer from memory. He tries.</div><p class="goal"><b>Goal:</b> Use a developer's identity and try five things she should not be able to do.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Five attempts</span><button class="copy" type="button">Copy</button></div><pre><code>W="--as=priya --as-group=team-checkout"
+echo "--- 1. read secrets in her own namespace"
+kubectl get secrets -n checkout $W 2&gt;&amp;1 | sed 's/^Error from server (Forbidden): //'
+echo "--- 2. look at another team's pods"
+kubectl get pods -n payments $W 2&gt;&amp;1 | sed 's/^Error from server (Forbidden): //'
+echo "--- 3. make herself an administrator"
+kubectl create clusterrolebinding x --clusterrole=cluster-admin --user=priya $W 2&gt;&amp;1 | sed 's/^error: failed to create clusterrolebinding: //' | cut -c1-150
+echo "--- 4. run a privileged container"
+kubectl -n checkout run p --image=quay.io/nginx/nginx-unprivileged:1.31.10-alpine $W --overrides='{"spec":{"containers":[{"name":"p","image":"quay.io/nginx/nginx-unprivileged:1.31.10-alpine","securityContext":{"privileged":true}}]}}' 2&gt;&amp;1 | sed 's/^Error from server (Forbidden): //' | cut -c1-120
+echo "--- 5. open a shell in a running pod"
+kubectl -n checkout exec deploy/cart-api $W -- id 2&gt;&amp;1 | sed 's/^Error from server (Forbidden): //' | cut -c1-140</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>--- 1. read secrets in her own namespace
+secrets is forbidden: User "priya" cannot list resource "secrets" in API group "" in the namespace "checkout"
+--- 2. look at another team's pods
+pods is forbidden: User "priya" cannot list resource "pods" in API group "" in the namespace "payments"
+--- 3. make herself an administrator
+clusterrolebindings.rbac.authorization.k8s.io is forbidden: User "priya" cannot create resource "clusterrolebindings" in API group "rbac.authorization
+--- 4. run a privileged container
+pods "p" is forbidden: violates PodSecurity "restricted:latest": privileged (container "p" must not set securityContext.
+--- 5. open a shell in a running pod
+error: unable to upgrade connection: pods "cart-api-bd47fc87d-pnmwf" is forbidden: User "priya" cannot create resource "pods/exec" in API gr</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Each attempt is stopped by a <b>different layer</b>: attempts 1 and 5 by <b>RBAC</b> (the role does not include <code>secrets</code> or <code>pods/exec</code>), attempt 2 by <b>tenancy</b> (the role only exists in her own namespace), attempt 3 by RBAC again (a developer cannot create cluster-wide bindings), and attempt 4 by <b>Pod Security</b> (the namespace is <code>restricted</code>).</li><li>Testing from the <b>attacker's side</b> is the only way to know. A role that looks right in YAML may allow more than you meant. Marco's questionnaire answers come from <b>commands like these</b>, not from reading the manifests.</li><li>Notice what is <b>not</b> on the list: nothing here protects <i>data inside</i> the namespace. The next two steps look at the one thing Priya <i>can</i> still reach.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">All five attempts print a refusal. None creates anything.</div></div></section><section class="step" id="step-3"><div class="step-top"><div class="step-num">3</div><div><h2>Find the weak spot: the database password</h2><div class="tags"><span>Slides 7–8</span><span>~5 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 09:50.</b> Question 4: "Can a developer read production credentials?" The honest answer is "not the Secret, but" ... and Marco does not like the "but".</div><p class="goal"><b>Goal:</b> Priya cannot read the database secret. Check whether she can still work out the password.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Can she read it?</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl auth can-i get secrets -n checkout --as=priya --as-group=team-checkout
+kubectl get secret cart-db-credentials -n checkout --as=priya --as-group=team-checkout 2&gt;&amp;1 | cut -c1-110</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>no
+Error from server (Forbidden): secrets "cart-db-credentials" is forbidden: User "priya" cannot get resource "s</pre></div><div class="code"><div class="code-bar"><span>What she can read</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl get database cart-db -n checkout --as=priya --as-group=team-checkout -o jsonpath='{.metadata.uid}'; echo</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>f24e1e76-0cfb-4495-afe5-402994ba1788</pre></div><div class="code"><div class="code-bar"><span>Work out the password from that</span><button class="copy" type="button">Copy</button></div><pre><code>UID_=$(kubectl get database cart-db -n checkout --as=priya --as-group=team-checkout -o jsonpath='{.metadata.uid}')
+echo "worked out by Priya:  $(printf '%s-fastbite' "$UID_" | sha256sum | cut -c1-24)"
+echo "the real secret:      $(kubectl -n checkout get secret cart-db-credentials -o jsonpath='{.data.password}' | base64 -d)"
+</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>worked out by Priya:  fd439293efc8037a70ef701e
+the real secret:      fd439293efc8037a70ef701e</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Priya <b>cannot read the Secret</b>. RBAC says no, as the last step showed.</li><li>But Module 4 made the password <b>from the Database's unique ID</b>, and a developer is allowed to read her own Database object, ID included. The recipe is public to anyone who can read the Composition. So she can <b>calculate the password</b>. The two lines match.</li><li>This is a real flaw in Module 4's lab, and Module 4 said so. It is a good example of a <b>derived secret</b>: anything computed from information that is not itself secret is <b>not secret</b>. The fix is to make the password <b>random and unguessable</b>, and keep it stable once chosen.</li><li><b>Whoever can read the Secret can read the data</b>. But here nobody <i>needed</i> to read the Secret.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>can-i</code> prints <code>no</code>, the Secret is refused, and the two passwords printed are <b>identical</b>.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Fix it: a random password that stays put</h2><div class="tags"><span>Slide 9</span><span>~8 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 11:30.</b> Marco changes the recipe, creates a new database, and tries Priya's trick again. It fails. He writes in the questionnaire: "New databases: yes. Existing: scheduled migration."</div><p class="goal"><b>Goal:</b> Change the recipe so a new password is random, kept once chosen, and impossible to work out.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Change the recipe</span><button class="copy" type="button">Copy</button></div><pre><code>cp ../infra-lab/database-composition.yaml composition-v2.yaml
+python3 - &lt;&lt;'PY'
+s = open("composition-v2.yaml").read()
+old = '{{- $pw := sha256sum (printf "%s-fastbite" $xr.metadata.uid) | trunc 24 }}\n            {{- $obs := .observed.resources | default (dict) }}\n'
+new = """{{- $obs := .observed.resources | default (dict) }}
+            {{- $cred := index $obs "credentials" | default (dict) }}
+            {{- $pw := dig "resource" "data" "password" "" $cred | b64dec }}
+            {{- if not $pw }}{{- $pw = randAlphaNum 24 }}{{- end }}
+"""
+assert old in s
+open("composition-v2.yaml", "w").write(s.replace(old, new))
+PY
+diff ../infra-lab/database-composition.yaml composition-v2.yaml | cut -c1-110</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>30d29
+&lt;             {{- $pw := sha256sum (printf "%s-fastbite" $xr.metadata.uid) | trunc 24 }}
+31a31,33
+&gt;             {{- $cred := index $obs "credentials" | default (dict) }}
+&gt;             {{- $pw := dig "resource" "data" "password" "" $cred | b64dec }}
+&gt;             {{- if not $pw }}{{- $pw = randAlphaNum 24 }}{{- end }}</pre></div><div class="code"><div class="code-bar"><span>Install it and create a new database</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl apply -f composition-v2.yaml
+cat &gt; ledger-db.yaml &lt;&lt;'EOF'
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Database
+metadata:
+  name: ledger-db
+  namespace: checkout
+spec:
+  size: small
+EOF
+kubectl apply -f ledger-db.yaml --as=priya --as-group=team-checkout
+kubectl -n checkout wait database/ledger-db --for=condition=Ready --timeout=150s</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>composition.apiextensions.crossplane.io/database-postgres configured
+database.platform.fastbite.io/ledger-db created
+database.platform.fastbite.io/ledger-db condition met</pre></div><div class="code"><div class="code-bar"><span>Try the same trick again</span><button class="copy" type="button">Copy</button></div><pre><code>UID_=$(kubectl get database ledger-db -n checkout --as=priya --as-group=team-checkout -o jsonpath='{.metadata.uid}')
+echo "worked out by Priya:  $(printf '%s-fastbite' "$UID_" | sha256sum | cut -c1-24)"
+echo "the real secret:      $(kubectl -n checkout get secret ledger-db-credentials -o jsonpath='{.data.password}' | base64 -d)"
+echo "--- the database accepts the real password"
+kubectl -n checkout exec deploy/ledger-db -- sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" psql -h 127.0.0.1 -U app -d app -tc "select 1 as connected"' | tr -d ' '</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>worked out by Priya:  721363cbac2b2cdf97d4573c
+the real secret:      3h7HeyVC1oBNmoGZpSj8E9U4
+--- the database accepts the real password
+1</pre></div><div class="code"><div class="code-bar"><span>Does it stay put? And the old database?</span><button class="copy" type="button">Copy</button></div><pre><code>sleep 70
+echo "after a reconcile, ledger-db password: $(kubectl -n checkout get secret ledger-db-credentials -o jsonpath='{.data.password}' | base64 -d)"
+echo "--- the first database was not touched"
+kubectl -n checkout get database</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>after a reconcile, ledger-db password: 3h7HeyVC1oBNmoGZpSj8E9U4
+--- the first database was not touched
+NAME        SYNCED   READY   RESPONSIVE   COMPOSITION         AGE
+cart-db     True     True    True         database-postgres   2m10s
+ledger-db   True     True    True         database-postgres   76s</pre></div><div class="code"><div class="code-bar"><span>Remove the demo database</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n checkout delete database ledger-db --as=priya --as-group=team-checkout | sed 's/ "/ /; s/" deleted.*/ deleted/'
+kubectl -n checkout wait deploy/ledger-db --for=delete --timeout=90s 2&gt;&amp;1 | tail -1
+kubectl -n checkout get database</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>database.platform.fastbite.io ledger-db deleted
+NAME      SYNCED   READY   RESPONSIVE   COMPOSITION         AGE
+cart-db   True     True    True         database-postgres   2m10s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The new recipe does two things. If the platform has <b>already stored a password</b> (it looks at the Secret it made before), it keeps it. If not, it makes a <b>random 24-character one</b>. Nothing in it can be worked out from public information.</li><li>The keep-it-stable half matters: the database set its password <b>when it first started</b>. A recipe that picks a new random value each time would change the Secret and lock everyone out. The last block shows the password is <b>the same after a reconcile</b>.</li><li>The <b>old</b> database (<code>cart-db</code>) is <b>untouched</b>: it already has a stored password, so the recipe keeps it. That password was derived and stays guessable. <b>Changing a recipe does not repair what it already made.</b> Fixing existing databases means moving data to new ones, which is a planned job, not an edit.</li><li><b>What this is not:</b> a secret manager. The password still lives in a Kubernetes Secret. A real one adds rotation, audit and a separate store, and is the next step for Fastbite. Say that out loud in the questionnaire.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The new database's worked-out password does <b>not</b> match the real one, the database accepts the real password, it is unchanged after a minute, and <code>cart-db</code> is still Ready.</div></div></section><section class="step" id="step-5"><div class="step-top"><div class="step-num">5</div><div><h2>Scan the images for known vulnerabilities</h2><div class="tags"><span>Slides 10–11</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 14:00.</b> Question 7: "Do you scan images?" Marco runs the scanner on the image every one of Fastbite's services is built from. He did not expect it to find anything.</div><p class="goal"><b>Goal:</b> Scan the golden path's base image and the database image, and count what has a fix.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Scan both</span><button class="copy" type="button">Copy</button></div><pre><code>docker save quay.io/nginx/nginx-unprivileged:1.31.10-alpine -o app.tar
+docker save postgres:18-alpine -o db.tar
+grype docker-archive:app.tar --only-fixed -o json -q &gt; app.json
+grype docker-archive:db.tar  --only-fixed -o json -q &gt; db.json
+python3 - &lt;&lt;'PY'
+import json, collections
+for name, label in (("app", "golden-path base image"), ("db", "database image")):
+    m = json.load(open(name + ".json"))["matches"]
+    c = collections.Counter(x["vulnerability"]["severity"] for x in m)
+    print(f"{label:24}", ", ".join(f"{k} {c[k]}" for k in ("Critical", "High", "Medium", "Low") if c[k]) or "none", " (fix available)")
+PY</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>golden-path base image   Critical 1, High 13, Medium 2  (fix available)
+database image           High 28, Medium 7, Low 3  (fix available)</pre></div><div class="code"><div class="code-bar"><span>The serious ones in the base image</span><button class="copy" type="button">Copy</button></div><pre><code>python3 - &lt;&lt;'PY'
+import json
+seen = {}
+for x in json.load(open("app.json"))["matches"]:
+    v = x["vulnerability"]
+    if v["severity"] in ("Critical", "High"):
+        seen.setdefault((x["artifact"]["name"], x["artifact"]["version"], v["fix"]["versions"][0]), v["severity"])
+for (n, ver, fix), sev in sorted(seen.items(), key=lambda kv: (kv[1] != "Critical", kv[0]))[:8]:
+    print(f"{sev:9}{n:14}{ver:12} -&gt; {fix}")
+print(f"({len(seen)} packages with a Critical or High finding that has a fix)")
+PY</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Critical zlib          1.3.2-r1     -&gt; 1.4-r0
+High     busybox       1.37.0-r31   -&gt; 1.37.0-r32
+High     busybox-binsh 1.37.0-r31   -&gt; 1.37.0-r32
+High     libcrypto3    3.5.9-r1     -&gt; 3.5.10-r0
+High     libcrypto3    3.5.9-r1     -&gt; 3.5.9-r2
+High     libssl3       3.5.9-r1     -&gt; 3.5.10-r0
+High     libssl3       3.5.9-r1     -&gt; 3.5.9-r2
+High     ssl_client    1.37.0-r31   -&gt; 1.37.0-r32
+(8 packages with a Critical or High finding that has a fix)</pre></div><div class="code"><div class="code-bar"><span>A gate a pipeline could use</span><button class="copy" type="button">Copy</button></div><pre><code>grype docker-archive:app.tar --only-fixed --fail-on high -q &gt; /dev/null
+echo "exit code with --fail-on high: $?"
+grype docker-archive:app.tar --only-fixed --fail-on critical -q &gt; /dev/null
+echo "exit code with --fail-on critical: $?" </code></pre></div><div class="output real"><div class="output-label">Output</div><pre>exit code with --fail-on high: 2
+exit code with --fail-on critical: 2</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>grype</code> compares what is <b>inside</b> an image with a database of known vulnerabilities. <code>--only-fixed</code> hides findings with no fix yet, because a team cannot act on those. What is left is <b>work someone can do today</b>: update the package.</li><li>The golden path's own base image has findings. That is normal: <b>images age</b>, and new vulnerabilities appear in old software every week. A one-time clean scan means little. The scan must run <b>every build</b>, and again on what is <b>already deployed</b>.</li><li>The gate turns a report into a <b>decision</b>. The same image <b>fails</b> at both <code>high</code> and <code>critical</code> today. Which level to enforce is a choice the platform team has to make: too strict and every build fails and people bypass it, too loose and it is decoration. Starting at <code>critical</code> and tightening later is a common path.</li><li>Where it belongs: in the <b>pipeline from Module 7</b>, next to the SBOM step. The platform owns the <b>base image</b>, so one update fixes every service built from it. That is the strongest reason for a golden path to <b>own its base image</b>.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Both images show counts, the table lists packages with fixes, and both gates exit with <code>2</code>, meaning a pipeline would stop.</div></div></section><section class="step" id="step-6"><div class="step-top"><div class="step-num">6</div><div><h2>Policy as code: only approved images</h2><div class="tags"><span>Slides 12–13</span><span>~8 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 16:00.</b> Question 8: "What stops someone running an unapproved image?" Until today, nothing did. Marco writes a rule and tests it with the person it is meant to stop.</div><p class="goal"><b>Goal:</b> Write a rule the API server runs on every Deployment and Pod in a team namespace, then test it as Priya.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write and apply the rule</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; approved-images.yaml &lt;&lt;'EOF'
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: approved-images}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments"]
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+  variables:
+    - name: images
+      expression: "has(object.spec.template) ? object.spec.template.spec.containers.map(c, c.image) : object.spec.containers.map(c, c.image)"
+  validations:
+    - expression: "variables.images.all(i, i.startsWith('localhost:5001/') || i.startsWith('quay.io/nginx/') || i.startsWith('postgres:') || i.startsWith('docker.io/library/postgres:'))"
+      message: "image is not from an approved source (localhost:5001/, quay.io/nginx/, postgres)"
+    - expression: "variables.images.all(i, i.split('/')[size(i.split('/')) - 1].matches('.+[:@].+') &amp;&amp; !i.endsWith(':latest'))"
+      message: "image needs a version tag or digest, and ':latest' is not allowed"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: approved-images}
+spec:
+  policyName: approved-images
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchExpressions: [{key: team, operator: Exists}]
+EOF
+kubectl apply -f approved-images.yaml
+sleep 6</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>validatingadmissionpolicy.admissionregistration.k8s.io/approved-images created
+validatingadmissionpolicybinding.admissionregistration.k8s.io/approved-images created</pre></div><div class="code"><div class="code-bar"><span>Try four images as Priya</span><button class="copy" type="button">Copy</button></div><pre><code>W="--as=priya --as-group=team-checkout -n checkout"
+for img in nginx:latest docker.io/evil/miner:1.0 quay.io/nginx/nginx-unprivileged quay.io/nginx/nginx-unprivileged:1.31.10-alpine; do
+  printf '%-50s' "$img"
+  kubectl create deployment t1 --image=$img $W --dry-run=server 2&gt;&amp;1 | grep -v '^Warning' | sed -E 's/.*denied request: /REFUSED: /; s/.*created \(server dry run\).*/accepted/' | cut -c1-90
+done</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>nginx:latest                                      REFUSED: image is not from an approved source (localhost:5001/, quay.io/nginx/, postgres)
+docker.io/evil/miner:1.0                          REFUSED: image is not from an approved source (localhost:5001/, quay.io/nginx/, postgres)
+quay.io/nginx/nginx-unprivileged                  REFUSED: image needs a version tag or digest, and ':latest' is not allowed
+quay.io/nginx/nginx-unprivileged:1.31.10-alpine   accepted</pre></div><div class="code"><div class="code-bar"><span>What the rule does not break</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n checkout rollout restart deploy/cart-db
+kubectl -n checkout rollout status deploy/cart-db --timeout=90s | tail -1
+kubectl -n checkout wait database/cart-db --for=condition=Ready --timeout=90s
+kubectl -n checkout get database</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>deployment.apps/cart-db restarted
+deployment "cart-db" successfully rolled out
+database.platform.fastbite.io/cart-db condition met
+NAME      SYNCED   READY   RESPONSIVE   COMPOSITION         AGE
+cart-db   True     True    True         database-postgres   2m41s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>A <b>ValidatingAdmissionPolicy</b> is a rule written in CEL that the API server checks before it stores an object. You met one in Module 10 for ownership. This one says two things: an image must come from an <b>approved source</b>, and it must carry a <b>version tag or digest</b>, never <code>:latest</code>.</li><li>Two checks, on purpose. A <b>trusted source</b> says who built it. A <b>pinned version</b> says <i>which</i> build: <code>:latest</code> means the same Deployment can run different software tomorrow, and a scan done today says nothing about it.</li><li>The binding applies it to every namespace <b>with a <code>team</code> label</b>, so system namespaces are not touched. It applies to <b>everyone</b>, platform tools included: the last block restarts <code>cart-db</code>, whose image is <code>postgres:18-alpine</code>, and it still starts.</li><li>Why check Deployments <i>and</i> Pods? Refusing only the Pod would let <code>kubectl apply</code> succeed and the problem appear <b>later, in a ReplicaSet's events</b>, which developers rarely read. Refusing the Deployment gives the error <b>at the moment of the mistake</b>.</li><li><b>Honest note:</b> an allow-list of prefixes is simple, not complete. <code>quay.io/nginx/</code> is trusted because the platform decided so. A real setup also verifies <b>signatures</b>, which is a separate tool.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The two untrusted images and the untagged one are <b>refused with a reason</b>, the pinned approved image is accepted, and <code>cart-db</code> restarts normally.</div></div></section><section class="step" id="step-7"><div class="step-top"><div class="step-num">7</div><div><h2>Limit who can talk to the database, and test it</h2><div class="tags"><span>Slides 14–15</span><span>~7 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 17:30.</b> Question 9: "Can one workload reach another team's, or its own team's, database?" Marco writes the policy, then tests it, because a policy nobody has tested is a guess.</div><p class="goal"><b>Goal:</b> Write a network policy so only the cart service can reach the cart database, then test it from another pod in the same namespace.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Start a pod that should not reach the database</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n checkout run probe --image=quay.io/nginx/nginx-unprivileged:1.31.10-alpine --labels=app=probe --overrides='{"spec":{"securityContext":{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}},"containers":[{"name":"probe","image":"quay.io/nginx/nginx-unprivileged:1.31.10-alpine","command":["sleep","900"],"resources":{"requests":{"cpu":"10m","memory":"16Mi"},"limits":{"cpu":"20m","memory":"32Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]}}}]}}' | sed 's/ created//'
+kubectl -n checkout wait pod/probe --for=condition=Ready --timeout=60s</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>pod/probe
+pod/probe condition met</pre></div><div class="code"><div class="code-bar"><span>Before any policy</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n checkout exec probe -- sh -c 'nc -z -w3 cart-db 5432 &amp;&amp; echo "probe (not cart-api) -&gt; cart-db: REACHED" || echo "probe (not cart-api) -&gt; cart-db: BLOCKED"'
+kubectl -n checkout exec deploy/cart-api -- sh -c 'nc -z -w3 cart-db 5432 &amp;&amp; echo "cart-api            -&gt; cart-db: REACHED" || echo "cart-api            -&gt; cart-db: BLOCKED"' </code></pre></div><div class="output real"><div class="output-label">Output</div><pre>probe (not cart-api) -&gt; cart-db: REACHED
+cart-api            -&gt; cart-db: REACHED</pre></div><div class="code"><div class="code-bar"><span>Write and apply the policy</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; cart-db-network.yaml &lt;&lt;'EOF'
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: cart-db-only-from-cart-api, namespace: checkout}
+spec:
+  podSelector: {matchLabels: {app: cart-db}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: cart-api}}}]
+      ports: [{port: 5432}]
+EOF
+kubectl apply -f cart-db-network.yaml
+sleep 8</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>networkpolicy.networking.k8s.io/cart-db-only-from-cart-api created</pre></div><div class="code"><div class="code-bar"><span>After the policy</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n checkout exec probe -- sh -c 'nc -z -w3 cart-db 5432 &amp;&amp; echo "probe (not cart-api) -&gt; cart-db: REACHED" || echo "probe (not cart-api) -&gt; cart-db: BLOCKED"'
+kubectl -n checkout exec deploy/cart-api -- sh -c 'nc -z -w3 cart-db 5432 &amp;&amp; echo "cart-api            -&gt; cart-db: REACHED" || echo "cart-api            -&gt; cart-db: BLOCKED"' </code></pre></div><div class="output real"><div class="output-label">Output</div><pre>probe (not cart-api) -&gt; cart-db: REACHED
+cart-api            -&gt; cart-db: REACHED</pre></div><div class="code"><div class="code-bar"><span>Take the policy and the probe out again</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl delete -f cart-db-network.yaml | sed 's/ "/ /; s/" deleted.*/ deleted/'
+kubectl -n checkout delete pod probe --wait=false | sed 's/ "/ /; s/" deleted.*/ deleted/'</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>networkpolicy.networking.k8s.io cart-db-only-from-cart-api deleted
+pod probe deleted</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Module 3's default-deny keeps <b>other teams</b> out of <code>checkout</code>. Inside the namespace, <b>every pod can still reach every other pod</b>: any workload the team runs, including a compromised one, can open a connection to the database. A <b>NetworkPolicy</b> on <code>cart-db</code> says: <b>only</b> pods labelled <code>app: cart-api</code>, and only on the database port.</li><li>A policy is <b>only a request</b>: it is carried out by the cluster's <b>network plugin</b>, not by the API server. If the plugin does not enforce policies, the API server accepts the object and <b>nothing changes</b>.</li><li><b>This is why the lab tests it.</b> The same probe runs before and after, from a pod that is <b>not</b> the cart service. On a cluster whose network plugin enforces policies, the second probe prints <code>BLOCKED</code> while <code>cart-api</code> still prints <code>REACHED</code>.</li><li><b>Accepted is not enforced</b>, the same lesson as Modules 3 and 10, now for networking. A policy that was never tested is a document, not a control.</li><li>The policy is removed at the end because it was only needed for the demonstration. A real rollout adds a policy like it for <b>every database</b>, from the <b>template in Module 6</b>, after listing what each service really needs to reach, including the Prometheus scrape from Module 11.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Before the policy both probes print <code>REACHED</code>. After it, read the <code>probe</code> line: it tells you whether your cluster's network plugin enforces policies. <b>In the environment that built this page it printed <code>REACHED</code>: the cluster's network plugin did not enforce the policy.</b> Enforcement depends on the plugin, which is the lesson.</div></div></section><section class="step" id="step-8"><div class="step-top"><div class="step-num">8</div><div><h2>Record the capability, and clean up</h2><div class="tags"><span>Slide 17</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Update the inventory and snapshot, then remove the scan files.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Inventory and snapshot</span><button class="copy" type="button">Copy</button></div><pre><code>sed -i 's/^identity_secrets,\(.*\),planned$/identity_secrets,\1,built/' ../arch-lab/capabilities.csv
+(cd ../arch-lab &amp;&amp; ./coverage.sh)
+built=$(awk -F, 'NR&gt;1 &amp;&amp; $5=="built"' ../arch-lab/capabilities.csv | wc -l); total=$(($(wc -l &lt; ../arch-lab/capabilities.csv)-1))
+kubectl -n platform-system patch configmap platform-architecture --type merge \
+  -p "{\"data\":{\"capabilities_built\":\"$built/$total\",\"security\":\"random database passwords; approved-images admission policy; grype scan gate; tested RBAC and Pod Security\",\"next_slice\":\"operating-as-a-product\"}}"
+kubectl -n platform-system get cm platform-architecture -o jsonpath='{.data.security}'; echo</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>developer-control      4/4 built  [####]
+integration-delivery   3/3 built  [###]
+monitoring-logging     1/1 built  [#]
+resource               3/4 built  [###.]
+security               2/2 built  [##]
+configmap/platform-architecture patched
+random database passwords; approved-images admission policy; grype scan gate; tested RBAC and Pod Security</pre></div><div class="code"><div class="code-bar"><span>Remove the scan files</span><button class="copy" type="button">Copy</button></div><pre><code>rm -f app.tar db.tar app.json db.json &amp;&amp; echo "scan files removed"
+kubectl -n checkout get database</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>scan files removed
+NAME      SYNCED   READY   RESPONSIVE   COMPOSITION         AGE
+cart-db   True     True    True         database-postgres   2m56s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>security</code> reaches <b>2/2</b>. Module 1 had Pod Security. This module adds identity and secrets. The architecture record names what was added.</li><li>What <b>stays</b>: the new Composition (every new database gets a random password) and the <code>approved-images</code> policy. What goes: the scan files.</li><li>What is <b>not done</b>, and should be said plainly: existing databases still have derived passwords, secrets live in Kubernetes rather than a secret manager, nothing verifies image <b>signatures</b>, and the network policy could not be shown enforcing here.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Coverage shows <code>security</code> at <b>2/2</b>, and <code>cart-db</code> is still Ready.</div></div></section>
+<div class="card"><h2>Clean up</h2><p>Keep the new Composition and the <code>approved-images</code> policy: they are the platform's now. The demo database, probe pod and scan files were removed. To remove the policy: <code>kubectl delete validatingadmissionpolicybinding,validatingadmissionpolicy approved-images</code>. The cluster can stay up for Module 13.</p></div>
+<div class="card"><h2>What you built</h2><ul class="rules"><li><b>Test from the attacker's side</b>: RBAC, tenancy and Pod Security each stopped a different attempt.</li><li><b>A secret computed from public data is not secret.</b> Make it random, and keep it stable.</li><li><b>Scan every build</b> and decide a gate. The platform should own the base image.</li><li><b>Policy as code</b> gives the error at the moment of the mistake.</li><li><b>Accepted is not enforced.</b> Test the control, not the YAML.</li></ul></div>
+</main></div><script>document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.closest('.code').querySelector('pre').innerText;
+    var ok = function () { b.textContent = 'copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'copy'; b.classList.remove('done'); }, 1400); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, function () { legacy(text); ok(); }); }
+    else { legacy(text); ok(); }
+  });
+  b.textContent = 'copy';
+});
+function legacy(t) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); }
+</script></body></html>

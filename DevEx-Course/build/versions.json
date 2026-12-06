@@ -29,5 +29,6 @@
   "redis_image": "ecr-public.aws.com/docker/library/redis:8.6.4-alpine",
   "prometheus": "v3.16.0",
   "alertmanager": "v0.35.1",
-  "python_image": "python:3.15.2-alpine"
+  "python_image": "python:3.15.2-alpine",
+  "grype_image": "v0.122.1"
 }

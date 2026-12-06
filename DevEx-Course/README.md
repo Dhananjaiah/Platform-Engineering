@@ -26,7 +26,7 @@ startup — and one growing artifact: the `fastbite-platform` cluster. Every mod
 | 9 | Developer Environments & Preview Envs | ✅ built & verified | [slides](Module09-Developer-Environments/Slides.html) | [lab](Module09-Developer-Environments/demo.html) |
 | 10 | Platform APIs & Self-Service (CRDs, CLI) | ✅ built & verified | [slides](Module10-Platform-APIs-CLIs/Slides.html) | [lab](Module10-Platform-APIs-CLIs/demo.html) |
 | 11 | Observability as a Platform Capability | ✅ built & verified | [slides](Module11-Observability/Slides.html) | [lab](Module11-Observability/demo.html) |
-| 12 | Security, Policy & Compliance | planned | | |
+| 12 | Security, Policy & Compliance | ✅ built & verified | [slides](Module12-Security-Policy/Slides.html) | [lab](Module12-Security-Policy/demo.html) |
 | 13 | Operating the Platform as a Product | planned | | |
 | 14 | AI in Platform Engineering & DevEx | planned | | |
 | 15 | Capstone | planned | | |

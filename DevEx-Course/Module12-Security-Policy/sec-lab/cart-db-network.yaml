@@ -1,0 +1,9 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: cart-db-only-from-cart-api, namespace: checkout}
+spec:
+  podSelector: {matchLabels: {app: cart-db}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: cart-api}}}]
+      ports: [{port: 5432}]

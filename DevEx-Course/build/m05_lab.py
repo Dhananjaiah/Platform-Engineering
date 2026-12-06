@@ -340,7 +340,7 @@ L.step("See it in the browser",
        [("Terminal", """echo "Open http://localhost:3000 in your browser, then click: Enter  (guest sign-in)."
 echo "Catalog -> Kind: Component -> cart-api"
 curl -s -o /dev/null -w "front end: HTTP %{http_code}\\n" localhost:3000""")],
-       why=["The first page asks you to sign in. <b>Guest</b> sign-in is for local use only; Module 12 replaces it with real single sign-on.",
+       why=["The first page asks you to sign in. <b>Guest</b> sign-in is for local use only; A real setup uses single sign-on, which this course does not build.",
             "The <b>Catalog</b> page lists every component with its owner and lifecycle. The entity page for <code>cart-api</code> shows the owner, the system, and the <b>Depends on resources</b> card that links to <code>cart-db</code>.",
             "Click the owner. You land on the team and see everything it owns. That click replaces the Slack thread."],
        check="You can open <code>cart-api</code>, click <code>team-checkout</code>, and see it owns <code>cart-api</code> and <code>cart-db</code>.")

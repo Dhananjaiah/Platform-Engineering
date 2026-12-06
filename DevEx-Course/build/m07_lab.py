@@ -194,7 +194,7 @@ for c in d['components'][:6]: print(' ', c['name'], c['version'])"
 echo "--- is the page in the image?"
 . ./build.env; docker run --rm --entrypoint cat "$IMAGE" /usr/share/nginx/html/index.html""", {"max_lines": 24})],
        why=["<b>image.txt</b> holds a reference with a <b>digest</b> (<code>sha256:…</code>). That is the identity of these exact bytes. Deploying the digest instead of a tag means what you tested is what runs.",
-            "The <b>SBOM</b> (software bill of materials) lists what the image contains, in the <b>CycloneDX</b> format. You cannot answer “are we affected by this new vulnerability?” unless you know what you shipped. Module 12 uses this list.",
+            "The <b>SBOM</b> (software bill of materials) lists what the image contains, in the <b>CycloneDX</b> format. You cannot answer “are we affected by this new vulnerability?” unless you know what you shipped. A scanner can match it against known vulnerabilities.",
             "The registry now has one tag, the commit hash. The page's text really is inside the image."],
        check="<code>image.txt</code> shows a <code>@sha256:</code> reference, the registry lists one tag for <code>eta-api</code>, and the SBOM prints a component count.")
 

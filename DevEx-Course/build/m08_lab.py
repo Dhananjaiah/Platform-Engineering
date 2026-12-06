@@ -64,7 +64,7 @@ L.step("Install Argo CD with Helm 4",
        why=["<b>Argo CD</b> runs <i>inside</i> the cluster and keeps it equal to what is in Git. Chart <code>10.20.4</code> installs Argo CD <b>v3.6.4</b>; the second command prints both so you can check.",
             "<code>timeout.reconciliation=15s</code> makes Argo CD look at Git every 15 seconds (the default is 3 minutes) so the lab is quick. The jitter spreads checks out so many apps do not all hit Git at once; we cut it to 2 s.",
             "<code>server.insecure</code> serves the web UI over plain HTTP, which is fine for a lab reached only through a local port-forward.",
-            "Dex (single sign-on) and notifications are switched off to keep the install small; Module 12 returns to identity."],
+            "Dex (single sign-on) and notifications are switched off to keep the install small; This course does not build single sign-on."],
        check="Five or six Argo CD pods are <b>Running</b>, and the chart line shows <code>argo-cd-10.20.4</code> with app <code>v3.6.4</code>.")
 
 # ------------------------------------------------------------------ 3

@@ -250,7 +250,7 @@ kubectl -n checkout exec deploy/pg-tofu -- psql -U app -d app -tAc "select versi
        why=["<b>plan</b> is the heart of IaC: a <b>diff between your code and reality</b>, reviewed by a human <i>before</i> anything is touched. <code>-out=tfplan</code> saves it, so <code>apply</code> executes exactly what was reviewed and nothing else.",
             "Four resources are created: the password, the Secret, the Deployment and the Service. OpenTofu works out the order from references (the Deployment reads the Secret's name, so the Secret comes first).",
             "<code>apply</code> waits for the Deployment to roll out, so when it returns the database is <b>up</b>. The <code>psql</code> call proves a real PostgreSQL 18 answers.",
-            "OpenTofu also wrote <code>terraform.tfstate</code> — its <b>memory</b> of what it created. Lose it and the tool no longer knows what it owns. Real teams keep state in a shared, locked, backed-up backend; Module 12 returns to this."],
+            "OpenTofu also wrote <code>terraform.tfstate</code> — its <b>memory</b> of what it created. Lose it and the tool no longer knows what it owns. Real teams keep state in a shared, locked, backed-up backend, which this course does not build."],
        check="Apply ends with <b>Apply complete! Resources: 4 added</b>, and <code>psql</code> prints a line beginning <code>PostgreSQL 18</code>.")
 
 # ===================================================================== 5
@@ -507,7 +507,7 @@ kubectl api-resources --api-group=platform.fastbite.io""", {"max_lines": 12}),
         ("Read the API's own documentation", "kubectl explain database.spec", {"max_lines": 16})],
        why=["The <b>XRD</b> (<code>CompositeResourceDefinition</code>, <code>apiextensions.crossplane.io/v2</code>) declares a <b>new Kubernetes API</b>: kind <code>Database</code> in group <code>platform.fastbite.io</code>, namespaced, with one field, <code>size</code>, restricted to <code>small</code> or <code>medium</code>. That is the <b>entire surface a developer sees</b>.",
             "The <b>Composition</b> is the platform team's recipe: one <i>pipeline</i> with two steps. Step 1 renders a Secret, a Deployment, a Service and the Database's own status. Step 2 (<code>function-auto-ready</code>) works out when the bundle is ready.",
-            "<b>Honest caveat:</b> the password is derived from the object's unique ID so it stays stable between runs without storing state. That is fine for a lab and <b>not</b> how you would manage production secrets — Module 12 replaces it with a proper secret manager.",
+            "<b>Honest caveat:</b> the password is derived from the object's unique ID so it stays stable between runs without storing state. That is fine for a lab and <b>not</b> how you would manage production secrets — Module 12 shows how it can be guessed and replaces it with a random one. A secret manager is the next step.",
             "<code>kubectl explain</code> shows the API's documentation, taken from the XRD's descriptions. <b>Self-service is only real if developers can discover how to use it</b> without asking you."],
        check="The <code>databases</code> API appears under <code>platform.fastbite.io/v1alpha1</code>, and <code>explain</code> prints the <code>size</code> field with its description.",
        story="<b>Friday 13:45.</b> Marco writes the recipe. It is long. Priya asks why. <i>“Because it is the last time anyone writes it. Now watch how little <b>you</b> have to.”</i>")

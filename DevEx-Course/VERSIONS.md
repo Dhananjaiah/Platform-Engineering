@@ -95,3 +95,11 @@ Every lab installs exactly these. The build aborts if the tools on the machine d
 - **Real finding kept as a lesson:** the error-budget figure is a multiple (above 1 means overspent); the lab window holds minutes of traffic, so the budget is tiny and the incident overspends it.
 - **Not included:** Grafana, a log store, traces. Logs are read with `kubectl logs`. The receiver prints alerts and is not a real pager.
 - **Not claimed:** nothing about other monitoring products.
+
+## Sources read for Module 12 (checked 2026-12-06)
+- **Versions:** grype v0.122.1 (image `ghcr.io/anchore/grype`, with its vulnerability database downloaded on the day of the build), ValidatingAdmissionPolicy at `admissionregistration.k8s.io/v1`, Crossplane 2.5.0 with function-go-templating v0.9.2, Kubernetes 1.37.
+- **Read vs measured:** the grype, CEL and NetworkPolicy documentation pages were **not** read in full this session. Behaviour was **measured**: the five refused attempts, the password calculation, the new Composition (random and stable), the scan counts and exit codes, the image policy refusals and the network probe.
+- **Real findings kept as lessons:** (1) Module 4's derived password could be recomputed by a developer from the Database's UID, so RBAC on the Secret did not protect it; (2) the scan found a Critical and several High findings with fixes in the golden path's own base image; (3) a NetworkPolicy was accepted and the probe still got through: the network plugin in the build environment did not enforce it (the sandbox kernel lacks the packet-queue support kindnet's policy controller needs), so the lab says so rather than claiming enforcement; (4) a first run of the image-policy step timed out restarting `cart-db` because the team quota had no room for a surge pod while the demo database existed; the demo database is now removed first.
+- **Earlier promises corrected:** Modules 3, 4, 5, 7 and 8 had said Module 12 would install an enforcing network plugin, add a secret manager and single sign-on. Module 12 does not build those; the earlier text now says so.
+- **Not included:** a secret manager, single sign-on, image signature verification, runtime detection.
+- **Not claimed:** nothing about how other scanners or policy engines behave. Scan counts change daily.

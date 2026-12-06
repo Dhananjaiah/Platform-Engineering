@@ -1,0 +1,33 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: approved-images}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments"]
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+  variables:
+    - name: images
+      expression: "has(object.spec.template) ? object.spec.template.spec.containers.map(c, c.image) : object.spec.containers.map(c, c.image)"
+  validations:
+    - expression: "variables.images.all(i, i.startsWith('localhost:5001/') || i.startsWith('quay.io/nginx/') || i.startsWith('postgres:') || i.startsWith('docker.io/library/postgres:'))"
+      message: "image is not from an approved source (localhost:5001/, quay.io/nginx/, postgres)"
+    - expression: "variables.images.all(i, i.split('/')[size(i.split('/')) - 1].matches('.+[:@].+') && !i.endsWith(':latest'))"
+      message: "image needs a version tag or digest, and ':latest' is not allowed"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: approved-images}
+spec:
+  policyName: approved-images
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchExpressions: [{key: team, operator: Exists}]

@@ -63,3 +63,8 @@ Two real failures during the build became part of the lab's lessons: the Kuberne
 - Images pulled on the host and loaded into the nodes: Prometheus, Alertmanager and Python. The Python image is retagged to `docker.io/library/python:3.15.2-alpine` from the mirror.gcr.io copy.
 - The local registry `kind-registry` and the node `hosts.toml` are recreated by the hidden setup, because the demo service is built and pushed there.
 - The Prometheus screenshot is taken through a port-forward; the PID file is used to stop it (never `pkill -f` with a pattern that appears in the script).
+
+## Module 12 additions
+- The scanner image `ghcr.io/anchore/grype` is pulled on the host. A small wrapper at `/tmp/m12-bin/grype` runs it with the sandbox proxy and CA settings and a cache directory; the lab shows plain `grype`. The build rewrites `grype docker-archive` to that wrapper.
+- No new images are loaded into the nodes. The probe pod uses the nginx image the course already loads.
+- The cluster's network plugin (kindnet) cannot enforce NetworkPolicy in this sandbox: its policy controller logs repeated nftables sync errors and the kernel has no packet-queue support. The lab keeps that result as a lesson (the page states it).

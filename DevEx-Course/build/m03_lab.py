@@ -336,7 +336,7 @@ echo "other namespace:"
 """, {"allow_fail": True})],
        why=["The API server <b>accepts</b> a NetworkPolicy no matter what network plugin is installed. Enforcement is the plugin's job. A cluster whose plugin ignores policies shows <b>zero errors</b> and <b>zero protection</b>.",
             "<b>Read your own result.</b> In the environment where this page's output was captured, kind's default network plugin did <b>not</b> block the request — the policy was accepted but not enforced. If your run prints <code>BLOCKED</code>, your cluster enforces policies. Either answer is a valid learning outcome; the unsafe outcome is never checking.",
-            "Sources disagree on whether kind's default plugin enforces policies, so you test instead of trusting. Module 12 (Security) installs a plugin that enforces policy and re-runs this exact script until it prints <code>BLOCKED</code>.",
+            "Sources disagree on whether kind's default plugin enforces policies, so you test instead of trusting. Module 12 tests a real network policy the same way, and shows that the answer depends on the network plugin of the cluster you run.",
             "In a real platform, this test belongs in CI for the cluster itself: <b>every guardrail needs a test that proves it works</b>."],
        check="Same-namespace traffic is allowed. The other-namespace line tells you honestly whether your cluster enforces policy (it is not enforced in the captured run).",
        story="<b>Thursday 15:00.</b> Marco writes a probe. The request goes straight through. The guardrail he thought he had was only a request. It goes on the Module 12 list.")
@@ -364,7 +364,7 @@ kubectl -n platform-system create configmap platform-architecture \\
 kubectl -n platform-system get cm platform-architecture -o jsonpath='{.data}'; echo""", {"max_lines": 20})],
        why=["The labels you put on every object let the cluster itself answer 'what does the resource plane consist of?' — the architecture diagram is <b>queryable</b>, not just a slide.",
             "The inventory's <code>tenancy</code> row flips to <code>built</code>, so the <code>resource</code> plane's coverage rises. The coverage report is how the platform team shows progress against the map.",
-            "<code>netpol_enforced</code> is recorded <b>as measured</b>, not as hoped. Module 12 will flip it to <code>true</code> — and the scorecard will prove it.",
+            "<code>netpol_enforced</code> is recorded <b>as measured</b>, not as hoped. Module 12 tests a network policy again; the answer depends on the network plugin of the cluster you run.",
             "You now have three ConfigMaps side by side in <code>platform-system</code>: <b>baseline</b> (Module 1), <b>scorecard</b> (Module 2), <b>architecture</b> (Module 3)."],
        check="<code>kubectl -n platform-system get cm</code> lists <code>platform-baseline</code>, <code>devex-scorecard</code> and <code>platform-architecture</code>; the resource plane's coverage is higher than in step 2.")
 
