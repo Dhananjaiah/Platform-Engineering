@@ -38,4 +38,6 @@ Rebuild any module with `python3 build/m01_lab.py` (needs Docker, kind, kubectl,
 labs were verified.
 
 ## Video
-- Module 1 narrated video (10 min): [Module01-Video.mp4](Module01-Platform-Mindset/Module01-Video.mp4), chapters in [Module01-Video-chapters.txt](Module01-Platform-Mindset/Module01-Video-chapters.txt). Narration is synthetic speech (Piper, `en_US-lessac-medium`) reading the instructor transcript over the real slides and lab pages. Generator: `build/video/`.
+- Module 1 video (about 14 min): [Module01-Video.mp4](Module01-Platform-Mindset/Module01-Video.mp4), with [captions](Module01-Platform-Mindset/Module01-Video.srt) and [chapters](Module01-Platform-Mindset/Module01-Video-chapters.txt). A teacher-style explanation over the real slides, and a terminal where each lab command is typed and the real captured output appears.
+- [Spoken-Transcript.html](Module01-Platform-Mindset/Spoken-Transcript.html): the exact words said in the video, with timestamps, written as speech.
+- The voice is synthetic (Piper, `en_US-ryan-high`). Generator and script: `build/video/`.

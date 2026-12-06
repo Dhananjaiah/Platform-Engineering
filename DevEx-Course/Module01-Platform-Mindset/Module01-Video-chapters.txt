@@ -1,27 +1,27 @@
 00:00  Slide 1: The Platform Engineering Mindset
-00:07  Slide 2: Meet Priya
-00:32  Slide 3: What you will do in this module
-00:54  Slide 4: DevOps → SRE → Platform Engineering
-01:20  Slide 5: An Internal Developer Platform (IDP)
-01:48  Slide 6: Deploying one service by hand
-02:01  Slide 7: Knowledge that has nothing to do with payments
-02:32  Slide 8: The machine is fast. The human is slow.
-02:55  Slide 9: Golden paths
-03:13  Slide 10: Golden path ≠ golden cage
-03:43  Slide 11: Marco, from the platform team
-04:05  Slide 12: Your toolbelt
-04:09  Slide 13: The Fastbite platform cluster
-04:23  Slide 14: What a fresh cluster contains
-04:42  Slide 15: You cannot improve what you do not measure
-04:51  Slide 16: The platform is a product
-05:00  Slide 17: Quiz
-05:29  Slide 18: Module 2: DevEx Fundamentals
-05:39  Lab step 1: Check your toolbelt
-06:11  Lab step 2: Create the Fastbite platform cluster
-06:38  Lab step 3: Meet your cluster
-07:05  Lab step 4: Before the platform: Priya deploys by hand
-07:38  Lab step 5: Deploy it and time it
-08:10  Lab step 6: After the platform: the first golden path
-08:44  Lab step 7: Prove both services work
-09:05  Lab step 8: Guardrails: the platform rejects an unsafe pod
-09:57  Lab step 9: Measure the difference and record a baseline
+00:24  Slide 2: Meet Priya
+01:03  Slide 3: What you will do in this module
+01:36  Slide 4: DevOps → SRE → Platform Engineering
+02:20  Slide 5: An Internal Developer Platform (IDP)
+03:03  Slide 12: Your toolbelt
+03:08  Lab step 1: Check your toolbelt
+03:49  Slide 13: The Fastbite platform cluster
+04:10  Lab step 2: Create the Fastbite platform cluster
+04:57  Slide 14: What a fresh cluster contains
+05:30  Lab step 3: Meet your cluster
+06:06  Slide 6: Deploying one service by hand
+06:26  Slide 7: Knowledge that has nothing to do with payments
+07:07  Lab step 4: Before the platform: Priya deploys by hand
+07:36  Lab step 5: Deploy it and time it
+08:01  Slide 8: The machine is fast. The human is slow.
+08:19  Slide 9: Golden paths
+08:47  Slide 11: Marco, from the platform team
+09:16  Lab step 6: After the platform: the first golden path
+10:12  Slide 10: Golden path ≠ golden cage
+10:50  Lab step 7: Prove both services work
+11:23  Lab step 8: Guardrails: the platform rejects an unsafe pod
+12:01  Slide 15: You cannot improve what you do not measure
+12:18  Lab step 9: Measure the difference and record a baseline
+12:51  Slide 16: The platform is a product
+13:09  Slide 17: Quiz
+13:39  Slide 18: Module 2: DevEx Fundamentals

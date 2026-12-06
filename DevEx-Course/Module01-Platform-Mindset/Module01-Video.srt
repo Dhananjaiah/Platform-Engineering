@@ -1,0 +1,287 @@
+1
+00:00:00,000 --> 00:00:04,667
+Hi, and\1\n
+
+2
+00:00:05,217 --> 00:00:12,021
+I want to start with a question I hear in almost every company.\1\n
+
+3
+00:00:12,571 --> 00:00:23,205
+By the end of this module you'll have a real answer. And more than that, you'll have felt it. Because we're going to deploy a service by ha\1\n
+
+4
+00:00:24,255 --> 00:00:25,591
+\1\n
+
+5
+00:00:26,141 --> 00:00:37,727
+Priya has just joined Fastbite. It's a food delivery startup, about forty developers, a hundred and twenty services. It's Mond\1\n
+
+6
+00:00:38,277 --> 00:00:53,254
+Sounds simple. But nobody tells her how. So she does what we all do. She searches. She finds a wiki page from twenty twenty two. She asks in Slack and gets three different answers. And\1\n
+
+7
+00:00:53,804 --> 00:01:02,187
+Hold on to that picture, because the whole course is built on one question. Why is ship\1\n
+
+8
+00:01:03,237 --> 00:01:14,069
+Here's what we'll do. First, we'll place platform engineering on the map, between DevOps and S R E, and defi\1\n
+
+9
+00:01:14,619 --> 00:01:25,915
+Then comes the fun part. We'll feel the problem. We'll deploy a service by hand and count what it costs. Then we'll build our first golden p\1\n
+
+10
+00:01:26,465 --> 00:01:35,428
+And in the lab, you'll build the Fastbite platform cluster. We'll keep adding to th\1\n
+
+11
+00:01:36,478 --> 00:01:41,064
+A little his\1\n
+
+12
+00:01:41,614 --> 00:01:58,472
+It used to be silos. Developers wrote code, and threw it over the wall to operations. Then DevOps came along and said, you build it, you run it. That removed the wall. But look at what it did. It handed every team the whole st\1\n
+
+13
+00:01:59,022 --> 00:02:08,263
+Then S R E made reliability something you can measure, with error budgets and S L Os. Th\1\n
+
+14
+00:02:08,813 --> 00:02:19,053
+Platform engineering is the next move. Build the paved road once, for everyone, and package the stack \1\n
+
+15
+00:02:20,103 --> 00:02:27,603
+So what's an internal developer platform? I'll give you a definition, and\1\n
+
+16
+00:02:28,153 --> 00:02:37,314
+It's the self-service layer a platform team builds, so developers can build, ship an\1\n
+
+17
+00:02:37,864 --> 00:02:49,253
+It has golden paths for the common jobs. It's self service, so no tickets for routine work. It's built from tools you already \1\n
+
+18
+00:02:49,803 --> 00:03:02,644
+What is it not? It's not a new name for the ops team. It's not one big tool you buy. It's not a mandate that blocks people from the raw Kubernetes A P I. And it's definitely not a ticke\1\n
+
+19
+00:03:03,694 --> 00:03:07,757
+Okay.\1\n
+
+20
+00:03:08,807 --> 00:03:21,218
+Four tools. Docker runs the containers. kind turns Docker containers into Kubernetes nodes, so you get a throwaway cluster on your laptop. kubec\1\n
+
+21
+00:03:21,718 --> 00:03:25,201
+\1\n
+
+22
+00:03:29,873 --> 00:03:48,530
+There we go. Docker twenty nine, kind zero point thirty three, kubectl one point thirty seven, Helm four. These are the exact versions I'm using, and they're pinned in the course so your output will match mine. If a version is a bit different on your machine, that's usu\1\n
+
+23
+00:03:49,730 --> 00:03:55,860
+Next, the cluster. And notice how I'm going to create it.\1\n
+
+24
+00:03:56,410 --> 00:04:09,703
+That's platform as code, from minute one. Anyone on the team can recreate this cluster exactly, any time. And every module in this course will add to it. \1\n
+
+25
+00:04:10,753 --> 00:04:16,744
+Here's the config. Two nodes. A control p\1\n
+
+26
+00:04:23,684 --> 00:04:26,563
+\1\n
+
+27
+00:04:32,140 --> 00:04:56,742
+And this takes a few seconds. Watch what kind is doing. It pulls the node image, starts two containers that act as nodes, writes the Kubernetes configuration, installs a network plugin and a storage class, joins the worker, and waits for the control plane to be ready. And look at the end. Ready after eight seconds. A whole Kubernetes cluster, in eight seconds. Ke\1\n
+
+28
+00:04:57,942 --> 00:05:01,042
+\1\n
+
+29
+00:05:01,592 --> 00:05:17,463
+On the control plane, four components. The A P I server, which is the front door. etcd, where the state lives. The scheduler, which decides where pods go. And the controller manager, which keeps reality matchi\1\n
+
+30
+00:05:18,013 --> 00:05:29,402
+The worker is where your applications will run. And notice what's missing. No team namespaces. No policies. No pipelines. Everything above th\1\n
+
+31
+00:05:30,452 --> 00:05:37,302
+Let's meet the cluster. I'll wait until the nodes are ready,\1\n
+
+32
+00:05:44,756 --> 00:06:05,143
+Two nodes, both ready, and the context is kind fastbite platform, so I know I'm not accidentally pointed at some production cluster. That check is a habit worth building. Scroll down and you'll see the system pods, the A P I server, etcd and so on, exactly like the slide. Th\1\n
+
+33
+00:06:06,343 --> 00:06:09,942
+\1\n
+
+34
+00:06:10,492 --> 00:06:25,887
+She writes a correct, production minded manifest. And this is the real file from our lab. Five Kubernetes objects. Seventy three lines of YAML. And somewhere around thirty decisions to get right. That th\1\n
+
+35
+00:06:26,937 --> 00:06:30,316
+\1\n
+
+36
+00:06:30,866 --> 00:06:50,498
+She has to know what max surge and max unavailable do to a rollout. Why run as non root and dropping all capabilities matter. The difference between a readiness probe and a liveness probe, and which one restarts your pods. Requests versus limits, and what happens when you get them w\1\n
+
+37
+00:06:51,048 --> 00:07:06,304
+None of that is about payments. There's a name for this in psychology, cognitive load. Her business logic is the intrinsic load. That's the job. Everything on this list is extraneous load. Knowledge she needs only to \1\n
+
+38
+00:07:07,354 --> 00:07:16,166
+So let me do it the way Priya would. I'm going to write the manifest by hand. I won't read the whole thing, you can \1\n
+
+39
+00:07:21,126 --> 00:07:35,035
+And there it is. Seventy three lines, and five objects. A namespace, a service account, a deployment, a service, and a pod disruption budget. Every one of those lines i\1\n
+
+40
+00:07:36,235 --> 00:07:42,992
+Now let's deploy it and time it. I'll note the start time, apply\1\n
+
+41
+00:07:50,972 --> 00:08:00,283
+Look at that. Five objects created. The rollout waits while the first pod comes up, then the sec\1\n
+
+42
+00:08:01,483 --> 00:08:05,360
+Tha\1\n
+
+43
+00:08:05,910 --> 00:08:18,612
+Priya's path was, find the right YAML, fix the security gaps, ask for a namespace, wait for review, and then finally deploy. And the deploy is th\1\n
+
+44
+00:08:19,662 --> 00:08:21,786
+\1\n
+
+45
+00:08:22,336 --> 00:08:37,162
+The idea is simple. Capture the right answers once. The developer only supplies what's unique to their service. Four inputs, name, team, image and port. Those go into a reviewed template\1\n
+
+46
+00:08:37,712 --> 00:08:45,990
+And here's the big benefit. When there's a security fix, it happens in one place,\1\n
+
+47
+00:08:47,040 --> 00:08:53,751
+Here's how it plays out. Marco is on the \1\n
+
+48
+00:08:54,301 --> 00:09:09,162
+He takes her finished YAML, turns it into a template, and wraps it in a script with four arguments. The next day, Sam, on the catalog team, uses it to launch a brand new service, menu API, in und\1\n
+
+49
+00:09:09,712 --> 00:09:15,203
+Now notice something. Marco did not\1\n
+
+50
+00:09:16,253 --> 00:09:26,690
+Let's do what Marco did. I'll turn the manifest into a template. Same objects, but the team, name, imag\1\n
+
+51
+00:09:31,730 --> 00:09:46,185
+Forty eight lines for the template, six for the script. The security settings are baked in, and nobody has to remember them. Now I'm Sam. I run the script with four things. A\1\n
+
+52
+00:09:53,528 --> 00:10:11,430
+Look at that output. It's the same five objects, and the same rollout. Sam typed one line, and got a namespace, a service account, a deployment with two replicas, a service, and a disruption budget. I want you to notice what Sam did not do. He d\1\n
+
+53
+00:10:12,630 --> 00:10:16,891
+But I\1\n
+
+54
+00:10:17,441 --> 00:10:28,157
+A golden path means the easiest route is the safe route. Developers choose it because it's faster. There's an escape hatch, raw Y\1\n
+
+55
+00:10:28,707 --> 00:10:36,811
+A golden cage is the only allowed route. It's mandated, not earned. Every edg\1\n
+
+56
+00:10:37,361 --> 00:10:49,760
+So here's the test I'd like you to remember. If you removed the mandate tomorrow, would developers still use it? If the answer is no, you built a cage. And one mor\1\n
+
+57
+00:10:50,810 --> 00:11:00,482
+Let's prove both services actually work. I'll forward a local port to each service, call it with curl, and p\1\n
+
+58
+00:11:05,682 --> 00:11:22,052
+Both come back with H T T P two hundred. Priya's hand written service and Sam's golden path one both answer. And the security settings are identical. Run as non root is true, and all capabilities are dropped. One wa\1\n
+
+59
+00:11:23,252 --> 00:11:34,432
+Now the guardrail. This is the part that shows a golden path isn't a cage, it's a road with guardrails. I'll try to run a pod t\1\n
+
+60
+00:11:41,052 --> 00:12:00,069
+Rejected. Forbidden. And read the message, because it's doing a lot of work. Violates pod security, restricted. It tells you exactly what's wrong. Allow privilege escalation must be false. Capabilities must be dropped. Run as non root must be true. And the secc\1\n
+
+61
+00:12:01,269 --> 00:12:06,737
+One last thing before we finish, and it mi\1\n
+
+62
+00:12:07,287 --> 00:12:17,168
+So the lab records a baseline, right in the cluster. How much does a developer have to deal with, by hand,\1\n
+
+63
+00:12:18,218 --> 00:12:31,465
+I'll count the lines and the objects in the manual file, and compare them with the four inputs the golden path needs. Then I'll save those numbers in a config map, in a n\1\n
+
+64
+00:12:36,665 --> 00:12:50,144
+Seventy three lines down to four values. That's ninety five percent less for a developer to deal with. And look where it's stored. In the cluster, with the date I measured it. This is our baseline. In Mo\1\n
+
+65
+00:12:51,344 --> 00:12:54,107
+\1\n
+
+66
+00:12:54,657 --> 00:13:08,809
+Its customers are developers. It needs product thinking, which means listening to them, and measuring whether it helps. And the success metric isn't how many features we shipped. It's how long it takes Pr\1\n
+
+67
+00:13:09,859 --> 00:13:13,737
+A qu\1\n
+
+68
+00:13:14,287 --> 00:13:22,426
+One. What is extraneous cognitive load for a developer? The answer is b. Knowledge yo\1\n
+
+69
+00:13:22,976 --> 00:13:28,874
+Two. A golden path becomes a golden ca\1\n
+
+70
+00:13:29,424 --> 00:13:38,538
+Three. In the lab, which was slower, the cluster rollout or the human preparation? The huma\1\n
+
+71
+00:13:39,588 --> 00:13:45,996
+That's Module one. You built the Fastbite platfor\1\n
+
+72
+00:13:46,546 --> 00:13:56,461
+In Module two we turn it feels slow into numbers. D O R A, SPACE, and a friction a\1\n
