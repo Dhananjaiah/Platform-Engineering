@@ -38,8 +38,8 @@ kubectl -n platform-system get cm devex-scorecard -o jsonpath='{.data.top_fricti
 pe-lab
 NAME                DATA   AGE
 devex-scorecard     6      1s
-kube-root-ca.crt    1      59s
-platform-baseline   4      59s
+kube-root-ca.crt    1      55s
+platform-baseline   4      55s
 deploy_yaml</pre><div class="lbl">Type · Create this module's lab folder</div><pre>mkdir -p arch-lab &amp;&amp; cd arch-lab &amp;&amp; echo "now in: $(basename "$PWD")"</pre><div class="lbl">Expect</div><pre>now in: arch-lab</pre></div><div class="lbl">Explain</div><ul><li>Your folder should contain <code>pe-lab/</code> (Module 1), <code>devex-lab/</code> (Module 2) and, after this step, <code>arch-lab/</code>. Later commands refer to the others as <code>../pe-lab</code> and <code>../devex-lab</code>.</li><li>The scorecard's <code>top_friction</code> — the number-one pain from Module 2 — is the starting point for every decision in this module.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>ls</code> shows <code>pe-lab</code> and <code>devex-lab</code>, and the scorecard prints <code>deploy_yaml</code>.</p></section><section class="step" id="l2"><div class="meta"><b>Step 2</b> · Slides 5–8, ~6 min · run from arch-lab/</div><h3>Write the capability inventory</h3><div class="say"><div class="lbl">Say</div><p>List every capability the platform should offer, which of the five planes it lives on, and whether it exists yet.</p></div><div class="do"><div class="lbl">Type · Create the inventory</div><pre>cat &gt; capabilities.csv &lt;&lt;'EOF'
 capability,cncf_domain,plane,module,status
 golden_paths,Golden path templates and docs,developer-control,1,built
@@ -232,12 +232,12 @@ kubectl -n checkout scale deploy/cart-api --replicas=2 &gt;/dev/null
 until [ "$(kubectl -n checkout get resourcequota checkout-quota -o jsonpath='{.status.used.pods}')" = 2 ]; do sleep 1; done
 kubectl -n checkout get resourcequota checkout-quota</pre><div class="lbl">Expect</div><pre>deployment.apps/cart-api scaled
 NAME       READY   UP-TO-DATE   AVAILABLE   AGE
-cart-api   5/8     5            5           8s
+cart-api   5/8     5            5           12s
 MESSAGE
-Error creating: pods "cart-api-bd47fc87d-4frkx" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
-Error creating: pods "cart-api-bd47fc87d-87rxv" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
+Error creating: pods "cart-api-bd47fc87d-wn9qf" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
+Error creating: pods "cart-api-bd47fc87d-gjb4t" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
 NAME             REQUEST                                                             LIMIT                                          AGE
-checkout-quota   pods: 2/10, requests.cpu: 100m/500m, requests.memory: 128Mi/512Mi   limits.cpu: 400m/1, limits.memory: 256Mi/1Gi   10s</pre><div class="lbl">Type · Apply a manifest with no resources</div><pre>cat &gt; sloppy.yaml &lt;&lt;'EOF'
+checkout-quota   pods: 2/10, requests.cpu: 100m/500m, requests.memory: 128Mi/512Mi   limits.cpu: 400m/1, limits.memory: 256Mi/1Gi   14s</pre><div class="lbl">Type · Apply a manifest with no resources</div><pre>cat &gt; sloppy.yaml &lt;&lt;'EOF'
 apiVersion: v1
 kind: Pod
 metadata: {name: sloppy, namespace: checkout, labels: {app: sloppy}}

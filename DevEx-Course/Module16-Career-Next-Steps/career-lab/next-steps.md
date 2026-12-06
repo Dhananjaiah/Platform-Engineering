@@ -1,0 +1,8 @@
+Next steps for the Fastbite platform (what this course did not do)
+1. A real secret manager, so no password is derived or stored in the cluster (Module 12)
+2. Single sign-on for the portal and the CLI (Modules 5, 10)
+3. A network plugin that enforces policy, then re-run the Module 12 attacker tests (Modules 3, 12)
+4. Image signature checks in admission, not only an allowed-registry rule (Module 12)
+5. Real traffic and a real survey, to replace the synthetic data (Modules 11, 13)
+6. Messaging as the one capability still marked later (Module 3)
+7. Run the readiness review on a schedule, and alert on a team that drifts (Module 15)

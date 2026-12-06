@@ -30,7 +30,7 @@ startup — and one growing artifact: the `fastbite-platform` cluster. Every mod
 | 13 | Operating the Platform as a Product | ✅ built & verified | [slides](Module13-Platform-As-A-Product/Slides.html) | [lab](Module13-Platform-As-A-Product/demo.html) |
 | 14 | AI in Platform Engineering & DevEx | ✅ built & verified | [slides](Module14-AI-Platform-Engineering/Slides.html) | [lab](Module14-AI-Platform-Engineering/demo.html) |
 | 15 | Capstone | ✅ built & verified | [slides](Module15-Capstone/Slides.html) | [lab](Module15-Capstone/demo.html) |
-| 16 | Career & Next Steps | planned | | |
+| 16 | Career & Next Steps | ✅ built & verified | [slides](Module16-Career-Next-Steps/Slides.html) | [lab](Module16-Career-Next-Steps/demo.html) |
 
 **Versions:** every tool is pinned to the current stable release, checked against official sources — see [VERSIONS.md](VERSIONS.md). Builds abort if your tools differ.
 

@@ -1,0 +1,15 @@
+skill,module,artifact
+Team tenancy and onboarding as code,3,Module03-Platform-Architecture/arch-lab/onboard-team.sh
+Infrastructure as code,4,Module04-Infrastructure-Foundations/infra-lab/main.tf
+Platform APIs (Crossplane),4,Module04-Infrastructure-Foundations/infra-lab/database-composition.yaml
+Developer portal and catalog,5,Module05-Backstage-Portal/portal-lab/gen-catalog.py
+Golden paths and templates,6,Module06-Templates-Golden-Paths/portal-lab/scaffold.py
+CI/CD pipelines,7,Module07-CICD-Pipelines/pipeline-lab/eta-api-example/Dockerfile
+GitOps and progressive delivery,8,Module08-GitOps-Progressive-Delivery/gitops-lab/release.sh
+Developer environments,9,Module09-Developer-Environments/devenv-lab/preview.sh
+CLIs and API design,10,Module10-Platform-APIs-CLIs/api-lab/fb
+Observability and SLOs,11,Module11-Observability/obs-lab/slo.yaml
+Security and policy as code,12,Module12-Security-Policy/sec-lab/approved-images.yaml
+Product thinking and metrics,13,Module13-Platform-As-A-Product/product-lab/rice.py
+Safe AI assistants (MCP),14,Module14-AI-Platform-Engineering/ai-lab/server.py
+Readiness reviews and automation,15,Module15-Capstone/capstone-lab/readiness.sh

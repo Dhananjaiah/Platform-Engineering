@@ -125,3 +125,9 @@ Every lab installs exactly these. The build aborts if the tools on the machine d
 - **Timings:** the three timeline numbers are **machine seconds** on one machine and do not include a person writing YAML. They will differ elsewhere.
 - **Real finding kept as a lesson:** "developers cannot…" checks pass vacuously for a team that does not exist, so each first confirms the namespace exists.
 - **Not claimed:** nothing about how long real onboarding takes. The platform is a teaching platform (see the open items in the last lab step).
+
+## Sources read for Module 16 (checked 2026-12-06)
+- **Versions:** no new packages. Python 3 with BeautifulSoup (already used by the slide builders) and `kubectl`.
+- **Read vs measured:** no documentation was read. The evidence checks, the numbers pulled from the lab pages and the cluster record were all **measured** on the live run.
+- **Sample data:** the self-assessment levels are the author's and the role targets are a teaching framework, not an industry standard.
+- **Not claimed:** nothing about salaries, hiring demand, job titles or certifications. Those change and differ by market.

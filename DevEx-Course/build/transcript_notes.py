@@ -189,4 +189,17 @@ NOTES = {
        ("Why does onboarding repair drift?","It applies the desired state. Running it again restores what is missing and changes nothing else.")],
   closing="Run the review once more and read the last line. <i>\"Fourteen of fourteen, and a way to know when that stops being true.\"</i>",
   homework="Write your own five-check readiness review for a team on your platform, and run it against a team that already exists."),
+16: dict(
+  folder="Module16-Career-Next-Steps", short="Career & Next Steps", minutes=60,
+  objective="Students can tie each skill to a file they wrote, rank their gaps for a chosen role, plan 90 days of practice, and answer common platform questions with numbers from their own runs.",
+  hook="Ask: <i>\"Finish this sentence for your next job interview: I know how to build a platform because I...\"</i> Most answers are a list of tools. The module replaces it with things they have done.",
+  prep=["All fifteen modules built, or at least run, so the lab pages hold real output", "Python 3 and kubectl; the lab folder sits beside the Module folders", "Tell students up front: the self-assessment is sample data, and the role targets are a teaching framework, not a standard"],
+  flow=[("0-10 min","Slides 1-4: Priya's goals, evidence beats adjectives"),("10-25 min","Slides 5-6 and lab step 2: skills tied to files"),("25-40 min","Slides 7-9 and lab steps 3-4: gaps and the 90-day plan"),("40-52 min","Slides 10-13 and lab steps 5-6: portfolio and interview evidence"),("52-60 min","Slides 14-17 and lab step 7: what is still open, quiz, close")],
+  pitfalls=["Students will inflate their levels. Ask for one follow-up question they could answer without the page before they write a 3.","The checker proves files exist, not that they are good. Say so out loud, or students will treat 14 of 14 as a grade.","Do not let the room drift into salaries or hiring claims. The module makes none. Send people to current sources for their own market.","A portfolio line without its limit is a trap: lead time is the sandbox's, alerts used synthetic traffic, adoption used sample data."],
+  faq=[("Which role should I aim for?","Run the gap ranking for all three and see which direction your existing strengths already point at. The role targets are editable."),
+       ("Is the plan too simple?","Yes, on purpose. Redo it alone, change one thing, explain it. Most plans fail because the next step was a new tool."),
+       ("What if a number says not run yet?","Run that lab. The portfolio never invents a value."),
+       ("What comes after this course?","The next-steps list: secret manager, single sign-on, an enforcing network plugin, signature checks, real data, messaging, a scheduled review. Score them with the Module 13 RICE script.")],
+  closing="Read the last record aloud: <i>\"Fourteen of fourteen skills, nine of nine questions, status complete.\"</i> Then: <i>\"The platform is a product. So is your career. Both need a roadmap.\"</i>",
+  homework="Replace the sample levels with your own, pick one role, and start month one of the plan this week."),
 }

@@ -1,0 +1,10 @@
+question,module,evidence_pattern
+How do you know a platform is working?,13,Paved-road adoption: \d+%
+Tell me about detecting a bad release,11,the alert is FIRING in Prometheus
+How would you protect secrets in a platform?,12,worked out by Priya
+How do you evaluate an AI assistant?,14,right answer first: \d+/\d+
+How do you onboard a new team safely?,15,all \d+ checks green after \d+ s
+How do you stop forgotten environments piling up?,9,gone \d+ s after the janitor ran
+What does a deployment pipeline gate look like?,7,DL3002
+What does progressive delivery protect you from?,8,Degraded
+How do you measure developer experience before you build?,2,lead time \(median\)

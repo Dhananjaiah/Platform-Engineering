@@ -80,3 +80,7 @@ Two real failures during the build became part of the lab's lessons: the Kuberne
 ## Module 15 additions
 - No images are loaded. The hidden setup applies Module 12's `composition-v2.yaml` and `approved-images.yaml` from the repository.
 - The earlier modules' lab pages showed "Run from: devex-lab/" for every step because of a default in `build/common.py`. The default is now the lab's own folder, and the existing pages for Modules 3 to 15 were corrected.
+
+## Module 16 additions
+- No images are loaded. The hidden setup builds a folder of links to the built Module folders (so the lab folder sits beside them, as it does for a student) and recreates the `platform-capstone` record from the Module 15 timeline, because a rebuilt cluster starts without it.
+- The portfolio and interview checks read the `demo.html` pages from earlier runs, so quoted numbers (for example the lead time, 7 s in this run and 8 s in an earlier one) vary a little between rebuilds.
