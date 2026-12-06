@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: prometheus-rules, namespace: observability}
+data:
+  slo.yml: |
+    groups:
+      - name: eta-api-slo
+        interval: 5s
+        rules:
+          - record: sli:errors:ratio_rate30s
+            expr: sum by (app) (rate(http_requests_total{code=~"5.."}[30s])) / sum by (app) (rate(http_requests_total[30s]))
+          - record: sli:errors:ratio_rate2m
+            expr: sum by (app) (rate(http_requests_total{code=~"5.."}[2m])) / sum by (app) (rate(http_requests_total[2m]))
+          - record: sli:latency:p95_30s
+            expr: histogram_quantile(0.95, sum by (app, le) (rate(http_request_duration_seconds_bucket[30s])))
+          - alert: ErrorBudgetFastBurn
+            expr: sli:errors:ratio_rate30s > 14.4 * 0.01 and sli:errors:ratio_rate2m > 14.4 * 0.01
+            for: 10s
+            labels: {severity: page}
+            annotations:
+              summary: "{{ $labels.app }} is using its error budget 14 times too fast (SLO: 99% of requests succeed)"

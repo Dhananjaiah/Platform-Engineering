@@ -124,4 +124,17 @@ NOTES = {
        ("Why does the policy exempt system accounts?","Controllers update these objects constantly and must not be blocked. People are checked, controllers are not.")],
   closing="Run the CLI once more and read the exit codes aloud. <i>\"One command, safe by default, and a script can use it.\"</i>",
   homework="List the three things your developers ask for most often. Sketch each as a two-field API."),
+11: dict(
+  folder="Module11-Observability", short="Observability", minutes=90,
+  objective="Students can make a service observable by default, ask the three RED questions in PromQL, define an SLO with a burn-rate alert that pages a person, and use metrics and logs together to find a cause.",
+  hook="Ask: <i>\"When your service breaks at 3 a.m., how do you find out: a customer, or a message?\"</i> The module is about making it the message.",
+  prep=["Modules 3, 4 and 7 state is rebuilt by the hidden setup (registry, cart-api, cluster)", "Prometheus and Alertmanager images are loaded into the nodes by the setup", "The lab waits real time: a minute of traffic, then about two minutes for the alert. Plan the talk around those waits"],
+  flow=[("0-15 min","Slides 1-8: why observability, a service that explains itself, Prometheus"),("15-40 min","Lab steps 1-4: deploy, scrape, send traffic, the three RED questions"),("40-60 min","Slides 11-13 and lab step 5: SLOs, burn rate, routing"),("60-85 min","Lab steps 6-8: the bad release, the page, the cause in the logs, the rollback"),("85-90 min","Step 9, honest limits, the quiz")],
+  pitfalls=["Step 6 waits about two minutes for the alert. Use it: ask the room what they expect the pager to say.","The traffic is synthetic. Say so, and say that real traffic is noisier.","The windows (30 s, 2 m) are scaled down from the usual 5 minutes and 1 hour. Show the real numbers on the slide.","Students read the budget figure as a percentage. It is a multiple: above 1 means overspent, and the lab window is tiny on purpose.","This is not a Grafana, Loki or tracing tour. Name them as the next tools and move on."],
+  faq=[("Why Prometheus and not a hosted product?","It is the open standard that most hosted products also speak. What you learn here carries over."),
+       ("Why alert on burn rate and not on every error?","Some errors are normal. A burn-rate alert fires when the target is in danger, so it pages for things that matter and stays quiet for the rest."),
+       ("Where are the logs stored?","Nowhere beyond the pods here. The lab reads them with kubectl. A real platform ships them to a log store."),
+       ("What about traces?","Traces follow one request across services. They matter once there are several. This lab has one service.")],
+  closing="Re-run the first query and read the line aloud. <i>\"We found out from a number, not from a customer.\"</i>",
+  homework="Pick one service you run. Write its SLO as one sentence: what fraction of what, over how long."),
 }

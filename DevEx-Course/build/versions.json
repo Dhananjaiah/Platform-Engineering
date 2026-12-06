@@ -26,5 +26,8 @@
   "argo_cd_chart": "10.20.4",
   "argo_rollouts": "v1.10.2",
   "argo_rollouts_chart": "2.43.12",
-  "redis_image": "ecr-public.aws.com/docker/library/redis:8.6.4-alpine"
+  "redis_image": "ecr-public.aws.com/docker/library/redis:8.6.4-alpine",
+  "prometheus": "v3.16.0",
+  "alertmanager": "v0.35.1",
+  "python_image": "python:3.15.2-alpine"
 }

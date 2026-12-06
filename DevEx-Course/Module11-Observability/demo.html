@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 11 Lab — Observability</title><style>:root{--paper:#faf8f4;--card:#fff;--ink:#1f2328;--mute:#69707a;--rule:#e4dfd5;--brand:#0f766e;--brand-d:#0b4f4a;--amber:#b45309;--amber-bg:#fff7e6;--ok:#15803d;--ok-bg:#ecf8f0;--term:#12171d;--term-bar:#1d252e;--term-ink:#d7e3ea;--out-bg:#f1efe9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--brand)}p,li,.goal,.ct{overflow-wrap:anywhere}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efece4;padding:1px 6px;border-radius:5px}
+header.top{background:#10231f;color:#e8f4f1;border-bottom:6px solid var(--brand)}
+header.top .in{max-width:1180px;margin:0 auto;padding:40px 28px 30px}
+.eyebrow{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#6ee7d8}
+header.top h1{margin:8px 0 10px;font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:800}
+header.top p{margin:0;max-width:760px;color:#bcd7d2}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid #2f5a53;border-radius:6px;padding:3px 11px;font:12.5px ui-monospace,Menlo,monospace;color:#9fd8cf}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:26px 16px 40px 28px;border-right:1px solid var(--rule)}
+nav.side .grp{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+nav.side a{display:flex;gap:10px;padding:6px 0;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px dashed var(--rule)}
+nav.side a:hover{color:var(--brand)}nav.side .n{flex:0 0 20px;color:var(--brand);font-weight:800}
+main{padding:30px 34px 100px;min-width:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:4px 14px 14px 4px;border-left:5px solid var(--brand);padding:20px 26px;margin-bottom:26px}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--brand-d)}.rules{margin:0;padding-left:20px}
+.step{position:relative;margin:0 0 34px;padding:0 0 0 76px;scroll-margin-top:14px}
+.step::before{content:"";position:absolute;left:27px;top:62px;bottom:-34px;width:2px;background:var(--rule)}
+.step:last-of-type::before{display:none}
+.step-num{position:absolute;left:0;top:0;width:56px;height:56px;border:3px solid var(--brand);border-radius:16px 16px 16px 4px;display:grid;place-items:center;font:800 24px ui-monospace,Menlo,monospace;color:var(--brand);background:var(--paper)}
+.step-top{display:block}.step-top h2{margin:2px 0 6px;font-size:22px;line-height:1.25;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font:12px ui-monospace,Menlo,monospace;color:var(--mute);border:1px solid var(--rule);border-radius:4px;padding:0 8px}
+.goal{margin:14px 0 6px;font-size:16px}.folder{font-size:12.5px;color:var(--mute);margin:0 0 4px}
+.story{background:var(--amber-bg);border:1px dashed #e3b45f;border-radius:10px;padding:10px 16px;margin:14px 0}
+.story-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.code{margin:12px 0 0;border-radius:10px 10px 0 0;overflow:hidden;background:var(--term);box-shadow:0 1px 0 #000 inset}
+.code-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 8px 5px 14px;background:var(--term-bar);color:#8fa3b0;font:12px ui-monospace,Menlo,monospace}
+.code-bar span::before{content:"$ ";color:#6ee7d8}
+.copy{background:transparent;color:#c7d8e0;border:1px solid #3a4856;border-radius:5px;padding:2px 10px;font:12px ui-monospace,Menlo,monospace;cursor:pointer}
+.copy:hover{background:#2a3643}.copy.done{color:#6ee7d8;border-color:#6ee7d8}
+.code pre{margin:0;padding:13px 16px;color:var(--term-ink);overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.output{margin:0 0 6px;background:var(--out-bg);border:1px solid var(--rule);border-top:0;border-radius:0 0 10px 10px}
+.output-label{font:800 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px 14px 0}
+.output.real .output-label::after{content:"  ·  real captured output";color:var(--ok);letter-spacing:.04em;text-transform:none;font-weight:700}
+.output pre{margin:0;padding:6px 14px 12px;overflow-x:auto;font:12.7px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2d3339}
+.code + .code{margin-top:18px}
+.why{margin:18px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--brand)}
+.why-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-d)}.why ul{margin:6px 0;padding-left:18px}.why li{margin:5px 0}
+.check{margin-top:16px;display:flex;gap:12px;align-items:baseline;background:var(--ok-bg);border:1px solid #bfe3cb;border-radius:8px;padding:9px 14px}
+.check>span{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+@media(max-width:820px){.wrap{display:block}nav.side{display:none}main{padding:20px 16px 80px}.step{padding-left:0}.step::before{display:none}.step-num{position:static;margin-bottom:8px}}
+
+.file{display:none}
+.story{background:#fff8e8;border:1px solid #f0dcae;border-left:5px solid #e0a526;border-radius:8px;padding:12px 18px;margin:14px 0}
+.story .story-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#a06d00}
+.output.real .output-label::after{content:" · captured from a real run";color:var(--good);text-transform:none;letter-spacing:0;font-weight:600}
+.file{margin:12px 0;border-radius:8px;overflow:hidden;background:var(--code)}
+</style></head><body>
+<header class="top"><div class="in"><div class="eyebrow">Platform Engineering &amp; DevEx · Module 11</div><h1>Module 11 Lab — Observability</h1>
+<p>Let the platform see what is happening inside it: a service that explains itself, a monitoring system that finds it, an objective for what good means, and an alert that tells a person fast.</p><div class="meta"><span>Level: intermediate</span><span>~100 min</span><span>Needs: Modules 1–3, 7, Docker, kubectl</span><span>Uses: Prometheus v3.16.0, Alertmanager v0.35.1, Python 3</span></div></div></header>
+<div class="wrap"><nav class="side"><div class="grp">Lab steps</div><a href="#step-1"><span class="n">1</span><span>Check what Modules 3 and 7 left behind</span></a><a href="#step-2"><span class="n">2</span><span>A service that explains itself</span></a><a href="#step-3"><span class="n">3</span><span>The platform's monitoring: Prometheus</span></a><a href="#step-4"><span class="n">4</span><span>Send traffic and ask the first questions</span></a><a href="#step-5"><span class="n">5</span><span>Say what good means, and who gets told</span></a><a href="#step-6"><span class="n">6</span><span>Ship a bad release and watch the alert</span></a><a href="#step-7"><span class="n">7</span><span>Metrics say what, logs say why</span></a><a href="#step-8"><span class="n">8</span><span>Roll back, and count the cost</span></a><a href="#step-9"><span class="n">9</span><span>Record the capability, and clean up</span></a></nav><main>
+<div class="card"><h2>The story so far</h2><p>A customer tweets that the ETA page "sometimes breaks", and nobody on the team knew. Marco installs <b>one monitoring system for the whole platform</b>, makes <b>observability a default of the golden path</b>, writes down what "working" means, and tests it with a bad release.</p><p><b>What is real:</b> the metrics, the logs, Prometheus, Alertmanager, the burn-rate alert, the incident, the page and the rollback all ran for real in this lab. Four simplifications: the traffic is <b>synthetic</b>, the "bug" is a setting, the <b>windows are scaled down</b> so an incident takes minutes not hours, and the receiver prints instead of paging a person.</p></div>
+<section class="step" id="step-1"><div class="step-top"><div class="step-num">1</div><div><h2>Check what Modules 3 and 7 left behind</h2><div class="tags"><span>Slide 3</span><span>~3 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 09:00.</b> Priya's service is live. At 17:40 a customer tweets that the ETA page "sometimes breaks". Nobody on the team knew until the tweet. Marco: "We are flying blind."</div><p class="goal"><b>Goal:</b> Confirm the registry and the team namespace, and see how much capacity is left in the quota.</p><div class="folder">Run from: <code>folder that holds arch-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>curl -s localhost:5001/v2/ &amp;&amp; echo " &lt;- registry answers"
+kubectl -n checkout get deploy
+kubectl -n checkout describe resourcequota checkout-quota | grep limits.cpu</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>{} &lt;- registry answers
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+cart-api   2/2     2            2           2m37s
+cart-db    1/1     1            1           66s
+limits.cpu       650m   1</pre></div><div class="code"><div class="code-bar"><span>Create this module's lab folder</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p obs-lab &amp;&amp; cd obs-lab &amp;&amp; echo "now in: $(basename "$PWD")"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>now in: obs-lab</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The registry from Module 7 is still running, and <code>checkout</code> runs <code>cart-api</code> and <code>cart-db</code>, using <b>650m of the 1 CPU</b> quota. The service you deploy next needs 100m of what is left.</li><li>Nothing else is needed. The monitoring stack is something <b>the platform</b> installs in this module, in a namespace of its own.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The registry answers, <code>cart-api</code> and <code>cart-db</code> are listed, and the quota shows <code>650m</code> used.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>A service that explains itself</h2><div class="tags"><span>Slides 5–6</span><span>~9 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 09:30.</b> Before any dashboard, the service has to produce something worth looking at. Priya's service now says how many requests it served, how long they took, and what it did, one line at a time.</div><p class="goal"><b>Goal:</b> Build a small service that follows the golden path for observability: it exposes metrics and writes structured logs. Deploy it as Priya.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the service</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p app
+cat &gt; app/app.py &lt;&lt;'EOF'
+"""eta-api: a small service that follows the Fastbite golden path for observability.
+It exposes Prometheus metrics on /metrics and writes one JSON log line per request."""
+import http.server, json, os, random, threading, time, uuid
+
+FAULT_RATE = float(os.environ.get("FAULT_RATE", "0"))      # share of requests that fail with HTTP 500
+BUCKETS = [0.025, 0.05, 0.1, 0.25, 0.5, 1.0]
+lock = threading.Lock()
+requests = {}                                              # (path, code) -&gt; count
+durations = {}                                             # path -&gt; [bucket counts..., +Inf count, sum]
+
+for _p, _c in (('/eta', 200), ('/eta', 500), ('/', 200)): requests[(_p, _c)] = 0   # start every series at zero so rates and ratios exist from the first scrape
+
+def observe(path, code, seconds):
+    with lock:
+        requests[(path, code)] = requests.get((path, code), 0) + 1
+        d = durations.setdefault(path, [0] * (len(BUCKETS) + 1) + [0.0])
+        for i, le in enumerate(BUCKETS):
+            if seconds &lt;= le: d[i] += 1
+        d[len(BUCKETS)] += 1
+        d[-1] += seconds
+
+def render():
+    out = ["# HELP http_requests_total Requests served, by path and status code.", "# TYPE http_requests_total counter"]
+    with lock:
+        for (path, code), n in sorted(requests.items()):
+            out.append(f'http_requests_total{{path="{path}",code="{code}"}} {n}')
+        out += ["# HELP http_request_duration_seconds Time to answer a request.", "# TYPE http_request_duration_seconds histogram"]
+        for path, d in sorted(durations.items()):
+            for i, le in enumerate(BUCKETS):
+                out.append(f'http_request_duration_seconds_bucket{{path="{path}",le="{le}"}} {d[i]}')
+            out.append(f'http_request_duration_seconds_bucket{{path="{path}",le="+Inf"}} {d[len(BUCKETS)]}')
+            out.append(f'http_request_duration_seconds_sum{{path="{path}"}} {d[-1]:.6f}')
+            out.append(f'http_request_duration_seconds_count{{path="{path}"}} {d[len(BUCKETS)]}')
+    return "\n".join(out) + "\n"
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        start = time.time(); rid = self.headers.get("X-Request-Id") or uuid.uuid4().hex[:12]
+        if self.path == "/metrics":
+            body, code, ctype = render().encode(), 200, "text/plain; version=0.0.4"
+        elif self.path == "/healthz":
+            body, code, ctype = b"ok\n", 200, "text/plain"
+        else:
+            time.sleep(random.uniform(0.005, 0.04))
+            if self.path == "/eta" and random.random() &lt; FAULT_RATE:
+                body, code, ctype = b"ETA service failed\n", 500, "text/plain"
+            elif self.path == "/eta":
+                body, code, ctype = b"ETA 25 minutes\n", 200, "text/plain"
+            else:
+                body, code, ctype = b"&lt;h1&gt;eta-api&lt;/h1&gt;\n", 200, "text/html"
+        self.send_response(code); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(body)))
+        self.send_header("X-Request-Id", rid); self.end_headers(); self.wfile.write(body)
+        if self.path not in ("/metrics", "/healthz"):
+            seconds = time.time() - start
+            observe(self.path, code, seconds)
+            print(json.dumps({"ts": round(start, 3), "level": "error" if code &gt;= 500 else "info", "msg": "request",
+                              "request_id": rid, "path": self.path, "code": code, "duration_ms": round(seconds * 1000, 1)}), flush=True)
+    def log_message(self, *args): pass
+
+http.server.ThreadingHTTPServer(("", 8080), Handler).serve_forever()
+EOF
+cat &gt; app/Dockerfile &lt;&lt;'EOF'
+FROM python:3.15.2-alpine
+RUN adduser -D -u 10001 app
+COPY app.py /app/app.py
+USER 10001
+CMD ["python", "-u", "/app/app.py"]
+EOF
+wc -l app/app.py</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>60 app/app.py</pre></div><div class="code"><div class="code-bar"><span>Build it, push it, and record its digest</span><button class="copy" type="button">Copy</button></div><pre><code>cd app
+docker build -q -t localhost:5001/eta-api:v1 . &gt; /dev/null
+docker push -q localhost:5001/eta-api:v1 &gt; /dev/null
+docker inspect --format '{{index .RepoDigests 0}}' localhost:5001/eta-api:v1 | tee ../image.txt
+cd ..</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>localhost:5001/eta-api@sha256:e45151be559455e042c50fc64117bb541e5a1ae57b0a193aec29e12d16b1a681</pre></div><div class="code"><div class="code-bar"><span>Deploy it as Priya</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; deploy.yaml &lt;&lt;EOF
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eta-api
+  labels: {app: eta-api, team: checkout}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: eta-api}
+  template:
+    metadata:
+      labels: {app: eta-api, team: checkout}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: /metrics
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: $(awk '{print $1}' image.txt)
+          env: [{name: FAULT_RATE, value: "0"}]
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 2}
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {cpu: 50m, memory: 64Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: eta-api}
+spec:
+  selector: {app: eta-api}
+  ports: [{port: 80, targetPort: 8080}]
+EOF
+kubectl apply -n checkout -f deploy.yaml --as=priya --as-group=team-checkout
+kubectl -n checkout rollout status deploy/eta-api --timeout=120s</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>deployment.apps/eta-api created
+service/eta-api created
+Waiting for deployment "eta-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "eta-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "eta-api" successfully rolled out</pre></div><div class="code"><div class="code-bar"><span>Look at what it tells us</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; peek.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# ./peek.sh &lt;path&gt;   fetch one page from the service through a short-lived tunnel
+kubectl -n checkout port-forward svc/eta-api 18090:80 &gt; /dev/null 2&gt;&amp;1 &amp;
+pf=$!
+for i in $(seq 1 20); do curl -s -o /dev/null localhost:18090/healthz &amp;&amp; break; sleep 0.5; done
+curl -s "localhost:18090$1"
+kill $pf; wait $pf 2&gt;/dev/null || true
+EOF
+chmod +x peek.sh
+./peek.sh /eta
+./peek.sh /metrics | grep -E '^http_requests_total|duration_seconds_(count|sum)'
+echo '--- one log line'
+kubectl -n checkout logs deploy/eta-api --as=priya --as-group=team-checkout --tail=1</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>ETA 25 minutes
+http_requests_total{path="/",code="200"} 0
+http_requests_total{path="/eta",code="200"} 1
+http_requests_total{path="/eta",code="500"} 0
+http_request_duration_seconds_sum{path="/eta"} 0.006977
+http_request_duration_seconds_count{path="/eta"} 1
+--- one log line
+Found 2 pods, using pod/eta-api-5b5b989599-4w4jb
+{"ts": 1796535105.039, "level": "info", "msg": "request", "request_id": "3332ca828dbe", "path": "/eta", "code": 200, "duration_ms": 7.0}</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The service is about <b>70 lines of Python</b> and no libraries. It does <b>two things beyond its job</b>: it counts every request by path and status code, and times every request into a <b>histogram</b>, published as text on <code>/metrics</code>; and it writes <b>one JSON log line per request</b>, with a request id.</li><li>This is what "observable by default" means for a golden path: the template's service <b>already emits the standard signals</b>, so a team does not have to remember to add them. In a company this comes from a shared library or a sidecar.</li><li>Look at the <b>annotations</b> in the Deployment. <code>prometheus.io/scrape: "true"</code> is the only thing the team writes to be monitored. The platform finds the rest.</li><li>Priya deployed it <b>as herself</b>, and she can read its logs. The role from Module 3 already allows <code>pods/log</code>. A developer who cannot see their own logs is not observing anything.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The Deployment rolls out, <code>/eta</code> prints <code>ETA 25 minutes</code>, the metric lines show counts, and the last line is JSON with <code>request_id</code>, <code>path</code> and <code>code</code>.</div></div></section><section class="step" id="step-3"><div class="step-top"><div class="step-num">3</div><div><h2>The platform's monitoring: Prometheus</h2><div class="tags"><span>Slides 7–8</span><span>~9 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 10:30.</b> Marco does not ask the checkout team to configure anything. He installs one monitoring system and lets it find whatever asks to be found.</div><p class="goal"><b>Goal:</b> Install Prometheus in its own namespace, set to find any pod that asks to be scraped. Then ask it whether it found the service.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the query helper</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p .
+cat &gt; q &lt;&lt;'EOF'
+#!/usr/bin/env python3
+"""./q '&lt;promql&gt;'   ask Prometheus a question.   ./q --alerts   list alerts."""
+import json, subprocess, sys, urllib.parse
+if sys.argv[1] == "--alerts":
+    url = "http://localhost:9090/api/v1/alerts"
+else:
+    url = "http://localhost:9090/api/v1/query?query=" + urllib.parse.quote(sys.argv[1])
+raw = subprocess.run(["kubectl", "-n", "observability", "exec", "deploy/prometheus", "--", "wget", "-qO-", url],
+                     capture_output=True, text=True).stdout
+data = json.loads(raw)["data"]
+if sys.argv[1] == "--alerts":
+    if not data["alerts"]: print("(no alerts)")
+    for a in data["alerts"]: print(f'{a["labels"]["alertname"]}  {a["state"]}  since {a["activeAt"][11:19]}Z')
+else:
+    if not data["result"]: print("(no data)")
+    for r in data["result"]:
+        labels = ",".join(f"{k}={v}" for k, v in r["metric"].items() if k != "__name__")
+        print(f'{labels or "total":&lt;40} {float(r["value"][1]):.4g}')
+EOF
+chmod +x q
+wc -l q</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>18 q</pre></div><div class="code"><div class="code-bar"><span>Install Prometheus and look for the service</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl create namespace observability --dry-run=client -o yaml | kubectl label --local -f - pod-security.kubernetes.io/enforce=restricted -o yaml | kubectl apply -f - &gt; /dev/null
+cat &gt; prometheus.yaml &lt;&lt;EOF
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: prometheus, namespace: observability}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: prometheus-discovery}
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: prometheus-discovery}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: prometheus-discovery}
+subjects: [{kind: ServiceAccount, name: prometheus, namespace: observability}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: prometheus-config, namespace: observability}
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 5s
+      evaluation_interval: 5s
+    rule_files: ["/etc/prom-rules/*.yml"]
+    alerting:
+      alertmanagers:
+        - static_configs: [{targets: ["alertmanager.observability.svc:9093"]}]
+    scrape_configs:
+      - job_name: golden-path-services
+        kubernetes_sd_configs: [{role: pod}]
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+            action: keep
+            regex: "true"
+          - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]
+            action: replace
+            target_label: __metrics_path__
+            regex: (.+)
+          - source_labels: [__address__, __meta_kubernetes_pod_annotation_prometheus_io_port]
+            action: replace
+            regex: ([^:]+)(?::\d+)?;(\d+)
+            replacement: \$1:\$2
+            target_label: __address__
+          - {source_labels: [__meta_kubernetes_namespace], target_label: namespace}
+          - {source_labels: [__meta_kubernetes_pod_name], target_label: pod}
+          - {source_labels: [__meta_kubernetes_pod_label_app], target_label: app}
+          - {source_labels: [__meta_kubernetes_pod_label_team], target_label: team}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: prometheus-rules, namespace: observability}
+data:
+  placeholder.yml: "groups: []"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: prometheus, namespace: observability}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: prometheus}
+  template:
+    metadata:
+      labels: {app: prometheus}
+    spec:
+      serviceAccountName: prometheus
+      securityContext: {runAsNonRoot: true, runAsUser: 65534, fsGroup: 65534, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: prometheus
+          image: quay.io/prometheus/prometheus:v3.16.0
+          args: [--config.file=/etc/prom/prometheus.yml, --storage.tsdb.path=/prometheus, --storage.tsdb.retention.time=2h, --web.enable-lifecycle]
+          ports: [{containerPort: 9090}]
+          readinessProbe: {httpGet: {path: /-/ready, port: 9090}, periodSeconds: 3}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {cpu: 300m, memory: 384Mi}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: config, mountPath: /etc/prom}
+            - {name: rules, mountPath: /etc/prom-rules}
+            - {name: data, mountPath: /prometheus}
+      volumes:
+        - {name: config, configMap: {name: prometheus-config}}
+        - {name: rules, configMap: {name: prometheus-rules}}
+        - {name: data, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: prometheus, namespace: observability}
+spec:
+  selector: {app: prometheus}
+  ports: [{port: 9090}]
+EOF
+kubectl apply -f prometheus.yaml &gt; /dev/null
+kubectl -n observability rollout status deploy/prometheus --timeout=180s
+sleep 15
+./q 'up{app="eta-api"}' </code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Waiting for deployment "prometheus" rollout to finish: 0 of 1 updated replicas are available...
+deployment "prometheus" successfully rolled out
+app=eta-api,instance=10.244.1.28:8080,job=golden-path-services,namespace=checkout,pod=eta-api-5b5b989599-4w4jb,team=checkout 1
+app=eta-api,instance=10.244.1.29:8080,job=golden-path-services,namespace=checkout,pod=eta-api-5b5b989599-4wtwz,team=checkout 1</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>Prometheus</b> v3.16 <b>pulls</b>: every 5 seconds it fetches <code>/metrics</code> from each target and stores the numbers with a timestamp. The same pull idea as Argo CD in Module 8: the platform reaches out, the service just answers.</li><li>The scrape config does <b>not list any service</b>. It says: find every pod, <b>keep</b> those annotated <code>prometheus.io/scrape: "true"</code>, take the port and path from the other annotations, and copy the <b>namespace, pod, app and team</b> onto every number as labels. That is why one annotation is all a team writes, and why every metric already says whose it is.</li><li><code>up</code> is a number Prometheus makes up for every target: <b>1</b> if the last scrape worked. Two pods, two lines, both <code>1</code>. The service was found without anyone configuring anything for it.</li><li>Prometheus lives in <code>observability</code>, owned by the platform, with the same <code>restricted</code> profile as everything else, and it may only <b>read pods</b>. It cannot change anything.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Prometheus rolls out and the query prints <b>two</b> lines (one per pod) with <code>app=eta-api</code>, <code>namespace=checkout</code>, <code>team=checkout</code> and the value <code>1</code>.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Send traffic and ask the first questions</h2><div class="tags"><span>Slides 9–10</span><span>~7 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 11:00.</b> Before alerting on anything, Marco asks three plain questions of the service. It answers all three in a second.</div><p class="goal"><b>Goal:</b> Run a steady stream of requests against the service, then ask Prometheus the three questions every service owner needs answered.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Start the synthetic traffic and ask</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; observe-scripts.yaml &lt;&lt;'EOF'
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: observe-scripts, namespace: observability}
+data:
+  loadgen.py: |
+    """Synthetic traffic: about 8 requests a second to the service, split between its two pages."""
+    import time, urllib.request, urllib.error, uuid
+    URL = "http://eta-api.checkout.svc"
+    while True:
+        for path in ("/eta", "/eta", "/eta", "/"):
+            try: urllib.request.urlopen(URL + path, timeout=2).read()
+            except (urllib.error.URLError, OSError): pass
+            time.sleep(0.12)
+  receiver.py: |
+    """A stand-in for a pager: prints every alert Alertmanager sends, one JSON line each."""
+    import http.server, json
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            for a in body["alerts"]:
+                print(json.dumps({"status": a["status"], "alert": a["labels"]["alertname"], "severity": a["labels"].get("severity"),
+                                  "summary": a["annotations"].get("summary")}), flush=True)
+            self.send_response(200); self.end_headers()
+        def log_message(self, *args): pass
+
+    http.server.HTTPServer(("", 8080), H).serve_forever()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: loadgen, namespace: observability}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: loadgen}
+  template:
+    metadata:
+      labels: {app: loadgen}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 65534, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: loadgen
+          image: docker.io/library/python:3.15.2-alpine
+          command: [python, -u, /app/loadgen.py]
+          resources:
+            requests: {cpu: 10m, memory: 24Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: scripts, mountPath: /app}]
+      volumes: [{name: scripts, configMap: {name: observe-scripts}}]
+EOF
+kubectl apply -f observe-scripts.yaml &gt; /dev/null
+kubectl -n observability rollout status deploy/loadgen --timeout=120s
+echo "waiting 60 s for a minute of traffic to build up..."
+sleep 60
+echo "--- requests per second, by status code"
+./q 'sum by (code) (rate(http_requests_total[30s]))'
+echo "--- share of requests that fail"
+./q 'sum(rate(http_requests_total{code=~"5.."}[30s])) / sum(rate(http_requests_total[30s]))'
+echo "--- 95th percentile latency, in seconds"
+./q 'histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[30s])))' </code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Waiting for deployment "loadgen" rollout to finish: 0 of 1 updated replicas are available...
+deployment "loadgen" successfully rolled out
+waiting 60 s for a minute of traffic to build up...
+--- requests per second, by status code
+code=200                                 7
+code=500                                 0
+--- share of requests that fail
+total                                    0
+--- 95th percentile latency, in seconds
+total                                    0.04746</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Nobody is using the service at 10:45, so a small <b>synthetic load generator</b> sends about 8 requests a second. In production this is real traffic. It is a lab stand-in, and it is the only thing here that is not.</li><li>Three questions, three numbers: <b>how much traffic</b> (requests per second, split by status code), <b>how many fail</b> (the share of 5xx), and <b>how slow</b> (the 95th percentile: 95 of every 100 requests are faster than this). With the traffic <b>rate</b>, <b>errors</b> and <b>duration</b>, this set is known as <b>RED</b>.</li><li><code>rate(...[30s])</code> turns a counter that only goes up into a speed. <code>histogram_quantile</code> reads the latency histogram the service publishes. These are the building blocks of nearly every alert you will write.</li><li>The failure share is <code>0</code>: a healthy baseline to compare against. You cannot tell what is abnormal until you know what normal looks like.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The first query shows about <b>8</b> requests per second with <code>code=200</code>, the failure share is <code>0</code>, and the 95th percentile is a few hundredths of a second.</div></div></section><section class="step" id="step-5"><div class="step-top"><div class="step-num">5</div><div><h2>Say what good means, and who gets told</h2><div class="tags"><span>Slides 11–13</span><span>~11 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 13:00.</b> Marco writes down what "working" means in one sentence, and who should hear if it stops. Then he waits for something to break.</div><p class="goal"><b>Goal:</b> Write a service level objective, turn it into an alert that fires early but not for nothing, and connect it to a receiver that stands in for a pager.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the rules and the alert routing, and apply</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; slo.yaml &lt;&lt;'EOF'
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: prometheus-rules, namespace: observability}
+data:
+  slo.yml: |
+    groups:
+      - name: eta-api-slo
+        interval: 5s
+        rules:
+          - record: sli:errors:ratio_rate30s
+            expr: sum by (app) (rate(http_requests_total{code=~"5.."}[30s])) / sum by (app) (rate(http_requests_total[30s]))
+          - record: sli:errors:ratio_rate2m
+            expr: sum by (app) (rate(http_requests_total{code=~"5.."}[2m])) / sum by (app) (rate(http_requests_total[2m]))
+          - record: sli:latency:p95_30s
+            expr: histogram_quantile(0.95, sum by (app, le) (rate(http_request_duration_seconds_bucket[30s])))
+          - alert: ErrorBudgetFastBurn
+            expr: sli:errors:ratio_rate30s &gt; 14.4 * 0.01 and sli:errors:ratio_rate2m &gt; 14.4 * 0.01
+            for: 10s
+            labels: {severity: page}
+            annotations:
+              summary: "{{ $labels.app }} is using its error budget 14 times too fast (SLO: 99% of requests succeed)"
+EOF
+cat &gt; alerting.yaml &lt;&lt;EOF
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: alertmanager-config, namespace: observability}
+data:
+  alertmanager.yml: |
+    route:
+      receiver: pager
+      group_by: [alertname, app]
+      group_wait: 5s
+      group_interval: 10s
+      repeat_interval: 5m
+    receivers:
+      - name: pager
+        webhook_configs:
+          - {url: "http://receiver.observability.svc:8080/", send_resolved: true}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: alertmanager, namespace: observability}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: alertmanager}
+  template:
+    metadata:
+      labels: {app: alertmanager}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 65534, fsGroup: 65534, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: alertmanager
+          image: quay.io/prometheus/alertmanager:v0.35.1
+          args: [--config.file=/etc/alertmanager/alertmanager.yml, --storage.path=/alertmanager]
+          ports: [{containerPort: 9093}]
+          readinessProbe: {httpGet: {path: /-/ready, port: 9093}, periodSeconds: 3}
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {cpu: 100m, memory: 96Mi}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: config, mountPath: /etc/alertmanager}, {name: data, mountPath: /alertmanager}]
+      volumes: [{name: config, configMap: {name: alertmanager-config}}, {name: data, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: alertmanager, namespace: observability}
+spec:
+  selector: {app: alertmanager}
+  ports: [{port: 9093}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: receiver, namespace: observability}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: receiver}
+  template:
+    metadata:
+      labels: {app: receiver}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 65534, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: receiver
+          image: docker.io/library/python:3.15.2-alpine
+          command: [python, -u, /app/receiver.py]
+          ports: [{containerPort: 8080}]
+          resources:
+            requests: {cpu: 10m, memory: 24Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: scripts, mountPath: /app}]
+      volumes: [{name: scripts, configMap: {name: observe-scripts}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: receiver, namespace: observability}
+spec:
+  selector: {app: receiver}
+  ports: [{port: 8080}]
+EOF
+kubectl apply -f slo.yaml -f alerting.yaml &gt; /dev/null
+kubectl -n observability rollout restart deploy/prometheus &gt; /dev/null
+kubectl -n observability rollout status deploy/prometheus --timeout=180s
+kubectl -n observability rollout status deploy/alertmanager --timeout=120s
+kubectl -n observability rollout status deploy/receiver --timeout=120s
+sleep 40
+echo "--- alerts right now"
+./q --alerts
+echo "--- the recorded failure ratio"
+./q 'sli:errors:ratio_rate30s'
+echo "--- the 95th percentile, recorded"
+./q 'sli:latency:p95_30s' </code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Waiting for deployment "prometheus" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "prometheus" rollout to finish: 1 old replicas are pending termination...
+deployment "prometheus" successfully rolled out
+deployment "alertmanager" successfully rolled out
+deployment "receiver" successfully rolled out
+--- alerts right now
+(no alerts)
+--- the recorded failure ratio
+app=eta-api                              0
+--- the 95th percentile, recorded
+app=eta-api                              0.04706</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>The objective:</b> <b>99% of requests succeed</b>. That leaves an <b>error budget</b> of 1%: the amount of failure the team has agreed is acceptable. Spending it is allowed. Spending it <i>too fast</i> is what pages someone.</li><li><b>The alert</b> asks: are we failing at <b>14.4 times</b> the rate the budget allows, <b>both right now</b> (30 seconds) <b>and for a while</b> (2 minutes)? Two windows is the trick: the short one makes it <b>react fast</b> and the long one stops <b>one bad second</b> from waking anyone. The windows here are <b>scaled down</b> so the lab takes minutes. Real ones are typically 5 minutes and 1 hour.</li><li><b>Recording rules</b> compute the failure ratio and the p95 once, every 5 seconds, and store the result as new series. Dashboards and alerts then read a cheap number instead of recomputing.</li><li><b>Alertmanager</b> decides <b>who is told</b>: it groups related alerts, waits a few seconds, retries, and sends a message when the alert <b>fires</b> and another when it <b>resolves</b>. The receiver here is a tiny web service that prints what it was sent. In a company it would be a pager or a chat channel.</li><li>Both numbers read <code>0</code> and there are <b>no alerts</b>: the system is quiet because the service is healthy.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Prometheus, Alertmanager and the receiver all roll out, the alerts list says <code>(no alerts)</code>, and the recorded failure ratio is <code>0</code>.</div></div></section><section class="step" id="step-6"><div class="step-top"><div class="step-num">6</div><div><h2>Ship a bad release and watch the alert</h2><div class="tags"><span>Slide 14</span><span>~7 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 15:00.</b> Priya ships a change. It passes every check she has. Seventy seconds later Marco's phone buzzes, before any customer notices.</div><p class="goal"><b>Goal:</b> Release a version that fails about a third of the requests to <code>/eta</code>, and time how long it takes for a person to be told.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Release it</span><button class="copy" type="button">Copy</button></div><pre><code>start=$SECONDS
+echo "T+0s  Priya releases a change (it has a bug that fails 30% of /eta requests)"
+kubectl -n checkout set env deploy/eta-api FAULT_RATE=0.3 --as=priya --as-group=team-checkout | cut -c1-60
+fired=""
+for i in $(seq 1 90); do
+  state=$(./q --alerts | grep ErrorBudgetFastBurn | awk '{print $2}')
+  if [ "$state" = "firing" ] &amp;&amp; [ -z "$fired" ]; then fired=$((SECONDS-start)); echo "T+${fired}s  the alert is FIRING in Prometheus"; break; fi
+  sleep 3
+done
+for i in $(seq 1 30); do
+  kubectl -n observability logs deploy/receiver --tail=5 | grep -q '"firing"' &amp;&amp; { echo "T+$((SECONDS-start))s  the pager received it"; break; }
+  sleep 2
+done
+echo "--- what the pager received"
+kubectl -n observability logs deploy/receiver | grep firing | tail -1
+echo "--- the failure ratio now"
+./q 'sli:errors:ratio_rate30s' </code></pre></div><div class="output real"><div class="output-label">Output</div><pre>T+0s  Priya releases a change (it has a bug that fails 30% of /eta requests)
+deployment.apps/eta-api env updated
+T+104s  the alert is FIRING in Prometheus
+T+108s  the pager received it
+--- what the pager received
+{"status": "firing", "alert": "ErrorBudgetFastBurn", "severity": "page", "summary": "eta-api is using its error budget 14 times too fast (SLO: 99% of requests succeed)"}
+--- the failure ratio now
+app=eta-api                              0.1839</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The "bug" is a setting, <code>FAULT_RATE=0.3</code>, that makes 30% of <code>/eta</code> requests return HTTP 500. The pods still start. The readiness probe passes. <b>Nothing in a normal deploy would notice</b>, which is exactly the Module 8 lesson, now seen from the other side.</li><li>Follow the clock. The ratio climbs as new pods take over, crosses the threshold in <b>both</b> windows, waits the 10 seconds in <code>for:</code>, and the alert goes <b>firing</b>. Alertmanager groups it and the receiver gets the message a few seconds later.</li><li>That interval, from the bad release to a person being told, is <b>time to detect</b>. Module 2 taught you to measure how long recovery takes. Here you can also measure how long <b>noticing</b> takes. Before this module the answer was: until a customer tweets.</li><li>The pager message says <b>what</b> is wrong in plain words, from the annotation you wrote. Writing a good summary is part of writing the alert.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The timeline shows the alert firing and the pager receiving it, with times in seconds, and the failure ratio is well above <code>0.144</code>.</div></div></section><section class="step" id="step-7"><div class="step-top"><div class="step-num">7</div><div><h2>Metrics say what, logs say why</h2><div class="tags"><span>Slide 15</span><span>~7 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 15:20.</b> Marco has been told something is wrong. Now Priya has to find out what. The numbers say <i>where</i>. The logs say <i>which request</i>.</div><p class="goal"><b>Goal:</b> Use the numbers to narrow the problem down, then use the logs to look at one failing request.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Narrow it down</span><button class="copy" type="button">Copy</button></div><pre><code>echo "--- which paths fail?"
+./q 'sum by (path) (rate(http_requests_total{code=~"5.."}[30s]))'
+echo "--- the logs, summarised"
+kubectl -n checkout logs -l app=eta-api --tail=300 --prefix=false --as=priya --as-group=team-checkout | python3 -c "
+import json, sys, collections
+c = collections.Counter()
+last = None
+for line in sys.stdin:
+    r = json.loads(line)
+    c[(r['path'], r['code'])] += 1
+    if r['code'] &gt;= 500: last = r
+for (path, code), n in sorted(c.items()): print(f'{path:6} {code}  {n} requests')
+print('one failing request:', json.dumps(last))
+open('/tmp/last_failure_id', 'w').write(last['request_id'])"
+echo "--- everything the service logged for that one request"
+kubectl -n checkout logs -l app=eta-api --tail=300 --prefix=false --as=priya --as-group=team-checkout | grep "$(cat /tmp/last_failure_id)"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>--- which paths fail?
+path=/eta                                1.28
+--- the logs, summarised
+/      200  148 requests
+/eta   200  319 requests
+/eta   500  133 requests
+one failing request: {"ts": 1796535334.583, "level": "error", "msg": "request", "request_id": "7c45f16bc776", "path": "/eta", "code": 500, "duration_ms": 5.3}
+--- everything the service logged for that one request
+{"ts": 1796535334.583, "level": "error", "msg": "request", "request_id": "7c45f16bc776", "path": "/eta", "code": 500, "duration_ms": 5.3}</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>Metrics</b> narrowed it down in one query: only <code>/eta</code> is failing. The home page <code>/</code> is fine. That already tells you where <b>not</b> to look.</li><li><b>Logs</b> then show individual requests. Summarising the last 300 lines by path and status confirms it, and the last failing request shows <b>everything the service recorded about it</b>: when it happened, how long it took, and a <b>request id</b>.</li><li>That is the division of labour. <b>Metrics</b> are cheap, summarised and good at <i>noticing</i>. <b>Logs</b> are detailed and good at <i>explaining</i>. You start with the first and finish with the second.</li><li>Because each line is JSON with named fields, the summary took six lines of code. A free-text log line would have needed a pattern for each. <b>Structure is what makes logs searchable.</b></li><li>A <b>trace</b> follows one request across several services. This module has one service, so the request id does that job; Honest limits (slide 18) comes back to it.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Only <code>/eta</code> shows a failure rate, the log summary lists failing requests for <code>/eta</code> only, and the last block prints the single log line for one request id.</div></div></section><section class="step" id="step-8"><div class="step-top"><div class="step-num">8</div><div><h2>Roll back, and count the cost</h2><div class="tags"><span>Slide 16</span><span>~7 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 15:40.</b> Priya rolls back. The page ends, and the first thing Marco does is open the numbers: how much did that cost?</div><p class="goal"><b>Goal:</b> Undo the release, watch the alert clear, and work out how much of the error budget the incident used.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Roll back</span><button class="copy" type="button">Copy</button></div><pre><code>start=$SECONDS
+echo "T+0s  Priya rolls the release back"
+kubectl -n checkout rollout undo deploy/eta-api --as=priya --as-group=team-checkout | cut -c1-60
+for i in $(seq 1 90); do
+  [ "$(./q --alerts)" = "(no alerts)" ] &amp;&amp; { echo "T+$((SECONDS-start))s  the alert has cleared"; break; }
+  sleep 3
+done
+for i in $(seq 1 30); do
+  kubectl -n observability logs deploy/receiver --tail=5 | grep -q '"resolved"' &amp;&amp; { echo "T+$((SECONDS-start))s  the pager was told it is resolved"; break; }
+  sleep 2
+done
+echo "--- what the pager received, in order"
+kubectl -n observability logs deploy/receiver | cut -c1-150
+echo "--- failures divided by the failures the 99% target allowed (1 = budget spent)"
+./q 'sum(increase(http_requests_total{code=~"5.."}[15m])) / (0.01 * sum(increase(http_requests_total[15m])))' </code></pre></div><div class="output real"><div class="output-label">Output</div><pre>T+0s  Priya rolls the release back
+Warning: resource deployments/eta-api was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/eta-api rolled back
+T+34s  the alert has cleared
+T+41s  the pager was told it is resolved
+--- what the pager received, in order
+{"status": "firing", "alert": "ErrorBudgetFastBurn", "severity": "page", "summary": "eta-api is using its error budget 14 times too fast (SLO: 99% of 
+{"status": "resolved", "alert": "ErrorBudgetFastBurn", "severity": "page", "summary": "eta-api is using its error budget 14 times too fast (SLO: 99% o
+--- failures divided by the failures the 99% target allowed (1 = budget spent)
+total                                    13.71</pre></div><figure class="shot"><img src="img/prometheus-incident.png" alt="Prometheus graph of the error ratio rising during the incident and falling after the rollback" style="max-width:100%;border:1px solid #d5dde4;border-radius:8px"><figcaption>The failure ratio of the incident as Prometheus drew it. Screenshot taken during this lab.</figcaption></figure><div class="why"><div class="why-label">What just happened</div><ul><li><code>kubectl rollout undo</code> returns the Deployment to its previous version. The failure ratio drops, the alert <b>clears</b>, and Alertmanager sends a second message, <b>resolved</b>. The pager's story has a beginning and an end.</li><li>The last number is the <b>error budget</b>: failures divided by the failures a 99% target allows for the traffic seen. A value of <code>1</code> means the whole budget is spent, and more than <code>1</code> means it is overspent. Here the lab only has minutes of traffic, so the budget is tiny and the incident overspends it many times over. In a real service the budget covers 30 days, and the same incident would use a visible slice of it. Teams use this to decide whether to <b>keep shipping features</b> or <b>stop and fix reliability</b>.</li><li>Compare with Module 8: there the platform <b>aborted</b> a bad release by itself, before customers saw it. Here the release <b>reached customers</b>, and the platform's job was to <b>tell a human fast</b>. A good platform has both.</li><li><b>Time to detect</b> plus <b>time to recover</b> is the incident's cost in minutes. They are the numbers Module 2's metrics (time to restore) need to be real.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The alert clears, the receiver's log shows a <code>firing</code> line followed by a <code>resolved</code> line, and the budget figure prints as a number above 1 (overspent, because the lab's window is short).</div></div></section><section class="step" id="step-9"><div class="step-top"><div class="step-num">9</div><div><h2>Record the capability, and clean up</h2><div class="tags"><span>Slide 17</span><span>~5 min</span></div></div></div><p class="goal"><b>Goal:</b> Update the inventory and snapshot, then remove the demo service and the traffic generator.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Inventory and snapshot</span><button class="copy" type="button">Copy</button></div><pre><code>sed -i 's/^observability,\(.*\),planned$/observability,\1,built/' ../arch-lab/capabilities.csv
+(cd ../arch-lab &amp;&amp; ./coverage.sh)
+built=$(awk -F, 'NR&gt;1 &amp;&amp; $5=="built"' ../arch-lab/capabilities.csv | wc -l); total=$(($(wc -l &lt; ../arch-lab/capabilities.csv)-1))
+kubectl -n platform-system patch configmap platform-architecture --type merge \
+  -p "{\"data\":{\"capabilities_built\":\"$built/$total\",\"observability\":\"Prometheus v3.16.0 + Alertmanager v0.35.1; SLO burn-rate alert; JSON logs via kubectl\",\"next_slice\":\"identity_secrets\"}}"
+kubectl -n platform-system get cm platform-architecture -o jsonpath='{.data.observability}'; echo</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>developer-control      4/4 built  [####]
+integration-delivery   3/3 built  [###]
+monitoring-logging     1/1 built  [#]
+resource               3/4 built  [###.]
+security               1/2 built  [#.]
+configmap/platform-architecture patched
+Prometheus v3.16.0 + Alertmanager v0.35.1; SLO burn-rate alert; JSON logs via kubectl</pre></div><div class="code"><div class="code-bar"><span>Remove the demo service and the traffic</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n observability delete deploy loadgen | cut -c1-60
+kubectl -n checkout delete deploy,svc eta-api --as=priya --as-group=team-checkout | cut -c1-60
+kubectl -n checkout get deploy</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>deployment.apps "loadgen" deleted from observability namespa
+deployment.apps "eta-api" deleted from checkout namespace
+service "eta-api" deleted from checkout namespace
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+cart-api   2/2     2            2           7m27s
+cart-db    1/1     1            1           5m56s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>monitoring-logging</code> reaches <b>1/1</b>, and the architecture record now names the stack and the alert.</li><li>The <b>platform's monitoring stays</b>: Prometheus, Alertmanager and the receiver are the platform's now. Only the demo service and the traffic that exercised it are removed.</li><li>Next, Module 12 turns to <b>security and policy</b>: secrets, identity, and policy as code.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Coverage shows <code>monitoring-logging</code> at <b>1/1</b>, and only <code>cart-api</code> and <code>cart-db</code> remain in <code>checkout</code>.</div></div></section>
+<div class="card"><h2>Clean up</h2><p>The demo service and the traffic generator are removed. <b>Keep</b> Prometheus, Alertmanager and the receiver in <code>observability</code>: they are the platform's now. If you want them gone: <code>kubectl delete namespace observability</code>.</p></div>
+<div class="card"><h2>What you built</h2><ul class="rules"><li>A service that is <b>observable by default</b>: metrics on <code>/metrics</code> and one JSON log line per request.</li><li><b>Prometheus</b> that finds services by an annotation and labels every number with whose it is.</li><li>The <b>three questions</b> (traffic, errors, duration) answered in a second.</li><li>A <b>service level objective</b>, an <b>error budget</b>, and a <b>burn-rate alert</b> with two windows.</li><li>A real incident: <b>time to detect</b>, then metrics to find <i>what</i> and logs to find <i>which request</i>, then a rollback and the <b>cost in budget</b>.</li><li>The inventory records <code>observability</code> as built.</li></ul></div>
+</main></div><script>document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.closest('.code').querySelector('pre').innerText;
+    var ok = function () { b.textContent = 'copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'copy'; b.classList.remove('done'); }, 1400); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, function () { legacy(text); ok(); }); }
+    else { legacy(text); ok(); }
+  });
+  b.textContent = 'copy';
+});
+function legacy(t) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); }
+</script></body></html>

@@ -58,3 +58,8 @@ Two real failures during the build became part of the lab's lessons: the Kuberne
 ## Module 10 additions
 - No images need loading: the module uses only what Module 4 installed (Crossplane and its two functions) and the Kubernetes API server.
 - In the sandbox's kind cluster the cluster administrator is in the group `kubeadm:cluster-admins`, not `system:masters`. The admission policy therefore selects *developers* (`team-*` groups) instead of trying to exclude administrators by name.
+
+## Module 11 additions
+- Images pulled on the host and loaded into the nodes: Prometheus, Alertmanager and Python. The Python image is retagged to `docker.io/library/python:3.15.2-alpine` from the mirror.gcr.io copy.
+- The local registry `kind-registry` and the node `hosts.toml` are recreated by the hidden setup, because the demo service is built and pushed there.
+- The Prometheus screenshot is taken through a port-forward; the PID file is used to stop it (never `pkill -f` with a pattern that appears in the script).

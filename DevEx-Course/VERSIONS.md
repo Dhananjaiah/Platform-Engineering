@@ -86,3 +86,12 @@ Every lab installs exactly these. The build aborts if the tools on the machine d
 - **Real findings kept as lessons:** (1) a role that allows `create` and `delete` on a kind cannot say *whose* object it is, so Priya could create one for another person and delete Marco's until the identity policy was added; (2) a first draft of the policy exempted only `system:masters`, but the cluster administrator in kind belongs to `kubeadm:cluster-admins`, so the admin was blocked too; the rule now applies only to members of `team-*` groups; (3) a developer who may `create` but not `patch` cannot re-apply an existing object, so the role includes `update` and `patch`.
 - **Simplifications:** `FB_USER` and `FB_GROUP` simulate a login (a real CLI reads the kubeconfig identity); the CLI shells out to `kubectl`; there is one API version, so the lab shows a safe additive change, not a version migration or conversion.
 - **Not claimed:** nothing about how other platforms design their APIs or CLIs.
+
+## Sources read for Module 11 (checked 2026-12-06)
+- **Versions:** Prometheus v3.16.0 and Alertmanager v0.35.1 (images from quay.io, the latest non-release-candidate tags found), Python 3.15.2-alpine for the demo service, receiver and traffic generator. Kubernetes 1.37.
+- **Read vs measured:** the Prometheus and Alertmanager documentation pages were **not** read in full this session. Behaviour was **measured**: pod discovery with annotations, recording rules, a two-window burn-rate alert, and the webhook route with `send_resolved`. The times in the lab (time to alert, time to resolve) are the real ones from the run.
+- **Synthetic traffic:** about 8 requests per second from a load generator. Real traffic is noisier, so the thresholds would need tuning.
+- **Scaled windows:** the burn-rate alert uses 30 s and 2 m windows with `for: 10s`, scaled down from the usual 5 m and 1 h so the lab finishes in minutes. The factor 14.4 and the 99% target are the usual ones.
+- **Real finding kept as a lesson:** the error-budget figure is a multiple (above 1 means overspent); the lab window holds minutes of traffic, so the budget is tiny and the incident overspends it.
+- **Not included:** Grafana, a log store, traces. Logs are read with `kubectl logs`. The receiver prints alerts and is not a real pager.
+- **Not claimed:** nothing about other monitoring products.

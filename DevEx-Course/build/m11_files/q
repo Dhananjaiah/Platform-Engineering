@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""./q '<promql>'   ask Prometheus a question.   ./q --alerts   list alerts."""
+import json, subprocess, sys, urllib.parse
+if sys.argv[1] == "--alerts":
+    url = "http://localhost:9090/api/v1/alerts"
+else:
+    url = "http://localhost:9090/api/v1/query?query=" + urllib.parse.quote(sys.argv[1])
+raw = subprocess.run(["kubectl", "-n", "observability", "exec", "deploy/prometheus", "--", "wget", "-qO-", url],
+                     capture_output=True, text=True).stdout
+data = json.loads(raw)["data"]
+if sys.argv[1] == "--alerts":
+    if not data["alerts"]: print("(no alerts)")
+    for a in data["alerts"]: print(f'{a["labels"]["alertname"]}  {a["state"]}  since {a["activeAt"][11:19]}Z')
+else:
+    if not data["result"]: print("(no data)")
+    for r in data["result"]:
+        labels = ",".join(f"{k}={v}" for k, v in r["metric"].items() if k != "__name__")
+        print(f'{labels or "total":<40} {float(r["value"][1]):.4g}')
