@@ -1,0 +1,48 @@
+import sys, pathlib, re
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from common import *
+from bs4 import BeautifulSoup
+
+MOD = ROOT / "Module13-Platform-As-A-Product"
+_lab = BeautifulSoup((MOD / "demo.html").read_text(), "html.parser")
+def out(step, idx=0):
+    return [o.get_text() for o in _lab.select("section.step")[step - 1].select(".output pre")][idx]
+def grab(step, pattern):
+    blob = "\n".join(o.get_text() for o in _lab.select("section.step")[step - 1].select(".output pre"))
+    m = re.search(pattern, blob)
+    if not m: raise SystemExit(f"slide value not found in step {step}: {pattern}")
+    return m.group(1)
+def lines(step, idx=0, a=0, b=None): return "\n".join(l.rstrip() for l in out(step, idx).strip().splitlines()[a:b])
+
+adopt = grab(2, r"adoption: (\d+)%")
+nps = grab(3, r"Net promoter score: (-?\d+)")
+worst = grab(3, r"\n(\w+)\s+[\d.]+\s+\d+\s*\n").replace("_", " ")
+top = lines(4, 0, 1, 2).split("  ")[0][5:].strip()
+share = grab(6, r"\((\d+)% of the total")
+teams_cost = grab(6, r"teams \$([\d.]+)/month")
+
+S = []
+def add(kind, body): S.append((kind, body))
+
+add("title", """<div class="kicker">Platform Engineering &amp; DevEx · Module 13</div><h1>Operating the Platform as a Product</h1><p>Is it working? Answer with numbers.</p><p style="opacity:.8">Adoption · satisfaction · roadmap · deprecation · cost</p>""")
+add("story", """<div class="kicker">Monday, 09:00</div><h2>The CTO's question</h2><p>"Is the platform working?"</p><ul><li>"We built a lot" answers a question about <b>effort</b></li><li>She wants one about <b>results</b></li></ul><p>Marco needs <b>four numbers</b>, and a way to decide what to build next.</p>""")
+add("plain", """<div class="kicker">Agenda</div><h2>What you will do in this module</h2><ul><li>Measure <b>adoption</b> from the cluster</li><li>Run a <b>satisfaction survey</b> and read the worst score first</li><li>Score a <b>roadmap</b> so the argument is visible</li><li><b>Deprecate</b> something in two stages</li><li>Show <b>what it costs</b>, and write one report</li></ul><p style="font-size:.8em;opacity:.8">Nothing new is installed. This module measures what exists.</p>""")
+add("plain", """<div class="kicker">Concepts</div><h2>A project ends. A product has customers.</h2><div class="cols"><div class="bad"><h3>Project thinking</h3><ul style="font-size:.8em"><li>Built when planned</li><li>Done when delivered</li><li>Judged on what shipped</li></ul></div><div class="good"><h3>Product thinking</h3><ul style="font-size:.8em"><li>Users with needs</li><li>Never done: it is kept useful</li><li>Judged on <b>adoption, satisfaction, cost</b></li></ul></div></div><p>The users are developers. They can leave: build a workaround, go around you, or just not use it.</p>""")
+add("plain", """<div class="kicker">Adoption</div><h2>Not sign-ups: what is true of what runs</h2>""" + code("for every Deployment in a team namespace:\n  runs as non-root?\n  has resource limits?\n  has a readiness probe?\n  image is pinned?\n  runs 2+ replicas?") + """<ul><li>The platform recommends defaults. <b>Are they followed?</b></li><li>Read from the cluster by a short script, so the answer is not an opinion</li><li>Each <code>NO</code> is a <b>product question</b>: perhaps the golden path should do it for them</li></ul>""")
+add("plain", """<div class="kicker">Lab result</div><h2>Adoption: """ + adopt + """% of checks pass</h2>""" + code(lines(2, 0, 0, 5) + "\n...\n" + lines(2, 0, 6, 12)) + """<ul><li>Four workloads, five checks</li><li>The one <code>NO</code> is a <b>single-replica database</b>: a deliberate choice for a lab, a real gap for production</li><li>A platform that scores itself 100% is not measuring</li></ul>""")
+add("plain", """<div class="kicker">Satisfaction</div><h2>Numbers say what is. A survey says how it feels.</h2><ul><li>A perfect scorecard with unhappy users means the platform is <b>obeyed, not liked</b></li><li>Six areas rated 1 to 5, and one question: <b>would you recommend it?</b></li><li>The data here is a <b>seeded sample</b>: 30 fictional developers, the same file for everyone</li><li>A real survey replaces the file. Nothing else changes.</li></ul>""")
+add("plain", """<div class="kicker">Lab result</div><h2>Read the worst score first</h2>""" + code(lines(3, 1, 2, 9) + "\n\n" + lines(3, 1, 10, 13)) + f"""<ul><li><b>{worst}</b> is the weakest area</li><li>Net promoter score <b>{nps}</b>: more critics than fans</li><li>The three teams look alike, so the problem is <b>the platform</b>, not one team</li></ul>""")
+add("plain", """<div class="kicker">Roadmap</div><h2>RICE: make the argument visible</h2>""" + code("score = Reach x Impact x Confidence / Effort\n\nReach       how many people (of 40)\nImpact      1 to 3\nConfidence  how sure (0 to 1)\nEffort      how long (person-weeks)") + """<ul><li>It does not give the right answer. It lets people disagree about <b>a number</b>, not a person.</li><li>The arithmetic is exact. <b>The inputs are judgement.</b> Say so.</li><li>Candidates come from <b>evidence</b>: the worst survey areas and the gaps earlier modules found</li></ul>""")
+add("plain", """<div class="kicker">Lab result</div><h2>Cheap and wide beats big and impressive</h2>""" + code("\n".join(l[:60] for l in lines(4, 0, 0, 6).splitlines())) + f"""<ul><li><b>{top}</b> comes first: everyone is affected, the effort is small</li><li>The <b>secret manager</b> matters but costs a lot and is uncertain, so it ranks lower <i>today</i></li><li>A roadmap built from user pain is a product roadmap</li></ul>""")
+add("plain", """<div class="kicker">Deprecation</div><h2>Take things away in two stages</h2>""" + flow(("Announce","o"),("Stage 1: warn","g"),("Time passes","o"),("Stage 2: refuse","g")) + """<ul><li>Done abruptly, removal breaks people and costs trust</li><li>The mechanism is <b>one word</b>: <code>Warn</code> becomes <code>Deny</code></li><li>The kindness is in the <b>notice and the time</b> between the stages</li></ul>""")
+add("plain", """<div class="kicker">Lab result</div><h2>The same request, before and after</h2>""" + code("stage 1 (Warn):\n" + "WARNING: " + lines(5, 4).split(": ", 1)[1] + "\ndeployment.apps/old created (server dry run)" + "\n\nstage 2 (Deny):\n" + lines(5, 4)) + """<ul><li>Stage 1: the request <b>succeeds</b> and prints a warning with the fix</li><li>Stage 2: the same request is <b>refused</b></li><li>Running workloads are untouched until their owners next change them</li></ul>""")
+add("plain", """<div class="kicker">Cost</div><h2>Showback: make the cost visible</h2><ul><li><b>Showback</b> shows each team what it uses. <b>Chargeback</b> bills for it.</li><li>Teams that can see a number manage it</li><li>The script adds up what each namespace <b>requests</b>: that is what the cluster reserves, so it is what costs money</li><li><b>Usage is real. Prices are assumed</b> and printed at the bottom.</li></ul>""")
+add("plain", """<div class="kicker">Lab result</div><h2>Team spend and platform overhead</h2>""" + code(lines(6, 0, 0, 7)) + f"""<ul><li>Teams: about <b>${teams_cost} a month</b> at the assumed prices</li><li>The platform's share: <b>{share}%</b> of the total</li><li>In this build only Crossplane ran as overhead. With Module 11's monitoring, it would be higher.</li></ul>""")
+add("plain", """<div class="kicker">The report</div><h2>Four numbers a non-engineer can read</h2><div class="stats"><div><div class="big">""" + adopt + """%</div><small>adoption</small></div><div><div class="big">""" + nps + """</div><small>net promoter score (sample)</small></div></div><ul><li><b>Is it used? Is it liked? What next? What does it cost?</b></li><li>Short on purpose</li><li>Written by a script, so it does not go stale</li></ul>""")
+add("plain", """<div class="kicker">Lab result</div><h2>One page, stored in the cluster</h2>""" + code(lines(7, 0)) + """<ul><li>It sits next to the architecture record from Module 3</li><li>A portal can read it. A pipeline can update it.</li><li>Beside each number it says <b>what is real and what is a sample</b></li></ul>""")
+add("plain", """<div class="kicker">Honest limits</div><h2>What this lab did not do</h2><ul><li><b>The survey is sample data.</b> The scores are not findings about real developers.</li><li><b>Roadmap inputs are estimates</b> written by the team.</li><li><b>Prices are assumed</b>, not a cloud bill. Requests are not usage.</li><li><b>Four workloads.</b> Percentages on so few are only illustrative.</li><li><b>No support-ticket or time-to-first-deploy data</b>, which real platform teams also track.</li><li><b>One snapshot.</b> A product is measured over time.</li></ul>""")
+add("quiz", """<div class="kicker">Check yourself</div><h2>Quiz</h2><div class="q">1. What does platform "adoption" mean in this module?<div class="opts">a) Teams that signed up · b) Whether the recommended defaults are true of what runs · c) Number of logins</div><div class="ans">Answer: b</div></div><div class="q">2. What is the safest way to retire an old image version?<div class="opts">a) Delete it · b) Warn first, announce a date, then refuse · c) Send one email</div><div class="ans">Answer: b</div></div><div class="q">3. Why does RICE use a score?<div class="opts">a) It finds the right answer · b) It makes the argument visible and comparable · c) Managers require it</div><div class="ans">Answer: b</div></div>""")
+add("title", """<div class="kicker">Next</div><h1>Module 14: AI in Platform Engineering and DevEx</h1><p>Where an assistant helps a platform, and where it must not decide.</p>""")
+
+(MOD / "Slides.html").write_text(deck_page("Module 13 — Operating the Platform as a Product", S))
+print(len(S), "slides")

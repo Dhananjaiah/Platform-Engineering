@@ -103,3 +103,10 @@ Every lab installs exactly these. The build aborts if the tools on the machine d
 - **Earlier promises corrected:** Modules 3, 4, 5, 7 and 8 had said Module 12 would install an enforcing network plugin, add a secret manager and single sign-on. Module 12 does not build those; the earlier text now says so.
 - **Not included:** a secret manager, single sign-on, image signature verification, runtime detection.
 - **Not claimed:** nothing about how other scanners or policy engines behave. Scan counts change daily.
+
+## Sources read for Module 13 (checked 2026-12-06)
+- **Versions:** no new packages. kubectl v1.37.3, Kubernetes 1.37 (`ValidatingAdmissionPolicy` with `Warn` and `Deny` actions), Python 3 standard library.
+- **Read vs measured:** no documentation was read for this module. Behaviour was **measured**: the scorecard reads the live cluster, the warning and refusal are real admission results, and the cost script reads real pod requests.
+- **Sample and assumed data, labelled as such:** the satisfaction survey is a seeded sample of 30 fictional developers; the RICE inputs are the team's estimates; the prices (`$0.04` per vCPU-hour, `$0.005` per GiB-hour) are assumed.
+- **Real finding:** the paved-road scorecard found one gap, the single-replica database. In the build, only Crossplane ran as platform overhead because Module 11's monitoring is not part of the rebuilt state; the lab says so.
+- **Not claimed:** nothing about what other organisations measure. The survey scores are not findings about real developers.

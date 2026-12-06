@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 13 Lab — Operating the Platform as a Product</title><style>:root{--paper:#faf8f4;--card:#fff;--ink:#1f2328;--mute:#69707a;--rule:#e4dfd5;--brand:#0f766e;--brand-d:#0b4f4a;--amber:#b45309;--amber-bg:#fff7e6;--ok:#15803d;--ok-bg:#ecf8f0;--term:#12171d;--term-bar:#1d252e;--term-ink:#d7e3ea;--out-bg:#f1efe9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--brand)}p,li,.goal,.ct{overflow-wrap:anywhere}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efece4;padding:1px 6px;border-radius:5px}
+header.top{background:#10231f;color:#e8f4f1;border-bottom:6px solid var(--brand)}
+header.top .in{max-width:1180px;margin:0 auto;padding:40px 28px 30px}
+.eyebrow{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#6ee7d8}
+header.top h1{margin:8px 0 10px;font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:800}
+header.top p{margin:0;max-width:760px;color:#bcd7d2}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid #2f5a53;border-radius:6px;padding:3px 11px;font:12.5px ui-monospace,Menlo,monospace;color:#9fd8cf}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:26px 16px 40px 28px;border-right:1px solid var(--rule)}
+nav.side .grp{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+nav.side a{display:flex;gap:10px;padding:6px 0;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px dashed var(--rule)}
+nav.side a:hover{color:var(--brand)}nav.side .n{flex:0 0 20px;color:var(--brand);font-weight:800}
+main{padding:30px 34px 100px;min-width:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:4px 14px 14px 4px;border-left:5px solid var(--brand);padding:20px 26px;margin-bottom:26px}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--brand-d)}.rules{margin:0;padding-left:20px}
+.step{position:relative;margin:0 0 34px;padding:0 0 0 76px;scroll-margin-top:14px}
+.step::before{content:"";position:absolute;left:27px;top:62px;bottom:-34px;width:2px;background:var(--rule)}
+.step:last-of-type::before{display:none}
+.step-num{position:absolute;left:0;top:0;width:56px;height:56px;border:3px solid var(--brand);border-radius:16px 16px 16px 4px;display:grid;place-items:center;font:800 24px ui-monospace,Menlo,monospace;color:var(--brand);background:var(--paper)}
+.step-top{display:block}.step-top h2{margin:2px 0 6px;font-size:22px;line-height:1.25;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font:12px ui-monospace,Menlo,monospace;color:var(--mute);border:1px solid var(--rule);border-radius:4px;padding:0 8px}
+.goal{margin:14px 0 6px;font-size:16px}.folder{font-size:12.5px;color:var(--mute);margin:0 0 4px}
+.story{background:var(--amber-bg);border:1px dashed #e3b45f;border-radius:10px;padding:10px 16px;margin:14px 0}
+.story-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.code{margin:12px 0 0;border-radius:10px 10px 0 0;overflow:hidden;background:var(--term);box-shadow:0 1px 0 #000 inset}
+.code-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 8px 5px 14px;background:var(--term-bar);color:#8fa3b0;font:12px ui-monospace,Menlo,monospace}
+.code-bar span::before{content:"$ ";color:#6ee7d8}
+.copy{background:transparent;color:#c7d8e0;border:1px solid #3a4856;border-radius:5px;padding:2px 10px;font:12px ui-monospace,Menlo,monospace;cursor:pointer}
+.copy:hover{background:#2a3643}.copy.done{color:#6ee7d8;border-color:#6ee7d8}
+.code pre{margin:0;padding:13px 16px;color:var(--term-ink);overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.output{margin:0 0 6px;background:var(--out-bg);border:1px solid var(--rule);border-top:0;border-radius:0 0 10px 10px}
+.output-label{font:800 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px 14px 0}
+.output.real .output-label::after{content:"  ·  real captured output";color:var(--ok);letter-spacing:.04em;text-transform:none;font-weight:700}
+.output pre{margin:0;padding:6px 14px 12px;overflow-x:auto;font:12.7px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2d3339}
+.code + .code{margin-top:18px}
+.why{margin:18px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--brand)}
+.why-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-d)}.why ul{margin:6px 0;padding-left:18px}.why li{margin:5px 0}
+.check{margin-top:16px;display:flex;gap:12px;align-items:baseline;background:var(--ok-bg);border:1px solid #bfe3cb;border-radius:8px;padding:9px 14px}
+.check>span{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+@media(max-width:820px){.wrap{display:block}nav.side{display:none}main{padding:20px 16px 80px}.step{padding-left:0}.step::before{display:none}.step-num{position:static;margin-bottom:8px}}
+
+.file{display:none}
+.story{background:#fff8e8;border:1px solid #f0dcae;border-left:5px solid #e0a526;border-radius:8px;padding:12px 18px;margin:14px 0}
+.story .story-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#a06d00}
+.output.real .output-label::after{content:" · captured from a real run";color:var(--good);text-transform:none;letter-spacing:0;font-weight:600}
+.file{margin:12px 0;border-radius:8px;overflow:hidden;background:var(--code)}
+</style></head><body>
+<header class="top"><div class="in"><div class="eyebrow">Platform Engineering &amp; DevEx · Module 13</div><h1>Module 13 Lab — Operating the Platform as a Product</h1>
+<p>Measure what the platform has become: who follows it, who likes it, what to build next, how to retire things kindly, and what it costs. Four numbers, one report.</p><div class="meta"><span>Level: intermediate</span><span>~90 min</span><span>Needs: Modules 1–12, kubectl, Python 3</span><span>Uses: kubectl, ValidatingAdmissionPolicy, Python 3 standard library</span></div></div></header>
+<div class="wrap"><nav class="side"><div class="grp">Lab steps</div><a href="#step-1"><span class="n">1</span><span>Check what the platform looks like today</span></a><a href="#step-2"><span class="n">2</span><span>Measure adoption: who is on the paved road?</span></a><a href="#step-3"><span class="n">3</span><span>Ask the users: a satisfaction survey</span></a><a href="#step-4"><span class="n">4</span><span>Decide what to build next: a scored roadmap</span></a><a href="#step-5"><span class="n">5</span><span>Retire something without breaking anyone</span></a><a href="#step-6"><span class="n">6</span><span>Show what it costs: team and platform spend</span></a><a href="#step-7"><span class="n">7</span><span>Report back, and record it</span></a></nav><main>
+<div class="card"><h2>The story so far</h2><p>The CTO asks Marco: <i>"Is the platform working?"</i> He cannot answer with a list of what he built. He needs <b>adoption, satisfaction, a defended roadmap and a cost</b>. The platform has to be run like a product, with a customer, a backlog and a number.</p></div>
+<section class="step" id="step-1"><div class="step-top"><div class="step-num">1</div><div><h2>Check what the platform looks like today</h2><div class="tags"><span>Slide 3</span><span>~3 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 09:00.</b> The CTO asks Marco one question: <i>"Is the platform working?"</i> "We built a lot" is an answer about <b>effort</b>. She wants one about <b>results</b>.</div><p class="goal"><b>Goal:</b> List what the platform has built so far and what teams are running on it.</p><div class="folder">Run from: <code>folder that holds arch-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>(cd arch-lab &amp;&amp; ./coverage.sh)
+kubectl get deploy -A --no-headers | grep -E '^(checkout|payments|catalog) ' | awk '{print $1"/"$2, $3, "ready"}'</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>developer-control      4/4 built  [####]
+integration-delivery   3/3 built  [###]
+monitoring-logging     1/1 built  [#]
+resource               3/4 built  [###.]
+security               2/2 built  [##]
+catalog/menu-api 2/2 ready
+checkout/cart-api 2/2 ready
+checkout/cart-db 1/1 ready
+payments/payments-api 2/2 ready</pre></div><div class="code"><div class="code-bar"><span>Create this module's lab folder</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p product-lab &amp;&amp; cd product-lab &amp;&amp; echo "now in: $(basename "$PWD")"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>now in: product-lab</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Twelve modules in, the platform has real parts in every plane. A <b>product</b> is more than its parts: it has <b>users</b>, a way to hear from them, a <b>roadmap</b> that is argued for, and <b>numbers</b> that say whether it works.</li><li>This module does not install anything new. It <b>measures</b> what exists and decides what to do next.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Coverage shows every plane built except one capability marked <code>later</code>, and the team workloads are listed.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Measure adoption: who is on the paved road?</h2><div class="tags"><span>Slides 5–6</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 09:30.</b> Marco starts with the question that is cheapest to answer: of everything running on the platform, how much follows its advice?</div><p class="goal"><b>Goal:</b> Check every team workload against the golden path's defaults and compute how much of the platform's advice is actually followed.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the scorecard</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; scorecard.py &lt;&lt;'EOF'
+#!/usr/bin/env python3
+"""Paved-road scorecard: which workloads in team namespaces follow the golden path's defaults?"""
+import json, subprocess, sys
+raw = subprocess.run(["kubectl", "get", "deploy", "-A", "-l", "!platform.fastbite.io/system", "-o", "json"], capture_output=True, text=True, check=True).stdout
+ns_raw = json.loads(subprocess.run(["kubectl", "get", "ns", "-l", "team", "-o", "json"], capture_output=True, text=True, check=True).stdout)
+teams = {n["metadata"]["name"] for n in ns_raw["items"]}
+CHECKS = [
+    ("nonroot",  "runs as non-root",       lambda p, c: p.get("securityContext", {}).get("runAsNonRoot") or c.get("securityContext", {}).get("runAsNonRoot")),
+    ("limits",   "has resource limits",    lambda p, c: bool(c.get("resources", {}).get("limits"))),
+    ("probe",    "has a readiness probe",  lambda p, c: "readinessProbe" in c),
+    ("pinned",   "image is pinned",        lambda p, c: ":" in c["image"].split("/")[-1] and not c["image"].endswith(":latest")),
+    ("replicas", "runs 2+ replicas",       lambda p, c: None),
+]
+rows = []
+for d in json.loads(raw)["items"]:
+    if d["metadata"]["namespace"] not in teams: continue
+    spec = d["spec"]["template"]["spec"]; c = spec["containers"][0]
+    r = {"name": d["metadata"]["namespace"] + "/" + d["metadata"]["name"]}
+    for key, _, fn in CHECKS:
+        r[key] = (d["spec"].get("replicas", 1) &gt;= 2) if key == "replicas" else bool(fn(spec, c))
+    rows.append(r)
+rows.sort(key=lambda r: r["name"])
+print(f"{'workload':24}" + "".join(f"{k:10}" for k, _, _ in CHECKS))
+for r in rows:
+    print(f"{r['name']:24}" + "".join(f"{('yes' if r[k] else 'NO'):10}" for k, _, _ in CHECKS))
+print()
+tot = 0
+for k, label, _ in CHECKS:
+    n = sum(r[k] for r in rows); tot += n
+    print(f"{label:24}{n}/{len(rows)}  ({100 * n // len(rows)}%)")
+print(f"\nPaved-road adoption: {100 * tot // (len(rows) * len(CHECKS))}% of checks pass across {len(rows)} workloads")
+EOF
+chmod +x scorecard.py</code></pre></div><div class="code"><div class="code-bar"><span>Run it</span><button class="copy" type="button">Copy</button></div><pre><code>./scorecard.py</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>workload                nonroot   limits    probe     pinned    replicas  
+catalog/menu-api        yes       yes       yes       yes       yes       
+checkout/cart-api       yes       yes       yes       yes       yes       
+checkout/cart-db        yes       yes       yes       yes       NO        
+payments/payments-api   yes       yes       yes       yes       yes       
+
+runs as non-root        4/4  (100%)
+has resource limits     4/4  (100%)
+has a readiness probe   4/4  (100%)
+image is pinned         4/4  (100%)
+runs 2+ replicas        3/4  (75%)
+
+Paved-road adoption: 95% of checks pass across 4 workloads</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Adoption is not <i>"how many teams signed up"</i>. It is <b>whether the things the platform recommends are really true of what runs</b>. The scorecard reads every Deployment in a team namespace and checks five defaults from earlier modules: non-root, limits, a readiness probe, a pinned image, and two or more replicas.</li><li>The numbers are <b>real</b>, read from the cluster. They are also <b>uncomfortable</b>: not everything passes. That is the point. A platform that scores itself 100% is not measuring.</li><li>Each <code>NO</code> is a <b>product question</b>, not a developer failing: if most workloads skip a default, perhaps the golden path makes it hard, or does not apply it automatically. The fix may be in the template (Module 6), not in a reminder.</li><li>The script is under 40 lines and uses only <code>kubectl</code> and Python. A <b>portal scorecard</b> (Module 5) is this same idea with a nicer face.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">A table lists each workload with <code>yes</code> or <code>NO</code> per default, followed by a percentage per check and an overall adoption figure.</div></div></section><section class="step" id="step-3"><div class="step-top"><div class="step-num">3</div><div><h2>Ask the users: a satisfaction survey</h2><div class="tags"><span>Slides 7–8</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 11:00.</b> Marco sends a six-question survey and waits for answers. The first thing he notices is what people are <i>not</i> complaining about.</div><p class="goal"><b>Goal:</b> Collect and summarise a sample survey of the platform's 30 developers: how good is each part, and would they recommend it?</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Create the sample data</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; make_survey.py &lt;&lt;'EOF'
+# Seeded sample, so every student gets the same file. Real platform surveys replace it.
+import csv, random
+random.seed(1306)
+AREAS = ["portal", "golden_paths", "environments", "docs", "support_speed", "reliability"]
+BIAS = {"portal": 3.9, "golden_paths": 4.2, "environments": 3.8, "docs": 2.6, "support_speed": 3.1, "reliability": 4.0}
+rows = []
+for i in range(1, 31):
+    team = ["checkout", "payments", "catalog"][i % 3]
+    r = {"dev": f"dev{i:02d}", "team": team}
+    for a in AREAS:
+        r[a] = max(1, min(5, round(random.gauss(BIAS[a], 0.8))))
+    base = sum(r[a] for a in AREAS) / len(AREAS)
+    r["recommend"] = max(0, min(10, round(random.gauss(base * 2 - 0.4, 1.3))))
+    rows.append(r)
+with open("platform_survey.csv", "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=["dev", "team"] + AREAS + ["recommend"]); w.writeheader(); w.writerows(rows)
+print("wrote platform_survey.csv:", len(rows), "responses")
+EOF
+python3 make_survey.py</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>wrote platform_survey.csv: 30 responses</pre></div><div class="code"><div class="code-bar"><span>Write the report script and run it</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; survey_report.py &lt;&lt;'EOF'
+import csv, collections
+rows = list(csv.DictReader(open("platform_survey.csv")))
+AREAS = ["portal", "golden_paths", "environments", "docs", "support_speed", "reliability"]
+print(f"{len(rows)} responses (sample data)\n")
+print(f"{'area':16}{'average':9}{'low (1-2)':10}")
+res = []
+for a in AREAS:
+    v = [int(r[a]) for r in rows]
+    res.append((sum(v) / len(v), a, sum(1 for x in v if x &lt;= 2)))
+for avg, a, low in sorted(res):
+    print(f"{a:16}{avg:&lt;9.2f}{low:&lt;10}")
+rec = [int(r["recommend"]) for r in rows]
+prom = sum(1 for x in rec if x &gt;= 9); det = sum(1 for x in rec if x &lt;= 6)
+print(f"\nWould recommend (0-10): promoters {prom}, passives {len(rec) - prom - det}, detractors {det}")
+print(f"Net promoter score: {round(100 * (prom - det) / len(rec))}")
+by = collections.defaultdict(list)
+for r in rows: by[r["team"]].append(int(r["recommend"]))
+print("\nBy team, average 'would recommend':")
+for t, v in sorted(by.items()): print(f"  {t:10}{sum(v) / len(v):.1f}")
+EOF
+python3 survey_report.py</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>30 responses (sample data)
+
+area            average  low (1-2) 
+docs            2.53     15        
+support_speed   3.17     5         
+reliability     3.73     1         
+environments    3.77     3         
+portal          4.03     0         
+golden_paths    4.17     1         
+
+Would recommend (0-10): promoters 5, passives 16, detractors 9
+Net promoter score: -13
+
+By team, average 'would recommend':
+  catalog   7.3
+  checkout  7.3
+  payments  7.3</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Numbers from the cluster say what <b>is</b>. A survey says how it <b>feels</b>. You need both: a perfect scorecard with unhappy users means the platform is <b>obeyed, not liked</b>.</li><li><b>The data here is a seeded sample</b>, as in Module 2. Thirty fictional developers, the same file for every student. A real survey replaces the file and nothing else changes.</li><li>The report sorts the areas <b>worst first</b>, because that is where the next effort should go. It also computes a <b>net promoter score</b>: the share of people who would enthusiastically recommend the platform, minus the share who would not. A positive score means more fans than critics; it is a trend to watch, not a grade.</li><li>Note the split by team. An average can hide one team that is much less happy. Here the three teams look alike (7.3 each), which is itself information: the problem is <b>the platform</b>, not one team's experience of it. Where teams differ, <b>look at each</b>.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The areas are listed lowest first, a net promoter score is printed, and the three teams each show an average.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Decide what to build next: a scored roadmap</h2><div class="tags"><span>Slides 9–10</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 14:00.</b> Marco has a list of everything he could build. He needs to explain, in one slide, why this and not that.</div><p class="goal"><b>Goal:</b> Score eight candidate improvements with RICE and compare the ranking with what the survey and earlier modules found.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the candidates</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; roadmap.csv &lt;&lt;'EOF'
+item,reach,impact,confidence,effort,why
+Better docs and search,30,2,0.8,3,lowest survey score
+Faster support replies,30,1,0.8,2,second lowest survey score
+Move old databases to random passwords,12,3,0.9,5,closes the Module 12 gap
+Network plugin that enforces policy,40,2,0.7,8,Module 3 and 12 finding
+Secret manager,40,3,0.6,13,Module 12 limit
+Single sign-on for the portal,30,2,0.7,8,Module 5 limit
+Image signature checks,40,2,0.5,8,Module 12 limit
+Preview environments with data,20,2,0.5,13,Module 9 limit
+EOF</code></pre></div><div class="code"><div class="code-bar"><span>Score them</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; rice.py &lt;&lt;'EOF'
+import csv
+rows = list(csv.DictReader(open("roadmap.csv")))
+for r in rows:
+    r["score"] = float(r["reach"]) * float(r["impact"]) * float(r["confidence"]) / float(r["effort"])
+print(f"{'rank':5}{'item':42}{'score':8}reach impact conf effort")
+for i, r in enumerate(sorted(rows, key=lambda r: -r["score"]), 1):
+    print(f"{i:&lt;5}{r['item']:42}{r['score']:&lt;8.1f}{r['reach']:&gt;5} {r['impact']:&gt;6} {r['confidence']:&gt;5} {r['effort']:&gt;6}")
+EOF
+python3 rice.py</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>rank item                                      score   reach impact conf effort
+1    Better docs and search                    16.0       30      2   0.8      3
+2    Faster support replies                    12.0       30      1   0.8      2
+3    Network plugin that enforces policy       7.0        40      2   0.7      8
+4    Move old databases to random passwords    6.5        12      3   0.9      5
+5    Secret manager                            5.5        40      3   0.6     13
+6    Single sign-on for the portal             5.2        30      2   0.7      8
+7    Image signature checks                    5.0        40      2   0.5      8
+8    Preview environments with data            1.5        20      2   0.5     13</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>RICE</b> scores an idea as <b>Reach</b> (how many people), times <b>Impact</b> (how much, 1 to 3), times <b>Confidence</b> (how sure you are), divided by <b>Effort</b> (how long). It does not give the right answer. It makes the <b>argument visible</b>, so people disagree about a number instead of about a person.</li><li><b>The inputs are judgements</b>, written by the team from what earlier modules found. The arithmetic is exact. The estimates are not. Say so when you present it.</li><li>Look at what ranks first: the cheap, wide fixes beat the big, impressive ones. <b>Better docs</b> scores high because everyone is affected and the effort is small. A <b>secret manager</b> matters, but costs a lot and the team is not sure, so it ranks lower <i>today</i>.</li><li>Tie the list to evidence: the lowest survey area, the gaps from Modules 3, 5, 9 and 12. <b>A roadmap built from user pain and measured gaps is a product roadmap.</b> One built from the team's favourite technology is a hobby.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Eight items are ranked with a score. Documentation and support, the two lowest survey areas, appear near the top.</div></div></section><section class="step" id="step-5"><div class="step-top"><div class="step-num">5</div><div><h2>Retire something without breaking anyone</h2><div class="tags"><span>Slides 11–12</span><span>~7 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 09:00.</b> An old image version has a known problem. Marco wants it gone in a month, without a single surprise for anyone.</div><p class="goal"><b>Goal:</b> Deprecate an old image version in two stages: first warn, later refuse. Test both as Priya.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Stage 1: write the rule so it only warns</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; deprecated-images.yaml &lt;&lt;'EOF'
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: deprecated-images}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments"]
+  variables:
+    - name: images
+      expression: "object.spec.template.spec.containers.map(c, c.image)"
+  validations:
+    - expression: "!variables.images.exists(i, i.contains('nginx-unprivileged:1.30'))"
+      message: "nginx-unprivileged 1.30 is deprecated: use 1.31 (see the platform release notes)"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: deprecated-images}
+spec:
+  policyName: deprecated-images
+  validationActions: [Warn]
+  matchResources:
+    namespaceSelector:
+      matchExpressions: [{key: team, operator: Exists}]
+EOF
+kubectl apply -f deprecated-images.yaml
+sleep 6</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>validatingadmissionpolicy.admissionregistration.k8s.io/deprecated-images created
+validatingadmissionpolicybinding.admissionregistration.k8s.io/deprecated-images created</pre></div><div class="code"><div class="code-bar"><span>Priya uses the old version</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl create deployment old --image=quay.io/nginx/nginx-unprivileged:1.30.1-alpine -n checkout --as=priya --as-group=team-checkout --dry-run=server 2&gt;&amp;1 | grep -v "PodSecurity" | sed -E "s/^Warning: .*denied request: /WARNING: /; s/^error: .*denied request: /REFUSED: /" | cut -c1-170</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Warning: Validation failed for ValidatingAdmissionPolicy 'deprecated-images' with binding 'deprecated-images': nginx-unprivileged 1.30 is deprecated: use 1.31 (see the pl
+deployment.apps/old created (server dry run)</pre></div><div class="code"><div class="code-bar"><span>The running workloads were not touched</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n checkout get deploy cart-api --no-headers | awk '{print $1, $2, "ready"}'</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>cart-api 2/2 ready</pre></div><div class="code"><div class="code-bar"><span>Stage 2: switch from warn to refuse</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl patch validatingadmissionpolicybinding deprecated-images --type merge -p '{"spec":{"validationActions":["Deny"]}}'
+sleep 6</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>validatingadmissionpolicybinding.admissionregistration.k8s.io/deprecated-images patched</pre></div><div class="code"><div class="code-bar"><span>Priya tries again</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl create deployment old --image=quay.io/nginx/nginx-unprivileged:1.30.1-alpine -n checkout --as=priya --as-group=team-checkout --dry-run=server 2&gt;&amp;1 | grep -v "PodSecurity" | sed -E "s/^Warning: .*denied request: /WARNING: /; s/^error: .*denied request: /REFUSED: /" | cut -c1-170</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>REFUSED: nginx-unprivileged 1.30 is deprecated: use 1.31 (see the platform release notes)</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Every platform has to <b>take things away</b>: old versions, old templates, old APIs. Done abruptly, it breaks people and costs trust. Done in <b>stages</b>, it is routine.</li><li>Stage 1 sets the binding to <code>Warn</code>. The request <b>succeeds</b>, and <code>kubectl</code> prints a warning that names the problem and the fix. Nobody is stopped, everybody is told. Stage 2 changes <b>one word</b>, <code>Warn</code> to <code>Deny</code>, and the same request is refused.</li><li>Between the two stages is a <b>period of time</b>, which is a product decision, announced in release notes and in the portal. The mechanism is only a switch. <b>The kindness is in the notice.</b></li><li>Running workloads are not touched: the rule applies when someone creates or updates a Deployment. Existing ones keep running on the old version until their owners next change them. This is why <b>policy-as-code is a better way to deprecate than an email</b>: it tells the person at the moment they are about to do the thing.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Stage 1 prints a <b>warning</b> and the dry-run Deployment is accepted. After the switch the same request is <b>refused</b>. <code>cart-api</code> is untouched.</div></div></section><section class="step" id="step-6"><div class="step-top"><div class="step-num">6</div><div><h2>Show what it costs: team and platform spend</h2><div class="tags"><span>Slides 13–14</span><span>~5 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 11:30.</b> The finance lead asks what the platform costs. Marco answers with a number, and with the share of it that is not his team's.</div><p class="goal"><b>Goal:</b> Add up what each namespace asks for, price it with stated assumptions, and see how much of the total is the platform itself.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write and run the showback script</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; showback.py &lt;&lt;'EOF'
+import json, subprocess, collections
+CPU_HOUR, GIB_HOUR, HOURS = 0.04, 0.005, 730   # assumed prices, dollars
+pods = json.loads(subprocess.run(["kubectl", "get", "pods", "-A", "-o", "json"], capture_output=True, text=True, check=True).stdout)["items"]
+def cpu(v): return float(v[:-1]) / 1000 if v.endswith("m") else float(v)
+def mem(v):
+    for s, f in (("Gi", 1), ("Mi", 1 / 1024), ("Ki", 1 / 1048576)):
+        if v.endswith(s): return float(v[:-len(s)]) * f
+    return float(v) / 2**30
+use = collections.defaultdict(lambda: [0.0, 0.0])
+for p in pods:
+    if p["status"].get("phase") != "Running": continue
+    for c in p["spec"]["containers"]:
+        r = c.get("resources", {}).get("requests", {})
+        use[p["metadata"]["namespace"]][0] += cpu(r.get("cpu", "0")); use[p["metadata"]["namespace"]][1] += mem(r.get("memory", "0"))
+TEAMS = {"checkout", "payments", "catalog"}
+print(f"{'namespace':20}{'cpu req':9}{'mem req':10}{'$/month':8}")
+team_total = plat_total = 0
+for ns in sorted(use):
+    if ns in ("kube-system", "local-path-storage"): continue
+    c, m = use[ns]; cost = (c * CPU_HOUR + m * GIB_HOUR) * HOURS
+    kind = "team" if ns in TEAMS else "platform"
+    if kind == "team": team_total += cost
+    else: plat_total += cost
+    print(f"{ns:20}{c:&lt;9.2f}{m:&lt;10.2f}{cost:&lt;8.2f} {kind}")
+print(f"\nteams ${team_total:.2f}/month, platform ${plat_total:.2f}/month ({100 * plat_total / (team_total + plat_total):.0f}% of the total is platform overhead)")
+print(f"prices assumed: ${CPU_HOUR}/vCPU-hour, ${GIB_HOUR}/GiB-hour, {HOURS} hours/month")
+EOF
+python3 showback.py</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>namespace           cpu req  mem req   $/month 
+catalog             0.10     0.12      3.38     team
+checkout            0.15     0.25      5.29     team
+crossplane-system   0.20     0.50      7.67     platform
+payments            0.10     0.12      3.38     team
+
+teams $12.05/month, platform $7.67/month (39% of the total is platform overhead)
+prices assumed: $0.04/vCPU-hour, $0.005/GiB-hour, 730 hours/month</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>Showback</b> means showing each team what it uses, so the cost is <b>visible</b>. (<b>Chargeback</b> goes further and bills for it.) Teams that can see a number manage it.</li><li>The script adds up the <b>requested</b> CPU and memory of running pods per namespace. Requests are what the cluster <b>reserves</b>, so they are what costs money, whether or not the pods use it.</li><li><b>The prices are assumed</b>, printed at the bottom, and are not any provider's real bill. The usage is real. Replace the two constants and the same script gives your numbers.</li><li>The last line matters most to a platform team: <b>how much of the total is the platform itself</b>. Prometheus, Crossplane and the rest cost something. If overhead is large compared with what teams use, the platform has to justify it. If it is small, it is cheap to keep. <b>In this build only Crossplane was running as platform overhead</b>: Module 11's monitoring stack was not part of this cluster state, so on a cluster that has it the platform's share would be higher.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Each namespace is listed with CPU, memory and a monthly cost, labelled <code>team</code> or <code>platform</code>, and a final line gives the platform's share.</div></div></section><section class="step" id="step-7"><div class="step-top"><div class="step-num">7</div><div><h2>Report back, and record it</h2><div class="tags"><span>Slide 16</span><span>~5 min</span></div></div></div><p class="goal"><b>Goal:</b> Put the four numbers on one page, store it in the cluster next to the architecture record, and answer the CTO's question.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Write the report</span><button class="copy" type="button">Copy</button></div><pre><code>./scorecard.py | tail -1 &gt; .adoption
+python3 survey_report.py | grep "Net promoter" &gt; .nps
+python3 rice.py | sed -n 2p | cut -c6-47 | sed 's/ *$//' &gt; .top
+python3 showback.py | tail -2 | head -1 &gt; .cost
+cat &gt; product-report.txt &lt;&lt;EOF
+Platform report
+  Adoption:   $(sed 's/^Paved-road adoption: //' .adoption)
+  Satisfaction: $(cat .nps) (sample data)
+  Next on the roadmap: $(cat .top)
+  Cost:       $(cat .cost)
+EOF
+cat product-report.txt</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Platform report
+  Adoption:   95% of checks pass across 4 workloads
+  Satisfaction: Net promoter score: -13 (sample data)
+  Next on the roadmap: Better docs and search
+  Cost:       teams $12.05/month, platform $7.67/month (39% of the total is platform overhead)</pre></div><div class="code"><div class="code-bar"><span>Store it with the architecture record</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n platform-system create configmap platform-product-report --from-file=report=product-report.txt --dry-run=client -o yaml | kubectl apply -f - | sed 's/ configured/ updated/'
+kubectl -n platform-system patch configmap platform-architecture --type merge -p '{"data":{"next_slice":"ai-assist","product_report":"platform-product-report"}}'
+kubectl -n platform-system get cm platform-architecture -o jsonpath='{.data.product_report}'; echo</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>configmap/platform-product-report created
+configmap/platform-architecture patched
+platform-product-report</pre></div><div class="code"><div class="code-bar"><span>Remove the demo rule</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl delete validatingadmissionpolicybinding,validatingadmissionpolicy deprecated-images | sed 's/.*\///; s/ "/ /; s/" deleted.*/ deleted/'</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>validatingadmissionpolicybinding.admissionregistration.k8s.io deprecated-images deleted
+validatingadmissionpolicy.admissionregistration.k8s.io deprecated-images deleted</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>A <b>product report</b> is four numbers a non-engineer can read: <b>is it used</b> (adoption), <b>is it liked</b> (satisfaction), <b>what comes next</b> (roadmap), and <b>what does it cost</b>. It is short on purpose.</li><li>It lives in the cluster next to the architecture record from Module 3, so it can be <b>read by a portal</b> or <b>updated by a pipeline</b>. A report in a slide deck goes stale; one that a script writes does not.</li><li>The demo deprecation rule is removed so it does not affect later modules. A real one stays until its stage-2 date and beyond.</li><li><b>What is real and what is not:</b> adoption and cost usage come from the live cluster. The survey is sample data and the roadmap inputs are estimates. The report says so beside each number.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The report prints four lines, the ConfigMap is updated, and the demo rule is deleted.</div></div></section>
+<div class="card"><h2>Clean up</h2><p>Nothing needs removing. Keep <code>platform-product-report</code> in <code>platform-system</code>. The demo deprecation rule was deleted at the end of the last step. The cluster can stay up for Module 14.</p></div>
+<div class="card"><h2>What you built</h2><ul class="rules"><li>Measure <b>adoption</b> by what is true of what runs, not by sign-ups.</li><li>Ask users, and <b>read the worst score first</b>.</li><li>Argue for the roadmap with a <b>visible score</b>, built from evidence.</li><li><b>Deprecate in stages</b>: warn, then refuse. The kindness is in the notice.</li><li>Show <b>cost</b>, and the platform's own share of it.</li></ul></div>
+</main></div><script>document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.closest('.code').querySelector('pre').innerText;
+    var ok = function () { b.textContent = 'copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'copy'; b.classList.remove('done'); }, 1400); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, function () { legacy(text); ok(); }); }
+    else { legacy(text); ok(); }
+  });
+  b.textContent = 'copy';
+});
+function legacy(t) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); }
+</script></body></html>

@@ -99,38 +99,37 @@ for n in 1 2 3 4; do
   ship "$sha"
   echo "shipped $sha"
 done
-echo; cat deploys.csv</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>shipped a3554a4
-shipped 663e2b3
-shipped b07a728
-shipped 7cbc18f
+echo; cat deploys.csv</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>shipped 7b04cae
+shipped 4facdde
+shipped a2e953f
+shipped 95bdcbe
 
 deployed_at,commit_at,sha,planned,succeeded
-1796538176,1796538172,a3554a4,1,1
-1796538182,1796538176,663e2b3,1,1
-1796538190,1796538182,b07a728,1,1
-1796538200,1796538190,7cbc18f,1,1</pre></div><div class="code"><div class="code-bar"><span>Cross-check against what Kubernetes itself recorded</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog get rs -l app=menu-api \
+1796560476,1796560472,7b04cae,1,1
+1796560482,1796560476,4facdde,1,1
+1796560490,1796560482,a2e953f,1,1
+1796560500,1796560490,95bdcbe,1,1</pre></div><div class="code"><div class="code-bar"><span>Cross-check against what Kubernetes itself recorded</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog get rs -l app=menu-api \
   -o custom-columns=REVISION:.metadata.annotations.deployment\\.kubernetes\\.io/revision,CREATED:.metadata.creationTimestamp,DESIRED:.spec.replicas \
   --sort-by=.metadata.creationTimestamp</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>REVISION   CREATED                DESIRED
-1          2026-12-06T06:22:39Z   0
-2          2026-12-06T06:22:54Z   0
-3          2026-12-06T06:23:00Z   0
-4          2026-12-06T06:23:08Z   0
-5          2026-12-06T06:23:18Z   2</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Every <code>ship</code> changes an environment variable, which changes the pod template, which makes the Deployment create a <b>new ReplicaSet</b> and roll over to it. Each ReplicaSet is a permanent record of a deployment.</li><li>The ledger's <code>deployed_at</code> and the ReplicaSet <code>creationTimestamp</code> agree. Kubernetes gives you <b>deployment frequency for free</b>; it cannot give you lead time, because it has never seen your commit.</li><li>The gap grows by two seconds per row because of the <code>sleep</code>. In a real team that gap is hours or days of review, CI and approval — usually the biggest part of lead time.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>deploys.csv</code> has 4 rows, each with <code>planned=1</code> and <code>succeeded=1</code>, and the ReplicaSet list shows the matching new revisions.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Break a deploy on purpose, then recover</h2><div class="tags"><span>Slide 8</span><span>~4 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 14:30.</b> Priya ships a deliberate typo to see what happens. Nothing breaks for users. The dashboard Marco has never had finally has something to show — one failed deployment and one recovery.</div><p class="goal"><b>Goal:</b> Ship a change with a typo in the image tag. Watch the rollout fail safely, roll back, and record both events.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Ship the bad change</span><button class="copy" type="button">Copy</button></div><pre><code>source lib.sh
+1          2026-12-06T12:34:19Z   0
+2          2026-12-06T12:34:34Z   0
+3          2026-12-06T12:34:40Z   0
+4          2026-12-06T12:34:48Z   0
+5          2026-12-06T12:34:58Z   2</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Every <code>ship</code> changes an environment variable, which changes the pod template, which makes the Deployment create a <b>new ReplicaSet</b> and roll over to it. Each ReplicaSet is a permanent record of a deployment.</li><li>The ledger's <code>deployed_at</code> and the ReplicaSet <code>creationTimestamp</code> agree. Kubernetes gives you <b>deployment frequency for free</b>; it cannot give you lead time, because it has never seen your commit.</li><li>The gap grows by two seconds per row because of the <code>sleep</code>. In a real team that gap is hours or days of review, CI and approval — usually the biggest part of lead time.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>deploys.csv</code> has 4 rows, each with <code>planned=1</code> and <code>succeeded=1</code>, and the ReplicaSet list shows the matching new revisions.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Break a deploy on purpose, then recover</h2><div class="tags"><span>Slide 8</span><span>~4 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 14:30.</b> Priya ships a deliberate typo to see what happens. Nothing breaks for users. The dashboard Marco has never had finally has something to show — one failed deployment and one recovery.</div><p class="goal"><b>Goal:</b> Ship a change with a typo in the image tag. Watch the rollout fail safely, roll back, and record both events.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Ship the bad change</span><button class="copy" type="button">Copy</button></div><pre><code>source lib.sh
 sha=$(commit "bad change: typo in image tag")
 failed_at=$(date +%s)
 kubectl -n catalog set image deploy/menu-api app=quay.io/nginx/nginx-unprivileged:1.31.10-alpine-typo &gt;/dev/null
 kubectl -n catalog rollout status deploy/menu-api --timeout=20s
 echo "rollout exit code: $?"
 echo "$(date +%s),$(commit_time $sha),$sha,1,0" &gt;&gt; deploys.csv     # planned deploy, FAILED
-echo $failed_at &gt; .failed_at</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Waiting for deployment "menu-api" rollout to finish: 0 out of 2 new replicas have been updated...
-Waiting for deployment "menu-api" rollout to finish: 1 out of 2 new replicas have been updated...
+echo $failed_at &gt; .failed_at</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Waiting for deployment "menu-api" rollout to finish: 1 out of 2 new replicas have been updated...
 error: timed out waiting for the condition
 rollout exit code: 1</pre></div><div class="code"><div class="code-bar"><span>Is the service still up?</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog get pods -l app=menu-api
 kubectl -n catalog port-forward svc/menu-api 8082:80 &gt;/dev/null 2&gt;&amp;1 &amp;
 pf=$!; sleep 3; curl -s -o /dev/null -w 'menu-api answers: HTTP %{http_code}\n' localhost:8082/; kill $pf</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>NAME                        READY   STATUS             RESTARTS   AGE
-menu-api-5d97747564-cx4wc   0/1     ImagePullBackOff   0          20s
-menu-api-677c8f5bd5-48klk   1/1     Running            0          23s
-menu-api-677c8f5bd5-mbwmd   1/1     Running            0          22s
+menu-api-5c5d9d5874-vz84n   0/1     ImagePullBackOff   0          20s
+menu-api-69dfd6c499-ln227   1/1     Running            0          22s
+menu-api-69dfd6c499-pdcfx   1/1     Running            0          21s
 menu-api answers: HTTP 200</pre></div><div class="code"><div class="code-bar"><span>Roll back and record the recovery</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog rollout undo deploy/menu-api
 kubectl -n catalog rollout status deploy/menu-api --timeout=60s
 recovered_at=$(date +%s)
@@ -141,15 +140,15 @@ deployment.apps/menu-api rolled back
 deployment "menu-api" successfully rolled out
 
 deployed_at,commit_at,sha,planned,succeeded
-1796538176,1796538172,a3554a4,1,1
-1796538182,1796538176,663e2b3,1,1
-1796538190,1796538182,b07a728,1,1
-1796538200,1796538190,7cbc18f,1,1
-1796538221,1796538200,e5df736,1,0
-1796538224,1796538200,rollback,0,1
+1796560476,1796560472,7b04cae,1,1
+1796560482,1796560476,4facdde,1,1
+1796560490,1796560482,a2e953f,1,1
+1796560500,1796560490,95bdcbe,1,1
+1796560520,1796560500,18c4942,1,0
+1796560524,1796560500,rollback,0,1
 
 failed_at,recovered_at
-1796538200,1796538224</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The new pod can never pull <code>…-typo</code>, so it sits in <code>ErrImagePull</code>/<code>ImagePullBackOff</code>. The rollout does not finish and <code>rollout status</code> exits non-zero after 20 seconds.</li><li>Because the template sets <code>maxUnavailable: 0</code>, the <b>two old pods keep serving</b>. A failed deployment here is a failed <i>change</i>, not an outage. That is the golden path's safety net working.</li><li><code>rollout undo</code> is the recovery. We measure <b>failed deployment recovery time</b> from the moment the bad change started to the moment the good version was running again.</li><li><b>You will see a warning</b> that the Deployment was 'previously managed with kubectl apply'. It is real. Module 1 created it with <code>apply</code>; <code>set env</code>, <code>set image</code> and <code>rollout undo</code> change it behind <code>apply</code>'s back, so the saved 'last applied' copy drifts from reality. Module 8 (GitOps) removes this whole class of problem by making Git the only way a change reaches the cluster.</li><li>The rollback is itself a deployment: <b>unplanned</b> (it exists only because of the failure) and <b>successful</b>. That row is what <b>deployment rework rate</b> counts.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The first status ends with a timeout error and <code>rollout exit code: 1</code>; <code>menu-api answers: HTTP 200</code>; and <code>deploys.csv</code> now has 6 data rows (4 normal, 1 failed, 1 rollback).</div></div></section><section class="step" id="step-5"><div class="step-top"><div class="step-num">5</div><div><h2>Compute the five DORA metrics</h2><div class="tags"><span>Slides 5–6</span><span>~5 min</span></div></div></div><p class="goal"><b>Goal:</b> Turn the ledger into the five metrics DORA defines today.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Create the calculator</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; dora.sh &lt;&lt;'EOF'
+1796560500,1796560524</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The new pod can never pull <code>…-typo</code>, so it sits in <code>ErrImagePull</code>/<code>ImagePullBackOff</code>. The rollout does not finish and <code>rollout status</code> exits non-zero after 20 seconds.</li><li>Because the template sets <code>maxUnavailable: 0</code>, the <b>two old pods keep serving</b>. A failed deployment here is a failed <i>change</i>, not an outage. That is the golden path's safety net working.</li><li><code>rollout undo</code> is the recovery. We measure <b>failed deployment recovery time</b> from the moment the bad change started to the moment the good version was running again.</li><li><b>You will see a warning</b> that the Deployment was 'previously managed with kubectl apply'. It is real. Module 1 created it with <code>apply</code>; <code>set env</code>, <code>set image</code> and <code>rollout undo</code> change it behind <code>apply</code>'s back, so the saved 'last applied' copy drifts from reality. Module 8 (GitOps) removes this whole class of problem by making Git the only way a change reaches the cluster.</li><li>The rollback is itself a deployment: <b>unplanned</b> (it exists only because of the failure) and <b>successful</b>. That row is what <b>deployment rework rate</b> counts.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The first status ends with a timeout error and <code>rollout exit code: 1</code>; <code>menu-api answers: HTTP 200</code>; and <code>deploys.csv</code> now has 6 data rows (4 normal, 1 failed, 1 rollback).</div></div></section><section class="step" id="step-5"><div class="step-top"><div class="step-num">5</div><div><h2>Compute the five DORA metrics</h2><div class="tags"><span>Slides 5–6</span><span>~5 min</span></div></div></div><p class="goal"><b>Goal:</b> Turn the ledger into the five metrics DORA defines today.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Create the calculator</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; dora.sh &lt;&lt;'EOF'
 #!/usr/bin/env bash
 # Reads deploys.csv and recoveries.csv. Output: the five DORA software delivery metrics.
 awk -F, 'NR&gt;1 {

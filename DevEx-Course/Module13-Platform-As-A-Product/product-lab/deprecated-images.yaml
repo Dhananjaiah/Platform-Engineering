@@ -1,0 +1,27 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: deprecated-images}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments"]
+  variables:
+    - name: images
+      expression: "object.spec.template.spec.containers.map(c, c.image)"
+  validations:
+    - expression: "!variables.images.exists(i, i.contains('nginx-unprivileged:1.30'))"
+      message: "nginx-unprivileged 1.30 is deprecated: use 1.31 (see the platform release notes)"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: deprecated-images}
+spec:
+  policyName: deprecated-images
+  validationActions: [Warn]
+  matchResources:
+    namespaceSelector:
+      matchExpressions: [{key: team, operator: Exists}]

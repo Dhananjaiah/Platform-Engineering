@@ -150,4 +150,17 @@ NOTES = {
        ("Why did the network policy not block anything?","Policies are carried out by the network plugin, not the API server. Some plugins do not enforce them. Check yours.")],
   closing="Re-run the five attempts and read the refusals aloud. <i>\"Every answer on the questionnaire is one we tested.\"</i>",
   homework="Write the five attempts you would try against your own platform, then try them."),
+13: dict(
+  folder="Module13-Platform-As-A-Product", short="Operating the Platform as a Product", minutes=90,
+  objective="Students can measure a platform's adoption, satisfaction and cost, defend a roadmap with a visible score, retire something in stages, and report four numbers to a non-engineer.",
+  hook="Ask: <i>\"If the CTO asked you tomorrow whether your platform is working, what would you say?\"</i> Most answers describe what was built. The module is about answering with results.",
+  prep=["Modules 3, 4 and 12 state is rebuilt by the hidden setup", "No new tools: kubectl and Python 3 are enough", "Keep the earlier survey from Module 2 in mind: this one asks about the platform itself"],
+  flow=[("0-15 min","Slides 1-4: the CTO's question, project versus product"),("15-35 min","Slides 5-8 and lab steps 2-3: adoption and the survey"),("35-60 min","Slides 9-12 and lab steps 4-5: the roadmap and the staged deprecation"),("60-80 min","Slides 13-16 and lab steps 6-7: cost and the report"),("80-90 min","Honest limits and the quiz")],
+  pitfalls=["The survey is sample data. Say it on every slide that shows it. Students will otherwise quote the net promoter score as a finding.","RICE inputs are judgement. Let students change a number and watch the ranking move: that is the lesson.","The cost prices are assumed. The usage is real. Keep the two apart.","Four workloads is a tiny sample. Do not let the percentages sound precise.","Do not turn this into a metrics-tool tour. Everything here is a short script."],
+  faq=[("Why not use a dashboard tool?","Use one if you have it. The scripts show what each number means, so you can judge a tool's version of it."),
+       ("Is a negative net promoter score bad?","In the sample it says there are more critics than fans. Watch the trend and the reasons, not the single number."),
+       ("How long should the warning stage last?","Long enough for every team to ship once. Often a few weeks. Announce the date."),
+       ("Should teams be charged?","Start with showback. Chargeback changes behaviour but also politics. Decide deliberately.")],
+  closing="Read the report aloud. <i>\"Used, liked, next, and what it costs.\"</i>",
+  homework="Choose the four numbers you would put in your own platform's report, and how you would measure each."),
 }

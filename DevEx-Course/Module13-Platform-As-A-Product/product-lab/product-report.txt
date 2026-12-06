@@ -1,0 +1,5 @@
+Platform report
+  Adoption:   95% of checks pass across 4 workloads
+  Satisfaction: Net promoter score: -13 (sample data)
+  Next on the roadmap: Better docs and search
+  Cost:       teams $12.05/month, platform $7.67/month (39% of the total is platform overhead)

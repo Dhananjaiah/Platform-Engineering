@@ -1,0 +1,9 @@
+item,reach,impact,confidence,effort,why
+Better docs and search,30,2,0.8,3,lowest survey score
+Faster support replies,30,1,0.8,2,second lowest survey score
+Move old databases to random passwords,12,3,0.9,5,closes the Module 12 gap
+Network plugin that enforces policy,40,2,0.7,8,Module 3 and 12 finding
+Secret manager,40,3,0.6,13,Module 12 limit
+Single sign-on for the portal,30,2,0.7,8,Module 5 limit
+Image signature checks,40,2,0.5,8,Module 12 limit
+Preview environments with data,20,2,0.5,13,Module 9 limit

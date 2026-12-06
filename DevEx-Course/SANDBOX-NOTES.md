@@ -68,3 +68,7 @@ Two real failures during the build became part of the lab's lessons: the Kuberne
 - The scanner image `ghcr.io/anchore/grype` is pulled on the host. A small wrapper at `/tmp/m12-bin/grype` runs it with the sandbox proxy and CA settings and a cache directory; the lab shows plain `grype`. The build rewrites `grype docker-archive` to that wrapper.
 - No new images are loaded into the nodes. The probe pod uses the nginx image the course already loads.
 - The cluster's network plugin (kindnet) cannot enforce NetworkPolicy in this sandbox: its policy controller logs repeated nftables sync errors and the kernel has no packet-queue support. The lab keeps that result as a lesson (the page states it).
+
+## Module 13 additions
+- No images are loaded. The lab reads cluster state with kubectl and uses a dry-run Deployment for the deprecation test, so no image is pulled.
+- The hidden setup rebuilds the architecture inventory with every capability up to Module 12 built.
