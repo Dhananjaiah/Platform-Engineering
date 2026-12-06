@@ -62,9 +62,9 @@ kubectl -n platform-system get cm
 kubectl -n platform-system get cm devex-scorecard -o jsonpath='{.data.top_friction}'; echo</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>devex-lab
 pe-lab
 NAME                DATA   AGE
-devex-scorecard     6      0s
-kube-root-ca.crt    1      52s
-platform-baseline   4      52s
+devex-scorecard     6      1s
+kube-root-ca.crt    1      55s
+platform-baseline   4      55s
 deploy_yaml</pre></div><div class="code"><div class="code-bar"><span>Create this module's lab folder</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p arch-lab &amp;&amp; cd arch-lab &amp;&amp; echo "now in: $(basename "$PWD")"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>now in: arch-lab</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Your folder should contain <code>pe-lab/</code> (Module 1), <code>devex-lab/</code> (Module 2) and, after this step, <code>arch-lab/</code>. Later commands refer to the others as <code>../pe-lab</code> and <code>../devex-lab</code>.</li><li>The scorecard's <code>top_friction</code> — the number-one pain from Module 2 — is the starting point for every decision in this module.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>ls</code> shows <code>pe-lab</code> and <code>devex-lab</code>, and the scorecard prints <code>deploy_yaml</code>.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Write the capability inventory</h2><div class="tags"><span>Slides 5–8</span><span>~6 min</span></div></div></div><p class="goal"><b>Goal:</b> List every capability the platform should offer, which of the five planes it lives on, and whether it exists yet.</p><div class="folder">Run from: <code>devex-lab/</code></div><div class="code"><div class="code-bar"><span>Create the inventory</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; capabilities.csv &lt;&lt;'EOF'
 capability,cncf_domain,plane,module,status
 golden_paths,Golden path templates and docs,developer-control,1,built
@@ -264,8 +264,8 @@ NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
 deployment.apps/cart-api   2/2     2            2           1s
 
 NAME                           READY   STATUS    RESTARTS   AGE
-pod/cart-api-bd47fc87d-dk9f5   1/1     Running   0          1s
-pod/cart-api-bd47fc87d-wkcc5   1/1     Running   0          1s
+pod/cart-api-bd47fc87d-2b6cv   1/1     Running   0          1s
+pod/cart-api-bd47fc87d-b5l58   1/1     Running   0          1s
 Name:            checkout-quota
 Namespace:       checkout
 Resource         Used   Hard
@@ -283,10 +283,10 @@ kubectl -n checkout scale deploy/cart-api --replicas=2 &gt;/dev/null
 until [ "$(kubectl -n checkout get resourcequota checkout-quota -o jsonpath='{.status.used.pods}')" = 2 ]; do sleep 1; done
 kubectl -n checkout get resourcequota checkout-quota</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>deployment.apps/cart-api scaled
 NAME       READY   UP-TO-DATE   AVAILABLE   AGE
-cart-api   5/8     5            5           7s
+cart-api   5/8     5            5           8s
 MESSAGE
-Error creating: pods "cart-api-bd47fc87d-5ptgq" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
-Error creating: pods "cart-api-bd47fc87d-6v4kj" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
+Error creating: pods "cart-api-bd47fc87d-mx72h" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
+Error creating: pods "cart-api-bd47fc87d-lfz26" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
 NAME             REQUEST                                                             LIMIT                                          AGE
 checkout-quota   pods: 2/10, requests.cpu: 100m/500m, requests.memory: 128Mi/512Mi   limits.cpu: 400m/1, limits.memory: 256Mi/1Gi   10s</pre></div><div class="code"><div class="code-bar"><span>Apply a manifest with no resources</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; sloppy.yaml &lt;&lt;'EOF'
 apiVersion: v1

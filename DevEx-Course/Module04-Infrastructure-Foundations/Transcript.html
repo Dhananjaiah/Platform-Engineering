@@ -238,10 +238,10 @@ wc -l main.tf terraform.tfvars</pre><div class="lbl">Expect</div><pre>177 main.t
  180 total</pre><div class="lbl">Type · Initialise</div><pre>tofu init</pre><div class="lbl">Expect</div><pre>[0m[1mInitializing the backend...[0m
 
 [0m[1mInitializing provider plugins...[0m
-- Finding hashicorp/kubernetes versions matching "3.6.0"...
 - Finding hashicorp/random versions matching "3.9.1"...
-- Installing hashicorp/random v3.9.1...
+- Finding hashicorp/kubernetes versions matching "3.6.0"...
 - Installing hashicorp/kubernetes v3.6.0...
+- Installing hashicorp/random v3.9.1...
 - Installed hashicorp/random v3.9.1 (signed, key ID [0m[1m0C0AF313E5FD9F80[0m[0m)
 - Installed hashicorp/kubernetes v3.6.0 (signed, key ID [0m[1m0C0AF313E5FD9F80[0m[0m)
 
@@ -262,18 +262,18 @@ wc -l main.tf terraform.tfvars</pre><div class="lbl">Expect</div><pre>177 main.t
 [0m[1mkubernetes_secret_v1.db: Creation complete after 0s [id=checkout/pg-tofu-credentials][0m
 [0m[1mkubernetes_service_v1.db: Creation complete after 0s [id=checkout/pg-tofu][0m
 [0m[1mkubernetes_deployment_v1.db: Creating...[0m[0m
-[0m[1mkubernetes_deployment_v1.db: Still creating... [10s elapsed][0m[0m
-[0m[1mkubernetes_deployment_v1.db: Creation complete after 16s [id=checkout/pg-tofu][0m
+[0m[1mkubernetes_deployment_v1.db: Creation complete after 8s [id=checkout/pg-tofu][0m
 [0m[1m[32m
-… (6 more lines)</pre><div class="lbl">Type · Use the database</div><pre>kubectl -n checkout get deploy,svc,secret -l app=pg-tofu
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+… (5 more lines)</pre><div class="lbl">Type · Use the database</div><pre>kubectl -n checkout get deploy,svc,secret -l app=pg-tofu
 kubectl -n checkout exec deploy/pg-tofu -- psql -U app -d app -tAc "select version()" | cut -c1-70</pre><div class="lbl">Expect</div><pre>NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/pg-tofu   1/1     1            1           15s
+deployment.apps/pg-tofu   1/1     1            1           7s
 
-NAME              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
-service/pg-tofu   ClusterIP   10.96.172.212   &lt;none&gt;        5432/TCP   16s
+NAME              TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+service/pg-tofu   ClusterIP   10.96.14.88   &lt;none&gt;        5432/TCP   7s
 
 NAME                         TYPE     DATA   AGE
-secret/pg-tofu-credentials   Opaque   3      16s
+secret/pg-tofu-credentials   Opaque   3      7s
 PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.</pre></div><div class="lbl">Explain</div><ul><li><b>plan</b> is the heart of IaC: a <b>diff between your code and reality</b>, reviewed by a human before anything is touched. <code>-out=tfplan</code> saves it, so <code>apply</code> executes exactly what was reviewed and nothing else.</li><li>Four resources are created: the password, the Secret, the Deployment and the Service. OpenTofu works out the order from references (the Deployment reads the Secret's name, so the Secret comes first).</li><li><code>apply</code> waits for the Deployment to roll out, so when it returns the database is <b>up</b>. The <code>psql</code> call proves a real PostgreSQL 18 answers.</li><li>OpenTofu also wrote <code>terraform.tfstate</code> — its <b>memory</b> of what it created. Lose it and the tool no longer knows what it owns. Real teams keep state in a shared, locked, backed-up backend, which this course does not build.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Apply ends with <b>Apply complete! Resources: 4 added</b>, and <code>psql</code> prints a line beginning <code>PostgreSQL 18</code>.</p></section><section class="step" id="l5"><div class="meta"><b>Step 5</b> · Slide 8, ~4 min · run from devex-lab/</div><h3>Drift: when reality changes behind the tool's back</h3><div class="cue"><b>Open with Priya:</b> Friday 11:00. Priya deletes the Service to see what happens. Nothing happens. For a while. Marco: “It is not broken — it is just not watching.”</div><div class="say"><div class="lbl">Say</div><p>Delete the Service by hand, then see when — and how — OpenTofu finds out.</p></div><div class="do"><div class="lbl">Type · Break it by hand</div><pre>kubectl -n checkout delete svc pg-tofu
 sleep 20
 echo "--- 20 seconds later: is the Service back?"
@@ -304,7 +304,7 @@ random_password.db
 Destroy complete! Resources: 4 destroyed.
 [0m--- what is left in checkout?
 NAME       READY   UP-TO-DATE   AVAILABLE   AGE
-cart-api   2/2     2            2           93s</pre></div><div class="lbl">Explain</div><ul><li><code>state list</code> shows the four things OpenTofu owns. <code>destroy</code> removes them in reverse dependency order and nothing else — it never touches <code>cart-api</code>, which it did not create.</li><li>Cleanup being <b>one command that knows exactly what it owns</b> is a major IaC strength. Hand-made resources are the ones that get forgotten and keep costing money.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><b>Destroy complete! Resources: 4 destroyed.</b> and only <code>cart-api</code> remains.</p></section><section class="step" id="l7"><div class="meta"><b>Step 7</b> · Slide 10, ~4 min · run from devex-lab/</div><h3>Way 2 — a platform API: install Crossplane with Helm 4</h3><div class="cue"><b>Open with Priya:</b> Friday 13:00. Way 2. Marco installs Crossplane. The idea: instead of a platform engineer running a tool for the developer, the developer asks the cluster for a database and the cluster delivers it, and keeps delivering it.</div><div class="say"><div class="lbl">Say</div><p>Install a controller that turns infrastructure into Kubernetes APIs developers can call, using Helm 4 as the docs describe.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>helm repo add crossplane-stable https://charts.crossplane.io/stable
+cart-api   2/2     2            2           84s</pre></div><div class="lbl">Explain</div><ul><li><code>state list</code> shows the four things OpenTofu owns. <code>destroy</code> removes them in reverse dependency order and nothing else — it never touches <code>cart-api</code>, which it did not create.</li><li>Cleanup being <b>one command that knows exactly what it owns</b> is a major IaC strength. Hand-made resources are the ones that get forgotten and keep costing money.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><b>Destroy complete! Resources: 4 destroyed.</b> and only <code>cart-api</code> remains.</p></section><section class="step" id="l7"><div class="meta"><b>Step 7</b> · Slide 10, ~4 min · run from devex-lab/</div><h3>Way 2 — a platform API: install Crossplane with Helm 4</h3><div class="cue"><b>Open with Priya:</b> Friday 13:00. Way 2. Marco installs Crossplane. The idea: instead of a platform engineer running a tool for the developer, the developer asks the cluster for a database and the cluster delivers it, and keeps delivering it.</div><div class="say"><div class="lbl">Say</div><p>Install a controller that turns infrastructure into Kubernetes APIs developers can call, using Helm 4 as the docs describe.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>helm repo add crossplane-stable https://charts.crossplane.io/stable
 helm repo update
 helm install crossplane --namespace crossplane-system --create-namespace crossplane-stable/crossplane --version 2.5.0 --wait
 kubectl -n crossplane-system get pods</pre><div class="lbl">Expect</div><pre>"crossplane-stable" already exists with the same configuration, skipping
@@ -312,7 +312,7 @@ Hang tight while we grab the latest from your chart repositories...
 ...Successfully got an update from the "crossplane-stable" chart repository
 Update Complete. ⎈Happy Helming!⎈
 NAME: crossplane
-LAST DEPLOYED: Sun Dec  6 12:37:00 2026
+LAST DEPLOYED: Sun Dec  6 13:09:10 2026
 NAMESPACE: crossplane-system
 STATUS: deployed
 REVISION: 1
@@ -339,8 +339,8 @@ function.pkg.crossplane.io/function-auto-ready created
 function.pkg.crossplane.io/function-auto-ready condition met
 function.pkg.crossplane.io/function-go-templating condition met
 NAME                     INSTALLED   HEALTHY   PACKAGE                                                            AGE
-function-auto-ready      True        True      xpkg.crossplane.io/crossplane-contrib/function-auto-ready:v0.6.0      2s
-function-go-templating   True        True      xpkg.crossplane.io/crossplane-contrib/function-go-templating:v0.9.2   2s</pre><div class="lbl">Type · Grant least-privilege access</div><pre>cat &gt; crossplane-rbac.yaml &lt;&lt;'EOF'
+function-auto-ready      True        True      xpkg.crossplane.io/crossplane-contrib/function-auto-ready:v0.6.0      1s
+function-go-templating   True        True      xpkg.crossplane.io/crossplane-contrib/function-go-templating:v0.9.2   1s</pre><div class="lbl">Type · Grant least-privilege access</div><pre>cat &gt; crossplane-rbac.yaml &lt;&lt;'EOF'
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
@@ -564,11 +564,11 @@ kubectl -n checkout exec deploy/cart-db -- psql -U app -d app -tAc "select curre
 deployment.apps/cart-db   1/1     1            1           7s
 
 NAME              TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
-service/cart-db   ClusterIP   10.96.18.132   &lt;none&gt;        5432/TCP   7s
+service/cart-db   ClusterIP   10.96.148.68   &lt;none&gt;        5432/TCP   7s
 
 NAME                         TYPE     DATA   AGE
 secret/cart-db-credentials   Opaque   3      7s
-{"conditions":[{"lastTransitionTime":"2026-12-06T12:37:14Z","observedGeneration":3,"reason":"ReconcileSuccess","status":"True","type":"Synced"},{"lastTransitionTime":"2026-12-06T12:37:20Z","observedGeneration":3,"reason":"Available","status":"True","type":"Ready"},{"lastTransitionTime":"2026-12-06T12:37:14Z","observedGeneration":3,"reason":"WatchCircuitClosed","status":"True","type":"Responsive"}],"credentialsSecret":"cart-db-credentials","endpoint":"cart-db.checkout.svc:5432"}
+{"conditions":[{"lastTransitionTime":"2026-12-06T13:09:24Z","observedGeneration":3,"reason":"ReconcileSuccess","status":"True","type":"Synced"},{"lastTransitionTime":"2026-12-06T13:09:31Z","observedGeneration":3,"reason":"Available","status":"True","type":"Ready"},{"lastTransitionTime":"2026-12-06T13:09:24Z","observedGeneration":3,"reason":"WatchCircuitClosed","status":"True","type":"Responsive"}],"credentialsSecret":"cart-db-credentials","endpoint":"cart-db.checkout.svc:5432"}
 app|18.7</pre></div><div class="lbl">Explain</div><ul><li>Priya applies the request <b>as herself</b> (<code>--as=priya</code>). She may create <code>databases</code> but <b>not</b> Deployments — and she does not need to. <b>Crossplane</b>, with its own narrow permissions, creates the Deployment, Service and Secret on her behalf. The platform acts for the developer without handing the developer extra power.</li><li>The request is <b>six lines</b>: a name, a namespace and a size. Compare with the 160-odd lines of HCL and the platform engineer needed for Way 1.</li><li>The XR's <code>status</code> was filled by the composition: the <b>endpoint</b> and the <b>Secret</b> holding credentials. That is the contract the application uses — no hunting through other people's code.</li><li>The role file lives in Module 3's <code>arch-lab/onboarding</code>. Extending it there, then re-applying, is platform-as-code in action: the new permission reaches <b>every team</b> from one reviewed change.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Priya can create <b>databases</b> (yes in checkout, no in payments) but <b>not</b> deployments; the Database reaches <code>READY True</code>; <code>psql</code> connects as <code>app</code>.</p></section><section class="step" id="l11"><div class="meta"><b>Step 11</b> · Slide 15, ~3 min · run from devex-lab/</div><h3>Self-healing: the contrast with Way 1</h3><div class="say"><div class="lbl">Say</div><p>Delete the same Service by hand that you deleted from the IaC database, and watch what happens this time.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>kubectl -n checkout delete svc cart-db
 start=$(date +%s)
 until kubectl -n checkout get svc cart-db &gt;/dev/null 2&gt;&amp;1; do sleep 1; done
@@ -594,11 +594,11 @@ kubectl -n checkout get database big-db
 kubectl -n checkout get events --field-selector reason=FailedCreate -o custom-columns=OBJECT:.involvedObject.name,MESSAGE:.message | grep '^big-db' | tail -1 | cut -c1-300</pre><div class="lbl">Expect</div><pre>database.platform.fastbite.io/big-db created
 error: timed out waiting for the condition on databases/big-db
 NAME     SYNCED   READY   RESPONSIVE   COMPOSITION         AGE
-big-db   True     False   True         database-postgres   41s
-big-db-54776d7489    (combined from similar events): Error creating: pods "big-db-54776d7489-bsbvx" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=500m, used: limits.cpu=650m, limited: limits.cpu=1</pre><div class="lbl">Type · Remove the oversized request</div><pre>kubectl -n checkout delete database big-db --as=priya --as-group=team-checkout
+big-db   True     False   True         database-postgres   40s
+big-db-54776d7489    (combined from similar events): Error creating: pods "big-db-54776d7489-cmdvq" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=500m, used: limits.cpu=650m, limited: limits.cpu=1</pre><div class="lbl">Type · Remove the oversized request</div><pre>kubectl -n checkout delete database big-db --as=priya --as-group=team-checkout
 kubectl -n checkout get deploy</pre><div class="lbl">Expect</div><pre>database.platform.fastbite.io "big-db" deleted from checkout namespace
 NAME       READY   UP-TO-DATE   AVAILABLE   AGE
-cart-api   2/2     2            2           2m35s
+cart-api   2/2     2            2           2m26s
 cart-db    1/1     1            1           48s</pre></div><div class="lbl">Explain</div><ul><li><b>Layer 1 — schema:</b> the XRD's <code>enum</code> rejects <code>huge</code> at the API server, instantly, with a message naming the allowed values. Bad input never reaches the composition.</li><li><b>Layer 2 — quota:</b> <code>medium</code> is a valid size, so the request is accepted and Crossplane builds the bundle. But the Deployment's pod needs <b>500m</b> of CPU limit; <code>cart-api</code> and <code>cart-db</code> already use 650m of the team's 1000m. Module 3's ResourceQuota stops the pod. The Database stays <b>not Ready</b> and the event names the exact limit.</li><li>Notice that the quota — built for a different purpose in a different module — protects this new API <b>for free</b>. Guardrails compose. A platform that stacks <b>schema</b>, <b>admission</b>, <b>quota</b> and <b>RBAC</b> needs no custom code for each new resource type.</li><li>The wait of 40 seconds <b>timing out</b> is the expected result here, not a failure.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>huge</code> is rejected with <b>Unsupported value</b>; <code>big-db</code> never becomes Ready and an <b>exceeded quota</b> event appears; deleting it leaves <code>cart-api</code> and <code>cart-db</code>.</p></section><section class="step" id="l13"><div class="meta"><b>Step 13</b> · Slide 17, ~4 min · run from devex-lab/</div><h3>Record what you built and compare the two ways</h3><div class="say"><div class="lbl">Say</div><p>Mark <code>data</code> as built in the inventory, update the architecture snapshot, and put numbers on Way 1 versus Way 2.</p></div><div class="do"><div class="lbl">Type · Update the inventory and snapshot</div><pre>sed -i 's/^data,\(.*\),planned$/data,\1,built/' ../arch-lab/capabilities.csv
 (cd ../arch-lab &amp;&amp; ./coverage.sh)
 built=$(awk -F, 'NR&gt;1 &amp;&amp; $5=="built"' ../arch-lab/capabilities.csv | wc -l); total=$(($(wc -l &lt; ../arch-lab/capabilities.csv)-1))

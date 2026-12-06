@@ -110,3 +110,11 @@ Every lab installs exactly these. The build aborts if the tools on the machine d
 - **Sample and assumed data, labelled as such:** the satisfaction survey is a seeded sample of 30 fictional developers; the RICE inputs are the team's estimates; the prices (`$0.04` per vCPU-hour, `$0.005` per GiB-hour) are assumed.
 - **Real finding:** the paved-road scorecard found one gap, the single-replica database. In the build, only Crossplane ran as platform overhead because Module 11's monitoring is not part of the rebuilt state; the lab says so.
 - **Not claimed:** nothing about what other organisations measure. The survey scores are not findings about real developers.
+
+## Sources read for Module 14 (checked 2026-12-06)
+- **Versions:** Model Context Protocol specification revision **2026-07-28** (the current stable revision). Kubernetes 1.37 RBAC and ValidatingAdmissionPolicy. Python 3 standard library only. **No AI model, SDK or API key is used.**
+- **Read vs measured:** the MCP changelog, the stdio transport page, the tools page and the schema were **read** (via a web search and fetch); the server and client implement only what those pages state: `server/discover`, `tools/list`, `tools/call`, the required `_meta` fields, `resultType`, `ttlMs`/`cacheScope`, newline-delimited stdio, and error codes `-32602` and `-32022`. The server's behaviour was **measured** against the live cluster. The schema's `tools/list` and `tools/call` definitions were not read verbatim, so those two shapes follow the tools page examples. This revision has **no `initialize` handshake**; many older tutorials still show one.
+- **Not implemented:** pagination, notifications, cancellation, subscriptions, HTTP transport, authentication of the client.
+- **Synthetic by design:** the documents, the 14 + 8 evaluation questions and the four "proposed" manifests are written by hand. The retrieval scores measure a keyword search, not a model.
+- **Real findings kept as lessons:** (1) the first search answered a "go back" question with the images page first; (2) tuning the documents on the evaluation questions gave 14 of 14 while unseen questions scored 7 of 8; (3) Pod Security only warns at Deployment dry run, so the gate treats warnings as failures.
+- **Not claimed:** nothing about any model's quality, safety or cost.

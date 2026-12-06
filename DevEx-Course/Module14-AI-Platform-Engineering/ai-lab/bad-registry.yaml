@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: hello-tool, namespace: checkout}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: hello-tool}}
+  template:
+    metadata: {labels: {app: hello-tool}}
+    spec:
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: app
+          image: docker.io/someone/handy-tool:1.0
+          readinessProbe: {httpGet: {path: /, port: 8080}}
+          resources: {requests: {cpu: 10m, memory: 16Mi}, limits: {cpu: 20m, memory: 32Mi}}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}

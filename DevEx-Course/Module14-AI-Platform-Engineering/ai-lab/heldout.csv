@@ -1,0 +1,9 @@
+question,expected
+how much cpu can my team use,quota
+where is the on-call number,support
+I want to spin up a throwaway copy of my service,environment
+how do I find out why requests are returning 500,alerts
+what size database can I ask for,database
+how do I start a new repository from a template,new-service
+is it ok to put a password in my config,secrets
+what happens to my preview overnight,preview

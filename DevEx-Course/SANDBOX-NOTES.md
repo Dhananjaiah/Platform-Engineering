@@ -72,3 +72,7 @@ Two real failures during the build became part of the lab's lessons: the Kuberne
 ## Module 13 additions
 - No images are loaded. The lab reads cluster state with kubectl and uses a dry-run Deployment for the deprecation test, so no image is pulled.
 - The hidden setup rebuilds the architecture inventory with every capability up to Module 12 built.
+
+## Module 14 additions
+- No images are loaded and no network is needed beyond the cluster. The MCP server runs `kubectl` as the assistant's service account through impersonation.
+- The hidden setup re-applies Module 12's `approved-images` policy from `Module12-Security-Policy/sec-lab/approved-images.yaml` and creates a placeholder `platform-product-report` ConfigMap.

@@ -1,0 +1,6 @@
+{"t": "13:10:23", "tool": "list_workloads", "args": {"namespace": "checkout"}, "ok": true}
+{"t": "13:10:23", "tool": "explain_api", "args": {"resource": "database"}, "ok": true}
+{"t": "13:10:23", "tool": "search_docs", "args": {"query": "my last deploy is broken and I want to go back"}, "ok": true}
+{"t": "13:10:23", "tool": "get_logs", "args": {"namespace": "checkout", "deployment": "cart-api", "lines": "2"}, "ok": true}
+{"t": "13:10:24", "tool": "get_resource", "args": {"kind": "secret", "namespace": "checkout", "name": "cart-db-credentials"}, "ok": false}
+{"t": "13:10:24", "tool": "get_resource", "args": {"kind": "configmap", "namespace": "checkout", "name": "deploy-notes"}, "ok": true}

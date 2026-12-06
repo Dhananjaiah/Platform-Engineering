@@ -28,7 +28,7 @@ startup — and one growing artifact: the `fastbite-platform` cluster. Every mod
 | 11 | Observability as a Platform Capability | ✅ built & verified | [slides](Module11-Observability/Slides.html) | [lab](Module11-Observability/demo.html) |
 | 12 | Security, Policy & Compliance | ✅ built & verified | [slides](Module12-Security-Policy/Slides.html) | [lab](Module12-Security-Policy/demo.html) |
 | 13 | Operating the Platform as a Product | ✅ built & verified | [slides](Module13-Platform-As-A-Product/Slides.html) | [lab](Module13-Platform-As-A-Product/demo.html) |
-| 14 | AI in Platform Engineering & DevEx | planned | | |
+| 14 | AI in Platform Engineering & DevEx | ✅ built & verified | [slides](Module14-AI-Platform-Engineering/Slides.html) | [lab](Module14-AI-Platform-Engineering/demo.html) |
 | 15 | Capstone | planned | | |
 | 16 | Career & Next Steps | planned | | |
 

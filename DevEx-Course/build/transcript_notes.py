@@ -163,4 +163,17 @@ NOTES = {
        ("Should teams be charged?","Start with showback. Chargeback changes behaviour but also politics. Decide deliberately.")],
   closing="Read the report aloud. <i>\"Used, liked, next, and what it costs.\"</i>",
   homework="Choose the four numbers you would put in your own platform's report, and how you would measure each."),
+14: dict(
+  folder="Module14-AI-Platform-Engineering", short="AI in Platform Engineering and DevEx", minutes=100,
+  objective="Students can give an assistant a read-only identity, expose platform tools over MCP, test the assistant's answers on unseen questions, explain prompt injection and why a role limits the damage, and gate what a model proposes.",
+  hook="Ask: <i>\"Who here has pasted an error into a chatbot? Who has had it invent a command?\"</i> Then: the fix is not a better prompt. It is a better platform around it.",
+  prep=["Modules 3, 4, 12 and 13 state is rebuilt by the hidden setup", "Python 3 and kubectl only: no AI service or API key is needed", "Skim the MCP specification page before teaching: the protocol moves, and this module follows revision 2026-07-28"],
+  flow=[("0-15 min","Slides 1-6: the problem, where an assistant helps, the read-only identity"),("15-40 min","Slides 7-11 and lab steps 3-5: the MCP server, the tools, the safety tests"),("40-60 min","Slides 12-13 and lab step 6: the attack"),("60-85 min","Slides 14-17 and lab steps 7-8: evaluation and the gate"),("85-100 min","Step 9, honest limits, the quiz")],
+  pitfalls=["No model is called. Say it in the first five minutes and again at the end, or students will think the retrieval scores measure an AI.","Pause on the planted note. Ask: would a very good model fall for this? The answer is that it does not matter, the role limits the harm.","The 100% score after the aliases is flattering on purpose. Make students say why the unseen number is the honest one.","MCP revision 2026-07-28 has no initialize handshake. Older tutorials show one. Warn students.","Do not turn this into a prompt-engineering lesson. The module is about what surrounds the model."],
+  faq=[("Which model should we use?","The module works with any. Pick one by running your own questions and your own gate against it."),
+       ("Can the assistant have write access later?","Only through the same gate and a human approval, and with a separate narrow role for each action. Never by widening the read role."),
+       ("Why not one tool that runs any kubectl command?","It is easy to write and impossible to reason about. Narrow tools can be explained, tested and audited."),
+       ("Is a read-only assistant harmless?","No. It can leak what it reads to whoever is talking to it. Limit the role to what that team could see.")],
+  closing="Read the gate's four lines aloud. <i>\"The model proposes, the platform checks, a person approves.\"</i>",
+  homework="Write ten questions your developers really ask, with the page that should answer each, and score your own documentation search."),
 }

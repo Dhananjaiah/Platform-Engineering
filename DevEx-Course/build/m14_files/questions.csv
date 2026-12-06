@@ -1,0 +1,15 @@
+question,expected
+how do I start a brand new microservice,new-service
+I need postgres for my service,database
+where can I see my pull request running,preview
+my last deploy is broken and I want to go back,rollback
+what does the page about the error budget mean,alerts
+my pods are stuck with forbidden exceeded quota,quota
+can I use nginx latest,images
+how do I get the database password,secrets
+who do I ask for help,support
+make myself a sandbox namespace to try things,environment
+why was my deploy refused for an unapproved registry,images
+undo the release that is failing,rollback
+how long does a preview last,preview
+where do my pods read the connection details,database
