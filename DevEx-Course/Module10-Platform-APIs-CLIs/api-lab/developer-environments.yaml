@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: fastbite-environments}
+rules:
+  - apiGroups: [platform.fastbite.io]
+    resources: [environments]
+    verbs: [get, list, watch, create, update, patch, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: team-environments}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: fastbite-environments}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: team-checkout}
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: team-payments}
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: team-catalog}

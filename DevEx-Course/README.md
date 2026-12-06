@@ -24,7 +24,7 @@ startup — and one growing artifact: the `fastbite-platform` cluster. Every mod
 | 7 | CI/CD: A Pipeline in Every Golden Path | ✅ built & verified | [slides](Module07-CICD-Pipelines/Slides.html) | [lab](Module07-CICD-Pipelines/demo.html) |
 | 8 | GitOps & Progressive Delivery (Argo CD, Rollouts) | ✅ built & verified | [slides](Module08-GitOps-Progressive-Delivery/Slides.html) | [lab](Module08-GitOps-Progressive-Delivery/demo.html) |
 | 9 | Developer Environments & Preview Envs | ✅ built & verified | [slides](Module09-Developer-Environments/Slides.html) | [lab](Module09-Developer-Environments/demo.html) |
-| 10 | Platform APIs & Self-Service (CRDs, CLI) | planned | | |
+| 10 | Platform APIs & Self-Service (CRDs, CLI) | ✅ built & verified | [slides](Module10-Platform-APIs-CLIs/Slides.html) | [lab](Module10-Platform-APIs-CLIs/demo.html) |
 | 11 | Observability as a Platform Capability | planned | | |
 | 12 | Security, Policy & Compliance | planned | | |
 | 13 | Operating the Platform as a Product | planned | | |

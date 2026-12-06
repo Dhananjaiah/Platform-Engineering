@@ -1,0 +1,48 @@
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: environments.platform.fastbite.io
+spec:
+  scope: Cluster
+  group: platform.fastbite.io
+  names:
+    kind: Environment
+    plural: environments
+  defaultCompositionRef:
+    name: environment-personal
+  versions:
+    - name: v1alpha1
+      served: true
+      referenceable: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              description: A private place for one developer to try changes.
+              required: [owner]
+              properties:
+                owner:
+                  type: string
+                  description: Username of the person who owns this environment.
+                  minLength: 2
+                  maxLength: 30
+                  pattern: '^[a-z][a-z0-9-]*$'
+                size:
+                  type: string
+                  description: small = 200m CPU and 6 pods, medium = 400m CPU and 10 pods.
+                  enum: [small, medium]
+                  default: small
+                ttlHours:
+                  type: integer
+                  description: Hours before the platform may remove it.
+                  minimum: 1
+                  maximum: 72
+                  default: 24
+            status:
+              type: object
+              properties:
+                namespace:
+                  type: string
+                  description: The namespace that was created.

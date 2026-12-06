@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""fb: the Fastbite platform command line. Talks to the platform's APIs through kubectl."""
+import argparse, json, os, subprocess, sys
+
+VERSION = "0.1.0"
+
+def identity_flags():
+    # In the lab, FB_USER and FB_GROUP stand in for "who is logged in".
+    user, group = os.environ.get("FB_USER"), os.environ.get("FB_GROUP")
+    return (["--as", user] if user else []) + (["--as-group", group] if group else [])
+
+def kube(*args, stdin=None):
+    p = subprocess.run(["kubectl", *identity_flags(), *args], input=stdin, capture_output=True, text=True)
+    return p.returncode, p.stdout, p.stderr
+
+def me():
+    if os.environ.get("FB_USER"): return os.environ["FB_USER"]
+    out = subprocess.run(["kubectl", "config", "view", "--minify", "-o", "jsonpath={.contexts[0].context.user}"],
+                         capture_output=True, text=True).stdout.strip()
+    return out or "unknown"
+
+def fail(message, hint=None, code=1):
+    print(f"error: {message}", file=sys.stderr)
+    if hint: print(f"hint:  {hint}", file=sys.stderr)
+    sys.exit(code)
+
+def translate(stderr):
+    """Turn an API refusal into a message a developer can act on."""
+    s = stderr.strip()
+    if "Unsupported value" in s and "size" in s: return "size must be small or medium", "try: fb env create --size small"
+    if "can only manage your own" in s: return "that environment belongs to someone else", "see yours with: fb env list"
+    if "must be dev-" in s: return "environment names are dev-<your username>", "fb env create picks the right name for you"
+    if "forbidden" in s: return "you are not allowed to do that", "check who you are with: fb whoami"
+    if "NotFound" in s or "not found" in s: return "not found", "see what exists with: fb env list"
+    return (s.splitlines()[-1] if s else "the platform refused the request"), None
+
+def table(rows, header):
+    widths = [max(len(str(r[i])) for r in [header] + rows) for i in range(len(header))]
+    for r in [header] + rows: print("  ".join(str(c).ljust(w) for c, w in zip(r, widths)).rstrip())
+
+def env_create(a):
+    user = me(); name = f"dev-{user}"
+    manifest = json.dumps({"apiVersion": "platform.fastbite.io/v1alpha1", "kind": "Environment", "metadata": {"name": name},
+                           "spec": {"owner": user, "size": a.size}})
+    rc, out, err = kube("apply", "-f", "-", stdin=manifest)
+    if rc: fail(*translate(err))
+    rc, out, err = kube("wait", f"environment/{name}", "--for=condition=Ready", "--timeout=120s")
+    if rc: fail("the environment was requested but is not ready yet", f"check later with: fb env list")
+    print(f"ready: namespace {name} ({a.size}). Try: kubectl -n {name} get pods")
+
+def env_list(a):
+    rc, out, err = kube("get", "environments", "-o", "json")
+    if rc: fail(*translate(err))
+    items = json.loads(out)["items"]
+    rows = []
+    for i in items:
+        ready = next((c["status"] for c in i.get("status", {}).get("conditions", []) if c["type"] == "Ready"), "Unknown")
+        rows.append({"name": i["metadata"]["name"], "owner": i["spec"]["owner"], "size": i["spec"].get("size", "small"), "ready": ready})
+    if a.output == "json": print(json.dumps(rows, indent=2)); return
+    table([[r["name"], r["owner"], r["size"], r["ready"]] for r in rows], ["NAME", "OWNER", "SIZE", "READY"])
+
+def env_delete(a):
+    name = a.name or f"dev-{me()}"
+    rc, out, err = kube("delete", "environment", name, "--wait=false")
+    if rc: fail(*translate(err))
+    print(f"deleting {name}")
+
+def db_create(a):
+    manifest = json.dumps({"apiVersion": "platform.fastbite.io/v1alpha1", "kind": "Database",
+                           "metadata": {"name": a.name, "namespace": a.namespace}, "spec": {"size": a.size}})
+    rc, out, err = kube("apply", "-f", "-", stdin=manifest)
+    if rc: fail(*translate(err))
+    print(f"requested database {a.name} in {a.namespace} ({a.size})")
+
+def db_list(a):
+    rc, out, err = kube("-n", a.namespace, "get", "databases", "-o", "json")
+    if rc: fail(*translate(err))
+    rows = [[i["metadata"]["name"], i["spec"].get("size", "small")] for i in json.loads(out)["items"]]
+    table(rows, ["NAME", "SIZE"])
+
+def whoami(a):
+    print(f"user:  {me()}")
+    print(f"group: {os.environ.get('FB_GROUP', '(from your login)')}")
+
+def explain(a):
+    rc, out, err = kube("explain", {"env": "environment", "db": "database"}[a.what] + ".spec")
+    if rc: fail(*translate(err))
+    print(out.rstrip())
+
+def main():
+    p = argparse.ArgumentParser(prog="fb", description="Fastbite platform CLI. Ask the platform for what you need.")
+    p.add_argument("--version", action="version", version=f"fb {VERSION}")
+    sub = p.add_subparsers(dest="cmd", required=True, metavar="<command>")
+    env = sub.add_parser("env", help="personal environments").add_subparsers(dest="sub", required=True, metavar="<action>")
+    c = env.add_parser("create", help="create your own environment"); c.add_argument("--size", choices=["small", "medium"], default="small"); c.set_defaults(fn=env_create)
+    l = env.add_parser("list", help="list environments"); l.add_argument("-o", "--output", choices=["table", "json"], default="table"); l.set_defaults(fn=env_list)
+    d = env.add_parser("delete", help="delete your environment"); d.add_argument("name", nargs="?"); d.set_defaults(fn=env_delete)
+    db = sub.add_parser("db", help="databases").add_subparsers(dest="sub", required=True, metavar="<action>")
+    c = db.add_parser("create", help="request a database"); c.add_argument("name"); c.add_argument("--size", choices=["small", "medium"], default="small"); c.add_argument("-n", "--namespace", default="checkout"); c.set_defaults(fn=db_create)
+    l = db.add_parser("list", help="list databases"); l.add_argument("-n", "--namespace", default="checkout"); l.set_defaults(fn=db_list)
+    sub.add_parser("whoami", help="show who you are to the platform").set_defaults(fn=whoami)
+    e = sub.add_parser("explain", help="describe a platform resource"); e.add_argument("what", choices=["env", "db"]); e.set_defaults(fn=explain)
+    a = p.parse_args(); a.fn(a)
+
+if __name__ == "__main__":
+    main()

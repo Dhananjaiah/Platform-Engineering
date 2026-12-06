@@ -1,0 +1,26 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: environment-owner-is-caller}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [platform.fastbite.io]
+        apiVersions: ["*"]
+        operations: [CREATE, UPDATE, DELETE]
+        resources: [environments]
+  matchConditions:
+    - name: people-only
+      expression: "request.userInfo.groups.exists(g, g.startsWith('team-'))"
+  validations:
+    - expression: "request.operation == 'DELETE' ? oldObject.spec.owner == request.userInfo.username : object.spec.owner == request.userInfo.username"
+      message: "you can only manage your own environment: spec.owner must be your own username"
+    - expression: "request.operation == 'DELETE' || object.metadata.name == 'dev-' + object.spec.owner"
+      message: "the environment name must be dev-<owner>"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: environment-owner-is-caller}
+spec:
+  policyName: environment-owner-is-caller
+  validationActions: [Deny]

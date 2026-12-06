@@ -1,0 +1,74 @@
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: environment-personal
+spec:
+  compositeTypeRef:
+    apiVersion: platform.fastbite.io/v1alpha1
+    kind: Environment
+  mode: Pipeline
+  pipeline:
+    - step: render
+      functionRef:
+        name: function-go-templating
+      input:
+        apiVersion: gotemplating.fn.crossplane.io/v1beta1
+        kind: GoTemplate
+        source: Inline
+        inline:
+          template: |
+            {{- $xr := .observed.composite.resource }}
+            {{- $name := $xr.metadata.name }}
+            {{- $size := $xr.spec.size | default "small" }}
+            {{- $cpu := "200m" }}{{- $rcpu := "100m" }}{{- $mem := "256Mi" }}{{- $rmem := "128Mi" }}{{- $pods := "6" }}
+            {{- if eq $size "medium" }}
+            {{- $cpu = "400m" }}{{- $rcpu = "200m" }}{{- $mem = "512Mi" }}{{- $rmem = "256Mi" }}{{- $pods = "10" }}
+            {{- end }}
+            ---
+            apiVersion: v1
+            kind: Namespace
+            metadata:
+              name: {{ $name }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: namespace
+                gotemplating.fn.crossplane.io/ready: "True"
+              labels:
+                platform.fastbite.io/kind: personal-environment
+                platform.fastbite.io/owner: {{ $xr.spec.owner }}
+                pod-security.kubernetes.io/enforce: restricted
+            ---
+            apiVersion: v1
+            kind: ResourceQuota
+            metadata:
+              name: personal-quota
+              namespace: {{ $name }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: quota
+                gotemplating.fn.crossplane.io/ready: "True"
+            spec:
+              hard:
+                limits.cpu: {{ $cpu | quote }}
+                limits.memory: {{ $mem | quote }}
+                requests.cpu: {{ $rcpu | quote }}
+                requests.memory: {{ $rmem | quote }}
+                pods: {{ $pods | quote }}
+            ---
+            apiVersion: rbac.authorization.k8s.io/v1
+            kind: RoleBinding
+            metadata:
+              name: owner
+              namespace: {{ $name }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: owner-binding
+                gotemplating.fn.crossplane.io/ready: "True"
+            roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: fastbite-developer}
+            subjects:
+              - {apiGroup: rbac.authorization.k8s.io, kind: User, name: {{ $xr.spec.owner }}}
+            ---
+            apiVersion: {{ $xr.apiVersion }}
+            kind: {{ $xr.kind }}
+            status:
+              namespace: {{ $name }}
+    - step: auto-ready
+      functionRef:
+        name: function-auto-ready

@@ -111,4 +111,17 @@ NOTES = {
        ("Can a preview see production data?","Not in this lab. Real previews need their own data; Module 12 covers secrets and policy.")],
   closing="Show the screenshot of the two preview applications and then the empty list after the janitor. <i>\"Environments appear when they are needed and disappear when they are not.\"</i>",
   homework="Estimate how many open pull requests your team has at once, and multiply by the cost of one preview."),
+10: dict(
+  folder="Module10-Platform-APIs-CLIs", short="Platform APIs and CLIs", minutes=90,
+  objective="Students can design a small platform API, secure it with a role and an identity rule, wrap it in a friendly command line, and change it without breaking users.",
+  hook="Ask: <i>\"How many different tools does a new developer need to learn to get a database and an environment?\"</i> The answer should be one.",
+  prep=["Module 4's Crossplane, functions and Database API are present (step 1 checks)", "No registry or Argo CD is needed in this module", "Python 3 is needed for the CLI (standard library only)"],
+  flow=[("0-15 min","Slides 1-8: interfaces, discovering the API, designing Environment"),("15-45 min","Lab steps 1-5: design, install, open to developers, find the gap"),("45-75 min","Slides 9-15 and lab steps 6-9: the identity rule, schema errors, the CLI"),("75-90 min","Steps 10-12, evolving the API, the quiz")],
+  pitfalls=["Step 5 deliberately lets Priya delete Marco's environment. Pause on it and ask the room why it was allowed before showing the fix.","The role says what you may touch; the policy says whose it is. Students confuse the two. Say it as a sentence.","The CLI takes the identity from FB_USER in the lab. Say clearly that a real CLI reads it from the kubeconfig.","Do not turn this into a Crossplane lecture. The lesson is the API design and the interface, not the templating."],
+  faq=[("Why not build a web service for the API?","The Kubernetes API already gives you authentication, authorization, validation, versioning, watch and documentation. A custom service would have to rebuild all of it."),
+       ("Should the CLI be a kubectl plugin?","It could be. Naming the file kubectl-fb is enough. The lab uses a plain command to keep the path obvious."),
+       ("What if we need to break the API?","Serve a new version beside the old one and give teams time to move. Never change a field's meaning in place."),
+       ("Why does the policy exempt system accounts?","Controllers update these objects constantly and must not be blocked. People are checked, controllers are not.")],
+  closing="Run the CLI once more and read the exit codes aloud. <i>\"One command, safe by default, and a script can use it.\"</i>",
+  homework="List the three things your developers ask for most often. Sketch each as a two-field API."),
 }

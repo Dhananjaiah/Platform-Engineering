@@ -54,3 +54,7 @@ Two real failures during the build became part of the lab's lessons: the Kuberne
 - The hidden setup recreates Module 8's end state: Argo CD (Helm), the registry, the bare configuration repository, the Git-server Service and EndpointSlice, and the `checkout` project. The Git daemon is started again by the lab's first step.
 - Argo CD, Redis and the nginx base image are loaded into the nodes because nodes have no internet. The service images are built in the lab and pulled by the nodes through the registry mapping.
 - The build overrides `push.negotiate` for the run, as in Module 8.
+
+## Module 10 additions
+- No images need loading: the module uses only what Module 4 installed (Crossplane and its two functions) and the Kubernetes API server.
+- In the sandbox's kind cluster the cluster administrator is in the group `kubeadm:cluster-admins`, not `system:masters`. The admission policy therefore selects *developers* (`team-*` groups) instead of trying to exclude administrators by name.

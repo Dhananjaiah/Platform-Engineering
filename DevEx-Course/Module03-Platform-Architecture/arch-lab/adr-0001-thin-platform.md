@@ -1,7 +1,7 @@
 # ADR 0001: Start with the thinnest viable platform
 
 Status: accepted
-Date: 2026-12-05
+Date: 2026-12-06
 
 ## Context
 Module 2 measured developer friction. The worst pain is `deploy_yaml`, already removed by the Module 1 golden path.

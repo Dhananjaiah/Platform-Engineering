@@ -1,0 +1,590 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 10 Transcript: Platform APIs and CLIs</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Calibri,Arial,sans-serif;color:#17212b;background:#f3f6f8;line-height:1.6}
+header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:36px 6vw}header h1{margin:.1em 0;font-size:2em}header p{margin:.3em 0;opacity:.92;max-width:900px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78em;font-weight:800;opacity:.85}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:24px 6vw;max-width:1400px;margin:auto}
+nav{position:sticky;top:12px;align-self:start;font-size:.88em}nav a{display:block;padding:5px 9px;color:#21295c;text-decoration:none;border-radius:6px}nav a:hover{background:#e3edf2}nav .g{font-weight:800;margin:12px 0 4px;color:#1c7293;text-transform:uppercase;font-size:.78em;letter-spacing:.1em}
+main{min-width:0}.card{background:#fff;border:1px solid #dfe6ec;border-radius:12px;padding:20px 26px;margin:0 0 18px}
+h2{color:#21295c;margin:.1em 0 .5em}h3{margin:.2em 0;color:#21295c}
+.slide,.step{background:#fff;border:1px solid #dfe6ec;border-left:6px solid #1c7293;border-radius:12px;padding:16px 24px;margin:0 0 16px}
+.step{border-left-color:#2f8f57}.meta{font-size:.8em;color:#586776;margin-bottom:6px}.meta b{color:#21295c}
+.say{background:#eef6fa;border-radius:8px;padding:10px 16px;margin:8px 0}.say p{margin:.5em 0}.say .lbl,.lbl{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c7293}
+.cue{background:#fff8e8;border-left:4px solid #e0a526;padding:8px 14px;margin:8px 0;font-size:.92em;border-radius:0 8px 8px 0}
+.do{background:#eaf6ee;border-radius:8px;padding:10px 16px;margin:8px 0}.do .lbl{color:#2f8f57}
+pre{background:#1d232b;color:#e8f1f5;border-radius:8px;padding:10px 14px;font-size:.82em;overflow:auto;margin:.4em 0;white-space:pre-wrap}
+code{background:#eef2f5;padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e9ee;padding:6px 10px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;margin-top:10px}.faq dd{margin:2px 0 0 0}
+.warn{background:#fdeeee;border-left:4px solid #b34242;padding:8px 14px;margin:6px 0;border-radius:0 8px 8px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}nav{position:static}}
+@media print{nav{display:none}.wrap{display:block}}
+</style></head><body>
+<header><div class="eyebrow">Platform Engineering &amp; DevEx · Instructor transcript</div><h1>Module 10 Transcript: Platform APIs and CLIs</h1><p>Students can design a small platform API, secure it with a role and an identity rule, wrap it in a friendly command line, and change it without breaking users.</p></header><div class="wrap"><nav><div class="g">Module</div><a href="#overview">Overview</a><a href="#slides">1 · Slide script</a><a href="#lab">2 · Lab walkthrough</a><a href="#notes">3 · Teaching notes</a><div class="g">Slides</div><a href="#s1">1. Platform APIs and CLIs</a><a href="#s2">2. What does Priya have to reme</a><a href="#s3">3. What you will do in this mod</a><a href="#s4">4. One API, several doors</a><a href="#s5">5. Ask the cluster what exists</a><a href="#s6">6. Two fields, one required</a><a href="#s7">7. What an environment contains</a><a href="#s8">8. One object, three results</a><a href="#s9">9. A role says what, not whose</a><a href="#s10">10. The owner must be the caller</a><a href="#s11">11. The same requests, now refus</a><a href="#s12">12. Bad requests never get in</a><a href="#s13">13. A friendlier door, with no p</a><a href="#s14">14. Priya's day with one command</a><a href="#s15">15. Failures that say what to do</a><a href="#s16">16. Tables for people, JSON for </a><a href="#s17">17. Change the API without break</a><a href="#s18">18. The inventory moves again</a><a href="#s19">19. What this lab did not do</a><a href="#s20">20. Quiz</a><a href="#s21">21. Module 11: Observability</a><div class="g">Lab steps</div><a href="#l1">1. Check what Module 4 left beh</a><a href="#l2">2. Design the Environment API</a><a href="#l3">3. Say what an environment cont</a><a href="#l4">4. Install the API and create o</a><a href="#l5">5. Open it to developers, and f</a><a href="#l6">6. Close the gap with a rule ab</a><a href="#l7">7. Bad requests never get in</a><a href="#l8">8. Write the command line</a><a href="#l9">9. Use it, and break it</a><a href="#l10">10. Make it scriptable</a><a href="#l11">11. Change the API without break</a><a href="#l12">12. Record the capability, and c</a></nav><main><div class="card" id="overview"><h2>Overview</h2><p><b>Objective.</b> Students can design a small platform API, secure it with a role and an identity rule, wrap it in a friendly command line, and change it without breaking users.</p><p><b>Plan for about 90 minutes.</b> The slide script below takes roughly 14 minutes spoken; the rest is lab time.</p><h3>Before you start</h3><ul><li>Module 4's Crossplane, functions and Database API are present (step 1 checks)</li><li>No registry or Argo CD is needed in this module</li><li>Python 3 is needed for the CLI (standard library only)</li></ul><h3>How to open</h3><p>Ask: <i>"How many different tools does a new developer need to learn to get a database and an environment?"</i> The answer should be one.</p><h3>Run of show</h3><table><tr><td><b>0-15 min</b></td><td>Slides 1-8: interfaces, discovering the API, designing Environment</td></tr><tr><td><b>15-45 min</b></td><td>Lab steps 1-5: design, install, open to developers, find the gap</td></tr><tr><td><b>45-75 min</b></td><td>Slides 9-15 and lab steps 6-9: the identity rule, schema errors, the CLI</td></tr><tr><td><b>75-90 min</b></td><td>Steps 10-12, evolving the API, the quiz</td></tr></table></div><h2 id="slides">Part 1: Slide script</h2><p>Say it in your own words. The blue box is what to say; the yellow box is what to do. Times are rough speaking estimates.</p><section class="slide" id="s1"><div class="meta"><b>Slide 1</b> · Platform Engineering &amp; DevEx · Module 10 · about 0:27</div><h3>Platform APIs and CLIs</h3><div class="cue">Pause on this slide for a few seconds. Say who the course is for and what they will have built by the end of the module.</div><div class="say"><div class="lbl">Say</div><p>One discoverable way to ask the platform for things.</p><p>Crossplane · ValidatingAdmissionPolicy · a command line</p></div></section><section class="slide" id="s2"><div class="meta"><b>Slide 2</b> · Monday, 09:00 · about 0:46</div><h3>What does Priya have to remember?</h3><div class="cue">Tell this as a story, not a slide. Slow down, use Priya's name, and let the problem feel real before you offer any solution.</div><div class="say"><div class="lbl">Say</div><p>She can get a database with seven lines of YAML and an environment with a script. Two ways to ask, two sets of rules.</p><p>Which tool does what?</p><p>What are the options? Where are they written?</p><p>What does an error mean, and what should she do about it?</p><p>Marco's goal: <b>one front door</b>, and the same safety behind it.</p></div></section><section class="slide" id="s3"><div class="meta"><b>Slide 3</b> · Agenda · about 0:47</div><h3>What you will do in this module</h3><div class="say"><div class="lbl">Say</div><p><b>Discover</b> the platform's existing API with the cluster's own documentation</p><p><b>Design</b> a second API, <code>Environment</code>, with a schema and a recipe</p><p>Find that an <b>accepted</b> request can still be wrong, and fix it with an <b>identity rule</b></p><p>Write a <b>command line</b> and break it on purpose</p><p><b>Change the API</b> without breaking anyone</p><p>Adds <code>cli_api</code>. The developer-facing plane reaches 4 of 4.</p></div></section><section class="slide" id="s4"><div class="meta"><b>Slide 4</b> · Concepts · about 0:41</div><h3>One API, several doors</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="say"><div class="lbl">Say</div><p>The path is: Portal → CLI → kubectl → The platform API.</p><p>The <b>API</b> holds the rules: schema, permissions, identity</p><p>A portal or CLI is a <b>friendlier door</b> into the same room</p><p>If the safety lives in the door, the next door forgets it. <b>Put it behind.</b></p></div></section><section class="slide" id="s5"><div class="meta"><b>Slide 5</b> · Discoverable · about 0:42</div><h3>Ask the cluster what exists</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>databases                platform.fastbite.io/v1alpha1   true         Database
+GROUP:      platform.fastbite.io
+KIND:       Database
+VERSION:    v1alpha1
+
+FIELD: spec &lt;Object&gt;</pre><p>The Database API from Module 4 is a real Kubernetes resource, so the cluster can <b>list and document it</b></p><p>A newcomer can find out what to ask for <b>without a wiki</b></p><p>The first test of a good API: can someone new work out what it does?</p></div></section><section class="slide" id="s6"><div class="meta"><b>Slide 6</b> · Design · about 0:37</div><h3>Two fields, one required</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>spec:
+  owner: priya        # required, looks like a username
+  size: small         # small or medium (default small)</pre><p>Limits in the schema: a pattern for <code>owner</code>, a fixed list for <code>size</code></p><p>Every field has a <b>description</b>: that is the documentation</p><p><b>A small API is easy to learn and hard to misuse.</b></p></div></section><section class="slide" id="s7"><div class="meta"><b>Slide 7</b> · The recipe · about 0:42</div><h3>What an environment contains</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="say"><div class="lbl">Say</div><p>The path is: Environment → Namespace (restricted) → Quota by size → Role binding for the owner.</p><p>Developers see two fields. They <b>never see the recipe</b>.</p><p>The platform can change what an environment contains without any request changing</p><p>Crossplane may <b>bind only one role</b>: it cannot grant anything stronger</p></div></section><section class="slide" id="s8"><div class="meta"><b>Slide 8</b> · Lab result · about 0:37</div><h3>One object, three results</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>environment.platform.fastbite.io/dev-marco created
+environment.platform.fastbite.io/dev-marco condition met
+ready after 3 s
+NAME        SYNCED   READY   RESPONSIVE   COMPOSITION            AGE
+dev-marco   True     True    True         environment-personal   1s
+NAME        STATUS   AGE   OWNER   ENFORCE</pre><p>Ready about <b>3 seconds</b> after the request</p><p>A namespace, a quota and a role binding, kept in line by Crossplane</p><p>The same pattern as Module 4's database, applied to something else</p></div></section><section class="slide" id="s9"><div class="meta"><b>Slide 9</b> · Accepted is not correct · about 0:39</div><h3>A role says what, not whose</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>--- Priya creates her own      accepted
+--- Priya creates one for Sam  accepted
+--- Priya deletes Marco's      accepted</pre><p>Every request was a valid object, from someone allowed to create and delete environments</p><p>The role cannot say <b>whose</b> environment it is</p><p>The same lesson as Module 3: <b>an accepted request is not necessarily a correct one</b></p></div></section><section class="slide" id="s10"><div class="meta"><b>Slide 10</b> · The rule · about 0:38</div><h3>The owner must be the caller</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>validation:
+  spec.owner == request.userInfo.username
+  name == 'dev-' + spec.owner
+
+checked: developers only
+  (members of a team-* group)</pre><p>A <b>ValidatingAdmissionPolicy</b>: a rule the API server runs on every request</p><p><b>Developers are checked; controllers and admins are not.</b> Crossplane itself must not be blocked.</p><p>The role answers what. The policy answers whose. <b>You need both.</b></p></div></section><section class="slide" id="s11"><div class="meta"><b>Slide 11</b> · Lab result · about 0:35</div><h3>The same requests, now refused</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>--- Priya creates one for Sam
+denied: you can only manage your own environment: spec.owner must be your own username
+--- Priya deletes Marco's
+denied: you can only manage your own environment: spec.owner must be your own username
+--- Priya re-applies her own
+environment.platform.fastbite.io/dev-priya unchanged
+--- the platform admin is not affected</pre><p>Refused <b>with a reason Priya can read</b></p><p>Her own environment still works, and so does the admin</p></div></section><section class="slide" id="s12"><div class="meta"><b>Slide 12</b> · Schema · about 0:40</div><h3>Bad requests never get in</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>size: huge       -&gt; Unsupported value
+owner: "Priya!" -&gt; does not match pattern
+(no owner)       -&gt; Required value</pre><p>The schema refuses all three <b>before</b> any policy or controller runs</p><p>The messages are accurate, but they are <b>the API server's words</b></p><p>A developer new to Kubernetes will not know what to do next. That is the CLI's job.</p></div></section><section class="slide" id="s13"><div class="meta"><b>Slide 13</b> · CLI design · about 0:40</div><h3>A friendlier door, with no power of its own</h3><div class="cue">Compare the two columns. Read the left, pause, then the right. Let the contrast do the talking.</div><div class="say"><div class="lbl">Say</div><p><b>Do</b> — Nouns and verbs, the API's own words Help on every level Errors with a hint -o json for programs Meaningful exit codes</p><p><b>Do not</b> — Hold secrets or extra power Reimplement the rules Print a stack trace Succeed with exit code 0 after failing</p></div></section><section class="slide" id="s14"><div class="meta"><b>Slide 14</b> · Lab result · about 0:36</div><h3>Priya's day with one command</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>user:  priya
+group: team-checkout
+--- create
+ready: namespace dev-priya (small). Try: kubectl -n dev-priya get pods
+took 0 s
+--- list
+NAME       OWNER  SIZE   READY
+dev-marco  marco  small  True
+dev-priya  priya  small  True</pre><p>Environment ready <b>in under a second</b> after the command (the lab clock counts whole seconds)</p><p>The same tool asks for a <b>database</b> (Module 4's API)</p></div></section><section class="slide" id="s15"><div class="meta"><b>Slide 15</b> · Lab result · about 0:41</div><h3>Failures that say what to do</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>--- a size that does not exist
+usage: fb env create [-h] [--size {small,medium}]
+fb env create: error: argument --size: invalid choice: 'huge' (choose from 'small', 'medium')
+exit code: 2
+--- somebody else's environment
+error: that environment belongs to someone else
+hint:  see yours with: fb env list
+exit code: 1
+--- one that does not exist
+error: not found
+hint:  see what exists with: fb env list
+exit code: 1</pre><p><b>error:</b> says what went wrong. <b>hint:</b> says what to do next.</p><p>Exit <code>2</code> for a mistake in the command, <code>1</code> for a refused request</p></div></section><section class="slide" id="s16"><div class="meta"><b>Slide 16</b> · Scriptable · about 0:39</div><h3>Tables for people, JSON for programs</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>dev-marco small True
+dev-priya small True
+2 environments, 2 ready
+script knows it failed (exit 1)</pre><p><code>-o json</code> gives a script data instead of text to parse</p><p>The exit code decides the <code>if</code>: the script knows the delete failed</p><p>These two details separate a CLI people use from one <b>other tools</b> can use</p></div></section><section class="slide" id="s17"><div class="meta"><b>Slide 17</b> · Evolving · about 0:47</div><h3>Change the API without breaking anyone</h3><div class="cue">Compare the two columns. Read the left, pause, then the right. Let the contrast do the talking.</div><div class="say"><div class="lbl">Say</div><p><b>Safe</b> — Add an optional field with a default Add a new value to an enum</p><p><b>Breaking</b> — Rename or remove a field Make a new field required Change what a field means</p><p>Lab: <code>ttlHours</code> added with default 24. Existing environments read as 24, and <code>fb</code> was not touched. To break something, serve a <b>new version</b> beside the old one.</p></div></section><section class="slide" id="s18"><div class="meta"><b>Slide 18</b> · Result · about 0:34</div><h3>The inventory moves again</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>developer-control      4/4 built  [####]</pre><p><b>developer-control</b> reaches <b>4/4</b>: golden paths, portal, environments, APIs and CLIs</p><p>The platform's APIs, policy and roles stay installed</p><p>Next: the platform must see what is happening inside it (Module 11)</p></div></section><section class="slide" id="s19"><div class="meta"><b>Slide 19</b> · Honest limits · about 0:49</div><h3>What this lab did not do</h3><div class="say"><div class="lbl">Say</div><p><b>The identity is simulated.</b> <code>FB_USER</code> stands in for logging in. A real CLI reads it from the kubeconfig.</p><p><b>The CLI calls kubectl.</b> A production CLI might call the API directly or sit behind a portal.</p><p><b>One API version.</b> The lab shows a safe change, not a version migration.</p><p><b>No audit trail</b> of who created what beyond the cluster's own records.</p><p><b>Timings vary</b> by machine and load.</p></div></section><section class="slide" id="s20"><div class="meta"><b>Slide 20</b> · Check yourself · about 1:04</div><h3>Quiz</h3><div class="cue">Give the room about a minute per question before revealing answers. Ask for reasons, not just letters. A wrong answer with a reason is useful.</div><div class="say"><div class="lbl">Say</div><p>1. Priya may create environments. Why could she also delete Marco's? a) A bug in Crossplane · b) A role says what you may touch, not whose it is · c) Marco was an admin Answer: b</p><p>2. Which API change is safe for existing users? a) Rename a field · b) Add an optional field with a default · c) Make a new field required Answer: b</p><p>3. Why does the CLI return different exit codes? a) For style · b) So a script can tell a mistake from a refusal · c) Kubernetes requires it Answer: b</p></div></section><section class="slide" id="s21"><div class="meta"><b>Slide 21</b> · Next · about 0:26</div><h3>Module 11: Observability</h3><div class="cue">Pause on this slide for a few seconds. Say who the course is for and what they will have built by the end of the module.</div><div class="say"><div class="lbl">Say</div><p>Let the platform see what is happening inside it.</p><p>Adds <code>observability</code> to the inventory.</p></div></section><h2 id="lab">Part 2: Lab walkthrough</h2><p>Run these on screen while students follow the lab page. Every command and output below is the real captured run. When your output differs in timings or hashes, that is normal; say so.</p><section class="step" id="l1"><div class="meta"><b>Step 1</b> · Slides 3, 5, ~6 min · run from folder that holds arch-lab/</div><h3>Check what Module 4 left behind, and discover it</h3><div class="cue"><b>Open with Priya:</b> Monday 09:00. Priya can now get a database with seven lines of YAML and a personal environment with a script. Marco's next question: what does she have to remember ?</div><div class="say"><div class="lbl">Say</div><p>Confirm Crossplane and the Database API are there, then explore the API the way a developer would: with the platform's own documentation.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>kubectl get functions --no-headers | awk '{print $1, "healthy:", $3}'
+kubectl api-resources --api-group=platform.fastbite.io
+kubectl explain database.spec</pre><div class="lbl">Expect</div><pre>function-auto-ready healthy: True
+function-go-templating healthy: True
+NAME        SHORTNAMES   APIVERSION                      NAMESPACED   KIND
+databases                platform.fastbite.io/v1alpha1   true         Database
+GROUP:      platform.fastbite.io
+KIND:       Database
+VERSION:    v1alpha1
+
+FIELD: spec &lt;Object&gt;
+
+… (10 more lines)</pre><div class="lbl">Type · Create this module's lab folder</div><pre>mkdir -p api-lab &amp;&amp; cd api-lab &amp;&amp; echo "now in: $(basename "$PWD")"</pre><div class="lbl">Expect</div><pre>now in: api-lab</pre></div><div class="lbl">Explain</div><ul><li>Module 4 turned a database into <b>an API</b>: <code>databases.platform.fastbite.io</code>. It is a real Kubernetes resource, so the cluster already knows how to <b>list and document it</b>.</li><li><code>kubectl explain</code> prints the descriptions the platform wrote in the schema. A developer can learn what to ask for <b>without opening a wiki</b>. That is the first test of a good API: can a newcomer find out what it does?</li><li>This module adds a second platform API, and a command line on top of both.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Both functions are healthy, <code>databases</code> is listed under <code>platform.fastbite.io</code>, and <code>kubectl explain</code> shows the <code>size</code> field with its description.</p></section><section class="step" id="l2"><div class="meta"><b>Step 2</b> · Slide 6, ~6 min · run from devex-lab/</div><h3>Design the Environment API</h3><div class="cue"><b>Open with Priya:</b> Monday 09:30. Marco writes down what a developer should have to say to get a place to work. It fits in two fields.</div><div class="say"><div class="lbl">Say</div><p>Write the schema developers will see: two fields, one required, with limits and a default.</p></div><div class="do"><div class="lbl">Type · Write the API definition</div><pre>cat &gt; environment-xrd.yaml &lt;&lt;'EOF'
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: environments.platform.fastbite.io
+spec:
+  scope: Cluster
+  group: platform.fastbite.io
+  names:
+    kind: Environment
+    plural: environments
+  defaultCompositionRef:
+    name: environment-personal
+  versions:
+    - name: v1alpha1
+      served: true
+      referenceable: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              description: A private place for one developer to try changes.
+              required: [owner]
+              properties:
+                owner:
+                  type: string
+                  description: Username of the person who owns this environment.
+                  minLength: 2
+                  maxLength: 30
+                  pattern: '^[a-z][a-z0-9-]*$'
+                size:
+                  type: string
+                  description: small = 200m CPU and 6 pods, medium = 400m CPU and 10 pods.
+                  enum: [small, medium]
+                  default: small
+            status:
+              type: object
+              properties:
+                namespace:
+                  type: string
+                  description: The namespace that was created.
+EOF
+wc -l environment-xrd.yaml</pre><div class="lbl">Expect</div><pre>42 environment-xrd.yaml</pre></div><div class="lbl">Explain</div><ul><li>Module 9's <code>devenv.sh</code> took a name and made a namespace. As an <b>API</b>, the same idea is a resource with a <b>schema</b>: what you may ask for, what is required, what the limits are.</li><li>Only <b>two fields</b>. <code>owner</code> is required and must look like a username. <code>size</code> can only be <code>small</code> or <code>medium</code>, and defaults to small. <b>A small API is easy to learn and hard to misuse.</b></li><li>Every field has a <b>description</b>. Those become the text <code>kubectl explain</code> shows, and what a portal or CLI can show too. Writing them is part of the design.</li><li><code>scope: Cluster</code> because a namespace belongs to the cluster, not to another namespace.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The file prints a line count of about <code>40</code> lines.</p></section><section class="step" id="l3"><div class="meta"><b>Step 3</b> · Slide 7, ~7 min · run from devex-lab/</div><h3>Say what an environment contains</h3><div class="say"><div class="lbl">Say</div><p>Write the recipe: a namespace, a quota and a role binding for the owner. Then give Crossplane exactly the permissions the recipe needs.</p></div><div class="do"><div class="lbl">Type · Write the composition and its permissions</div><pre>cat &gt; environment-composition.yaml &lt;&lt;'EOF'
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: environment-personal
+spec:
+  compositeTypeRef:
+    apiVersion: platform.fastbite.io/v1alpha1
+    kind: Environment
+  mode: Pipeline
+  pipeline:
+    - step: render
+      functionRef:
+        name: function-go-templating
+      input:
+        apiVersion: gotemplating.fn.crossplane.io/v1beta1
+        kind: GoTemplate
+        source: Inline
+        inline:
+          template: |
+            {{- $xr := .observed.composite.resource }}
+            {{- $name := $xr.metadata.name }}
+            {{- $size := $xr.spec.size | default "small" }}
+            {{- $cpu := "200m" }}{{- $rcpu := "100m" }}{{- $mem := "256Mi" }}{{- $rmem := "128Mi" }}{{- $pods := "6" }}
+            {{- if eq $size "medium" }}
+            {{- $cpu = "400m" }}{{- $rcpu = "200m" }}{{- $mem = "512Mi" }}{{- $rmem = "256Mi" }}{{- $pods = "10" }}
+            {{- end }}
+            ---
+            apiVersion: v1
+            kind: Namespace
+            metadata:
+              name: {{ $name }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: namespace
+                gotemplating.fn.crossplane.io/ready: "True"
+              labels:
+                platform.fastbite.io/kind: personal-environment
+                platform.fastbite.io/owner: {{ $xr.spec.owner }}
+                pod-security.kubernetes.io/enforce: restricted
+            ---
+            apiVersion: v1
+            kind: ResourceQuota
+            metadata:
+              name: personal-quota
+              namespace: {{ $name }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: quota
+                gotemplating.fn.crossplane.io/ready: "True"
+            spec:
+              hard:
+                limits.cpu: {{ $cpu | quote }}
+                limits.memory: {{ $mem | quote }}
+                requests.cpu: {{ $rcpu | quote }}
+                requests.memory: {{ $rmem | quote }}
+                pods: {{ $pods | quote }}
+            ---
+            apiVersion: rbac.authorization.k8s.io/v1
+            kind: RoleBinding
+            metadata:
+              name: owner
+              namespace: {{ $name }}
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: owner-binding
+                gotemplating.fn.crossplane.io/ready: "True"
+            roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: fastbite-developer}
+            subjects:
+              - {apiGroup: rbac.authorization.k8s.io, kind: User, name: {{ $xr.spec.owner }}}
+            ---
+            apiVersion: {{ $xr.apiVersion }}
+            kind: {{ $xr.kind }}
+            status:
+              namespace: {{ $name }}
+    - step: auto-ready
+      functionRef:
+        name: function-auto-ready
+EOF
+cat &gt; crossplane-rbac-env.yaml &lt;&lt;'EOF'
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: crossplane-compose-environment-parts
+  labels:
+    rbac.crossplane.io/aggregate-to-crossplane: "true"
+rules:
+  - apiGroups: [""]
+    resources: [namespaces, resourcequotas]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [rbac.authorization.k8s.io]
+    resources: [rolebindings]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [rbac.authorization.k8s.io]
+    resources: [clusterroles]
+    verbs: [bind]
+    resourceNames: [fastbite-developer]
+EOF
+wc -l environment-composition.yaml crossplane-rbac-env.yaml</pre><div class="lbl">Expect</div><pre>74 environment-composition.yaml
+  17 crossplane-rbac-env.yaml
+  91 total</pre></div><div class="lbl">Explain</div><ul><li>The <b>composition</b> is Module 9's <code>devenv.sh</code> written as data: the <b>namespace</b> with the restricted profile, a <b>quota</b> that depends on <code>size</code>, and a <b>role binding</b> so the owner can use it.</li><li>Developers see the two-field API. They <b>never see this file</b>. The platform team can change what an environment contains without anyone's request changing.</li><li>Look at the permissions. Crossplane may create namespaces, quotas and role bindings, and <b>bind</b> only one role: <code>fastbite-developer</code>. Without <code>bind</code>, Kubernetes would refuse to let a controller hand out a role it does not itself hold. <b>It cannot grant anything stronger.</b></li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Two files are written, about <code>90</code> lines for the composition and <code>20</code> for the permissions.</p></section><section class="step" id="l4"><div class="meta"><b>Step 4</b> · Slide 8, ~6 min · run from devex-lab/</div><h3>Install the API and create one environment</h3><div class="cue"><b>Open with Priya:</b> Monday 10:00. Marco tries his own API first. He asks for an environment and gets one.</div><div class="say"><div class="lbl">Say</div><p>Register the API with the cluster, then create an environment for Marco as the platform admin.</p></div><div class="do"><div class="lbl">Type · Install</div><pre>kubectl apply -f crossplane-rbac-env.yaml -f environment-xrd.yaml -f environment-composition.yaml
+kubectl wait xrd/environments.platform.fastbite.io --for=condition=Established --timeout=120s
+kubectl api-resources --api-group=platform.fastbite.io</pre><div class="lbl">Expect</div><pre>clusterrole.rbac.authorization.k8s.io/crossplane-compose-environment-parts created
+compositeresourcedefinition.apiextensions.crossplane.io/environments.platform.fastbite.io created
+composition.apiextensions.crossplane.io/environment-personal created
+compositeresourcedefinition.apiextensions.crossplane.io/environments.platform.fastbite.io condition met
+NAME           SHORTNAMES   APIVERSION                      NAMESPACED   KIND
+databases                   platform.fastbite.io/v1alpha1   true         Database
+environments                platform.fastbite.io/v1alpha1   false        Environment</pre><div class="lbl">Type · Create an environment for Marco</div><pre>cat &gt; env-marco.yaml &lt;&lt;'EOF'
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Environment
+metadata: {name: dev-marco}
+spec: {owner: marco}
+EOF
+start=$SECONDS
+kubectl apply -f env-marco.yaml
+kubectl wait environment/dev-marco --for=condition=Ready --timeout=120s
+echo "ready after $((SECONDS-start)) s"
+kubectl get environment dev-marco
+kubectl get ns dev-marco -L platform.fastbite.io/owner,pod-security.kubernetes.io/enforce
+kubectl -n dev-marco get resourcequota,rolebinding</pre><div class="lbl">Expect</div><pre>environment.platform.fastbite.io/dev-marco created
+environment.platform.fastbite.io/dev-marco condition met
+ready after 3 s
+NAME        SYNCED   READY   RESPONSIVE   COMPOSITION            AGE
+dev-marco   True     True    True         environment-personal   1s
+NAME        STATUS   AGE   OWNER   ENFORCE
+dev-marco   Active   1s    marco   restricted
+NAME                           REQUEST                                                     LIMIT                                        AGE
+resourcequota/personal-quota   pods: 0/6, requests.cpu: 0/100m, requests.memory: 0/128Mi   limits.cpu: 0/200m, limits.memory: 0/256Mi   1s
+
+… (2 more lines)</pre></div><div class="lbl">Explain</div><ul><li>Two new resource types appeared in the cluster: <code>environments</code> is now a kind like <code>databases</code>. <code>size</code> was not in Marco's request, so it was <b>defaulted</b> to small.</li><li>One object, three results: a <b>namespace</b> (restricted, with the owner label), a <b>quota</b> and a <b>role binding</b>. Crossplane keeps them in line with the request. Delete the namespace and it comes back.</li><li>This is the same pattern as Module 4's database, applied to something <b>else</b>. That is what a platform API gives you: <b>one way to build many things</b>.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>environments</code> is listed, the environment becomes <code>Ready</code>, and the namespace <code>dev-marco</code> has a quota and a role binding.</p></section><section class="step" id="l5"><div class="meta"><b>Step 5</b> · Slide 9, ~8 min · run from devex-lab/</div><h3>Open it to developers, and find the gap</h3><div class="cue"><b>Open with Priya:</b> Monday 11:00. Priya has access. In a quiet moment she wonders what happens if she asks for something that is not hers. Nothing stops her.</div><div class="say"><div class="lbl">Say</div><p>Let Priya create environments, then try the things she should not be able to do.</p></div><div class="do"><div class="lbl">Type · Give the three teams access</div><pre>cat &gt; developer-environments.yaml &lt;&lt;'EOF'
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: fastbite-environments}
+rules:
+  - apiGroups: [platform.fastbite.io]
+    resources: [environments]
+    verbs: [get, list, watch, create, update, patch, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: team-environments}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: fastbite-environments}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: team-checkout}
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: team-payments}
+  - {apiGroup: rbac.authorization.k8s.io, kind: Group, name: team-catalog}
+EOF
+kubectl apply -f developer-environments.yaml
+echo "priya can create environments: $(kubectl auth can-i create environments --as=priya --as-group=team-checkout 2&gt;/dev/null)"</pre><div class="lbl">Expect</div><pre>clusterrole.rbac.authorization.k8s.io/fastbite-environments created
+clusterrolebinding.rbac.authorization.k8s.io/team-environments created
+priya can create environments: yes</pre><div class="lbl">Type · Try it as Priya</div><pre>who="--as=priya --as-group=team-checkout"
+cat &gt; env-priya.yaml &lt;&lt;'EOF'
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Environment
+metadata: {name: dev-priya}
+spec: {owner: priya}
+EOF
+cat &gt; env-sam.yaml &lt;&lt;'EOF'
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Environment
+metadata: {name: dev-sam}
+spec: {owner: sam}
+EOF
+echo "--- Priya creates her own"
+kubectl apply -f env-priya.yaml $who
+echo "--- Priya creates one for someone else"
+kubectl apply -f env-sam.yaml $who
+echo "--- Priya deletes Marco's"
+kubectl delete environment dev-marco --wait=false $who
+sleep 3
+kubectl get environments</pre><div class="lbl">Expect</div><pre>--- Priya creates her own
+environment.platform.fastbite.io/dev-priya created
+--- Priya creates one for someone else
+environment.platform.fastbite.io/dev-sam created
+--- Priya deletes Marco's
+environment.platform.fastbite.io "dev-marco" deleted
+NAME        SYNCED   READY   RESPONSIVE   COMPOSITION            AGE
+dev-priya   True     True    True         environment-personal   3s
+dev-sam     True     True    True         environment-personal   3s</pre></div><div class="lbl">Explain</div><ul><li>The role lets developers <b>create, change, list and delete</b> environments, and nothing else. That is the usual answer to "who may use this API?" And it is <b>not enough</b>.</li><li>Look at the three results. Priya created her own. Fine. She also created one <b>for Sam</b>, and she <b>deleted Marco's</b>. The API <b>accepted every request</b>, because each was a valid object and she was allowed to create and delete environments.</li><li>This is the lesson from Module 3 again: <b>an accepted request is not necessarily a correct one</b>. A role says what kind of thing you may touch. It cannot say whose. For that the platform needs a rule about identity.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Priya's own environment is accepted, the one for Sam is accepted, and <b>dev-marco is being deleted</b>. All three should worry you.</p></section><section class="step" id="l6"><div class="meta"><b>Step 6</b> · Slides 10–11, ~9 min · run from devex-lab/</div><h3>Close the gap with a rule about identity</h3><div class="cue"><b>Open with Priya:</b> Monday 11:30. Marco restores what was deleted, writes one rule, and tests it. The same requests now fail, with a clear message.</div><div class="say"><div class="lbl">Say</div><p>Add an admission policy that ties each environment to the person who is asking, and test it as Priya.</p></div><div class="do"><div class="lbl">Type · Restore the state, then add the rule</div><pre>cat &gt; environment-owner-policy.yaml &lt;&lt;'EOF'
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: environment-owner-is-caller}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [platform.fastbite.io]
+        apiVersions: ["*"]
+        operations: [CREATE, UPDATE, DELETE]
+        resources: [environments]
+  matchConditions:
+    - name: people-only
+      expression: "request.userInfo.groups.exists(g, g.startsWith('team-'))"
+  validations:
+    - expression: "request.operation == 'DELETE' ? oldObject.spec.owner == request.userInfo.username : object.spec.owner == request.userInfo.username"
+      message: "you can only manage your own environment: spec.owner must be your own username"
+    - expression: "request.operation == 'DELETE' || object.metadata.name == 'dev-' + object.spec.owner"
+      message: "the environment name must be dev-&lt;owner&gt;"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: environment-owner-is-caller}
+spec:
+  policyName: environment-owner-is-caller
+  validationActions: [Deny]
+EOF
+kubectl delete environment dev-sam &gt; /dev/null
+kubectl wait --for=delete environment/dev-marco --timeout=120s &gt; /dev/null 2&gt;&amp;1 || true
+kubectl apply -f env-marco.yaml &gt; /dev/null
+kubectl wait environment/dev-marco --for=condition=Ready --timeout=120s &gt; /dev/null
+kubectl apply -f environment-owner-policy.yaml
+sleep 8
+echo "(the gap is closed; dev-sam removed and dev-marco restored by the platform team)"</pre><div class="lbl">Expect</div><pre>validatingadmissionpolicy.admissionregistration.k8s.io/environment-owner-is-caller created
+validatingadmissionpolicybinding.admissionregistration.k8s.io/environment-owner-is-caller created
+(the gap is closed; dev-sam removed and dev-marco restored by the platform team)</pre><div class="lbl">Type · Try again as Priya</div><pre>who="--as=priya --as-group=team-checkout"
+echo "--- Priya creates one for Sam"
+kubectl apply -f env-sam.yaml $who 2&gt;&amp;1 | sed 's/.*denied request: /denied: /'
+echo "--- Priya deletes Marco's"
+kubectl delete environment dev-marco $who 2&gt;&amp;1 | sed 's/.*denied request: /denied: /'
+echo "--- Priya re-applies her own"
+kubectl apply -f env-priya.yaml $who
+echo "--- the platform admin is not affected"
+kubectl apply -f env-sam.yaml
+kubectl delete -f env-sam.yaml --wait=false
+kubectl get environments --no-headers | awk '{print $1}'</pre><div class="lbl">Expect</div><pre>--- Priya creates one for Sam
+denied: you can only manage your own environment: spec.owner must be your own username
+--- Priya deletes Marco's
+denied: you can only manage your own environment: spec.owner must be your own username
+--- Priya re-applies her own
+environment.platform.fastbite.io/dev-priya unchanged
+--- the platform admin is not affected
+environment.platform.fastbite.io/dev-sam created
+environment.platform.fastbite.io "dev-sam" deleted
+dev-marco
+… (2 more lines)</pre></div><div class="lbl">Explain</div><ul><li>A <b>ValidatingAdmissionPolicy</b> is a rule the API server runs on every request, written in a small expression language (CEL). This one says: <b>spec.owner must be the caller's own username</b>, and the name must be <code>dev-&lt;owner&gt;</code>. For delete it checks the object being removed.</li><li><code>matchConditions</code> makes the rule apply <b>only to developers</b>, that is, members of a <code>team-*</code> group. Crossplane itself is a system account that updates these objects all the time, and it must not be blocked; platform admins are not developers either. <b>Developers are checked; controllers and admins are not.</b> (A common mistake is to exempt only <code>system:masters</code>. In this cluster the admin belongs to a different group, so that rule would have blocked the admin too. Test the exemption, not just the rule.)</li><li>Now the same requests are <b>refused, with a reason Priya can read</b>. Creating her own still works, and so does the admin.</li><li>The role answers what may you touch. The policy answers whose is it. <b>You need both.</b></li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Both attempts print <code>denied:</code> with the owner message, Priya's own environment is accepted, and the admin can still create and delete one for Sam.</p></section><section class="step" id="l7"><div class="meta"><b>Step 7</b> · Slide 12, ~5 min · run from devex-lab/</div><h3>Bad requests never get in</h3><div class="say"><div class="lbl">Say</div><p>Send three invalid requests and read the raw errors.</p></div><div class="do"><div class="lbl">Type · Try them</div><pre>who="--as=priya --as-group=team-checkout"
+cat &gt; bad-size.yaml &lt;&lt;'EOF'
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Environment
+metadata: {name: dev-test}
+spec: {owner: priya, size: huge}
+EOF
+cat &gt; bad-owner.yaml &lt;&lt;'EOF'
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Environment
+metadata: {name: dev-test}
+spec: {owner: "Priya!"}
+EOF
+cat &gt; no-owner.yaml &lt;&lt;'EOF'
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Environment
+metadata: {name: dev-nobody}
+spec: {size: small}
+EOF
+for f in bad-size bad-owner no-owner; do echo "--- $f"; kubectl apply -f $f.yaml $who 2&gt;&amp;1 | cut -c1-230; done</pre><div class="lbl">Expect</div><pre>--- bad-size
+The Environment "dev-test" is invalid: spec.size: Unsupported value: "huge": supported values: "small", "medium"
+--- bad-owner
+The Environment "dev-test" is invalid: spec.owner: Invalid value: "Priya!": spec.owner in body should match '^[a-z][a-z0-9-]*$'
+--- no-owner
+The Environment "dev-nobody" is invalid: spec.owner: Required value</pre></div><div class="lbl">Explain</div><ul><li>The <b>schema</b> refuses all three <b>before the policy even runs</b>: a size that is not allowed, an owner that is not a valid username, and a missing required field. Nothing reached Crossplane.</li><li>The messages are accurate, but they are the <b>API server's words</b>: "Unsupported value", "spec.owner in body should match". A developer who has not met Kubernetes will not know what to do with them.</li><li>That is what the <b>command line</b> is for. It cannot make the API safer. It can make the API <b>kinder</b>.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Three different messages: an unsupported value for <code>size</code>, a pattern mismatch for <code>owner</code>, and a required field missing.</p></section><section class="step" id="l8"><div class="meta"><b>Step 8</b> · Slide 13, ~8 min · run from devex-lab/</div><h3>Write the command line</h3><div class="cue"><b>Open with Priya:</b> Monday 13:00. Marco notices that Priya has to remember three different tools and their flags. He wraps them in one command.</div><div class="say"><div class="lbl">Say</div><p>Wrap both platform APIs in one small command, <code>fb</code>, with help, friendly errors, and JSON output.</p></div><div class="do"><div class="lbl">Type · Write the command</div><pre>mkdir -p .
+cat &gt; fb &lt;&lt;'EOF'
+#!/usr/bin/env python3
+"""fb: the Fastbite platform command line. Talks to the platform's APIs through kubectl."""
+import argparse, json, os, subprocess, sys
+
+VERSION = "0.1.0"
+
+def identity_flags():
+    # In the lab, FB_USER and FB_GROUP stand in for "who is logged in".
+    user, group = os.environ.get("FB_USER"), os.environ.get("FB_GROUP")
+    return (["--as", user] if user else []) + (["--as-group", group] if group else [])
+
+def kube(*args, stdin=None):
+    p = subprocess.run(["kubectl", *identity_flags(), *args], input=stdin, capture_output=True, text=True)
+    return p.returncode, p.stdout, p.stderr
+
+def me():
+    if os.environ.get("FB_USER"): return os.environ["FB_USER"]
+    out = subprocess.run(["kubectl", "config", "view", "--minify", "-o", "jsonpath={.contexts[0].context.user}"],
+                         capture_output=True, text=True).stdout.strip()
+    return out or "unknown"
+
+def fail(message, hint=None, code=1):
+    print(f"error: {message}", file=sys.stderr)
+    if hint: print(f"hint:  {hint}", file=sys.stderr)
+    sys.exit(code)
+
+def translate(stderr):
+    """Turn an API refusal into a message a developer can act on."""
+    s = stderr.strip()
+    if "Unsupported value" in s and "size" in s: return "size must be small or medium", "try: fb env create --size small"
+    if "can only manage your own" in s: return "that environment belongs to someone else", "see yours with: fb env list"
+    if "must be dev-" in s: return "environment names are dev-&lt;your username&gt;", "fb env create picks the right name for you"
+    if "forbidden" in s: return "you are not allowed to do that", "check who you are with: fb whoami"
+    if "NotFound" in s or "not found" in s: return "not found", "see what exists with: fb env list"
+    return (s.splitlines()[-1] if s else "the platform refused the request"), None
+
+def table(rows, header):
+    widths = [max(len(str(r[i])) for r in [header] + rows) for i in range(len(header))]
+    for r in [header] + rows: print("  ".join(str(c).ljust(w) for c, w in zip(r, widths)).rstrip())
+
+def env_create(a):
+    user = me(); name = f"dev-{user}"
+    manifest = json.dumps({"apiVersion": "platform.fastbite.io/v1alpha1", "kind": "Environment", "metadata": {"name": name},
+                           "spec": {"owner": user, "size": a.size}})
+    rc, out, err = kube("apply", "-f", "-", stdin=manifest)
+    if rc: fail(*translate(err))
+    rc, out, err = kube("wait", f"environment/{name}", "--for=condition=Ready", "--timeout=120s")
+    if rc: fail("the environment was requested but is not ready yet", f"check later with: fb env list")
+    print(f"ready: namespace {name} ({a.size}). Try: kubectl -n {name} get pods")
+
+def env_list(a):
+    rc, out, err = kube("get", "environments", "-o", "json")
+    if rc: fail(*translate(err))
+    items = json.loads(out)["items"]
+    rows = []
+    for i in items:
+        ready = next((c["status"] for c in i.get("status", {}).get("conditions", []) if c["type"] == "Ready"), "Unknown")
+        rows.append({"name": i["metadata"]["name"], "owner": i["spec"]["owner"], "size": i["spec"].get("size", "small"), "ready": ready})
+    if a.output == "json": print(json.dumps(rows, indent=2)); return
+    table([[r["name"], r["owner"], r["size"], r["ready"]] for r in rows], ["NAME", "OWNER", "SIZE", "READY"])
+
+def env_delete(a):
+    name = a.name or f"dev-{me()}"
+    rc, out, err = kube("delete", "environment", name, "--wait=false")
+    if rc: fail(*translate(err))
+    print(f"deleting {name}")
+
+def db_create(a):
+    manifest = json.dumps({"apiVersion": "platform.fastbite.io/v1alpha1", "kind": "Database",
+                           "metadata": {"name": a.name, "namespace": a.namespace}, "spec": {"size": a.size}})
+    rc, out, err = kube("apply", "-f", "-", stdin=manifest)
+    if rc: fail(*translate(err))
+    print(f"requested database {a.name} in {a.namespace} ({a.size})")
+
+def db_list(a):
+    rc, out, err = kube("-n", a.namespace, "get", "databases", "-o", "json")
+    if rc: fail(*translate(err))
+    rows = [[i["metadata"]["name"], i["spec"].get("size", "small")] for i in json.loads(out)["items"]]
+    table(rows, ["NAME", "SIZE"])
+
+def whoami(a):
+    print(f"user:  {me()}")
+    print(f"group: {os.environ.get('FB_GROUP', '(from your login)')}")
+
+def explain(a):
+    rc, out, err = kube("explain", {"env": "environment", "db": "database"}[a.what] + ".spec")
+    if rc: fail(*translate(err))
+    print(out.rstrip())
+
+def main():
+    p = argparse.ArgumentParser(prog="fb", description="Fastbite platform CLI. Ask the platform for what you need.")
+    p.add_argument("--version", action="version", version=f"fb {VERSION}")
+    sub = p.add_subparsers(dest="cmd", required=True, metavar="&lt;command&gt;")
+    env = sub.add_parser("env", help="personal environments").add_subparsers(dest="sub", required=True, metavar="&lt;action&gt;")
+    c = env.add_parser("create", help="create your own environment"); c.add_argument("--size", choices=["small", "medium"], default="small"); c.set_defaults(fn=env_create)
+    l = env.add_parser("list", help="list environments"); l.add_argument("-o", "--output", choices=["table", "json"], default="table"); l.set_defaults(fn=env_list)
+    d = env.add_parser("delete", help="delete your environment"); d.add_argument("name", nargs="?"); d.set_defaults(fn=env_delete)
+    db = sub.add_parser("db", help="databases").add_subparsers(dest="sub", required=True, metavar="&lt;action&gt;")
+    c = db.add_parser("create", help="request a database"); c.add_argument("name"); c.add_argument("--size", choices=["small", "medium"], default="small"); c.add_argument("-n", "--namespace", default="checkout"); c.set_defaults(fn=db_create)
+    l = db.add_parser("list", help="list databases"); l.add_argument("-n", "--namespace", default="checkout"); l.set_defaults(fn=db_list)
+    sub.add_parser("whoami", help="show who you are to the platform").set_defaults(fn=whoami)
+    e = sub.add_parser("explain", help="describe a platform resource"); e.add_argument("what", choices=["env", "db"]); e.set_defaults(fn=explain)
+    a = p.parse_args(); a.fn(a)
+
+if __name__ == "__main__":
+    main()
+EOF
+chmod +x fb
+wc -l fb</pre><div class="lbl">Expect</div><pre>106 fb</pre><div class="lbl">Type · Read its help</div><pre>./fb --help
+echo
+./fb env --help | head -8</pre><div class="lbl">Expect</div><pre>usage: fb [-h] [--version] &lt;command&gt; ...
+
+Fastbite platform CLI. Ask the platform for what you need.
+
+positional arguments:
+  &lt;command&gt;
+    env       personal environments
+    db        databases
+    whoami    show who you are to the platform
+    explain   describe a platform resource
+… (12 more lines)</pre></div><div class="lbl">Explain</div><ul><li><code>fb</code> is about <b>120 lines of Python</b> and no libraries. It does not hold any secret or any power of its own: it calls <code>kubectl</code> with <b>the developer's own identity</b>, so the API, the role and the policy you just wrote still decide everything. <b>A CLI is a friendlier door into the same room.</b></li><li>Look at how it is organised: <b>nouns and verbs</b> (<code>fb env create</code>, <code>fb db list</code>), <b>help on every level</b>, and the same words the API uses. A developer who learns one command can guess the next.</li><li>In the lab, <code>FB_USER</code> and <code>FB_GROUP</code> stand in for being logged in. A real CLI reads the identity from the developer's kubeconfig.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>fb --help</code> lists <code>env</code>, <code>db</code>, <code>whoami</code> and <code>explain</code>, and <code>fb env --help</code> lists <code>create</code>, <code>list</code> and <code>delete</code>.</p></section><section class="step" id="l9"><div class="meta"><b>Step 9</b> · Slides 14–15, ~9 min · run from devex-lab/</div><h3>Use it, and break it</h3><div class="cue"><b>Open with Priya:</b> Monday 14:00. Priya types one command. Her environment is there before she has finished reading the help text.</div><div class="say"><div class="lbl">Say</div><p>Do Priya's day with the command line, then make it fail on purpose.</p></div><div class="do"><div class="lbl">Type · Create, list and ask for a database</div><pre>export FB_USER=priya FB_GROUP=team-checkout
+kubectl delete environment dev-priya --wait=true &gt; /dev/null
+for i in $(seq 1 90); do kubectl get ns dev-priya &gt; /dev/null 2&gt;&amp;1 || break; sleep 1; done
+./fb whoami
+echo "--- create"
+start=$SECONDS
+./fb env create
+echo "took $((SECONDS-start)) s"
+echo "--- list"
+./fb env list
+echo "--- a database"
+./fb db create loyalty-db
+./fb db list</pre><div class="lbl">Expect</div><pre>user:  priya
+group: team-checkout
+--- create
+ready: namespace dev-priya (small). Try: kubectl -n dev-priya get pods
+took 0 s
+--- list
+NAME       OWNER  SIZE   READY
+dev-marco  marco  small  True
+dev-priya  priya  small  True
+--- a database
+… (4 more lines)</pre><div class="lbl">Type · Make it fail</div><pre>export FB_USER=priya FB_GROUP=team-checkout
+echo "--- a size that does not exist"
+./fb env create --size huge; echo "exit code: $?"
+echo "--- somebody else's environment"
+./fb env delete dev-marco; echo "exit code: $?"
+echo "--- one that does not exist"
+./fb env delete dev-nobody; echo "exit code: $?"</pre><div class="lbl">Expect</div><pre>--- a size that does not exist
+usage: fb env create [-h] [--size {small,medium}]
+fb env create: error: argument --size: invalid choice: 'huge' (choose from 'small', 'medium')
+exit code: 2
+--- somebody else's environment
+error: that environment belongs to someone else
+hint:  see yours with: fb env list
+exit code: 1
+--- one that does not exist
+error: not found
+… (2 more lines)</pre></div><div class="lbl">Explain</div><ul><li>Compare with Module 9: there Priya ran a script she had to <b>find, read and trust</b>. Here she types <code>fb env create</code> and gets the environment, <b>with the quota, the security profile and her own access</b>, and it refuses anyone else's.</li><li>The same command line also asks for a <b>database</b>, the API from Module 4. One tool, two platform APIs.</li><li>Now the failures. Compare them with the <b>raw errors</b> from the previous step: <code>error:</code> says what went wrong in plain words, and <code>hint:</code> says <b>what to do next</b>. And look at the exit code: <code>2</code> for a mistake in the command, <code>1</code> for a request the platform refused. <b>A script can tell them apart.</b></li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The environment is ready and listed, the database is requested, and the three failures print <code>error:</code> and <code>hint:</code> lines with exit codes <code>2</code>, <code>1</code>, <code>1</code>.</p></section><section class="step" id="l10"><div class="meta"><b>Step 10</b> · Slide 16, ~5 min · run from devex-lab/</div><h3>Make it scriptable</h3><div class="say"><div class="lbl">Say</div><p>Use the JSON output and the exit codes to build something on top of the CLI.</p></div><div class="do"><div class="lbl">Type · Count the ready environments</div><pre>export FB_USER=priya FB_GROUP=team-checkout
+./fb env list -o json | python3 -c "
+import json, sys
+rows = json.load(sys.stdin)
+for r in rows: print(r['name'], r['size'], r['ready'])
+print(len(rows), 'environments,', sum(r['ready'] == 'True' for r in rows), 'ready')"
+if ./fb env delete dev-marco 2&gt;/dev/null; then echo "deleted"; else echo "script knows it failed (exit $?)"; fi</pre><div class="lbl">Expect</div><pre>dev-marco small True
+dev-priya small True
+2 environments, 2 ready
+script knows it failed (exit 1)</pre><div class="lbl">Type · Clean up the database</div><pre>kubectl -n checkout delete database loyalty-db --as=priya --as-group=team-checkout | cut -c1-70</pre><div class="lbl">Expect</div><pre>database.platform.fastbite.io "loyalty-db" deleted from checkout names</pre></div><div class="lbl">Explain</div><ul><li><code>-o json</code> gives a script <b>data instead of a table</b>. Tables are for people; JSON is for programs. A CLI that offers both can be used by a person today and a pipeline tomorrow.</li><li>The exit code decides the <code>if</code>. The attempt to delete Marco's environment fails, <b>so the script knows</b>, without parsing any text.</li><li>These two details, <b>a machine-readable output and honest exit codes</b>, are what separate a CLI people use from a CLI that other tools can use.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The listing shows the environments with a count, and the script prints that the deletion failed.</p></section><section class="step" id="l11"><div class="meta"><b>Step 11</b> · Slide 17, ~7 min · run from devex-lab/</div><h3>Change the API without breaking anyone</h3><div class="cue"><b>Open with Priya:</b> Monday 15:30. A request arrives for a time limit on environments. Marco adds it, and nobody has to change anything.</div><div class="say"><div class="lbl">Say</div><p>Add a new optional field with a default, and check that existing environments and the CLI keep working.</p></div><div class="do"><div class="lbl">Type · Add &lt;code&gt;ttlHours&lt;/code&gt;</div><pre>echo "before: ttlHours is '$(kubectl get environment dev-priya -o jsonpath='{.spec.ttlHours}')'"
+python3 - &lt;&lt;'PY'
+s = open("environment-xrd.yaml").read()
+s = s.replace("                  default: small\n", "                  default: small\n                ttlHours:\n                  type: integer\n                  description: Hours before the platform may remove it.\n                  minimum: 1\n                  maximum: 72\n                  default: 24\n")
+open("environment-xrd.yaml", "w").write(s)
+PY
+grep -n -A6 "ttlHours" environment-xrd.yaml | head -8
+kubectl apply -f environment-xrd.yaml
+sleep 8
+echo "after:  ttlHours is '$(kubectl get environment dev-priya -o jsonpath='{.spec.ttlHours}')'"
+export FB_USER=priya FB_GROUP=team-checkout
+./fb env list</pre><div class="lbl">Expect</div><pre>before: ttlHours is ''
+37:                ttlHours:
+38-                  type: integer
+39-                  description: Hours before the platform may remove it.
+40-                  minimum: 1
+41-                  maximum: 72
+42-                  default: 24
+43-            status:
+compositeresourcedefinition.apiextensions.crossplane.io/environments.platform.fastbite.io configured
+after:  ttlHours is '24'
+… (3 more lines)</pre></div><div class="lbl">Explain</div><ul><li>Environments already exist, and Priya's CLI already works. The new field is <b>optional</b> and has a <b>default</b> of 24, so an object that does not mention it simply reads as 24.</li><li><b>Adding an optional field with a default is safe.</b> Renaming a field, removing one, or making a new field required is <b>not</b>: that would break every request already written. A platform API is a promise, and breaking it costs the trust of every team that built on it.</li><li>Notice what did <b>not</b> change: <code>fb</code> was not edited and nobody was asked to upgrade. When a change does have to break something, the way out is a <b>new version</b> of the API (<code>v1beta1</code>) served beside the old one, with time to move.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Before, <code>ttlHours</code> is empty; after, it reads <code>24</code> on the existing environment, and <code>fb env list</code> still works.</p></section><section class="step" id="l12"><div class="meta"><b>Step 12</b> · Slide 18, ~5 min · run from devex-lab/</div><h3>Record the capability, and clean up</h3><div class="say"><div class="lbl">Say</div><p>Update the inventory and snapshot, then remove the demo environments.</p></div><div class="do"><div class="lbl">Type · Inventory and snapshot</div><pre>sed -i 's/^cli_api,\(.*\),planned$/cli_api,\1,built/' ../arch-lab/capabilities.csv
+(cd ../arch-lab &amp;&amp; ./coverage.sh)
+built=$(awk -F, 'NR&gt;1 &amp;&amp; $5=="built"' ../arch-lab/capabilities.csv | wc -l); total=$(($(wc -l &lt; ../arch-lab/capabilities.csv)-1))
+kubectl -n platform-system patch configmap platform-architecture --type merge \
+  -p "{\"data\":{\"capabilities_built\":\"$built/$total\",\"platform_apis\":\"Database, Environment (Crossplane), owner policy (ValidatingAdmissionPolicy), CLI fb 0.1.0\",\"next_slice\":\"observability\"}}"
+kubectl -n platform-system get cm platform-architecture -o jsonpath='{.data.platform_apis}'; echo</pre><div class="lbl">Expect</div><pre>developer-control      4/4 built  [####]
+integration-delivery   3/3 built  [###]
+monitoring-logging     0/1 built  [.]
+resource               3/4 built  [###.]
+security               1/2 built  [#.]
+configmap/platform-architecture patched
+Database, Environment (Crossplane), owner policy (ValidatingAdmissionPolicy), CLI fb 0.1.0</pre><div class="lbl">Type · Remove the demo environments</div><pre>kubectl delete environment dev-priya dev-marco --wait=false | cut -c1-70
+for i in $(seq 1 90); do kubectl get ns dev-priya dev-marco &gt; /dev/null 2&gt;&amp;1 || break; sleep 1; done
+kubectl get ns --no-headers | awk '{print $1}' | grep -E "^dev-" || echo "no personal environments left"
+kubectl get environments 2&gt;&amp;1 | head -2</pre><div class="lbl">Expect</div><pre>environment.platform.fastbite.io "dev-priya" deleted
+environment.platform.fastbite.io "dev-marco" deleted
+no personal environments left
+No resources found</pre></div><div class="lbl">Explain</div><ul><li><code>developer-control</code> reaches <b>4/4</b>: golden paths, portal, development environments, and now <b>APIs and CLIs</b>. The whole developer-facing plane exists.</li><li>The platform's <b>APIs stay installed</b>: the Environment API, the owner policy and the roles are the platform's now. Only the demo environments are removed.</li><li>Next, the platform needs to know <b>what is happening inside it</b>. Module 11 adds observability.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Coverage shows <code>developer-control</code> at <b>4/4</b>, and no personal environments remain.</p></section><h2 id="notes">Part 3: Teaching notes</h2><div class="card"><h3>Where students get stuck</h3><div class="warn">Step 5 deliberately lets Priya delete Marco's environment. Pause on it and ask the room why it was allowed before showing the fix.</div><div class="warn">The role says what you may touch; the policy says whose it is. Students confuse the two. Say it as a sentence.</div><div class="warn">The CLI takes the identity from FB_USER in the lab. Say clearly that a real CLI reads it from the kubeconfig.</div><div class="warn">Do not turn this into a Crossplane lecture. The lesson is the API design and the interface, not the templating.</div></div><div class="card"><h3>Questions you will be asked</h3><dl class="faq"><dt>Why not build a web service for the API?</dt><dd>The Kubernetes API already gives you authentication, authorization, validation, versioning, watch and documentation. A custom service would have to rebuild all of it.</dd><dt>Should the CLI be a kubectl plugin?</dt><dd>It could be. Naming the file kubectl-fb is enough. The lab uses a plain command to keep the path obvious.</dd><dt>What if we need to break the API?</dt><dd>Serve a new version beside the old one and give teams time to move. Never change a field's meaning in place.</dd><dt>Why does the policy exempt system accounts?</dt><dd>Controllers update these objects constantly and must not be blocked. People are checked, controllers are not.</dd></dl></div><div class="card"><h3>How to close</h3><p>Run the CLI once more and read the exit codes aloud. <i>"One command, safe by default, and a script can use it."</i></p><h3>Homework</h3><p>List the three things your developers ask for most often. Sketch each as a two-field API.</p></div></main></div></body></html>
