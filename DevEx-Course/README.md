@@ -36,3 +36,6 @@ startup — and one growing artifact: the `fastbite-platform` cluster. Every mod
 
 Rebuild any module with `python3 build/m01_lab.py` (needs Docker, kind, kubectl, helm; set `PE_BIN` to a directory holding them if they are not on `PATH`). Open `Module01-Platform-Mindset/demo.html` in a browser to start. See [SANDBOX-NOTES.md](SANDBOX-NOTES.md) for how the
 labs were verified.
+
+## Video
+- Module 1 narrated video (10 min): [Module01-Video.mp4](Module01-Platform-Mindset/Module01-Video.mp4), chapters in [Module01-Video-chapters.txt](Module01-Platform-Mindset/Module01-Video-chapters.txt). Narration is synthetic speech (Piper, `en_US-lessac-medium`) reading the instructor transcript over the real slides and lab pages. Generator: `build/video/`.
