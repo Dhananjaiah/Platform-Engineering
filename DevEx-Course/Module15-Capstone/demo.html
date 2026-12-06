@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 15 Lab — Capstone: onboard a team, end to end</title><style>:root{--paper:#faf8f4;--card:#fff;--ink:#1f2328;--mute:#69707a;--rule:#e4dfd5;--brand:#0f766e;--brand-d:#0b4f4a;--amber:#b45309;--amber-bg:#fff7e6;--ok:#15803d;--ok-bg:#ecf8f0;--term:#12171d;--term-bar:#1d252e;--term-ink:#d7e3ea;--out-bg:#f1efe9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--brand)}p,li,.goal,.ct{overflow-wrap:anywhere}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#efece4;padding:1px 6px;border-radius:5px}
+header.top{background:#10231f;color:#e8f4f1;border-bottom:6px solid var(--brand)}
+header.top .in{max-width:1180px;margin:0 auto;padding:40px 28px 30px}
+.eyebrow{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#6ee7d8}
+header.top h1{margin:8px 0 10px;font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:800}
+header.top p{margin:0;max-width:760px;color:#bcd7d2}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{border:1px solid #2f5a53;border-radius:6px;padding:3px 11px;font:12.5px ui-monospace,Menlo,monospace;color:#9fd8cf}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:26px 16px 40px 28px;border-right:1px solid var(--rule)}
+nav.side .grp{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+nav.side a{display:flex;gap:10px;padding:6px 0;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.35;border-bottom:1px dashed var(--rule)}
+nav.side a:hover{color:var(--brand)}nav.side .n{flex:0 0 20px;color:var(--brand);font-weight:800}
+main{padding:30px 34px 100px;min-width:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:4px 14px 14px 4px;border-left:5px solid var(--brand);padding:20px 26px;margin-bottom:26px}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--brand-d)}.rules{margin:0;padding-left:20px}
+.step{position:relative;margin:0 0 34px;padding:0 0 0 76px;scroll-margin-top:14px}
+.step::before{content:"";position:absolute;left:27px;top:62px;bottom:-34px;width:2px;background:var(--rule)}
+.step:last-of-type::before{display:none}
+.step-num{position:absolute;left:0;top:0;width:56px;height:56px;border:3px solid var(--brand);border-radius:16px 16px 16px 4px;display:grid;place-items:center;font:800 24px ui-monospace,Menlo,monospace;color:var(--brand);background:var(--paper)}
+.step-top{display:block}.step-top h2{margin:2px 0 6px;font-size:22px;line-height:1.25;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font:12px ui-monospace,Menlo,monospace;color:var(--mute);border:1px solid var(--rule);border-radius:4px;padding:0 8px}
+.goal{margin:14px 0 6px;font-size:16px}.folder{font-size:12.5px;color:var(--mute);margin:0 0 4px}
+.story{background:var(--amber-bg);border:1px dashed #e3b45f;border-radius:10px;padding:10px 16px;margin:14px 0}
+.story-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.code{margin:12px 0 0;border-radius:10px 10px 0 0;overflow:hidden;background:var(--term);box-shadow:0 1px 0 #000 inset}
+.code-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 8px 5px 14px;background:var(--term-bar);color:#8fa3b0;font:12px ui-monospace,Menlo,monospace}
+.code-bar span::before{content:"$ ";color:#6ee7d8}
+.copy{background:transparent;color:#c7d8e0;border:1px solid #3a4856;border-radius:5px;padding:2px 10px;font:12px ui-monospace,Menlo,monospace;cursor:pointer}
+.copy:hover{background:#2a3643}.copy.done{color:#6ee7d8;border-color:#6ee7d8}
+.code pre{margin:0;padding:13px 16px;color:var(--term-ink);overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.output{margin:0 0 6px;background:var(--out-bg);border:1px solid var(--rule);border-top:0;border-radius:0 0 10px 10px}
+.output-label{font:800 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px 14px 0}
+.output.real .output-label::after{content:"  ·  real captured output";color:var(--ok);letter-spacing:.04em;text-transform:none;font-weight:700}
+.output pre{margin:0;padding:6px 14px 12px;overflow-x:auto;font:12.7px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#2d3339}
+.code + .code{margin-top:18px}
+.why{margin:18px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--brand)}
+.why-label{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-d)}.why ul{margin:6px 0;padding-left:18px}.why li{margin:5px 0}
+.check{margin-top:16px;display:flex;gap:12px;align-items:baseline;background:var(--ok-bg);border:1px solid #bfe3cb;border-radius:8px;padding:9px 14px}
+.check>span{font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+@media(max-width:820px){.wrap{display:block}nav.side{display:none}main{padding:20px 16px 80px}.step{padding-left:0}.step::before{display:none}.step-num{position:static;margin-bottom:8px}}
+
+.file{display:none}
+.story{background:#fff8e8;border:1px solid #f0dcae;border-left:5px solid #e0a526;border-radius:8px;padding:12px 18px;margin:14px 0}
+.story .story-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#a06d00}
+.output.real .output-label::after{content:" · captured from a real run";color:var(--good);text-transform:none;letter-spacing:0;font-weight:600}
+.file{margin:12px 0;border-radius:8px;overflow:hidden;background:var(--code)}
+</style></head><body>
+<header class="top"><div class="in"><div class="eyebrow">Platform Engineering &amp; DevEx · Module 15</div><h1>Module 15 Lab — Capstone: onboard a team, end to end</h1>
+<p>Bring a brand-new team onto the whole platform and prove it works: a readiness review that fails first, an onboarding command, a first service, a database, and a test that catches regressions.</p><div class="meta"><span>Level: advanced</span><span>~90 min</span><span>Needs: Modules 1–14, kubectl, Python 3</span><span>Uses: everything the course built</span></div></div></header>
+<div class="wrap"><nav class="side"><div class="grp">Lab steps</div><a href="#step-1"><span class="n">1</span><span>Meet the new team, and check the platform</span></a><a href="#step-2"><span class="n">2</span><span>Write the readiness review, and run it on a team that does not exist yet</span></a><a href="#step-3"><span class="n">3</span><span>Onboard the team</span></a><a href="#step-4"><span class="n">4</span><span>Ship the first service</span></a><a href="#step-5"><span class="n">5</span><span>Ask for the database</span></a><a href="#step-6"><span class="n">6</span><span>Does the review catch regressions?</span></a><a href="#step-7"><span class="n">7</span><span>Write up the journey, and clean up</span></a></nav><main>
+<div class="card"><h2>The story so far</h2><p>A new team, <b>Loyalty</b>, starts on Monday. Marco's promise: <i>they will be live by lunch, and I can prove they are safe.</i> The proof is a <b>fourteen-check readiness review</b> anyone can run. It fails at 09:20 and passes by lunch.</p></div>
+<section class="step" id="step-1"><div class="step-top"><div class="step-num">1</div><div><h2>Meet the new team, and check the platform</h2><div class="tags"><span>Slide 3</span><span>~3 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 09:00.</b> A new team, Loyalty, starts. Marco's pitch to the CTO: <i>"They will be live by lunch, and I can prove they are safe."</i> The proof is a review that anyone can run.</div><p class="goal"><b>Goal:</b> Confirm what the platform offers, and meet the team that is about to use all of it for the first time.</p><div class="folder">Run from: <code>folder that holds arch-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>(cd arch-lab &amp;&amp; ./coverage.sh)
+kubectl get validatingadmissionpolicy --no-headers | awk '{print $1}'
+kubectl api-resources --api-group=platform.fastbite.io --no-headers | awk '{print $1}'
+kubectl get ns --no-headers -l team | awk '{print $1}' | tr '\n' ' '; echo</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>developer-control      4/4 built  [####]
+integration-delivery   3/3 built  [###]
+monitoring-logging     1/1 built  [#]
+resource               3/4 built  [###.]
+security               2/2 built  [##]
+approved-images
+databases
+catalog checkout payments</pre></div><div class="code"><div class="code-bar"><span>Create this module's lab folder</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p capstone-lab &amp;&amp; cd capstone-lab &amp;&amp; date +%s &gt; .t0 &amp;&amp; echo "now in: $(basename "$PWD")"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>now in: capstone-lab</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Fourteen modules of parts: a cluster, tenancy, an infrastructure API, a portal, golden paths, a pipeline, GitOps, environments, a CLI, monitoring, security, a product view and an assistant. The capstone asks <b>one question: do they work together, for someone who was not there when you built them?</b></li><li>The new team is <b>Loyalty</b>: four developers building a points service. Nobody on Loyalty has read this course. They have a goal (<i>ship the points API with its database</i>) and one rule from the platform team: <b>every team passes the same readiness review before it goes live</b>.</li><li>The clock starts now. The last step prints how long the whole journey took.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Coverage shows every plane built (messaging is marked <code>later</code>), the policy and Database API are listed, and three teams exist.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Write the readiness review, and run it on a team that does not exist yet</h2><div class="tags"><span>Slides 5–6</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 09:20.</b> Before anyone touches a cluster, Marco writes down what "ready" means. If it is not testable, it is an opinion.</div><p class="goal"><b>Goal:</b> Turn "is this team ready?" into fourteen checks that anyone can run, and watch it fail first.</p><div class="folder">Run from: <code>capstone-lab/</code></div><div class="code"><div class="code-bar"><span>Write the review</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; readiness.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# Production-readiness review for a team on the Fastbite platform. Usage: readiness.sh &lt;team&gt;
+T=${1:?usage: readiness.sh &lt;team&gt;}
+DEV="--as=dev-$T --as-group=team-$T"
+pass=0; fail=0
+check() { local name=$1 fn=$2
+  if $fn &gt;/dev/null 2&gt;&amp;1; then printf 'PASS  %s\n' "$name"; pass=$((pass+1)); else printf 'FAIL  %s\n' "$name"; fail=$((fail+1)); fi; }
+has_ns()      { kubectl get ns "$T" -o jsonpath='{.metadata.labels.team}' | grep -qx "$T"; }
+psa()         { kubectl get ns "$T" -L pod-security.kubernetes.io/enforce --no-headers | grep -q restricted; }
+quota()       { kubectl -n "$T" get resourcequota -o name | grep -q .; }
+limits()      { kubectl -n "$T" get limitrange -o name | grep -q .; }
+netpol()      { kubectl -n "$T" get networkpolicy default-deny-ingress -o name; }
+rolebinding() { kubectl -n "$T" get rolebinding team-developers -o name; }
+no_secrets()  { has_ns &amp;&amp; ! kubectl auth can-i get secrets -n "$T" $DEV; }
+no_neighbour(){ has_ns &amp;&amp; ! kubectl auth can-i get pods -n checkout $DEV; }
+no_weaken()   { has_ns &amp;&amp; ! kubectl auth can-i delete networkpolicies -n "$T" $DEV &amp;&amp; ! kubectl auth can-i delete resourcequotas -n "$T" $DEV; }
+workload()    { [ "$(kubectl -n "$T" get deploy -o name | wc -l)" -gt 0 ]; }
+defaults()    { kubectl -n "$T" get deploy -o json | python3 -c '
+import json, sys
+items = json.load(sys.stdin)["items"]; ok = bool(items)
+for x in items:
+    s = x["spec"]["template"]["spec"]; c = s["containers"][0]
+    ok = ok and bool(s.get("securityContext", {}).get("runAsNonRoot") or c.get("securityContext", {}).get("runAsNonRoot")) \
+        and bool(c.get("resources", {}).get("limits")) and "readinessProbe" in c \
+        and ":" in c["image"].split("/")[-1] and not c["image"].endswith(":latest")
+sys.exit(0 if ok else 1)'; }
+image_rule()  { has_ns &amp;&amp; kubectl create deployment probe --image=nginx:latest -n "$T" $DEV --dry-run=server 2&gt;&amp;1 | grep -q "denied request"; }
+db_ready()    { kubectl -n "$T" get database -o jsonpath='{.items[*].status.conditions[?(@.type=="Ready")].status}' | grep -q True; }
+db_random()   { dbs=$(kubectl -n "$T" get database -o name | cut -d/ -f2); [ -n "$dbs" ] || return 1
+  for db in $dbs; do
+    uid=$(kubectl -n "$T" get database "$db" -o jsonpath='{.metadata.uid}')
+    derived=$(printf '%s-fastbite' "$uid" | sha256sum | cut -c1-24)
+    real=$(kubectl -n "$T" get secret "$db-credentials" -o jsonpath='{.data.password}' | base64 -d)
+    [ -n "$real" ] &amp;&amp; [ "$real" != "$derived" ] || return 1
+  done; }
+check "namespace exists and belongs to the team"        has_ns
+check "pod security is restricted"                      psa
+check "team has a resource quota"                       quota
+check "containers get default limits"                   limits
+check "other teams are kept out (default deny)"         netpol
+check "the team's group is bound to the developer role" rolebinding
+check "developers cannot read secrets"                  no_secrets
+check "developers cannot reach other teams' namespaces" no_neighbour
+check "developers cannot weaken their own guardrails"   no_weaken
+check "the team runs at least one workload"             workload
+check "every workload follows the golden-path defaults" defaults
+check "an unapproved image is refused"                  image_rule
+check "the team's database is ready"                    db_ready
+check "database passwords are random, not derived"      db_random
+echo "--- $pass of $((pass+fail)) checks pass for team $T"
+[ "$fail" -eq 0 ]
+EOF
+chmod +x readiness.sh</code></pre></div><div class="code"><div class="code-bar"><span>Run it before anything exists</span><button class="copy" type="button">Copy</button></div><pre><code>./readiness.sh loyalty</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>FAIL  namespace exists and belongs to the team
+FAIL  pod security is restricted
+FAIL  team has a resource quota
+FAIL  containers get default limits
+FAIL  other teams are kept out (default deny)
+FAIL  the team's group is bound to the developer role
+FAIL  developers cannot read secrets
+FAIL  developers cannot reach other teams' namespaces
+FAIL  developers cannot weaken their own guardrails
+FAIL  the team runs at least one workload
+FAIL  every workload follows the golden-path defaults
+FAIL  an unapproved image is refused
+FAIL  the team's database is ready
+FAIL  database passwords are random, not derived
+--- 0 of 14 checks pass for team loyalty</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>A <b>readiness review</b> is a test suite for a team's setup. Each check is one sentence with a yes or no answer. Fourteen checks cover the platform's promises: <b>tenancy</b> (Module 3), <b>security</b> (Module 12), <b>defaults</b> (Modules 6 and 13), <b>data</b> (Modules 4 and 12).</li><li>It fails first, on purpose. <b>A test that has never failed has not been shown to test anything.</b> Look at the three checks about what developers <i>cannot</i> do: they would pass trivially for a team that does not exist, because "cannot" is true of nothing. The script first checks that the namespace exists, so they fail too. <b>Negative checks need a positive precondition.</b></li><li>The script uses only <code>kubectl</code> and a little Python. It could run in a pipeline, in a portal, or on a schedule. A portal scorecard (Module 5) is this same idea with a better face.</li><li>Notice the checks <b>use a developer's identity</b> where the question is about a developer: <code>dev-loyalty</code> in group <code>team-loyalty</code>. The review tests the platform <b>from the user's side</b>, as Module 12 taught.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">All fourteen checks print <code>FAIL</code>, and the last line says <code>0 of 14 checks pass</code>.</div></div></section><section class="step" id="step-3"><div class="step-top"><div class="step-num">3</div><div><h2>Onboard the team</h2><div class="tags"><span>Slide 7</span><span>~4 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 09:30.</b> Marco runs one command. Loyalty has a home before they have written a line of code, and the review shows him what is left.</div><p class="goal"><b>Goal:</b> Run the onboarding script from Module 3 for Loyalty, and run the review again.</p><div class="folder">Run from: <code>capstone-lab/</code></div><div class="code"><div class="code-bar"><span>Onboard</span><button class="copy" type="button">Copy</button></div><pre><code>(cd ../arch-lab &amp;&amp; ./onboard-team.sh loyalty) | sed 's/ serverside-applied//'</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>namespace/loyalty
+resourcequota/loyalty-quota
+limitrange/loyalty-defaults
+networkpolicy.networking.k8s.io/default-deny-ingress
+rolebinding.rbac.authorization.k8s.io/team-developers</pre></div><div class="code"><div class="code-bar"><span>Review again</span><button class="copy" type="button">Copy</button></div><pre><code>./readiness.sh loyalty</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>PASS  namespace exists and belongs to the team
+PASS  pod security is restricted
+PASS  team has a resource quota
+PASS  containers get default limits
+PASS  other teams are kept out (default deny)
+PASS  the team's group is bound to the developer role
+PASS  developers cannot read secrets
+PASS  developers cannot reach other teams' namespaces
+PASS  developers cannot weaken their own guardrails
+FAIL  the team runs at least one workload
+FAIL  every workload follows the golden-path defaults
+PASS  an unapproved image is refused
+FAIL  the team's database is ready
+FAIL  database passwords are random, not derived
+--- 10 of 14 checks pass for team loyalty</pre></div><div class="code"><div class="code-bar"><span>Note the time</span><button class="copy" type="button">Copy</button></div><pre><code>echo "onboarded after $(( $(date +%s) - $(cat .t0) )) s" | tee -a timeline.txt</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>onboarded after 2 s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>One command creates the namespace, the Pod Security level, the quota, the defaults, the network rule and the role binding. This is <b>Module 3's work paying off</b>: onboarding is <b>code</b>, so it takes seconds and is the same for every team.</li><li>The review now shows <b>ten checks passing</b>: everything about the team's <b>space</b>, including the image rule, which is a platform policy. The four that still fail are about <b>what the team has built in it</b>: a workload, its defaults, a database and its password. Those need the team to do something.</li><li>That split is useful for a platform team: <b>the platform owns the first half, the team owns the second</b>, and the review shows exactly where the line is.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Ten checks pass. The four failing ones are the workload, the defaults, the database and the password.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Ship the first service</h2><div class="tags"><span>Slides 8–9</span><span>~7 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 10:30.</b> Sam deploys. The first attempt is wrong and the platform says so in one line. The second is right, and a real web page comes back.</div><p class="goal"><b>Goal:</b> Sam, a Loyalty developer, tries a quick deploy, is refused, then ships the service the way the golden path says. Check it end to end.</p><div class="folder">Run from: <code>capstone-lab/</code></div><div class="code"><div class="code-bar"><span>A quick first try</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl create deployment points-api --image=nginx:latest -n loyalty --as=dev-loyalty --as-group=team-loyalty 2&gt;&amp;1 | sed -E 's/.*denied request: /REFUSED: /' | cut -c1-120</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Warning: would violate PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "nginx" must set se
+REFUSED: image is not from an approved source (localhost:5001/, quay.io/nginx/, postgres)</pre></div><div class="code"><div class="code-bar"><span>The golden-path version</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; points-api.yaml &lt;&lt;'EOF'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: points-api
+  labels: {app: points-api, team: loyalty}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: points-api}}
+  template:
+    metadata:
+      labels: {app: points-api, team: loyalty}
+    spec:
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: app
+          image: quay.io/nginx/nginx-unprivileged:1.31.10-alpine
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 2}
+          resources: {requests: {cpu: 25m, memory: 32Mi}, limits: {cpu: 50m, memory: 64Mi}}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: points-api}
+spec:
+  selector: {app: points-api}
+  ports: [{port: 80, targetPort: 8080}]
+EOF
+kubectl apply -n loyalty -f points-api.yaml --as=dev-loyalty --as-group=team-loyalty
+kubectl -n loyalty rollout status deploy/points-api --timeout=120s</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>deployment.apps/points-api created
+service/points-api created
+Waiting for deployment "points-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "points-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "points-api" successfully rolled out</pre></div><div class="code"><div class="code-bar"><span>Does it answer?</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl get --raw /api/v1/namespaces/loyalty/services/points-api:80/proxy/ | grep -o '&lt;title&gt;.*&lt;/title&gt;'</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>&lt;title&gt;Welcome to nginx!&lt;/title&gt;</pre></div><div class="code"><div class="code-bar"><span>Review again, and note the time</span><button class="copy" type="button">Copy</button></div><pre><code>./readiness.sh loyalty | grep -E "FAIL|checks pass"
+echo "first service ready after $(( $(date +%s) - $(cat .t0) )) s" | tee -a timeline.txt</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>FAIL  the team's database is ready
+FAIL  database passwords are random, not derived
+--- 12 of 14 checks pass for team loyalty
+first service ready after 7 s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Sam's first instinct is the one every developer has: <code>nginx:latest</code>. <b>The platform refuses it with a reason</b> (Module 12's policy), at the moment of the mistake. Nobody had to be told in advance.</li><li>The second manifest is what the <b>golden path</b> (Module 6) would generate: non-root, limits, a readiness probe, a pinned image, two replicas. It is applied <b>as Sam</b>, with Sam's permissions, so everything the platform enforces is really enforced.</li><li><b>Proving it works</b> means asking it a question. The request goes through the Kubernetes API's service proxy and the page title comes back. A deployment that is <i>Ready</i> is not necessarily <i>answering</i>.</li><li>The review now has <b>two more checks green</b>: the workload exists and follows the defaults. Only the database is left.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The first try is refused with a reason, the rollout completes, the page title is printed, and only the two database checks still fail.</div></div></section><section class="step" id="step-5"><div class="step-top"><div class="step-num">5</div><div><h2>Ask for the database</h2><div class="tags"><span>Slide 10</span><span>~5 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 11:30.</b> Sam asks for a database. Seconds later it is ready, and the review that failed at 09:20 now passes in full.</div><p class="goal"><b>Goal:</b> Request a database through the platform's API, wait for it, and run the review one last time.</p><div class="folder">Run from: <code>capstone-lab/</code></div><div class="code"><div class="code-bar"><span>Ask</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; points-db.yaml &lt;&lt;'EOF'
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Database
+metadata:
+  name: points-db
+  namespace: loyalty
+spec:
+  size: small
+EOF
+kubectl apply -f points-db.yaml --as=dev-loyalty --as-group=team-loyalty
+kubectl -n loyalty wait database/points-db --for=condition=Ready --timeout=180s</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>database.platform.fastbite.io/points-db created
+database.platform.fastbite.io/points-db condition met</pre></div><div class="code"><div class="code-bar"><span>The full review</span><button class="copy" type="button">Copy</button></div><pre><code>./readiness.sh loyalty</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>PASS  namespace exists and belongs to the team
+PASS  pod security is restricted
+PASS  team has a resource quota
+PASS  containers get default limits
+PASS  other teams are kept out (default deny)
+PASS  the team's group is bound to the developer role
+PASS  developers cannot read secrets
+PASS  developers cannot reach other teams' namespaces
+PASS  developers cannot weaken their own guardrails
+PASS  the team runs at least one workload
+PASS  every workload follows the golden-path defaults
+PASS  an unapproved image is refused
+PASS  the team's database is ready
+PASS  database passwords are random, not derived
+--- 14 of 14 checks pass for team loyalty</pre></div><div class="code"><div class="code-bar"><span>Note the time</span><button class="copy" type="button">Copy</button></div><pre><code>echo "all 14 checks green after $(( $(date +%s) - $(cat .t0) )) s" | tee -a timeline.txt</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>all 14 checks green after 15 s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Seven lines of YAML, as in Module 4. The platform makes the database, the service and the credentials, and <b>the password is random</b> because Module 12 changed the recipe. The last check proves it: it recomputes what the old method would have produced and confirms it does <b>not</b> match.</li><li><b>All fourteen checks pass.</b> Loyalty has gone from nothing to a reviewed, running service with a database, using only <b>four commands</b> and the platform's own APIs.</li><li>Nobody on the platform team did anything for Loyalty after writing the review. That is what <b>self-service</b> means: not that it is easy, but that <b>nobody has to be asked</b>.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The database becomes Ready and the review ends with <code>14 of 14 checks pass</code>.</div></div></section><section class="step" id="step-6"><div class="step-top"><div class="step-num">6</div><div><h2>Does the review catch regressions?</h2><div class="tags"><span>Slides 11–12</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 09:00.</b> Someone on the platform team tidies up and deletes the wrong quota. Marco finds out from the review, not from an outage.</div><p class="goal"><b>Goal:</b> Break something as the platform's administrator, see the review notice, and repair it with the same onboarding command.</p><div class="folder">Run from: <code>capstone-lab/</code></div><div class="code"><div class="code-bar"><span>Sabotage the quota</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n loyalty delete resourcequota loyalty-quota | sed 's/ "/ /; s/" deleted.*/ deleted/'
+./readiness.sh loyalty | grep -E "FAIL|checks pass" </code></pre></div><div class="output real"><div class="output-label">Output</div><pre>resourcequota loyalty-quota deleted
+FAIL  team has a resource quota
+--- 13 of 14 checks pass for team loyalty</pre></div><div class="code"><div class="code-bar"><span>A developer tries the same</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n loyalty delete networkpolicy default-deny-ingress --as=dev-loyalty --as-group=team-loyalty 2&gt;&amp;1 | sed 's/^Error from server (Forbidden): //' | cut -c1-130</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>networkpolicies.networking.k8s.io "default-deny-ingress" is forbidden: User "dev-loyalty" cannot delete resource "networkpolicies"</pre></div><div class="code"><div class="code-bar"><span>Repair with the same command</span><button class="copy" type="button">Copy</button></div><pre><code>(cd ../arch-lab &amp;&amp; ./onboard-team.sh loyalty &gt; /dev/null)
+./readiness.sh loyalty | tail -1</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>--- 14 of 14 checks pass for team loyalty</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>A readiness review is only worth having if it <b>fails when something is wrong</b>. Deleting the quota is a realistic mistake: a tidy-up that goes too far. The review names the exact check, <b>"team has a resource quota"</b>, and nothing else changes.</li><li>A <b>developer</b> cannot do the same to the network rule: the role from Module 3 does not allow it, and the review's check for that passes. <b>The people who could weaken the guardrails are the platform team</b>, not the users.</li><li>Repair is the <b>same command as onboarding</b>. Because onboarding describes the <i>desired state</i> and applies it, running it again <b>puts back what is missing</b> and changes nothing else. This is the idea behind GitOps (Module 8), here at its simplest.</li><li>Run the review <b>on a schedule</b>, and you find drift before an auditor, or an outage, does.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">With the quota deleted, one check fails. The developer's attempt is forbidden. After the repair, <code>14 of 14</code> checks pass again.</div></div></section><section class="step" id="step-7"><div class="step-top"><div class="step-num">7</div><div><h2>Write up the journey, and clean up</h2><div class="tags"><span>Slides 14–16</span><span>~6 min</span></div></div></div><p class="goal"><b>Goal:</b> Print the timeline, record the result with the platform's architecture, list what is still open, and remove the demo team.</p><div class="folder">Run from: <code>capstone-lab/</code></div><div class="code"><div class="code-bar"><span>The timeline</span><button class="copy" type="button">Copy</button></div><pre><code>cat timeline.txt</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>onboarded after 2 s
+first service ready after 7 s
+all 14 checks green after 15 s</pre></div><div class="code"><div class="code-bar"><span>Record it</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n platform-system create configmap platform-capstone --from-file=timeline=timeline.txt --dry-run=client -o yaml | kubectl apply -f - | sed 's/ configured/ updated/'
+(cd ../arch-lab &amp;&amp; ./coverage.sh)</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>configmap/platform-capstone created
+developer-control      4/4 built  [####]
+integration-delivery   3/3 built  [###]
+monitoring-logging     1/1 built  [#]
+resource               3/4 built  [###.]
+security               2/2 built  [##]</pre></div><div class="code"><div class="code-bar"><span>What is still open</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; open-items.md &lt;&lt;'EOF'
+Open items found across the course
+- Network policy was accepted but not enforced in the build cluster (Modules 3, 12)
+- Existing databases keep their old derived passwords (Module 12)
+- No secret manager, no single sign-on, no image signature checks (Modules 5, 12)
+- Monitoring, traffic and survey data were synthetic (Modules 11, 13)
+- Messaging is marked later in the inventory (Module 3)
+EOF
+cat open-items.md</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Open items found across the course
+- Network policy was accepted but not enforced in the build cluster (Modules 3, 12)
+- Existing databases keep their old derived passwords (Module 12)
+- No secret manager, no single sign-on, no image signature checks (Modules 5, 12)
+- Monitoring, traffic and survey data were synthetic (Modules 11, 13)
+- Messaging is marked later in the inventory (Module 3)</pre></div><div class="code"><div class="code-bar"><span>Remove the demo team</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl delete namespace loyalty --wait=false | sed 's/ "/ /; s/" deleted.*/ deleted/'</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>namespace loyalty deleted</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The timeline is the headline: <b>how long from nothing to a reviewed, running service with a database</b>. It is measured, not estimated, on this machine, and it counts <b>machine time only</b>: a person writing the YAML takes longer. In a real company the first number to improve is usually the one <b>before</b> any of this: waiting for a person.</li><li>The record goes beside the architecture ConfigMap from Module 3, so the result can be read by a portal or compared next time.</li><li><b>The open list matters as much as the green checks.</b> It collects what earlier modules said they could not do. A platform that hides its gaps cannot plan to close them. A good capstone ends with a <b>roadmap</b> (Module 13 showed how to score one).</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The timeline shows three milestones, the coverage shows every plane built, the open items are listed, and the <code>loyalty</code> namespace is being deleted.</div></div></section>
+<div class="card"><h2>Clean up</h2><p>The demo team's namespace was deleted in the last step. Keep <code>platform-capstone</code> and the architecture record. To remove the whole course platform: <code>kind delete cluster --name fastbite-platform</code>.</p></div>
+<div class="card"><h2>What you built</h2><ul class="rules"><li><b>Make "ready" testable.</b> Fourteen yes-or-no checks beat an opinion.</li><li>A review should <b>fail first</b>. Negative checks need a positive precondition.</li><li>Test from <b>the user's side</b>, with the user's identity.</li><li>The platform owns the <b>space</b>; the team owns <b>what it builds</b>; the review shows the line.</li><li>Run it on a schedule: <b>drift is found by the review, not by an outage</b>.</li><li>List <b>what is still open</b>.</li></ul></div>
+</main></div><script>document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.closest('.code').querySelector('pre').innerText;
+    var ok = function () { b.textContent = 'copied'; b.classList.add('done'); setTimeout(function () { b.textContent = 'copy'; b.classList.remove('done'); }, 1400); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, function () { legacy(text); ok(); }); }
+    else { legacy(text); ok(); }
+  });
+  b.textContent = 'copy';
+});
+function legacy(t) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); }
+</script></body></html>

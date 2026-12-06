@@ -76,3 +76,7 @@ Two real failures during the build became part of the lab's lessons: the Kuberne
 ## Module 14 additions
 - No images are loaded and no network is needed beyond the cluster. The MCP server runs `kubectl` as the assistant's service account through impersonation.
 - The hidden setup re-applies Module 12's `approved-images` policy from `Module12-Security-Policy/sec-lab/approved-images.yaml` and creates a placeholder `platform-product-report` ConfigMap.
+
+## Module 15 additions
+- No images are loaded. The hidden setup applies Module 12's `composition-v2.yaml` and `approved-images.yaml` from the repository.
+- The earlier modules' lab pages showed "Run from: devex-lab/" for every step because of a default in `build/common.py`. The default is now the lab's own folder, and the existing pages for Modules 3 to 15 were corrected.

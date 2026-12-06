@@ -152,7 +152,8 @@ class Lab:
         self.dir.mkdir(parents=True, exist_ok=True)
         return run(cmd, self.dir, **kw)
 
-    def step(self, title, goal, tags, blocks, why=None, check=None, story=None, folder="devex-lab/"):
+    def step(self, title, goal, tags, blocks, why=None, check=None, story=None, folder=None):
+        folder = folder or self.dir.name + "/"
         out = []
         for b in blocks:
             label, cmd = b[0], b[1]

@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 15 Transcript: Capstone</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Calibri,Arial,sans-serif;color:#17212b;background:#f3f6f8;line-height:1.6}
+header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:36px 6vw}header h1{margin:.1em 0;font-size:2em}header p{margin:.3em 0;opacity:.92;max-width:900px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78em;font-weight:800;opacity:.85}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:24px 6vw;max-width:1400px;margin:auto}
+nav{position:sticky;top:12px;align-self:start;font-size:.88em}nav a{display:block;padding:5px 9px;color:#21295c;text-decoration:none;border-radius:6px}nav a:hover{background:#e3edf2}nav .g{font-weight:800;margin:12px 0 4px;color:#1c7293;text-transform:uppercase;font-size:.78em;letter-spacing:.1em}
+main{min-width:0}.card{background:#fff;border:1px solid #dfe6ec;border-radius:12px;padding:20px 26px;margin:0 0 18px}
+h2{color:#21295c;margin:.1em 0 .5em}h3{margin:.2em 0;color:#21295c}
+.slide,.step{background:#fff;border:1px solid #dfe6ec;border-left:6px solid #1c7293;border-radius:12px;padding:16px 24px;margin:0 0 16px}
+.step{border-left-color:#2f8f57}.meta{font-size:.8em;color:#586776;margin-bottom:6px}.meta b{color:#21295c}
+.say{background:#eef6fa;border-radius:8px;padding:10px 16px;margin:8px 0}.say p{margin:.5em 0}.say .lbl,.lbl{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c7293}
+.cue{background:#fff8e8;border-left:4px solid #e0a526;padding:8px 14px;margin:8px 0;font-size:.92em;border-radius:0 8px 8px 0}
+.do{background:#eaf6ee;border-radius:8px;padding:10px 16px;margin:8px 0}.do .lbl{color:#2f8f57}
+pre{background:#1d232b;color:#e8f1f5;border-radius:8px;padding:10px 14px;font-size:.82em;overflow:auto;margin:.4em 0;white-space:pre-wrap}
+code{background:#eef2f5;padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e3e9ee;padding:6px 10px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;margin-top:10px}.faq dd{margin:2px 0 0 0}
+.warn{background:#fdeeee;border-left:4px solid #b34242;padding:8px 14px;margin:6px 0;border-radius:0 8px 8px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}nav{position:static}}
+@media print{nav{display:none}.wrap{display:block}}
+</style></head><body>
+<header><div class="eyebrow">Platform Engineering &amp; DevEx · Instructor transcript</div><h1>Module 15 Transcript: Capstone</h1><p>Students can turn readiness into a testable review, onboard a new team end to end using the platform's own tools, prove the result from a developer's side, and catch and repair drift.</p></header><div class="wrap"><nav><div class="g">Module</div><a href="#overview">Overview</a><a href="#slides">1 · Slide script</a><a href="#lab">2 · Lab walkthrough</a><a href="#notes">3 · Teaching notes</a><div class="g">Slides</div><a href="#s1">1. Capstone</a><a href="#s2">2. A new team starts</a><a href="#s3">3. What you will do in this mod</a><a href="#s4">4. Fourteen modules of parts. D</a><a href="#s5">5. "Ready" has to be testable</a><a href="#s6">6. It must fail first</a><a href="#s7">7. One command, because it is c</a><a href="#s8">8. Ten checks pass. The platfor</a><a href="#s9">9. The quick way is refused, wi</a><a href="#s10">10. The golden-path version, and</a><a href="#s11">11. Seven lines of YAML</a><a href="#s12">12. Fourteen of fourteen, with n</a><a href="#s13">13. Does the review notice when </a><a href="#s14">14. Caught, refused, repaired</a><a href="#s15">15. A good capstone lists its ga</a><a href="#s16">16. What you built</a><a href="#s17">17. What this capstone did not d</a><a href="#s18">18. Quiz</a><a href="#s19">19. Module 16: Career and Next S</a><div class="g">Lab steps</div><a href="#l1">1. Meet the new team, and check</a><a href="#l2">2. Write the readiness review, </a><a href="#l3">3. Onboard the team</a><a href="#l4">4. Ship the first service</a><a href="#l5">5. Ask for the database</a><a href="#l6">6. Does the review catch regres</a><a href="#l7">7. Write up the journey, and cl</a></nav><main><div class="card" id="overview"><h2>Overview</h2><p><b>Objective.</b> Students can turn readiness into a testable review, onboard a new team end to end using the platform's own tools, prove the result from a developer's side, and catch and repair drift.</p><p><b>Plan for about 90 minutes.</b> The slide script below takes roughly 11 minutes spoken; the rest is lab time.</p><h3>Before you start</h3><ul><li>Modules 3, 4 and 12 state is rebuilt by the hidden setup</li><li>The review script uses only kubectl and Python 3</li><li>Decide in advance whether students play Loyalty or Marco; the lab works either way</li></ul><h3>How to open</h3><p>Ask: <i>"If a new team started on your platform on Monday, how would you know on Monday afternoon that they were set up safely?"</i> The capstone answers with a test.</p><h3>Run of show</h3><table><tr><td><b>0-15 min</b></td><td>Slides 1-6: the new team, why a review, watch it fail</td></tr><tr><td><b>15-40 min</b></td><td>Slides 7-10 and lab steps 3-4: onboarding and the first service</td></tr><tr><td><b>40-60 min</b></td><td>Slides 11-12 and lab step 5: the database and the green review</td></tr><tr><td><b>60-80 min</b></td><td>Slides 13-16 and lab steps 6-7: the regression drill, the open list</td></tr><tr><td><b>80-90 min</b></td><td>Honest limits and the quiz</td></tr></table></div><h2 id="slides">Part 1: Slide script</h2><p>Say it in your own words. The blue box is what to say; the yellow box is what to do. Times are rough speaking estimates.</p><section class="slide" id="s1"><div class="meta"><b>Slide 1</b> · Platform Engineering &amp; DevEx · Module 15 · about 0:30</div><h3>Capstone</h3><div class="cue">Pause on this slide for a few seconds. Say who the course is for and what they will have built by the end of the module.</div><div class="say"><div class="lbl">Say</div><p>Onboard a new team onto the whole platform, and prove it works.</p><p>Readiness review · onboarding · first service · database · regression drill</p></div></section><section class="slide" id="s2"><div class="meta"><b>Slide 2</b> · Monday, 09:00 · about 0:39</div><h3>A new team starts</h3><div class="cue">Tell this as a story, not a slide. Slow down, use Priya's name, and let the problem feel real before you offer any solution.</div><div class="say"><div class="lbl">Say</div><p><b>Loyalty</b>: four developers, one goal. Ship the points API with its database.</p><p>They have not read this course</p><p>Marco told the CTO: "They will be live by lunch, and I can prove they are safe."</p><p>The proof is a review anyone can run.</p></div></section><section class="slide" id="s3"><div class="meta"><b>Slide 3</b> · Agenda · about 0:41</div><h3>What you will do in this module</h3><div class="say"><div class="lbl">Say</div><p>Write a <b>readiness review</b> and watch it <b>fail</b></p><p><b>Onboard</b> the team with one command</p><p>Ship a <b>first service</b>, as a developer</p><p>Ask for a <b>database</b> through the platform's API</p><p>Break something, and see the review <b>catch it</b></p><p>Nothing new is built. This asks whether the parts work together.</p></div></section><section class="slide" id="s4"><div class="meta"><b>Slide 4</b> · Concepts · about 0:43</div><h3>Fourteen modules of parts. Do they work together?</h3><div class="cue">Trace the arrows left to right with your cursor, one box at a time.</div><div class="say"><div class="lbl">Say</div><p>The path is: Tenancy → Golden path → Policy → Data API → Review.</p><p>The test is a <b>stranger</b>: someone who was not there when you built it</p><p>The measure is <b>time to ready</b>, and <b>proof</b> of safety</p><p>A platform nobody can use without you is a project, not a platform</p></div></section><section class="slide" id="s5"><div class="meta"><b>Slide 5</b> · The review · about 0:33</div><h3>"Ready" has to be testable</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>14 yes-or-no checks
+
+the team's space:   namespace, pod security, quota,
+                    limits, network rule, role binding
+what it cannot do:  read secrets, reach neighbours,
+                    weaken its own guardrails
+what it built:      workload, defaults, image rule,
+                    database, random password</pre><p>One sentence each. A person or a pipeline can run it.</p><p>Developer questions are asked <b>as the developer</b></p></div></section><section class="slide" id="s6"><div class="meta"><b>Slide 6</b> · Lab result · about 0:38</div><h3>It must fail first</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>FAIL  namespace exists and belongs to the team
+FAIL  pod security is restricted
+...
+FAIL  database passwords are random, not derived
+--- 0 of 14 checks pass for team loyalty</pre><p>A test that has never failed has not been shown to test anything</p><p>"Cannot" checks would pass for a team that does not exist. <b>Negative checks need a positive precondition.</b></p></div></section><section class="slide" id="s7"><div class="meta"><b>Slide 7</b> · Onboarding · about 0:27</div><h3>One command, because it is code</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>namespace/loyalty
+resourcequota/loyalty-quota
+limitrange/loyalty-defaults
+networkpolicy.networking.k8s.io/default-deny-ingress
+rolebinding.rbac.authorization.k8s.io/team-developers</pre><p>Module 3's work paying off. About <b>2 seconds</b> on this machine.</p><p>The same for every team</p></div></section><section class="slide" id="s8"><div class="meta"><b>Slide 8</b> · Lab result · about 0:33</div><h3>Ten checks pass. The platform has done its half.</h3><div class="cue">Let the numbers land. Say them once, slowly, then stop talking for a beat.</div><div class="say"><div class="lbl">Say</div><p>10/14 after onboarding</p><p>The platform owns the <b>space</b>: the first ten</p><p>The team owns <b>what it builds in it</b>: the last four</p><p>The review shows exactly where that line is</p></div></section><section class="slide" id="s9"><div class="meta"><b>Slide 9</b> · First service · about 0:33</div><h3>The quick way is refused, with a reason</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>kubectl create deployment points-api --image=nginx:latest
+
+REFUSED: image is not from an approved source (localhost:5001/, quay.io/nginx/, postgres)</pre><p>Sam does what every developer does first</p><p>Module 12's policy answers <b>at the moment of the mistake</b></p><p>Nobody had to be told in advance</p></div></section><section class="slide" id="s10"><div class="meta"><b>Slide 10</b> · Lab result · about 0:32</div><h3>The golden-path version, and a real answer</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>deployment "points-api" successfully rolled out
+
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+
+--- 12 of 14 checks pass for team loyalty</pre><p>Non-root, limits, probe, pinned image, two replicas: <b>12 of 14</b> now pass</p><p>"Ready" is not "answering". The check asks it a question.</p></div></section><section class="slide" id="s11"><div class="meta"><b>Slide 11</b> · Data · about 0:34</div><h3>Seven lines of YAML</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>apiVersion: platform.fastbite.io/v1alpha1
+kind: Database
+metadata: {name: points-db, namespace: loyalty}
+spec: {size: small}</pre><p>The platform makes the database, the service and the credentials</p><p>The password is <b>random</b>: the last check recomputes the old method and confirms it does not match</p></div></section><section class="slide" id="s12"><div class="meta"><b>Slide 12</b> · Lab result · about 0:32</div><h3>Fourteen of fourteen, with nobody's help</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>onboarded after              2 s
+first service ready after    7 s
+all 14 checks green after    15 s</pre><p>Machine time only. A person writing the YAML takes longer.</p><p>Nobody on the platform team did anything for Loyalty. <b>That is self-service.</b></p></div></section><section class="slide" id="s13"><div class="meta"><b>Slide 13</b> · Regression · about 0:36</div><h3>Does the review notice when something breaks?</h3><div class="say"><div class="lbl">Say</div><p>An administrator deletes the wrong quota</p><p>A developer tries to delete the network rule</p><p>Repair: the <b>same onboarding command</b></p><p>Onboarding describes the <b>desired state</b>. Run again, it puts back what is missing and changes nothing else.</p></div></section><section class="slide" id="s14"><div class="meta"><b>Slide 14</b> · Lab result · about 0:38</div><h3>Caught, refused, repaired</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>FAIL  team has a resource quota
+--- 13 of 14 checks pass
+
+networkpolicies.networking.k8s.io "default-deny-ingress" is forbidden: User "dev-loyalty" cannot delete resour
+
+--- 14 of 14 checks pass for team loyalty</pre><p>The review names <b>the exact check</b></p><p>Only the platform team could have done it, not the user</p><p>Run it on a schedule: <b>find drift before an auditor, or an outage, does</b></p></div></section><section class="slide" id="s15"><div class="meta"><b>Slide 15</b> · What is still open · about 0:43</div><h3>A good capstone lists its gaps</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>- Network policy was accepted but not enforced in the build cluster (Modules 3, 12)
+- Existing databases keep their old derived passwords (Module 12)
+- No secret manager, no single sign-on, no image signature checks (Modules 5, 12)
+- Monitoring, traffic and survey data were synthetic (Modules 11, 13)
+- Messaging is marked later in the inventory (Module 3)</pre><p>These are what earlier modules said they could not do</p><p>A platform that hides its gaps cannot plan to close them</p><p>Next step: <b>score them</b> (Module 13) and build the top one</p></div></section><section class="slide" id="s16"><div class="meta"><b>Slide 16</b> · The whole platform · about 0:35</div><h3>What you built</h3><div class="cue"><b>Show the code or output; do not read it aloud.</b> Point at the one or two lines that matter and say what they do:</div><div class="say"><div class="lbl">Say</div><pre>developer-control      4/4 built  [####]
+integration-delivery   3/3 built  [###]
+monitoring-logging     1/1 built  [#]
+resource               3/4 built  [###.]
+security               2/2 built  [##]</pre><p>Every plane is built, and the last module tested them together</p><p>Messaging is marked <b>later</b>: a real gap, honestly named</p><p>The record is in the cluster, beside the architecture</p></div></section><section class="slide" id="s17"><div class="meta"><b>Slide 17</b> · Honest limits · about 0:46</div><h3>What this capstone did not do</h3><div class="say"><div class="lbl">Say</div><p><b>A teaching platform.</b> The network plugin did not enforce policy, there is no secret manager, no single sign-on.</p><p><b>Machine time, not human time.</b> Writing the YAML and reading the docs are not in the timeline.</p><p><b>One team, one service.</b> Real onboarding finds the odd cases.</p><p><b>No live traffic or monitoring</b> in this run.</p><p><b>Timings vary</b> by machine and load.</p></div></section><section class="slide" id="s18"><div class="meta"><b>Slide 18</b> · Check yourself · about 1:06</div><h3>Quiz</h3><div class="cue">Give the room about a minute per question before revealing answers. Ask for reasons, not just letters. A wrong answer with a reason is useful.</div><div class="say"><div class="lbl">Say</div><p>1. Why must a readiness review fail before it passes? a) To look serious · b) A test never seen to fail has not been shown to test anything · c) It is faster Answer: b</p><p>2. Why do "developers cannot…" checks first confirm the namespace exists? a) A missing namespace makes them pass vacuously · b) kubectl requires it · c) For speed Answer: a</p><p>3. Why can the same onboarding command also repair a missing quota? a) It deletes everything first · b) It applies the desired state, so it restores what is missing · c) It is magic Answer: b</p></div></section><section class="slide" id="s19"><div class="meta"><b>Slide 19</b> · Next · about 0:25</div><h3>Module 16: Career and Next Steps</h3><div class="cue">Pause on this slide for a few seconds. Say who the course is for and what they will have built by the end of the module.</div><div class="say"><div class="lbl">Say</div><p>What to do with this, and where to go from here.</p></div></section><h2 id="lab">Part 2: Lab walkthrough</h2><p>Run these on screen while students follow the lab page. Every command and output below is the real captured run. When your output differs in timings or hashes, that is normal; say so.</p><section class="step" id="l1"><div class="meta"><b>Step 1</b> · Slide 3, ~3 min · run from folder that holds arch-lab/</div><h3>Meet the new team, and check the platform</h3><div class="cue"><b>Open with Priya:</b> Monday 09:00. A new team, Loyalty, starts. Marco's pitch to the CTO: "They will be live by lunch, and I can prove they are safe." The proof is a review that anyone can run.</div><div class="say"><div class="lbl">Say</div><p>Confirm what the platform offers, and meet the team that is about to use all of it for the first time.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>(cd arch-lab &amp;&amp; ./coverage.sh)
+kubectl get validatingadmissionpolicy --no-headers | awk '{print $1}'
+kubectl api-resources --api-group=platform.fastbite.io --no-headers | awk '{print $1}'
+kubectl get ns --no-headers -l team | awk '{print $1}' | tr '\n' ' '; echo</pre><div class="lbl">Expect</div><pre>developer-control      4/4 built  [####]
+integration-delivery   3/3 built  [###]
+monitoring-logging     1/1 built  [#]
+resource               3/4 built  [###.]
+security               2/2 built  [##]
+approved-images
+databases
+catalog checkout payments</pre><div class="lbl">Type · Create this module's lab folder</div><pre>mkdir -p capstone-lab &amp;&amp; cd capstone-lab &amp;&amp; date +%s &gt; .t0 &amp;&amp; echo "now in: $(basename "$PWD")"</pre><div class="lbl">Expect</div><pre>now in: capstone-lab</pre></div><div class="lbl">Explain</div><ul><li>Fourteen modules of parts: a cluster, tenancy, an infrastructure API, a portal, golden paths, a pipeline, GitOps, environments, a CLI, monitoring, security, a product view and an assistant. The capstone asks <b>one question: do they work together, for someone who was not there when you built them?</b></li><li>The new team is <b>Loyalty</b>: four developers building a points service. Nobody on Loyalty has read this course. They have a goal (ship the points API with its database) and one rule from the platform team: <b>every team passes the same readiness review before it goes live</b>.</li><li>The clock starts now. The last step prints how long the whole journey took.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Coverage shows every plane built (messaging is marked <code>later</code>), the policy and Database API are listed, and three teams exist.</p></section><section class="step" id="l2"><div class="meta"><b>Step 2</b> · Slides 5–6, ~6 min · run from capstone-lab/</div><h3>Write the readiness review, and run it on a team that does not exist yet</h3><div class="cue"><b>Open with Priya:</b> Monday 09:20. Before anyone touches a cluster, Marco writes down what "ready" means. If it is not testable, it is an opinion.</div><div class="say"><div class="lbl">Say</div><p>Turn "is this team ready?" into fourteen checks that anyone can run, and watch it fail first.</p></div><div class="do"><div class="lbl">Type · Write the review</div><pre>cat &gt; readiness.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# Production-readiness review for a team on the Fastbite platform. Usage: readiness.sh &lt;team&gt;
+T=${1:?usage: readiness.sh &lt;team&gt;}
+DEV="--as=dev-$T --as-group=team-$T"
+pass=0; fail=0
+check() { local name=$1 fn=$2
+  if $fn &gt;/dev/null 2&gt;&amp;1; then printf 'PASS  %s\n' "$name"; pass=$((pass+1)); else printf 'FAIL  %s\n' "$name"; fail=$((fail+1)); fi; }
+has_ns()      { kubectl get ns "$T" -o jsonpath='{.metadata.labels.team}' | grep -qx "$T"; }
+psa()         { kubectl get ns "$T" -L pod-security.kubernetes.io/enforce --no-headers | grep -q restricted; }
+quota()       { kubectl -n "$T" get resourcequota -o name | grep -q .; }
+limits()      { kubectl -n "$T" get limitrange -o name | grep -q .; }
+netpol()      { kubectl -n "$T" get networkpolicy default-deny-ingress -o name; }
+rolebinding() { kubectl -n "$T" get rolebinding team-developers -o name; }
+no_secrets()  { has_ns &amp;&amp; ! kubectl auth can-i get secrets -n "$T" $DEV; }
+no_neighbour(){ has_ns &amp;&amp; ! kubectl auth can-i get pods -n checkout $DEV; }
+no_weaken()   { has_ns &amp;&amp; ! kubectl auth can-i delete networkpolicies -n "$T" $DEV &amp;&amp; ! kubectl auth can-i delete resourcequotas -n "$T" $DEV; }
+workload()    { [ "$(kubectl -n "$T" get deploy -o name | wc -l)" -gt 0 ]; }
+defaults()    { kubectl -n "$T" get deploy -o json | python3 -c '
+import json, sys
+items = json.load(sys.stdin)["items"]; ok = bool(items)
+for x in items:
+    s = x["spec"]["template"]["spec"]; c = s["containers"][0]
+    ok = ok and bool(s.get("securityContext", {}).get("runAsNonRoot") or c.get("securityContext", {}).get("runAsNonRoot")) \
+        and bool(c.get("resources", {}).get("limits")) and "readinessProbe" in c \
+        and ":" in c["image"].split("/")[-1] and not c["image"].endswith(":latest")
+sys.exit(0 if ok else 1)'; }
+image_rule()  { has_ns &amp;&amp; kubectl create deployment probe --image=nginx:latest -n "$T" $DEV --dry-run=server 2&gt;&amp;1 | grep -q "denied request"; }
+db_ready()    { kubectl -n "$T" get database -o jsonpath='{.items[*].status.conditions[?(@.type=="Ready")].status}' | grep -q True; }
+db_random()   { dbs=$(kubectl -n "$T" get database -o name | cut -d/ -f2); [ -n "$dbs" ] || return 1
+  for db in $dbs; do
+    uid=$(kubectl -n "$T" get database "$db" -o jsonpath='{.metadata.uid}')
+    derived=$(printf '%s-fastbite' "$uid" | sha256sum | cut -c1-24)
+    real=$(kubectl -n "$T" get secret "$db-credentials" -o jsonpath='{.data.password}' | base64 -d)
+    [ -n "$real" ] &amp;&amp; [ "$real" != "$derived" ] || return 1
+  done; }
+check "namespace exists and belongs to the team"        has_ns
+check "pod security is restricted"                      psa
+check "team has a resource quota"                       quota
+check "containers get default limits"                   limits
+check "other teams are kept out (default deny)"         netpol
+check "the team's group is bound to the developer role" rolebinding
+check "developers cannot read secrets"                  no_secrets
+check "developers cannot reach other teams' namespaces" no_neighbour
+check "developers cannot weaken their own guardrails"   no_weaken
+check "the team runs at least one workload"             workload
+check "every workload follows the golden-path defaults" defaults
+check "an unapproved image is refused"                  image_rule
+check "the team's database is ready"                    db_ready
+check "database passwords are random, not derived"      db_random
+echo "--- $pass of $((pass+fail)) checks pass for team $T"
+[ "$fail" -eq 0 ]
+EOF
+chmod +x readiness.sh</pre><div class="lbl">Type · Run it before anything exists</div><pre>./readiness.sh loyalty</pre><div class="lbl">Expect</div><pre>FAIL  namespace exists and belongs to the team
+FAIL  pod security is restricted
+FAIL  team has a resource quota
+FAIL  containers get default limits
+FAIL  other teams are kept out (default deny)
+FAIL  the team's group is bound to the developer role
+FAIL  developers cannot read secrets
+FAIL  developers cannot reach other teams' namespaces
+FAIL  developers cannot weaken their own guardrails
+FAIL  the team runs at least one workload
+… (5 more lines)</pre></div><div class="lbl">Explain</div><ul><li>A <b>readiness review</b> is a test suite for a team's setup. Each check is one sentence with a yes or no answer. Fourteen checks cover the platform's promises: <b>tenancy</b> (Module 3), <b>security</b> (Module 12), <b>defaults</b> (Modules 6 and 13), <b>data</b> (Modules 4 and 12).</li><li>It fails first, on purpose. <b>A test that has never failed has not been shown to test anything.</b> Look at the three checks about what developers cannot do: they would pass trivially for a team that does not exist, because "cannot" is true of nothing. The script first checks that the namespace exists, so they fail too. <b>Negative checks need a positive precondition.</b></li><li>The script uses only <code>kubectl</code> and a little Python. It could run in a pipeline, in a portal, or on a schedule. A portal scorecard (Module 5) is this same idea with a better face.</li><li>Notice the checks <b>use a developer's identity</b> where the question is about a developer: <code>dev-loyalty</code> in group <code>team-loyalty</code>. The review tests the platform <b>from the user's side</b>, as Module 12 taught.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>All fourteen checks print <code>FAIL</code>, and the last line says <code>0 of 14 checks pass</code>.</p></section><section class="step" id="l3"><div class="meta"><b>Step 3</b> · Slide 7, ~4 min · run from capstone-lab/</div><h3>Onboard the team</h3><div class="cue"><b>Open with Priya:</b> Monday 09:30. Marco runs one command. Loyalty has a home before they have written a line of code, and the review shows him what is left.</div><div class="say"><div class="lbl">Say</div><p>Run the onboarding script from Module 3 for Loyalty, and run the review again.</p></div><div class="do"><div class="lbl">Type · Onboard</div><pre>(cd ../arch-lab &amp;&amp; ./onboard-team.sh loyalty) | sed 's/ serverside-applied//'</pre><div class="lbl">Expect</div><pre>namespace/loyalty
+resourcequota/loyalty-quota
+limitrange/loyalty-defaults
+networkpolicy.networking.k8s.io/default-deny-ingress
+rolebinding.rbac.authorization.k8s.io/team-developers</pre><div class="lbl">Type · Review again</div><pre>./readiness.sh loyalty</pre><div class="lbl">Expect</div><pre>PASS  namespace exists and belongs to the team
+PASS  pod security is restricted
+PASS  team has a resource quota
+PASS  containers get default limits
+PASS  other teams are kept out (default deny)
+PASS  the team's group is bound to the developer role
+PASS  developers cannot read secrets
+PASS  developers cannot reach other teams' namespaces
+PASS  developers cannot weaken their own guardrails
+FAIL  the team runs at least one workload
+… (5 more lines)</pre><div class="lbl">Type · Note the time</div><pre>echo "onboarded after $(( $(date +%s) - $(cat .t0) )) s" | tee -a timeline.txt</pre><div class="lbl">Expect</div><pre>onboarded after 2 s</pre></div><div class="lbl">Explain</div><ul><li>One command creates the namespace, the Pod Security level, the quota, the defaults, the network rule and the role binding. This is <b>Module 3's work paying off</b>: onboarding is <b>code</b>, so it takes seconds and is the same for every team.</li><li>The review now shows <b>ten checks passing</b>: everything about the team's <b>space</b>, including the image rule, which is a platform policy. The four that still fail are about <b>what the team has built in it</b>: a workload, its defaults, a database and its password. Those need the team to do something.</li><li>That split is useful for a platform team: <b>the platform owns the first half, the team owns the second</b>, and the review shows exactly where the line is.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>Ten checks pass. The four failing ones are the workload, the defaults, the database and the password.</p></section><section class="step" id="l4"><div class="meta"><b>Step 4</b> · Slides 8–9, ~7 min · run from capstone-lab/</div><h3>Ship the first service</h3><div class="cue"><b>Open with Priya:</b> Monday 10:30. Sam deploys. The first attempt is wrong and the platform says so in one line. The second is right, and a real web page comes back.</div><div class="say"><div class="lbl">Say</div><p>Sam, a Loyalty developer, tries a quick deploy, is refused, then ships the service the way the golden path says. Check it end to end.</p></div><div class="do"><div class="lbl">Type · A quick first try</div><pre>kubectl create deployment points-api --image=nginx:latest -n loyalty --as=dev-loyalty --as-group=team-loyalty 2&gt;&amp;1 | sed -E 's/.*denied request: /REFUSED: /' | cut -c1-120</pre><div class="lbl">Expect</div><pre>Warning: would violate PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "nginx" must set se
+REFUSED: image is not from an approved source (localhost:5001/, quay.io/nginx/, postgres)</pre><div class="lbl">Type · The golden-path version</div><pre>cat &gt; points-api.yaml &lt;&lt;'EOF'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: points-api
+  labels: {app: points-api, team: loyalty}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: points-api}}
+  template:
+    metadata:
+      labels: {app: points-api, team: loyalty}
+    spec:
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: app
+          image: quay.io/nginx/nginx-unprivileged:1.31.10-alpine
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 2}
+          resources: {requests: {cpu: 25m, memory: 32Mi}, limits: {cpu: 50m, memory: 64Mi}}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: points-api}
+spec:
+  selector: {app: points-api}
+  ports: [{port: 80, targetPort: 8080}]
+EOF
+kubectl apply -n loyalty -f points-api.yaml --as=dev-loyalty --as-group=team-loyalty
+kubectl -n loyalty rollout status deploy/points-api --timeout=120s</pre><div class="lbl">Expect</div><pre>deployment.apps/points-api created
+service/points-api created
+Waiting for deployment "points-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "points-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "points-api" successfully rolled out</pre><div class="lbl">Type · Does it answer?</div><pre>kubectl get --raw /api/v1/namespaces/loyalty/services/points-api:80/proxy/ | grep -o '&lt;title&gt;.*&lt;/title&gt;'</pre><div class="lbl">Expect</div><pre>&lt;title&gt;Welcome to nginx!&lt;/title&gt;</pre><div class="lbl">Type · Review again, and note the time</div><pre>./readiness.sh loyalty | grep -E "FAIL|checks pass"
+echo "first service ready after $(( $(date +%s) - $(cat .t0) )) s" | tee -a timeline.txt</pre><div class="lbl">Expect</div><pre>FAIL  the team's database is ready
+FAIL  database passwords are random, not derived
+--- 12 of 14 checks pass for team loyalty
+first service ready after 7 s</pre></div><div class="lbl">Explain</div><ul><li>Sam's first instinct is the one every developer has: <code>nginx:latest</code>. <b>The platform refuses it with a reason</b> (Module 12's policy), at the moment of the mistake. Nobody had to be told in advance.</li><li>The second manifest is what the <b>golden path</b> (Module 6) would generate: non-root, limits, a readiness probe, a pinned image, two replicas. It is applied <b>as Sam</b>, with Sam's permissions, so everything the platform enforces is really enforced.</li><li><b>Proving it works</b> means asking it a question. The request goes through the Kubernetes API's service proxy and the page title comes back. A deployment that is Ready is not necessarily answering.</li><li>The review now has <b>two more checks green</b>: the workload exists and follows the defaults. Only the database is left.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The first try is refused with a reason, the rollout completes, the page title is printed, and only the two database checks still fail.</p></section><section class="step" id="l5"><div class="meta"><b>Step 5</b> · Slide 10, ~5 min · run from capstone-lab/</div><h3>Ask for the database</h3><div class="cue"><b>Open with Priya:</b> Monday 11:30. Sam asks for a database. Seconds later it is ready, and the review that failed at 09:20 now passes in full.</div><div class="say"><div class="lbl">Say</div><p>Request a database through the platform's API, wait for it, and run the review one last time.</p></div><div class="do"><div class="lbl">Type · Ask</div><pre>cat &gt; points-db.yaml &lt;&lt;'EOF'
+apiVersion: platform.fastbite.io/v1alpha1
+kind: Database
+metadata:
+  name: points-db
+  namespace: loyalty
+spec:
+  size: small
+EOF
+kubectl apply -f points-db.yaml --as=dev-loyalty --as-group=team-loyalty
+kubectl -n loyalty wait database/points-db --for=condition=Ready --timeout=180s</pre><div class="lbl">Expect</div><pre>database.platform.fastbite.io/points-db created
+database.platform.fastbite.io/points-db condition met</pre><div class="lbl">Type · The full review</div><pre>./readiness.sh loyalty</pre><div class="lbl">Expect</div><pre>PASS  namespace exists and belongs to the team
+PASS  pod security is restricted
+PASS  team has a resource quota
+PASS  containers get default limits
+PASS  other teams are kept out (default deny)
+PASS  the team's group is bound to the developer role
+PASS  developers cannot read secrets
+PASS  developers cannot reach other teams' namespaces
+PASS  developers cannot weaken their own guardrails
+PASS  the team runs at least one workload
+… (5 more lines)</pre><div class="lbl">Type · Note the time</div><pre>echo "all 14 checks green after $(( $(date +%s) - $(cat .t0) )) s" | tee -a timeline.txt</pre><div class="lbl">Expect</div><pre>all 14 checks green after 15 s</pre></div><div class="lbl">Explain</div><ul><li>Seven lines of YAML, as in Module 4. The platform makes the database, the service and the credentials, and <b>the password is random</b> because Module 12 changed the recipe. The last check proves it: it recomputes what the old method would have produced and confirms it does <b>not</b> match.</li><li><b>All fourteen checks pass.</b> Loyalty has gone from nothing to a reviewed, running service with a database, using only <b>four commands</b> and the platform's own APIs.</li><li>Nobody on the platform team did anything for Loyalty after writing the review. That is what <b>self-service</b> means: not that it is easy, but that <b>nobody has to be asked</b>.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The database becomes Ready and the review ends with <code>14 of 14 checks pass</code>.</p></section><section class="step" id="l6"><div class="meta"><b>Step 6</b> · Slides 11–12, ~6 min · run from capstone-lab/</div><h3>Does the review catch regressions?</h3><div class="cue"><b>Open with Priya:</b> Tuesday 09:00. Someone on the platform team tidies up and deletes the wrong quota. Marco finds out from the review, not from an outage.</div><div class="say"><div class="lbl">Say</div><p>Break something as the platform's administrator, see the review notice, and repair it with the same onboarding command.</p></div><div class="do"><div class="lbl">Type · Sabotage the quota</div><pre>kubectl -n loyalty delete resourcequota loyalty-quota | sed 's/ "/ /; s/" deleted.*/ deleted/'
+./readiness.sh loyalty | grep -E "FAIL|checks pass"</pre><div class="lbl">Expect</div><pre>resourcequota loyalty-quota deleted
+FAIL  team has a resource quota
+--- 13 of 14 checks pass for team loyalty</pre><div class="lbl">Type · A developer tries the same</div><pre>kubectl -n loyalty delete networkpolicy default-deny-ingress --as=dev-loyalty --as-group=team-loyalty 2&gt;&amp;1 | sed 's/^Error from server (Forbidden): //' | cut -c1-130</pre><div class="lbl">Expect</div><pre>networkpolicies.networking.k8s.io "default-deny-ingress" is forbidden: User "dev-loyalty" cannot delete resource "networkpolicies"</pre><div class="lbl">Type · Repair with the same command</div><pre>(cd ../arch-lab &amp;&amp; ./onboard-team.sh loyalty &gt; /dev/null)
+./readiness.sh loyalty | tail -1</pre><div class="lbl">Expect</div><pre>--- 14 of 14 checks pass for team loyalty</pre></div><div class="lbl">Explain</div><ul><li>A readiness review is only worth having if it <b>fails when something is wrong</b>. Deleting the quota is a realistic mistake: a tidy-up that goes too far. The review names the exact check, <b>"team has a resource quota"</b>, and nothing else changes.</li><li>A <b>developer</b> cannot do the same to the network rule: the role from Module 3 does not allow it, and the review's check for that passes. <b>The people who could weaken the guardrails are the platform team</b>, not the users.</li><li>Repair is the <b>same command as onboarding</b>. Because onboarding describes the desired state and applies it, running it again <b>puts back what is missing</b> and changes nothing else. This is the idea behind GitOps (Module 8), here at its simplest.</li><li>Run the review <b>on a schedule</b>, and you find drift before an auditor, or an outage, does.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>With the quota deleted, one check fails. The developer's attempt is forbidden. After the repair, <code>14 of 14</code> checks pass again.</p></section><section class="step" id="l7"><div class="meta"><b>Step 7</b> · Slides 14–16, ~6 min · run from capstone-lab/</div><h3>Write up the journey, and clean up</h3><div class="say"><div class="lbl">Say</div><p>Print the timeline, record the result with the platform's architecture, list what is still open, and remove the demo team.</p></div><div class="do"><div class="lbl">Type · The timeline</div><pre>cat timeline.txt</pre><div class="lbl">Expect</div><pre>onboarded after 2 s
+first service ready after 7 s
+all 14 checks green after 15 s</pre><div class="lbl">Type · Record it</div><pre>kubectl -n platform-system create configmap platform-capstone --from-file=timeline=timeline.txt --dry-run=client -o yaml | kubectl apply -f - | sed 's/ configured/ updated/'
+(cd ../arch-lab &amp;&amp; ./coverage.sh)</pre><div class="lbl">Expect</div><pre>configmap/platform-capstone created
+developer-control      4/4 built  [####]
+integration-delivery   3/3 built  [###]
+monitoring-logging     1/1 built  [#]
+resource               3/4 built  [###.]
+security               2/2 built  [##]</pre><div class="lbl">Type · What is still open</div><pre>cat &gt; open-items.md &lt;&lt;'EOF'
+Open items found across the course
+- Network policy was accepted but not enforced in the build cluster (Modules 3, 12)
+- Existing databases keep their old derived passwords (Module 12)
+- No secret manager, no single sign-on, no image signature checks (Modules 5, 12)
+- Monitoring, traffic and survey data were synthetic (Modules 11, 13)
+- Messaging is marked later in the inventory (Module 3)
+EOF
+cat open-items.md</pre><div class="lbl">Expect</div><pre>Open items found across the course
+- Network policy was accepted but not enforced in the build cluster (Modules 3, 12)
+- Existing databases keep their old derived passwords (Module 12)
+- No secret manager, no single sign-on, no image signature checks (Modules 5, 12)
+- Monitoring, traffic and survey data were synthetic (Modules 11, 13)
+- Messaging is marked later in the inventory (Module 3)</pre><div class="lbl">Type · Remove the demo team</div><pre>kubectl delete namespace loyalty --wait=false | sed 's/ "/ /; s/" deleted.*/ deleted/'</pre><div class="lbl">Expect</div><pre>namespace loyalty deleted</pre></div><div class="lbl">Explain</div><ul><li>The timeline is the headline: <b>how long from nothing to a reviewed, running service with a database</b>. It is measured, not estimated, on this machine, and it counts <b>machine time only</b>: a person writing the YAML takes longer. In a real company the first number to improve is usually the one <b>before</b> any of this: waiting for a person.</li><li>The record goes beside the architecture ConfigMap from Module 3, so the result can be read by a portal or compared next time.</li><li><b>The open list matters as much as the green checks.</b> It collects what earlier modules said they could not do. A platform that hides its gaps cannot plan to close them. A good capstone ends with a <b>roadmap</b> (Module 13 showed how to score one).</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The timeline shows three milestones, the coverage shows every plane built, the open items are listed, and the <code>loyalty</code> namespace is being deleted.</p></section><h2 id="notes">Part 3: Teaching notes</h2><div class="card"><h3>Where students get stuck</h3><div class="warn">The timeline is machine time (seconds). A student will say it is unrealistic. Agree: a person writing YAML takes longer. The point is that nothing waits for a person.</div><div class="warn">Pause on the first FAIL screen. Ask why a test that fails first is good.</div><div class="warn">Negative checks passing vacuously is easy to miss. Ask what the review would say for a team that does not exist.</div><div class="warn">The network policy was not enforced in the build cluster. If a student's cluster differs, welcome it.</div><div class="warn">Do not let this become a victory lap. Spend the last ten minutes on the open list.</div></div><div class="card"><h3>Questions you will be asked</h3><dl class="faq"><dt>Should the review run in a pipeline?</dt><dd>Yes, on a schedule and after every platform change. It is a regression test for the platform.</dd><dt>What if a team fails a check?</dt><dd>The platform team fixes platform checks. The team fixes the checks about what it built. The review shows which is which.</dd><dt>Is fourteen checks enough?</dt><dd>It is enough to start. Add a check every time an incident or an audit finds something the review missed.</dd><dt>Why does onboarding repair drift?</dt><dd>It applies the desired state. Running it again restores what is missing and changes nothing else.</dd></dl></div><div class="card"><h3>How to close</h3><p>Run the review once more and read the last line. <i>"Fourteen of fourteen, and a way to know when that stops being true."</i></p><h3>Homework</h3><p>Write your own five-check readiness review for a team on your platform, and run it against a team that already exists.</p></div></main></div></body></html>

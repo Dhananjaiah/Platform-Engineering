@@ -118,3 +118,10 @@ Every lab installs exactly these. The build aborts if the tools on the machine d
 - **Synthetic by design:** the documents, the 14 + 8 evaluation questions and the four "proposed" manifests are written by hand. The retrieval scores measure a keyword search, not a model.
 - **Real findings kept as lessons:** (1) the first search answered a "go back" question with the images page first; (2) tuning the documents on the evaluation questions gave 14 of 14 while unseen questions scored 7 of 8; (3) Pod Security only warns at Deployment dry run, so the gate treats warnings as failures.
 - **Not claimed:** nothing about any model's quality, safety or cost.
+
+## Sources read for Module 15 (checked 2026-12-06)
+- **Versions:** no new packages. Everything the course installed, at the versions pinned in `build/versions.json`. The hidden setup re-applies Module 12's Composition (random passwords) and `approved-images` policy.
+- **Read vs measured:** no documentation was read. Everything shown was **measured** on the live cluster: the fourteen-check review, the onboarding, the refused deploy, the service answering through the API server's service proxy, the database, the sabotage and the repair.
+- **Timings:** the three timeline numbers are **machine seconds** on one machine and do not include a person writing YAML. They will differ elsewhere.
+- **Real finding kept as a lesson:** "developers cannot…" checks pass vacuously for a team that does not exist, so each first confirms the namespace exists.
+- **Not claimed:** nothing about how long real onboarding takes. The platform is a teaching platform (see the open items in the last lab step).

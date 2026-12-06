@@ -176,4 +176,17 @@ NOTES = {
        ("Is a read-only assistant harmless?","No. It can leak what it reads to whoever is talking to it. Limit the role to what that team could see.")],
   closing="Read the gate's four lines aloud. <i>\"The model proposes, the platform checks, a person approves.\"</i>",
   homework="Write ten questions your developers really ask, with the page that should answer each, and score your own documentation search."),
+15: dict(
+  folder="Module15-Capstone", short="Capstone", minutes=90,
+  objective="Students can turn readiness into a testable review, onboard a new team end to end using the platform's own tools, prove the result from a developer's side, and catch and repair drift.",
+  hook="Ask: <i>\"If a new team started on your platform on Monday, how would you know on Monday afternoon that they were set up safely?\"</i> The capstone answers with a test.",
+  prep=["Modules 3, 4 and 12 state is rebuilt by the hidden setup", "The review script uses only kubectl and Python 3", "Decide in advance whether students play Loyalty or Marco; the lab works either way"],
+  flow=[("0-15 min","Slides 1-6: the new team, why a review, watch it fail"),("15-40 min","Slides 7-10 and lab steps 3-4: onboarding and the first service"),("40-60 min","Slides 11-12 and lab step 5: the database and the green review"),("60-80 min","Slides 13-16 and lab steps 6-7: the regression drill, the open list"),("80-90 min","Honest limits and the quiz")],
+  pitfalls=["The timeline is machine time (seconds). A student will say it is unrealistic. Agree: a person writing YAML takes longer. The point is that nothing waits for a person.","Pause on the first FAIL screen. Ask why a test that fails first is good.","Negative checks passing vacuously is easy to miss. Ask what the review would say for a team that does not exist.","The network policy was not enforced in the build cluster. If a student's cluster differs, welcome it.","Do not let this become a victory lap. Spend the last ten minutes on the open list."],
+  faq=[("Should the review run in a pipeline?","Yes, on a schedule and after every platform change. It is a regression test for the platform."),
+       ("What if a team fails a check?","The platform team fixes platform checks. The team fixes the checks about what it built. The review shows which is which."),
+       ("Is fourteen checks enough?","It is enough to start. Add a check every time an incident or an audit finds something the review missed."),
+       ("Why does onboarding repair drift?","It applies the desired state. Running it again restores what is missing and changes nothing else.")],
+  closing="Run the review once more and read the last line. <i>\"Fourteen of fourteen, and a way to know when that stops being true.\"</i>",
+  homework="Write your own five-check readiness review for a team on your platform, and run it against a team that already exists."),
 }

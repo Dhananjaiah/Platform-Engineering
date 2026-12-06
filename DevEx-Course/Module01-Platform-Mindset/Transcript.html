@@ -73,12 +73,12 @@ kubectl get pods -A</pre><div class="lbl">Expect</div><pre>node/fastbite-platfor
 node/fastbite-platform-worker condition met
 kind-fastbite-platform
 NAME                              STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION             CONTAINER
-fastbite-platform-control-plane   Ready    control-plane   28s   v1.37.0   172.18.0.2    &lt;none&gt;        Debian GNU/Linux 13 (trixie)   6.18.44-fc-v1252 (amd64)   container
-fastbite-platform-worker          Ready    &lt;none&gt;          13s   v1.37.0   172.18.0.3    &lt;none&gt;        Debian GNU/Linux 13 (trixie)   6.18.44-fc-v1252 (amd64)   container
+fastbite-platform-control-plane   Ready    control-plane   30s   v1.37.0   172.18.0.2    &lt;none&gt;        Debian GNU/Linux 13 (trixie)   6.18.44-fc-v1252 (amd64)   container
+fastbite-platform-worker          Ready    &lt;none&gt;          20s   v1.37.0   172.18.0.3    &lt;none&gt;        Debian GNU/Linux 13 (trixie)   6.18.44-fc-v1252 (amd64)   container
 NAMESPACE            NAME                                                      READY   STATUS    RESTARTS   AGE
-kube-system          coredns-559f6c778d-b5z4g                                  1/1     Running   0          19s
-kube-system          coredns-559f6c778d-txx7s                                  1/1     Running   0          19s
-kube-system          etcd-fastbite-platform-control-plane                      1/1     Running   0          27s
+kube-system          coredns-559f6c778d-lddqs                                  1/1     Running   0          20s
+kube-system          coredns-559f6c778d-zsdgr                                  1/1     Running   0          20s
+kube-system          etcd-fastbite-platform-control-plane                      1/1     Running   0          28s
 … (8 more lines)</pre></div><div class="lbl">Explain</div><ul><li><code>kubectl wait</code> blocks until both nodes are <code>Ready</code> — a freshly joined worker can take a few seconds. Two nodes, both <code>Ready</code>. The control plane runs <code>kube-apiserver</code>, <code>etcd</code>, scheduler and controller-manager as pods in <code>kube-system</code>.</li><li>There are <b>no application pods</b> and no namespaces for teams yet. Everything above that line is what a platform team builds.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>You can name the 2 nodes and see pods only in <code>kube-system</code> and <code>local-path-storage</code>.</p></section><section class="step" id="l4"><div class="meta"><b>Step 4</b> · Slides 6–8, ~6 min · run from pe-lab/</div><h3>Before the platform: Priya deploys by hand</h3><div class="cue"><b>Open with Priya:</b> Monday 11:30. A wiki page from 2022 says “copy another team's YAML.” Priya copies one. It runs as root, has no limits, and uses a deprecated API. She spends the morning fixing it. This is what the file looks like when it is finally right.</div><div class="say"><div class="lbl">Say</div><p>Write everything a developer must know to deploy <b>one</b> small service safely on raw Kubernetes — and count it.</p></div><div class="do"><div class="lbl">Type · Create the manual manifest</div><pre>mkdir -p manual &amp;&amp; cat &gt; manual/payments-api.yaml &lt;&lt;'EOF'
 apiVersion: v1
 kind: Namespace
@@ -241,7 +241,7 @@ Waiting for deployment "menu-api" rollout to finish: 0 of 2 updated replicas are
 Waiting for deployment "menu-api" rollout to finish: 1 of 2 updated replicas are available...
 deployment "menu-api" successfully rolled out
 NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/menu-api   2/2     2            2           2s
+deployment.apps/menu-api   2/2     2            2           1s
 … (10 more lines)</pre></div><div class="lbl">Explain</div><ul><li>The 73 lines of decisions now live in <b>one reviewed template</b> owned by the platform team. Security fixes happen there, once, for everyone.</li><li>The developer's interface shrank from 73 lines to <b>4 values</b>: <code>NAME TEAM IMAGE PORT</code>.</li><li>This is a <b>golden path</b>: the easiest route is also the safe route. It is not a gate — Priya can still write raw YAML when she needs to.</li><li>In Module 6 this shell script becomes a Backstage software template with a UI.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>menu-api</code> in namespace <code>catalog</code> is <b>2/2</b> and has the same security settings as <code>payments-api</code> — without Priya writing them.</p></section><section class="step" id="l7"><div class="meta"><b>Step 7</b> · Slide 10, ~3 min · run from pe-lab/</div><h3>Prove both services work</h3><div class="say"><div class="lbl">Say</div><p>Call each service through the cluster to show the golden-path service behaves like the hand-written one.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>for t in payments/payments-api catalog/menu-api; do
   ns=${t%/*}; svc=${t#*/}
   kubectl -n $ns port-forward svc/$svc 8081:80 &gt;/dev/null 2&gt;&amp;1 &amp;
