@@ -1,0 +1,33 @@
+00:00  Slide 1: Platform APIs and CLIs
+00:15  Slide 2: What does Priya have to remember?
+00:32  Slide 3: What you will do in this module
+00:52  Slide 4: One API, several doors
+01:09  Lab step 1: Check what Module 4 left behind, and discover it
+01:40  Slide 5: Ask the cluster what exists
+01:52  Slide 6: Two fields, one required
+02:06  Lab step 2: Design the Environment API
+02:19  Slide 7: What an environment contains
+02:31  Lab step 3: Say what an environment contains
+02:47  Lab step 4: Install the API and create one environment
+03:16  Slide 8: One object, three results
+03:26  Lab step 5: Open it to developers, and find the gap
+03:56  Slide 9: A role says what, not whose
+04:14  Slide 10: The owner must be the caller
+04:33  Lab step 6: Close the gap with a rule about identity
+05:10  Slide 11: The same requests, now refused
+05:19  Lab step 7: Bad requests never get in
+05:46  Slide 12: Bad requests never get in
+05:55  Slide 13: A friendlier door, with no power of its own
+06:13  Lab step 8: Write the command line
+06:37  Lab step 9: Use it, and break it
+07:14  Slide 14: Priya's day with one command
+07:23  Slide 15: Failures that say what to do
+07:33  Lab step 10: Make it scriptable
+08:03  Slide 16: Tables for people, JSON for programs
+08:16  Slide 17: Change the API without breaking anyone
+08:32  Lab step 11: Change the API without breaking anyone
+08:57  Lab step 12: Record the capability, and clean up
+09:22  Slide 18: The inventory moves again
+09:34  Slide 19: What this lab did not do
+09:49  Slide 20: Quiz
+09:59  Slide 21: Module 11: Observability

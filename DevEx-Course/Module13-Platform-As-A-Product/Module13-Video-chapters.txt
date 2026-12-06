@@ -1,0 +1,26 @@
+00:00  Slide 1: Operating the Platform as a Product
+00:10  Slide 2: The CTO's question
+00:24  Slide 3: What you will do in this module
+00:41  Slide 4: A project ends. A product has customers.
+00:58  Lab step 1: Check what the platform looks like today
+01:22  Slide 5: Not sign-ups: what is true of what runs
+01:47  Lab step 2: Measure adoption: who is on the paved road?
+02:28  Slide 6: Adoption: 95% of checks pass
+02:43  Slide 7: Numbers say what is. A survey says how it feels.
+02:55  Lab step 3: Ask the users: a satisfaction survey
+03:46  Slide 8: Read the worst score first
+04:04  Slide 9: RICE: make the argument visible
+04:28  Lab step 4: Decide what to build next: a scored roadmap
+05:04  Slide 10: Cheap and wide beats big and impressive
+05:20  Slide 11: Take things away in two stages
+05:33  Lab step 5: Retire something without breaking anyone
+06:39  Slide 12: The same request, before and after
+06:52  Slide 13: Showback: make the cost visible
+07:06  Lab step 6: Show what it costs: team and platform spend
+07:40  Slide 14: Team spend and platform overhead
+07:54  Slide 15: Four numbers a non-engineer can read
+08:07  Lab step 7: Report back, and record it
+08:48  Slide 16: One page, stored in the cluster
+08:57  Slide 17: What this lab did not do
+09:14  Slide 18: Quiz
+09:21  Slide 19: Module 14: AI in Platform Engineering and DevEx

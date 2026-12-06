@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 8 — GitOps and Progressive Delivery — Spoken transcript</title><style>
+body{font-family:-apple-system,Segoe UI,Arial,sans-serif;background:#f3f5f8;color:#17212b;margin:0;line-height:1.65}
+header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32px 6%}header h1{margin:0 0 6px;font-size:1.8em}header p{margin:4px 0;opacity:.9}
+.wrap{max-width:900px;margin:0 auto;padding:24px 5%}
+.seg{background:#fff;border:1px solid #dfe6ec;border-radius:12px;padding:18px 24px;margin:18px 0}
+.seg h2{margin:0 0 4px;font-size:1.15em;color:#21295c}.t{font:700 .8em monospace;color:#1c7293;margin-right:8px}
+.screen{font-size:.85em;color:#5b6b7a;margin:0 0 10px}.say p{margin:.6em 0}.lab{border-left:4px solid #1c7293;padding-left:12px}
+.note{background:#fff8e8;border:1px solid #e0a526;border-radius:10px;padding:12px 16px;font-size:.9em}
+</style></head><body><header><h1>Module 8 — GitOps and Progressive Delivery — Spoken transcript</h1><p>Exactly what is said in the video, in order, with timestamps. Written as speech, not as slide text.</p></header><div class="wrap">
+<div class="note"><b>About the voice.</b> The video is narrated by a synthetic voice (Piper, <code>en_US-ryan-high</code>) reading this script. Use the script as the lines for your own recording: the words are written to be said out loud, with asides and pauses, and every number comes from the lab run.</div>
+<p>Slide numbers refer to <code>Slides.html</code>.</p>
+<div class="seg"><h2><span class="t">00:00</span>Slide 1: GitOps and Progressive Delivery</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:00</span>Welcome to Module eight. Last module ended with a person running a deploy script. Today we replace that person. We&#x27;ll use GitOps, with Argo CD, and then progressive delivery, with Argo Rollouts, so that measurement decides what reaches customers.</p>
+</div></div>
+<div class="seg"><h2><span class="t">00:15</span>Slide 2: Who deployed that, and how do we undo it?</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:15</span>Thursday morning. Priya&#x27;s team asks Marco three questions. Who deployed this version? What exactly is running right now? And how do we undo it?</p>
+<p><span class="t">00:23</span>With a script on someone&#x27;s laptop, the honest answer to all three is, it depends who you ask. We want the answer to be, look in Git.</p>
+</div></div>
+<div class="seg"><h2><span class="t">00:32</span>Slide 3: What you will do in this module</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:32</span>The plan. Install Argo CD and Argo Rollouts with Helm. Make a Git repository the source of truth for the cluster. Break the cluster by hand and watch Git win. Release by commit, and roll back by revert. And then release gradually, with an automatic check that stops a faulty release by itself.</p>
+</div></div>
+<div class="seg"><h2><span class="t">00:49</span>Slide 4: Push versus pull</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:49</span>The key idea. Push versus pull. In Module seven&#x27;s model, a script or pipeline holds cluster credentials and pushes the change in. The credentials live outside the cluster, and nothing notices drift later.</p>
+<p><span class="t">01:02</span>In GitOps, it&#x27;s pull. A controller inside the cluster watches Git, and pulls the change in. The credentials stay inside, and drift is corrected continuously.</p>
+</div></div>
+<div class="seg"><h2><span class="t">01:13</span>Slide 5: What gets installed</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">01:13</span>What gets installed. A repo server reads Git. The application controller compares what Git says with what the cluster has. And it applies the difference. We install it with Helm four, the same tool as Module four, pinned.</p>
+</div></div>
+<div class="seg"><h2><span class="t">01:26</span>Lab step 1: Check what Modules 3, 4 and 7 left behind</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">01:26</span>First, check what the earlier modules left behind. The registry, the checkout deployments, the quota, and git.</p>
+<p><span class="t">01:39</span>Registry answers. Cart A P I and cart D B running. Some C P U quota headroom, which matters later. And git installed.</p>
+<p><span class="t">01:50</span>New folder.</p>
+</div></div>
+<div class="seg"><h2><span class="t">01:52</span>Lab step 2: Install Argo CD with Helm 4</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">01:52</span>Install Argo CD with Helm four, from its O C I chart, pinned to a version. I turn off the parts we don&#x27;t need, and set the check interval to fifteen seconds, so the lab doesn&#x27;t take forever.</p>
+<p><span class="t">02:09</span>Deployed, revision one.</p>
+<p><span class="t">02:18</span>Now the pods. An application controller, a repo server, the A P I server, redis, and an application set controller. All running within a few seconds, and one completed job, which is a one time secret setup.</p>
+</div></div>
+<div class="seg"><h2><span class="t">02:32</span>Slide 6: Two controllers, a few seconds apart</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">02:32</span>That&#x27;s two controllers, a few seconds apart. Argo CD reads Git, applies what it finds, and reports synced or out of sync. Argo Rollouts adds a Rollout resource that releases gradually. Both are just Deployments in the cluster. Nothing magic.</p>
+</div></div>
+<div class="seg"><h2><span class="t">02:47</span>Lab step 3: Install Argo Rollouts</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">02:47</span>Now Argo Rollouts, also with Helm.</p>
+<p><span class="t">02:56</span>Deployed.</p>
+<p><span class="t">03:02</span>Two controller pods, and four new resource types. Rollouts, analysis runs, analysis templates, and cluster analysis templates. We&#x27;ll use the first and the third.</p>
+</div></div>
+<div class="seg"><h2><span class="t">03:13</span>Slide 7: Desired state lives in Git</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">03:13</span>Now the repository. Desired state lives in Git. A shared bare repository, with an apps folder, and a kustomization with one line that names the image digest, plus a deployment and a service.</p>
+<p><span class="t">03:25</span>A real company hosts this on GitHub, GitLab or Gitea. The lab serves it with git daemon, read only. Argo CD only needs to read. A compromised cluster can&#x27;t rewrite history.</p>
+</div></div>
+<div class="seg"><h2><span class="t">03:37</span>Lab step 4: Make a Git repository for the cluster&#x27;s desired state</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">03:37</span>Create the repository. A bare one, to act as the server, and a working copy with a first commit.</p>
+<p><span class="t">03:48</span>Two lines, both the same hash. The repository has its first commit.</p>
+<p><span class="t">03:59</span>Now serve it, read only, over git protocol on port ninety four eighteen.</p>
+<p><span class="t">04:09</span>And the cluster has to reach it. The cluster reaches this machine through the Docker network&#x27;s gateway, so I make a service and an endpoint for it. And from inside, ls remote works.</p>
+</div></div>
+<div class="seg"><h2><span class="t">04:19</span>Slide 8: Three versions, three digests</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">04:19</span>Next, three versions of the service. V one, the first release. V two, a visible change. And v three, which passes its health checks, but its eta page is broken.</p>
+<p><span class="t">04:30</span>Module seven&#x27;s lesson again. We deploy a digest, never a tag. And v three is the interesting one. It starts, it answers its home page, and only the analysis will find the fault.</p>
+</div></div>
+<div class="seg"><h2><span class="t">04:42</span>Lab step 5: Build three versions of the service</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">04:42</span>A build script, and then build all three. The third with a flag that breaks it.</p>
+<p><span class="t">04:51</span>The script, then three builds.</p>
+<p><span class="t">04:59</span>Three versions, three digests, all in the registry. V one, v two, and v three.</p>
+</div></div>
+<div class="seg"><h2><span class="t">05:07</span>Lab step 6: Describe what should run, in Git</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">05:07</span>Now describe what should run, in Git. A service account, a deployment, a service, and a kustomization naming the v one digest.</p>
+<p><span class="t">05:19</span>Two commits now. Run eta A P I v one, on top of the start.</p>
+</div></div>
+<div class="seg"><h2><span class="t">05:24</span>Slide 9: Watch this folder, keep the cluster equal to it</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">05:24</span>Now tell Argo CD to watch it. An application. Source, our repo and the path. Destination, the checkout namespace. And a sync policy.</p>
+<p><span class="t">05:34</span>Automated means nobody clicks sync. Prune means delete what was removed from Git. Self heal means undo changes made by hand. First sync took about ten seconds from the application&#x27;s creation.</p>
+</div></div>
+<div class="seg"><h2><span class="t">05:46</span>Lab step 7: Tell Argo CD to watch it, inside a boundary</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">05:46</span>I create two things. A project, which defines a boundary, and the application itself.</p>
+<p><span class="t">05:57</span>Synced and healthy after ten seconds. Two ready replicas, and the exact digest from Git, v one.</p>
+<p><span class="t">06:09</span>Now the boundary. A sneaky application that tries to deploy into the payments namespace.</p>
+</div></div>
+<div class="seg"><h2><span class="t">06:15</span>Slide 10: A project says where an application may deploy</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">06:15</span>That&#x27;s the boundary. The checkout project can deploy only into the checkout namespace. An application aimed at payments is refused, not just warned about. It&#x27;s the same idea as Module three&#x27;s guardrails, applied to the delivery tool itself.</p>
+</div></div>
+<div class="seg"><h2><span class="t">06:30</span>Lab step 8: Change the cluster by hand, and watch Git win</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">06:30</span>Now make a mess. First, someone scales the deployment to five by hand. Then deletes the service. Let&#x27;s see who wins.</p>
+<p><span class="t">06:42</span>Replicas back to two after about four hundred and fifty milliseconds. Argo CD put it back. The service came back after about eight seconds, and nobody ran anything. Compare that with Module four&#x27;s OpenTofu, which noticed drift only when someone ran it.</p>
+</div></div>
+<div class="seg"><h2><span class="t">06:58</span>Slide 12: Change it by hand. Git wins.</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">06:58</span>That&#x27;s drift. Change it by hand, and Git wins. Scale to five, back to two in under a second. Delete the service, back after about eight seconds. The hurried kubectl edit at two in the morning gets undone.</p>
+</div></div>
+<div class="seg"><h2><span class="t">07:11</span>Lab step 9: Release by commit, roll back by revert</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">07:11</span>Release and rollback, both as Git operations. A tiny release script, which points the config repo at a version&#x27;s digest, commits and pushes.</p>
+<p><span class="t">07:25</span>Script done. Now release version two.</p>
+<p><span class="t">07:35</span>Pushed, the commit hash, and Argo CD applied that exact commit. The image is now v two&#x27;s digest, and the history shows the release on top.</p>
+<p><span class="t">07:49</span>Rollback is a git revert. A new commit that undoes the last one.</p>
+</div></div>
+<div class="seg"><h2><span class="t">07:54</span>Slide 13: Both are Git operations</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">07:54</span>On the slide, release is edit one line, commit, push. Rollback is git revert, a new commit. History stays honest. And that answers Marco&#x27;s three questions. Who deployed? The commit. What&#x27;s running? Look at Git. How to undo? Revert.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:09</span>Slide 11: A Deployment that can be careful</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">08:09</span>But a release that goes all at once is still risky. Argo Rollouts gives us a Rollout, which looks like a deployment but replaces pods in steps, and measures between steps.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:20</span>Slide 14: Half the pods first, then measure</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">08:20</span>The design. Send the new version to a few pods. Run the analysis. If it passes, continue. If it fails, abort. The analysis is a small job that calls the service and checks the answer.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:33</span>Lab step 10: Describe a gradual release</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">08:33</span>I replace the deployment with a rollout, plus an analysis template. The template calls the service&#x27;s eta endpoint, and succeeds only if the answer is correct.</p>
+<p><span class="t">08:47</span>Argo CD applied it. There&#x27;s a rollout, with two desired, and the analysis template, eta endpoint.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:55</span>Lab step 11: Release the good version gradually</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">08:55</span>Release the good version, gradually. Version two, as a canary.</p>
+<p><span class="t">09:05</span>Look at the timeline. Step zero, progressing. Four seconds later, step one, a few pods get the new version and the analysis runs. Thirty one seconds, step two. Thirty three seconds, healthy, step three. The analysis run was successful. It promoted itself in about thirty three seconds, with no human at the keyboard.</p>
+</div></div>
+<div class="seg"><h2><span class="t">09:25</span>Slide 15: The good release finishes</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">09:25</span>That&#x27;s the good release finishing. Step one sends version two to the first pods. The analysis runs and passes. It promotes in about thirty three seconds.</p>
+</div></div>
+<div class="seg"><h2><span class="t">09:35</span>Lab step 12: Release the broken version and watch it stop itself</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">09:35</span>Now the real test. Release version three, the one with a hidden fault.</p>
+<p><span class="t">09:45</span>Progressing, step zero. Step one after two seconds. And after about eight seconds, degraded. The analysis run failed, and the rollout aborted. And the application shows synced, degraded.</p>
+</div></div>
+<div class="seg"><h2><span class="t">09:57</span>Slide 16: The faulty release stops itself</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">09:57</span>That&#x27;s the faulty release stopping itself. Version three passed its readiness probe and its home page. Only the analysis found the fault. After about eight seconds, the rollout aborted, and customers still saw version two.</p>
+</div></div>
+<div class="seg"><h2><span class="t">10:09</span>Lab step 13: Fix the repository: revert the bad release</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">10:09</span>The aborted state is safe, but Git still says version three. So fix it where it was made. Revert the bad release in Git.</p>
+<p><span class="t">10:23</span>Argo CD applied the revert, the rollout is healthy, and the application is synced and healthy. And the history tells the story. Release v two, release v three with the hidden fault, and the revert of it.</p>
+</div></div>
+<div class="seg"><h2><span class="t">10:36</span>Slide 17: Fix it where it was made: in Git</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">10:36</span>Recovery means fixing it in Git. The aborted state is stable and safe, but Git still says version three. A git revert makes Git tell the truth again, and the application returns to healthy.</p>
+</div></div>
+<div class="seg"><h2><span class="t">10:48</span>Lab step 14: Record the capability, and clean up</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">10:48</span>Finally, record the capability and clean up.</p>
+<p><span class="t">10:56</span>Integration and delivery goes to three of three. Build, store and now deliver. And the record names the tools and versions.</p>
+<p><span class="t">11:11</span>Then I remove the application, with a finalizer so the cluster resources go with it, stop the git server, and check checkout.</p>
+</div></div>
+<div class="seg"><h2><span class="t">11:19</span>Slide 18: The inventory moves again</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">11:19</span>The delivery chain is complete. Integration and delivery is three of three. Commit, build, test, store, deliver, and verify, with nobody running a script.</p>
+</div></div>
+<div class="seg"><h2><span class="t">11:30</span>Slide 19: What this lab did not do</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">11:30</span>Honest limits. One cluster, one repository. Real platforms promote through staging to production, often with an ApplicationSet. And no secrets. Nothing in this repository is sensitive, and real configuration repositories need a plan for secrets.</p>
+</div></div>
+<div class="seg"><h2><span class="t">11:47</span>Slide 20: Quiz</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">11:47</span>Quiz. Why does Argo CD pull from Git instead of C I pushing to the cluster? Because credentials stay inside the cluster, and drift is corrected continuously. Answer b.</p>
+</div></div>
+<div class="seg"><h2><span class="t">11:58</span>Slide 21: Module 9: Developer Environments</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">11:58</span>That&#x27;s Module eight. Git is the source of truth, releases and rollbacks are commits, and a faulty release stops itself.</p>
+<p><span class="t">12:05</span>In Module nine we give Priya a safe place to try a change before it reaches Git. See you there.</p>
+</div></div>
+</div></body></html>

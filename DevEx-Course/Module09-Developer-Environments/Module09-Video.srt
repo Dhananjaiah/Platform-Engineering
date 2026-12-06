@@ -1,0 +1,251 @@
+1
+00:00:00,000 --> 00:00:05,840
+Welcome to Module nine. Developer \1\n
+
+2
+00:00:06,390 --> 00:00:13,983
+We'll build personal environments, and preview environments, and then we'll\1\n
+
+3
+00:00:15,033 --> 00:00:22,161
+Friday morning. Priya's service ships safely now, \1\n
+
+4
+00:00:22,711 --> 00:00:32,104
+Her only option is to push it through Git, wait for Argo CD, and look at staging. For one sentence. \1\n
+
+5
+00:00:33,154 --> 00:00:49,663
+The plan. Measure the slow loop, change, Git, Argo CD, staging. Give Priya a personal environment in one command. Measure the fast loop. Build preview environments, one per pull request. An\1\n
+
+6
+00:00:50,713 --> 00:00:59,246
+Two loops. The inner loop is edit, run, look. Many times an hour. It answer\1\n
+
+7
+00:00:59,796 --> 00:01:07,691
+The outer loop is commit, review, merge, deploy. It answers a different \1\n
+
+8
+00:01:08,241 --> 00:01:12,479
+The trouble st\1\n
+
+9
+00:01:13,529 --> 00:01:19,264
+Let's check what Module ei\1\n
+
+10
+00:01:26,284 --> 00:01:31,590
+Argo CD is runni\1\n
+
+11
+00:01:38,750 --> 00:01:45,937
+I restart the git server, because it dies between se\1\n
+
+12
+00:01:50,102 --> 00:01:50,810
+\1\n
+
+13
+00:01:52,010 --> 00:02:00,068
+Build three versions of the service again, the same way as last modu\1\n
+
+14
+00:02:04,868 --> 00:02:05,808
+\1\n
+
+15
+00:02:11,300 --> 00:02:17,035
+Three vers\1\n
+
+16
+00:02:18,235 --> 00:02:24,934
+Now a shared staging environment, de\1\n
+
+17
+00:02:30,054 --> 00:02:34,988
+Staging is synced an\1\n
+
+18
+00:02:36,188 --> 00:02:46,126
+Now let's measure the slow loop. A small script that releases a version to staging \1\n
+
+19
+00:02:50,926 --> 00:02:54,758
+\1\n
+
+20
+00:03:00,152 --> 00:03:14,409
+On the slide, today's answer. The only place to try it is staging. Twenty five seconds, and sixteen. Build, commit, wait for Argo CD, wait for the pod. About twenty\1\n
+
+21
+00:03:15,459 --> 00:03:24,201
+Now Priya's own environment. A small script, the platform's self servic\1\n
+
+22
+00:03:29,001 --> 00:03:29,779
+\1\n
+
+23
+00:03:35,722 --> 00:03:51,546
+Now Priya runs it. One command. A namespace, dev priya, with restricted pod security, a two hundred millicore C P U quota, and at most six pods. There's an owner label, so the\1\n
+
+24
+00:03:52,746 --> 00:04:06,156
+That's a namespace with rules attached. Restricted pod security, a two hundred millicore quota, at most six pods, and an owner label that records who it belon\1\n
+
+25
+00:04:07,206 --> 00:04:15,437
+Now the inner loop. A manifest for the dev environment, a tiny script that b\1\n
+
+26
+00:04:20,237 --> 00:04:21,085
+\1\n
+
+27
+00:04:26,428 --> 00:04:42,171
+Three iterations. Dev one is running after two seconds. Dev two, three seconds. Dev three, three seconds. And the page says version dev three, and the eta endpoint answers \1\n
+
+28
+00:04:48,071 --> 00:04:51,647
+\1\n
+
+29
+00:04:52,847 --> 00:05:01,427
+That's the fast loop. About three seconds, and it includes buildin\1\n
+
+30
+00:05:02,477 --> 00:05:05,762
+\1\n
+
+31
+00:05:12,222 --> 00:05:25,121
+Inner loop, three runs, three seconds on average. Staging, two runs, twenty seconds on average. Both include building the image. The difference is where \1\n
+
+32
+00:05:26,321 --> 00:05:36,735
+Side by side. Twenty seconds through Git and staging. Three seconds in a personal namespace. And the honest cave\1\n
+
+33
+00:05:37,785 --> 00:05:46,295
+Now preview environments. One per pull request. Open a pull request, an env\1\n
+
+34
+00:05:46,845 --> 00:05:50,630
+That's a v\1\n
+
+35
+00:05:51,680 --> 00:06:07,864
+How it works. A folder in Git is an environment. A previews directory, with one folder per preview, each with a kustomization and an expiry. An application set, which is a factory for Argo CD a\1\n
+
+36
+00:06:08,414 --> 00:06:16,890
+Add a folder, an environment appears. Delete it, the environment goe\1\n
+
+37
+00:06:17,940 --> 00:06:35,401
+And it's safe by default. The recipe is a template, written once by the platform. A namespace with restricted pod security, a quota of a hundred millicores and three pods, and the app. And a rule. A project that can deploy only\1\n
+
+38
+00:06:36,451 --> 00:06:41,617
+So the plat\1\n
+
+39
+00:06:46,817 --> 00:06:53,377
+Created. The project, the applicatio\1\n
+
+40
+00:06:54,577 --> 00:06:58,304
+\1\n
+
+41
+00:07:03,104 --> 00:07:03,870
+\1\n
+
+42
+00:07:09,930 --> 00:07:25,511
+Opened preview P R one oh one, version two, expiring in eight hours. Ready thirteen seconds after the push. The namespace, a pod, synced and healthy. Priya ran one command, and the f\1\n
+
+43
+00:07:26,711 --> 00:07:32,690
+That's a preview, from one push. Ready about th\1\n
+
+44
+00:07:33,740 --> 00:07:39,614
+Now a second preview, with the broken v\1\n
+
+45
+00:07:45,374 --> 00:08:01,338
+Opened P R one oh two, version three. And now compare. P R one oh one, version two, eta answers two hundred. P R one oh two, version three, the home page looks fine, but\1\n
+
+46
+00:08:02,538 --> 00:08:14,102
+A second preview finds what a diff would not. The home page of P R one oh two looks fine. The eta endpoint is broken. A reviewer with a live\1\n
+
+47
+00:08:15,152 --> 00:08:20,980
+Now the boundary. A malicious or car\1\n
+
+48
+00:08:26,260 --> 00:08:38,416
+Refused. Namespace payments is not permitted in project previews. And nothing was created in payments. Then I close the evil preview, and its \1\n
+
+49
+00:08:39,616 --> 00:08:48,660
+A preview cannot write into payments. A folder aimed there still gets an application, b\1\n
+
+50
+00:08:49,710 --> 00:08:58,266
+Now the part nobody likes. Previews must not live forever. Every preview h\1\n
+
+51
+00:09:04,966 --> 00:09:13,024
+Both previews with about four hundred and seventy eight minutes left. \1\n
+
+52
+00:09:20,264 --> 00:09:29,679
+Now run the janitor. It removes the folder from Git, and Argo CD removes the namespace. Gone s\1\n
+
+53
+00:09:35,579 --> 00:09:42,069
+And closing one by hand. Closed,\1\n
+
+54
+00:09:43,269 --> 00:09:53,660
+Previews must die. Every preview has an expiry. The janitor removes the folder from Git, and Argo CD removes\1\n
+
+55
+00:09:54,710 --> 00:10:14,238
+One more cost. Environments are not free. The checkout team has one C P U quota, and some is already used. A personal environment takes two hundred millicores. Each preview, a hundred. Ten open pull requests are ten previews, and that's a whole C P U of limits\1\n
+
+56
+00:10:15,288 --> 00:10:19,120
+\1\n
+
+57
+00:10:24,480 --> 00:10:30,261
+Developer control reaches three of fo\1\n
+
+58
+00:10:36,321 --> 00:10:46,886
+Then remove the application set, the staging application, and the personal environment. No preview or personal env\1\n
+
+59
+00:10:48,086 --> 00:10:55,296
+The inventory moves again. Developer control is three\1\n
+
+60
+00:10:56,346 --> 00:11:08,409
+Honest limits. A folder, not a pull request. The course has no Git host, and real previews react to pull requests. No data. A p\1\n
+
+61
+00:11:09,459 --> 00:11:15,287
+Quiz. What does the inner loop answer\1\n
+
+62
+00:11:16,337 --> 00:11:23,744
+That's Module nine. A personal environment in one command, previews that ap\1\n
+
+63
+00:11:24,294 --> 00:11:30,796
+In Module ten we replace the scripts with s\1\n

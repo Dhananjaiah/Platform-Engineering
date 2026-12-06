@@ -1,0 +1,271 @@
+1
+00:00:00,000 --> 00:00:05,190
+Welcome to Mod\1\n
+
+2
+00:00:05,740 --> 00:00:15,202
+And we're going to build it twice, on the same cluster, two different ways, so you can see the \1\n
+
+3
+00:00:16,252 --> 00:00:25,946
+Friday morning. Priya, on the checkout team, needs PostgreSQL for the cart service. T\1\n
+
+4
+00:00:26,496 --> 00:00:33,659
+Marco will build it twice, and let you see the differe\1\n
+
+5
+00:00:34,709 --> 00:00:52,856
+Here's the plan. Define a database with OpenTofu. Init, plan, apply, destroy. Watch drift go undetected until someone runs the tool. Then install Crossplane and publish a Database A P I. Let Priya self serve it, an\1\n
+
+6
+00:00:53,906 --> 00:01:06,050
+First, what does a database really mean? It's not one thing. It's a password, a secret, a deployment with non root settings, limits and a probe, \1\n
+
+7
+00:01:06,600 --> 00:01:14,762
+And every one of them must follow the cluster's rules from Module three. Restric\1\n
+
+8
+00:01:15,812 --> 00:01:21,826
+Way one. Infrastructure as code.\1\n
+
+9
+00:01:22,376 --> 00:01:37,747
+A few words you need. Providers are plug ins that talk to an A P I. Here, kubernetes version three point six, and random three point nine, pinned exactly. State is the tool's memory of wh\1\n
+
+10
+00:01:38,797 --> 00:01:42,443
+\1\n
+
+11
+00:01:48,663 --> 00:01:56,442
+The architecture lab is there, and data is still marked planned in the i\1\n
+
+12
+00:02:00,550 --> 00:02:01,305
+\1\n
+
+13
+00:02:02,505 --> 00:02:11,665
+Way one needs a tool. I install OpenTofu, pinned to one point thirteen poi\1\n
+
+14
+00:02:18,125 --> 00:02:23,071
+OpenTof\1\n
+
+15
+00:02:24,271 --> 00:02:37,738
+Now describe the database as code. One file, main dot t f. A hundred and seventy seven lines. I'll show it typing but you don't need to read it all. Just se\1\n
+
+16
+00:02:42,778 --> 00:02:54,725
+A hundred and seventy seven lines of definition, and a three line inputs file. The name, the namespace, and the size. The safe defaults are in the \1\n
+
+17
+00:03:00,225 --> 00:03:01,340
+\1\n
+
+18
+00:03:02,540 --> 00:03:13,116
+That's the shape. One file, a hundred and seventy seven lines, written once. And three lines of inputs. The definit\1\n
+
+19
+00:03:14,166 --> 00:03:16,430
+\1\n
+
+20
+00:03:21,630 --> 00:03:29,513
+Four things to add, none to change, none to destroy. And look at the p\1\n
+
+21
+00:03:34,293 --> 00:03:36,441
+\1\n
+
+22
+00:03:44,390 --> 00:03:50,857
+Plan first, then apply. Fou\1\n
+
+23
+00:03:51,407 --> 00:04:06,302
+A saved plan means apply does exactly what was reviewed. But one warning. Passwords show as sensitive value in the plan, yet they sit in plain text in the state file. Protec\1\n
+
+24
+00:04:07,352 --> 00:04:15,363
+Now drift. What happens when reality changes behind the tool's back? I \1\n
+
+25
+00:04:21,132 --> 00:04:24,510
+\1\n
+
+26
+00:04:29,996 --> 00:04:41,559
+Now ask the tool. Tofu plan with the detailed exit code. It sees one resource to add, and exits with code two, which means changes pe\1\n
+
+27
+00:04:45,379 --> 00:04:48,108
+\1\n
+
+28
+00:04:49,308 --> 00:05:02,114
+That's the drift finding. Someone deleted the service, and the tool did nothing, because it only looks when you run it. Exit code two means changes pending, usa\1\n
+
+29
+00:05:03,164 --> 00:05:06,612
+\1\n
+
+30
+00:05:12,283 --> 00:05:16,637
+Four r\1\n
+
+31
+00:05:17,837 --> 00:05:27,020
+So where does infrastructure as code stop being enough? Its strengths are real. Ex\1\n
+
+32
+00:05:27,570 --> 00:05:40,481
+But for self service, the developer needs the tool, state access and credentials. Or files a ticket for a platform engineer. And there's no conti\1\n
+
+33
+00:05:41,531 --> 00:05:52,955
+Way two. Crossplane, a control plane for your own A P I. A developer applies a Database. Crossplane reconciles\1\n
+
+34
+00:05:53,505 --> 00:06:01,644
+You define new Kubernetes resource kinds, here, Database\1\n
+
+35
+00:06:02,694 --> 00:06:07,036
+I\1\n
+
+36
+00:06:15,176 --> 00:06:22,734
+Installed. The Crossplane pods are running in their own namespace\1\n
+
+37
+00:06:23,934 --> 00:06:31,945
+Crossplane version two builds databases with functions. A function ren\1\n
+
+38
+00:06:37,305 --> 00:06:44,305
+Both functions installed and healthy. Go templ\1\n
+
+39
+00:06:49,885 --> 00:07:03,516
+And now, least privilege applies to the platform too. Crossplane may only create what we let it. So I give it a cluster role, labelled to aggregate into Crossplane's permi\1\n
+
+40
+00:07:04,716 --> 00:07:15,710
+That's functions and only the permissions they need. Compositions in version two are pipelines of functions. And Crossplane can only \1\n
+
+41
+00:07:16,760 --> 00:07:26,280
+Now define the platform A P I. Two files. The X R D, which is the schema developers\1\n
+
+42
+00:07:31,320 --> 00:07:36,220
+Thirty six lines \1\n
+
+43
+00:07:43,620 --> 00:07:49,239
+The resource definition is established, and there's a new kind. Database\1\n
+
+44
+00:07:54,019 --> 00:07:58,977
+And kubec\1\n
+
+45
+00:08:00,177 --> 00:08:12,077
+The X R D is the schema developers see. Kind Database, namespaced, with size as an enum, small or medium. That enum \1\n
+
+46
+00:08:12,627 --> 00:08:21,543
+Namespaced scope, new in version two, means a team's databases live \1\n
+
+47
+00:08:22,593 --> 00:08:31,510
+And the composition is what a database contains. Render with go templating, then auto\1\n
+
+48
+00:08:32,060 --> 00:08:47,803
+The password is derived from the resource's unique I D, so it's stable across reconciles. I want to flag that for later. Derived passwords are convenient, but we'll see in Module twelve why that's a wea\1\n
+
+49
+00:08:48,853 --> 00:08:55,401
+Self service. First, I extend the dev\1\n
+
+50
+00:09:00,521 --> 00:09:10,633
+Priya can create databases in checkout, yes. In payments, no. And she can still create deployment\1\n
+
+51
+00:09:18,033 --> 00:09:23,037
+No\1\n
+
+52
+00:09:31,637 --> 00:09:43,015
+That's Priya self serving. Seven lines of YAML. She can create databases in checkout, not in payments. And i\1\n
+
+53
+00:09:44,065 --> 00:09:49,858
+Now the contrast with way on\1\n
+
+54
+00:09:56,478 --> 00:10:03,305
+Recreated after zero seconds. Nobody ran anything. C\1\n
+
+55
+00:10:04,505 --> 00:10:15,499
+That's the contrast. With OpenTofu, the service was deleted, and twenty seconds later, not found. W\1\n
+
+56
+00:10:16,049 --> 00:10:25,001
+Continuous reconciliation repairs drift by itself. But there's a price. It also repairs\1\n
+
+57
+00:10:26,051 --> 00:10:30,439
+\1\n
+
+58
+00:10:36,819 --> 00:10:42,706
+Rejected at the schema. Uns\1\n
+
+59
+00:10:48,606 --> 00:10:52,599
+\1\n
+
+60
+00:10:58,834 --> 00:11:10,153
+Two layers stop a bad request. Layer one is the schema. Layer two is the quota. A valid size can still not fit, and t\1\n
+
+61
+00:11:11,203 --> 00:11:14,489
+\1\n
+
+62
+00:11:19,849 --> 00:11:24,296
+The resource p\1\n
+
+63
+00:11:30,196 --> 00:11:49,526
+And the comparison. Developer written lines, three, plus must ask a platform engineer, against seven, self service. Platform written, a hundred and seventy seven, against a hundred and fifty two. Repairs drift, no against yes. And re\1\n
+
+64
+00:11:50,726 --> 00:12:12,750
+The decision. Neither way wins on everything. OpenTofu has an excellent plan, and it's familiar. Crossplane gives self service and continuous repair, but no built in plan. For an internal platform where developers must ask for databases themselves, Crossplane fits. For cloud infrastructure\1\n
+
+65
+00:12:13,800 --> 00:12:21,057
+Quiz. Someone deletes a resource managed by Ope\1\n
+
+66
+00:12:21,607 --> 00:12:28,131
+A medium Database is accepted but never\1\n
+
+67
+00:12:29,181 --> 00:12:35,753
+That's Module four. The same databa\1\n
+
+68
+00:12:36,303 --> 00:12:39,913
+\1\n

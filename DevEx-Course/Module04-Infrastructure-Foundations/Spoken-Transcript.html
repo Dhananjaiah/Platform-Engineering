@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 4 — Infrastructure Foundations — Spoken transcript</title><style>
+body{font-family:-apple-system,Segoe UI,Arial,sans-serif;background:#f3f5f8;color:#17212b;margin:0;line-height:1.65}
+header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32px 6%}header h1{margin:0 0 6px;font-size:1.8em}header p{margin:4px 0;opacity:.9}
+.wrap{max-width:900px;margin:0 auto;padding:24px 5%}
+.seg{background:#fff;border:1px solid #dfe6ec;border-radius:12px;padding:18px 24px;margin:18px 0}
+.seg h2{margin:0 0 4px;font-size:1.15em;color:#21295c}.t{font:700 .8em monospace;color:#1c7293;margin-right:8px}
+.screen{font-size:.85em;color:#5b6b7a;margin:0 0 10px}.say p{margin:.6em 0}.lab{border-left:4px solid #1c7293;padding-left:12px}
+.note{background:#fff8e8;border:1px solid #e0a526;border-radius:10px;padding:12px 16px;font-size:.9em}
+</style></head><body><header><h1>Module 4 — Infrastructure Foundations — Spoken transcript</h1><p>Exactly what is said in the video, in order, with timestamps. Written as speech, not as slide text.</p></header><div class="wrap">
+<div class="note"><b>About the voice.</b> The video is narrated by a synthetic voice (Piper, <code>en_US-ryan-high</code>) reading this script. Use the script as the lines for your own recording: the words are written to be said out loud, with asides and pauses, and every number comes from the lab run.</div>
+<p>Slide numbers refer to <code>Slides.html</code>.</p>
+<div class="seg"><h2><span class="t">00:00</span>Slide 1: Infrastructure Foundations</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:00</span>Welcome to Module four. Today we answer a very ordinary request. We need a database.</p>
+<p><span class="t">00:05</span>And we&#x27;re going to build it twice, on the same cluster, two different ways, so you can see the difference. First as infrastructure as code. Then as a platform A P I.</p>
+</div></div>
+<div class="seg"><h2><span class="t">00:16</span>Slide 2: “We need a database”</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:16</span>Friday morning. Priya, on the checkout team, needs PostgreSQL for the cart service. Today that means a ticket, a wait, and a platform engineer&#x27;s afternoon.</p>
+<p><span class="t">00:26</span>Marco will build it twice, and let you see the difference. First as code he runs. Then as an A P I that Priya calls herself.</p>
+</div></div>
+<div class="seg"><h2><span class="t">00:34</span>Slide 3: What you will do in this module</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:34</span>Here&#x27;s the plan. Define a database with OpenTofu. Init, plan, apply, destroy. Watch drift go undetected until someone runs the tool. Then install Crossplane and publish a Database A P I. Let Priya self serve it, and then break it on purpose. And test the guardrails, schema and quota.</p>
+</div></div>
+<div class="seg"><h2><span class="t">00:53</span>Slide 4: What “a database” really means</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:53</span>First, what does a database really mean? It&#x27;s not one thing. It&#x27;s a password, a secret, a deployment with non root settings, limits and a probe, a service, and then a ready database. Several objects that must agree.</p>
+<p><span class="t">01:06</span>And every one of them must follow the cluster&#x27;s rules from Module three. Restricted pod security, quota, labels. That&#x27;s a lot to get right every time.</p>
+</div></div>
+<div class="seg"><h2><span class="t">01:15</span>Slide 5: Infrastructure as Code</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">01:15</span>Way one. Infrastructure as code. You declare the end state in files, and the tool works out the steps.</p>
+<p><span class="t">01:22</span>A few words you need. Providers are plug ins that talk to an A P I. Here, kubernetes version three point six, and random three point nine, pinned exactly. State is the tool&#x27;s memory of what it created. Plan shows the change before it happens. Apply does it.</p>
+</div></div>
+<div class="seg"><h2><span class="t">01:38</span>Lab step 1: Check the starting point and create the lab folder</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">01:38</span>Let&#x27;s start. I check where we are, and make a folder for this module.</p>
+<p><span class="t">01:48</span>The architecture lab is there, and data is still marked planned in the inventory. Four of fourteen capabilities built. That&#x27;s about to change.</p>
+<p><span class="t">02:00</span>New folder.</p>
+</div></div>
+<div class="seg"><h2><span class="t">02:02</span>Lab step 2: Way 1 — Infrastructure as Code: install OpenTofu</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">02:02</span>Way one needs a tool. I install OpenTofu, pinned to one point thirteen point eleven. It&#x27;s one binary, downloaded, unzipped, and put on the path.</p>
+<p><span class="t">02:18</span>OpenTofu one point thirteen point eleven. That&#x27;s it. No installer, no daemon.</p>
+</div></div>
+<div class="seg"><h2><span class="t">02:24</span>Lab step 3: Describe the database as code, then initialise</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">02:24</span>Now describe the database as code. One file, main dot t f. A hundred and seventy seven lines. I&#x27;ll show it typing but you don&#x27;t need to read it all. Just see the shape. A random password, a secret, a deployment, and a service.</p>
+<p><span class="t">02:42</span>A hundred and seventy seven lines of definition, and a three line inputs file. The name, the namespace, and the size. The safe defaults are in the definition. Non root, dropped capabilities, limits, a readiness probe.</p>
+<p><span class="t">03:00</span>Now tofu init.</p>
+</div></div>
+<div class="seg"><h2><span class="t">03:02</span>Slide 6: One file, 177 lines — written once</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">03:02</span>That&#x27;s the shape. One file, a hundred and seventy seven lines, written once. And three lines of inputs. The definition holds the safe defaults, so the person using it can&#x27;t forget them.</p>
+</div></div>
+<div class="seg"><h2><span class="t">03:14</span>Lab step 4: Plan, apply, and use the database</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">03:14</span>Now plan, and save the plan to a file.</p>
+<p><span class="t">03:21</span>Four things to add, none to change, none to destroy. And look at the passwords. They show as sensitive value in the plan. Hold that thought.</p>
+<p><span class="t">03:34</span>Now apply exactly that saved plan.</p>
+</div></div>
+<div class="seg"><h2><span class="t">03:44</span>Slide 7: Plan first, then apply</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">03:44</span>Plan first, then apply. Four to add. Apply complete, four added. And a real PostgreSQL answering.</p>
+<p><span class="t">03:51</span>A saved plan means apply does exactly what was reviewed. But one warning. Passwords show as sensitive value in the plan, yet they sit in plain text in the state file. Protect the state. Real teams use a shared, locked, backed up state backend.</p>
+</div></div>
+<div class="seg"><h2><span class="t">04:07</span>Lab step 5: Drift: when reality changes behind the tool&#x27;s back</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">04:07</span>Now drift. What happens when reality changes behind the tool&#x27;s back? I delete the database&#x27;s service by hand, wait twenty seconds, and check.</p>
+<p><span class="t">04:21</span>Gone. Twenty seconds later, still not found. Nothing repaired it.</p>
+<p><span class="t">04:29</span>Now ask the tool. Tofu plan with the detailed exit code. It sees one resource to add, and exits with code two, which means changes pending. That exit code is something you could use in a scheduled check.</p>
+<p><span class="t">04:45</span>And repair is one apply. If someone notices.</p>
+</div></div>
+<div class="seg"><h2><span class="t">04:49</span>Slide 8: Drift: nobody noticed</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">04:49</span>That&#x27;s the drift finding. Someone deleted the service, and the tool did nothing, because it only looks when you run it. Exit code two means changes pending, usable in a scheduled check. And repair is one apply, if someone notices.</p>
+</div></div>
+<div class="seg"><h2><span class="t">05:03</span>Lab step 6: Destroy the IaC database</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">05:03</span>Let&#x27;s clean up. I list the state, destroy, and check what&#x27;s left.</p>
+<p><span class="t">05:12</span>Four resources in the state, destroyed, and nothing left in checkout. Clean.</p>
+</div></div>
+<div class="seg"><h2><span class="t">05:17</span>Slide 9: Where IaC stops being enough</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">05:17</span>So where does infrastructure as code stop being enough? Its strengths are real. Excellent plan review, a huge provider ecosystem, familiar to ops teams.</p>
+<p><span class="t">05:27</span>But for self service, the developer needs the tool, state access and credentials. Or files a ticket for a platform engineer. And there&#x27;s no continuous repair. Marco&#x27;s question was, can Priya just ask for a database?</p>
+</div></div>
+<div class="seg"><h2><span class="t">05:41</span>Slide 10: Crossplane: a control plane for your own API</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">05:41</span>Way two. Crossplane, a control plane for your own A P I. A developer applies a Database. Crossplane reconciles it. A composition builds the objects. And it&#x27;s ready, and kept ready.</p>
+<p><span class="t">05:53</span>You define new Kubernetes resource kinds, here, Database. They work with kubectl, role based access and GitOps like any other.</p>
+</div></div>
+<div class="seg"><h2><span class="t">06:02</span>Lab step 7: Way 2 — a platform API: install Crossplane with Helm 4</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">06:02</span>Install Crossplane with Helm four, pinned to two point five point zero.</p>
+<p><span class="t">06:15</span>Installed. The Crossplane pods are running in their own namespace. Roughly twenty lines of output, mostly Helm telling us about itself.</p>
+</div></div>
+<div class="seg"><h2><span class="t">06:23</span>Lab step 8: Give Crossplane its functions — and only the permissions it needs</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">06:23</span>Crossplane version two builds databases with functions. A function renders the objects, and another marks readiness. I install both, pinned.</p>
+<p><span class="t">06:37</span>Both functions installed and healthy. Go templating zero point nine point two, auto ready zero point six point zero.</p>
+<p><span class="t">06:49</span>And now, least privilege applies to the platform too. Crossplane may only create what we let it. So I give it a cluster role, labelled to aggregate into Crossplane&#x27;s permissions, that adds deployments, services and secrets, and nothing else.</p>
+</div></div>
+<div class="seg"><h2><span class="t">07:04</span>Slide 11: Functions, and only the permissions they need</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">07:04</span>That&#x27;s functions and only the permissions they need. Compositions in version two are pipelines of functions. And Crossplane can only create what you allow. Least privilege applies to the platform itself.</p>
+</div></div>
+<div class="seg"><h2><span class="t">07:16</span>Lab step 9: Define the platform API: the Database resource</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">07:16</span>Now define the platform A P I. Two files. The X R D, which is the schema developers see, and the composition, which is what a Database actually contains.</p>
+<p><span class="t">07:31</span>Thirty six lines for the schema, a hundred and sixteen for the composition. Apply them.</p>
+<p><span class="t">07:43</span>The resource definition is established, and there&#x27;s a new kind. Database, in platform dot fastbite dot I O, version one alpha one, namespaced.</p>
+<p><span class="t">07:54</span>And kubectl explain documents it for free. Spec, size, with the allowed values.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:00</span>Slide 12: The XRD: the schema developers see</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">08:00</span>The X R D is the schema developers see. Kind Database, namespaced, with size as an enum, small or medium. That enum is guardrail layer one. An invalid size never reaches the composition.</p>
+<p><span class="t">08:12</span>Namespaced scope, new in version two, means a team&#x27;s databases live in the team&#x27;s namespace, under the team&#x27;s quota and role based access.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:22</span>Slide 13: The Composition: what a Database contains</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">08:22</span>And the composition is what a database contains. Render with go templating, then auto ready. A hundred and sixteen lines, the same four objects as way one.</p>
+<p><span class="t">08:32</span>The password is derived from the resource&#x27;s unique I D, so it&#x27;s stable across reconciles. I want to flag that for later. Derived passwords are convenient, but we&#x27;ll see in Module twelve why that&#x27;s a weakness. Readiness is computed from the deployment&#x27;s available replicas.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:48</span>Lab step 10: Self-service: the developer asks for a database</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">08:48</span>Self service. First, I extend the developer role so developers can create databases in their own namespace.</p>
+<p><span class="t">09:00</span>Priya can create databases in checkout, yes. In payments, no. And she can still create deployments in checkout. Role based access from Module three is still in charge.</p>
+<p><span class="t">09:18</span>Now Priya asks for a database. Seven lines. Name, namespace, size small.</p>
+</div></div>
+<div class="seg"><h2><span class="t">09:31</span>Slide 14: Priya self-serves: seven lines</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">09:31</span>That&#x27;s Priya self serving. Seven lines of YAML. She can create databases in checkout, not in payments. And in seven seconds it&#x27;s ready. No ticket, no tool install, no state file.</p>
+</div></div>
+<div class="seg"><h2><span class="t">09:44</span>Lab step 11: Self-healing: the contrast with Way 1</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">09:44</span>Now the contrast with way one. I delete cart D B&#x27;s service, and time how long until it comes back.</p>
+<p><span class="t">09:56</span>Recreated after zero seconds. Nobody ran anything. Crossplane saw the difference and fixed it before I could even measure.</p>
+</div></div>
+<div class="seg"><h2><span class="t">10:04</span>Slide 15: Self-healing: the contrast with Way 1</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">10:04</span>That&#x27;s the contrast. With OpenTofu, the service was deleted, and twenty seconds later, not found. With Crossplane, recreated after zero seconds, and nobody ran anything.</p>
+<p><span class="t">10:16</span>Continuous reconciliation repairs drift by itself. But there&#x27;s a price. It also repairs changes you wanted to keep. So change the Database, not the children.</p>
+</div></div>
+<div class="seg"><h2><span class="t">10:26</span>Lab step 12: Test the guardrails on the new API</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">10:26</span>Now the guardrails on the new A P I. First, an invalid size. Huge.</p>
+<p><span class="t">10:36</span>Rejected at the schema. Unsupported value huge, supported values small, medium. That&#x27;s layer one.</p>
+<p><span class="t">10:48</span>Layer two. A valid size that doesn&#x27;t fit. A medium database.</p>
+</div></div>
+<div class="seg"><h2><span class="t">10:58</span>Slide 16: Two layers stop a bad request</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">10:58</span>Two layers stop a bad request. Layer one is the schema. Layer two is the quota. A valid size can still not fit, and the database stays not ready, with an event that names the exact limit.</p>
+</div></div>
+<div class="seg"><h2><span class="t">11:11</span>Lab step 13: Record what you built and compare the two ways</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">11:11</span>Finally, record what we built, and compare the two ways.</p>
+<p><span class="t">11:19</span>The resource plane goes to three of four. And a config map records the data service.</p>
+<p><span class="t">11:30</span>And the comparison. Developer written lines, three, plus must ask a platform engineer, against seven, self service. Platform written, a hundred and seventy seven, against a hundred and fifty two. Repairs drift, no against yes. And reviewed change preview, yes for OpenTofu, none built in for Crossplane.</p>
+</div></div>
+<div class="seg"><h2><span class="t">11:50</span>Slide 17: The two ways, with measured numbers</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">11:50</span>The decision. Neither way wins on everything. OpenTofu has an excellent plan, and it&#x27;s familiar. Crossplane gives self service and continuous repair, but no built in plan. For an internal platform where developers must ask for databases themselves, Crossplane fits. For cloud infrastructure that a platform team reviews, OpenTofu is great. Many teams use both.</p>
+</div></div>
+<div class="seg"><h2><span class="t">12:13</span>Slide 18: Quiz</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">12:13</span>Quiz. Someone deletes a resource managed by OpenTofu. When does it come back? After the next plan or apply. Answer b.</p>
+<p><span class="t">12:21</span>A medium Database is accepted but never becomes ready. Why? The team quota has no room for its pod. Answer b.</p>
+</div></div>
+<div class="seg"><h2><span class="t">12:29</span>Slide 19: Module 5: Backstage</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">12:29</span>That&#x27;s Module four. The same database, two ways, with real numbers. And the data capability is now built.</p>
+<p><span class="t">12:36</span>In Module five we build the portal, where Priya can find all of this.</p>
+</div></div>
+</div></body></html>

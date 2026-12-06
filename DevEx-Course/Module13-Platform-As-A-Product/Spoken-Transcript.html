@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 13 — Operating the Platform as a Product — Spoken transcript</title><style>
+body{font-family:-apple-system,Segoe UI,Arial,sans-serif;background:#f3f5f8;color:#17212b;margin:0;line-height:1.65}
+header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32px 6%}header h1{margin:0 0 6px;font-size:1.8em}header p{margin:4px 0;opacity:.9}
+.wrap{max-width:900px;margin:0 auto;padding:24px 5%}
+.seg{background:#fff;border:1px solid #dfe6ec;border-radius:12px;padding:18px 24px;margin:18px 0}
+.seg h2{margin:0 0 4px;font-size:1.15em;color:#21295c}.t{font:700 .8em monospace;color:#1c7293;margin-right:8px}
+.screen{font-size:.85em;color:#5b6b7a;margin:0 0 10px}.say p{margin:.6em 0}.lab{border-left:4px solid #1c7293;padding-left:12px}
+.note{background:#fff8e8;border:1px solid #e0a526;border-radius:10px;padding:12px 16px;font-size:.9em}
+</style></head><body><header><h1>Module 13 — Operating the Platform as a Product — Spoken transcript</h1><p>Exactly what is said in the video, in order, with timestamps. Written as speech, not as slide text.</p></header><div class="wrap">
+<div class="note"><b>About the voice.</b> The video is narrated by a synthetic voice (Piper, <code>en_US-ryan-high</code>) reading this script. Use the script as the lines for your own recording: the words are written to be said out loud, with asides and pauses, and every number comes from the lab run.</div>
+<p>Slide numbers refer to <code>Slides.html</code>.</p>
+<div class="seg"><h2><span class="t">00:00</span>Slide 1: Operating the Platform as a Product</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:00</span>Welcome to Module thirteen. Operating the platform as a product. And the question for today is one a lot of platform teams are afraid of. Is it working? We answer with numbers.</p>
+</div></div>
+<div class="seg"><h2><span class="t">00:10</span>Slide 2: The CTO&#x27;s question</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:10</span>Monday morning. The C T O asks a question. Is the platform working?</p>
+<p><span class="t">00:15</span>We built a lot answers a question about effort. She wants to know about outcomes. Is it used? Do people like it? What should we do next? And what does it cost?</p>
+</div></div>
+<div class="seg"><h2><span class="t">00:24</span>Slide 3: What you will do in this module</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:24</span>The plan. Measure adoption from the cluster. Run a satisfaction survey and read the worst score first. Choose what to build next with a scoring model. Retire something without breaking anyone. Show what the platform costs. And put it all on one page a non engineer can read.</p>
+</div></div>
+<div class="seg"><h2><span class="t">00:41</span>Slide 4: A project ends. A product has customers.</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:41</span>A project ends. A product has customers. Project thinking says, built when planned, done when delivered, judged on whether we did what we said. Product thinking says, never done, judged on whether people use it and it helps them.</p>
+<p><span class="t">00:54</span>That one change of mind is most of this module.</p>
+</div></div>
+<div class="seg"><h2><span class="t">00:58</span>Lab step 1: Check what the platform looks like today</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">00:58</span>Start by looking at what the platform looks like today. The coverage, and what&#x27;s running in team namespaces.</p>
+<p><span class="t">01:10</span>Every plane built, except messaging, which I marked later. And the services running across the three team namespaces.</p>
+<p><span class="t">01:21</span>New folder.</p>
+</div></div>
+<div class="seg"><h2><span class="t">01:22</span>Slide 5: Not sign-ups: what is true of what runs</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">01:22</span>Adoption. And here&#x27;s what I mean, because it&#x27;s easy to get wrong. Not sign ups. What&#x27;s true of what runs. For every deployment in a team namespace, ask. Does it run as non root? Does it have resource limits? A readiness probe? Is the image pinned? Does it run two or more replicas?</p>
+<p><span class="t">01:39</span>The platform recommends defaults. Are they followed? And we read it from the cluster with a short script, so the answer isn&#x27;t an opinion.</p>
+</div></div>
+<div class="seg"><h2><span class="t">01:47</span>Lab step 2: Measure adoption: who is on the paved road?</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">01:47</span>The scorecard. A short Python script that asks the cluster for every deployment, and checks the five things.</p>
+<p><span class="t">01:59</span>Script written.</p>
+<p><span class="t">02:04</span>A table. Each workload, and yes or no for each of the five. Menu A P I, all yes. Cart A P I, all yes. Payments A P I, all yes. Cart D B, yes to four, and no on replicas, because a single replica database isn&#x27;t running two or more. And the summary rows, with each check as a percentage. Ninety five percent of checks pass, across four workloads.</p>
+</div></div>
+<div class="seg"><h2><span class="t">02:28</span>Slide 6: Adoption: 95% of checks pass</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">02:28</span>Adoption, ninety five percent of checks pass. And look at the one no. The cart database runs one replica. That&#x27;s not a failure of the platform, it&#x27;s a design choice for a database, and it&#x27;s a good example of why you read the table, not just the number.</p>
+</div></div>
+<div class="seg"><h2><span class="t">02:43</span>Slide 7: Numbers say what is. A survey says how it feels.</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">02:43</span>Numbers say what is. A survey says how it feels. A perfect scorecard with unhappy users means the platform is following its own rules, not helping anyone. You need both.</p>
+</div></div>
+<div class="seg"><h2><span class="t">02:55</span>Lab step 3: Ask the users: a satisfaction survey</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">02:55</span>The survey. I&#x27;m generating thirty fictional responses, seeded so everyone gets the same file. And I&#x27;ll say it plainly again. This is sample data. Real surveys replace this file.</p>
+<p><span class="t">03:10</span>Thirty responses.</p>
+<p><span class="t">03:18</span>And a report. Average score by area, and how many people rated it low, one or two. Docs, two point five three, with fifteen people rating it low. Support speed, three point one seven. Reliability, three point seven three. Environments, the portal, golden paths, all above three point seven. And the would recommend question. Five promoters, sixteen passives, nine detractors. A net promoter score of minus thirteen. More critics than fans.</p>
+</div></div>
+<div class="seg"><h2><span class="t">03:46</span>Slide 8: Read the worst score first</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">03:46</span>Read the worst score first. Docs is the weakest area, with fifteen people rating it low. And a net promoter score of minus thirteen means more critics than fans. These numbers are sample data, so don&#x27;t treat them as findings about real developers. But the habit of reading the worst score first is real.</p>
+</div></div>
+<div class="seg"><h2><span class="t">04:04</span>Slide 9: RICE: make the argument visible</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">04:04</span>Now, what to build next. A scoring model called R I C E. Reach times impact times confidence, divided by effort. Reach is how many people, out of forty. Impact, one to three. Confidence, zero to one, how sure you are. Effort, person weeks.</p>
+<p><span class="t">04:20</span>R I C E doesn&#x27;t give you the right answer. It lets people disagree about a number, not a person. And that makes the argument visible.</p>
+</div></div>
+<div class="seg"><h2><span class="t">04:28</span>Lab step 4: Decide what to build next: a scored roadmap</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">04:28</span>I write a small roadmap, with candidate items, and the reasons, taken from the survey and from the gaps earlier modules found.</p>
+<p><span class="t">04:40</span>Items written.</p>
+<p><span class="t">04:47</span>Now score them. Rank one, better docs and search, sixteen. Rank two, faster support replies, twelve. Then a network plugin that enforces policy, seven. Moving old databases to random passwords, six point five. And a secret manager, five point five.</p>
+</div></div>
+<div class="seg"><h2><span class="t">05:04</span>Slide 10: Cheap and wide beats big and impressive</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">05:04</span>Cheap and wide beats big and impressive. Better docs and search comes first. Everyone&#x27;s affected, and the effort is small. The secret manager scores lower, because it&#x27;s a lot of effort, even though it&#x27;s important. That doesn&#x27;t mean you never do it. It means you can explain why not first.</p>
+</div></div>
+<div class="seg"><h2><span class="t">05:20</span>Slide 11: Take things away in two stages</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">05:20</span>How do you take something away? In two stages. Announce. Then stage one, warn. Time passes. Then stage two, refuse. Never go straight to refusing, because that breaks people at two in the morning.</p>
+</div></div>
+<div class="seg"><h2><span class="t">05:33</span>Lab step 5: Retire something without breaking anyone</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">05:33</span>Let&#x27;s retire an old image. I write a policy that deprecates nginx one point thirty, starting in warn mode.</p>
+<p><span class="t">05:44</span>The policy is created, in warn mode.</p>
+<p><span class="t">05:54</span>Stage one. Priya creates a deployment with the old image, using a dry run. Warning, nginx unprivileged one point thirty is deprecated, use one point thirty one, see the release notes. And the request succeeds.</p>
+<p><span class="t">06:12</span>Meanwhile, cart A P I is untouched, still two of two ready.</p>
+<p><span class="t">06:22</span>Now stage two. I switch the policy to deny.</p>
+<p><span class="t">06:32</span>The same request is now refused, with the same message. Refused, with a reason, and the way out.</p>
+</div></div>
+<div class="seg"><h2><span class="t">06:39</span>Slide 12: The same request, before and after</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">06:39</span>The same request, before and after. Stage one, the request succeeds and prints a warning. Stage two, refused, with the same message. People saw the warning for a while, and the refusal doesn&#x27;t surprise anyone.</p>
+</div></div>
+<div class="seg"><h2><span class="t">06:52</span>Slide 13: Showback: make the cost visible</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">06:52</span>Cost. Showback makes the cost visible. It shows each team what it uses. Chargeback bills for it. Teams that can&#x27;t see what they use can&#x27;t improve it. We start with showback, because it&#x27;s easier and starts a conversation instead of a fight.</p>
+</div></div>
+<div class="seg"><h2><span class="t">07:06</span>Lab step 6: Show what it costs: team and platform spend</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">07:06</span>A short script that adds up what each namespace requests, and prices it at assumed prices.</p>
+<p><span class="t">07:16</span>A table. Catalog, checkout, payments, and crossplane system, which is platform overhead. Teams, about twelve dollars and five cents a month. Platform, about seven dollars and sixty seven cents. Thirty nine percent of the total is platform overhead. And remember, the prices are assumed, not real cloud prices. The method is real. The dollars are illustrative.</p>
+</div></div>
+<div class="seg"><h2><span class="t">07:40</span>Slide 14: Team spend and platform overhead</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">07:40</span>Team spend and platform overhead. Teams, about twelve dollars a month at the assumed prices. The platform, about seven sixty seven. Thirty nine percent of the total is platform overhead. Those prices are assumptions.</p>
+</div></div>
+<div class="seg"><h2><span class="t">07:54</span>Slide 15: Four numbers a non-engineer can read</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">07:54</span>And the report. Four numbers a non engineer can read. Adoption, ninety five percent. Satisfaction, a net promoter score of minus thirteen, sample. The next thing on the roadmap. And the cost.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:07</span>Lab step 7: Report back, and record it</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">08:07</span>Last step. Put it on one page, and store it in the cluster.</p>
+<p><span class="t">08:15</span>The platform report. Adoption, ninety five percent of checks pass across four workloads. Satisfaction, minus thirteen, labelled as sample data. Next on the roadmap, better docs and search. And cost.</p>
+<p><span class="t">08:34</span>Stored in the cluster, next to the architecture record.</p>
+<p><span class="t">08:43</span>And I remove the deprecation policy, because it was only for the demonstration.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:48</span>Slide 16: One page, stored in the cluster</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">08:48</span>One page, stored in the cluster. It sits next to the architecture record from Module three, so anyone, or any tool, can read it.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:57</span>Slide 17: What this lab did not do</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">08:57</span>Honest limits. The survey is sample data. The scores aren&#x27;t findings about real developers. The roadmap numbers are my estimates, and the dollar prices are assumptions. Three teams look alike, so there&#x27;s not much to compare. And adoption measures defaults, not whether the platform makes people faster.</p>
+</div></div>
+<div class="seg"><h2><span class="t">09:14</span>Slide 18: Quiz</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">09:14</span>Quiz. What does platform adoption mean in this module? Whether the recommended defaults are followed by what&#x27;s running. Answer b.</p>
+</div></div>
+<div class="seg"><h2><span class="t">09:21</span>Slide 19: Module 14: AI in Platform Engineering and DevEx</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">09:21</span>That&#x27;s Module thirteen. Adoption from the cluster, a survey you read from the worst score, a scored roadmap, a two stage deprecation, and a cost view.</p>
+<p><span class="t">09:31</span>In Module fourteen we look at where an A I assistant helps a platform, and where it must not decide. See you there.</p>
+</div></div>
+</div></body></html>

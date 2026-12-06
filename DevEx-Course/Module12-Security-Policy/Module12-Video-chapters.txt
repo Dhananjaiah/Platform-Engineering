@@ -1,0 +1,28 @@
+00:00  Slide 1: Security and Policy
+00:08  Slide 2: The questionnaire
+00:27  Slide 3: What you will do in this module
+00:46  Slide 4: Security is layers, and each layer catches something different
+01:02  Lab step 1: Check what Module 4 left behind
+01:29  Slide 5: Five things Priya should not be able to do
+01:42  Lab step 2: Try to break out, as Priya
+02:13  Slide 6: Five refusals, from three layers
+02:20  Lab step 3: Find the weak spot: the database password
+03:02  Slide 7: She cannot read the secret. Can she still get the password?
+03:15  Slide 8: A secret computed from public data is not secret
+03:24  Slide 9: Random, and kept once chosen
+03:45  Lab step 4: Fix it: a random password that stays put
+04:50  Slide 10: Images age
+05:09  Lab step 5: Scan the images for known vulnerabilities
+05:53  Slide 11: A report becomes a decision
+06:11  Slide 12: Only approved images, with a pinned version
+06:33  Lab step 6: Policy as code: only approved images
+07:26  Slide 13: Four images, as Priya
+07:35  Slide 14: Inside a namespace, every pod can reach every pod
+07:55  Lab step 7: Limit who can talk to the database, and test it
+08:57  Slide 15: Accepted is not enforced
+09:14  Slide 16: What each layer stopped
+09:32  Lab step 8: Record the capability, and clean up
+09:56  Slide 17: The inventory moves again
+10:06  Slide 18: What this lab did not do
+10:22  Slide 19: Quiz
+10:33  Slide 20: Module 13: Operating the Platform as a Product

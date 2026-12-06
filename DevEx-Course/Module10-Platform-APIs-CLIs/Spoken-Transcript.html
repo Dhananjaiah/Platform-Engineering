@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 10 — Platform APIs and CLIs — Spoken transcript</title><style>
+body{font-family:-apple-system,Segoe UI,Arial,sans-serif;background:#f3f5f8;color:#17212b;margin:0;line-height:1.65}
+header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32px 6%}header h1{margin:0 0 6px;font-size:1.8em}header p{margin:4px 0;opacity:.9}
+.wrap{max-width:900px;margin:0 auto;padding:24px 5%}
+.seg{background:#fff;border:1px solid #dfe6ec;border-radius:12px;padding:18px 24px;margin:18px 0}
+.seg h2{margin:0 0 4px;font-size:1.15em;color:#21295c}.t{font:700 .8em monospace;color:#1c7293;margin-right:8px}
+.screen{font-size:.85em;color:#5b6b7a;margin:0 0 10px}.say p{margin:.6em 0}.lab{border-left:4px solid #1c7293;padding-left:12px}
+.note{background:#fff8e8;border:1px solid #e0a526;border-radius:10px;padding:12px 16px;font-size:.9em}
+</style></head><body><header><h1>Module 10 — Platform APIs and CLIs — Spoken transcript</h1><p>Exactly what is said in the video, in order, with timestamps. Written as speech, not as slide text.</p></header><div class="wrap">
+<div class="note"><b>About the voice.</b> The video is narrated by a synthetic voice (Piper, <code>en_US-ryan-high</code>) reading this script. Use the script as the lines for your own recording: the words are written to be said out loud, with asides and pauses, and every number comes from the lab run.</div>
+<p>Slide numbers refer to <code>Slides.html</code>.</p>
+<div class="seg"><h2><span class="t">00:00</span>Slide 1: Platform APIs and CLIs</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:00</span>Welcome to Module ten. We now have a database A P I, a preview script, a pipeline, GitOps. Lots of ways to ask the platform for things. Today we give them one discoverable front door. An A P I, and a command line on top of it.</p>
+</div></div>
+<div class="seg"><h2><span class="t">00:15</span>Slide 2: What does Priya have to remember?</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:15</span>Monday morning. Priya can get a database with seven lines of YAML, and an environment with a script. Two different things, with two different ways of asking, and she has to remember both.</p>
+<p><span class="t">00:25</span>Marco&#x27;s question is, what would it take for a developer to discover everything the platform offers, without reading a wiki?</p>
+</div></div>
+<div class="seg"><h2><span class="t">00:32</span>Slide 3: What you will do in this module</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:32</span>The plan. Discover the platform&#x27;s existing A P I with the cluster&#x27;s own documentation. Design a second A P I, for personal environments. Find a security gap in it, the kind a role can&#x27;t see, and close it with a rule. Write a small command line, named f b, on top. And change the A P I without breaking anyone.</p>
+</div></div>
+<div class="seg"><h2><span class="t">00:52</span>Slide 4: One API, several doors</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">00:52</span>The idea. One A P I, several doors. A portal, a C L I, kubectl, and other tools, all talking to the same platform A P I. The A P I holds the rules, the schema, the permissions, the policy. The doors only make it friendlier. And a door has no power of its own.</p>
+</div></div>
+<div class="seg"><h2><span class="t">01:09</span>Lab step 1: Check what Module 4 left behind, and discover it</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">01:09</span>Start by asking the cluster what it can do. The functions from Module four are healthy, and then discovery. List the A P I group, and explain a field.</p>
+<p><span class="t">01:25</span>Both functions healthy. The platform dot fastbite dot I O group lists the Database kind. And kubectl explain documents it. A newcomer can find out what the platform offers without asking anyone.</p>
+<p><span class="t">01:38</span>New folder.</p>
+</div></div>
+<div class="seg"><h2><span class="t">01:40</span>Slide 5: Ask the cluster what exists</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">01:40</span>That&#x27;s discoverability. The Database A P I from Module four is a real Kubernetes resource, so the cluster can list and document it. A newcomer can find out what&#x27;s possible with two commands.</p>
+</div></div>
+<div class="seg"><h2><span class="t">01:52</span>Slide 6: Two fields, one required</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">01:52</span>Now we design a second A P I. Environments. Two fields. An owner, required, which looks like a username. And a size, small or medium, with a default. The limits are in the schema, a pattern for owner, and a fixed list for size.</p>
+</div></div>
+<div class="seg"><h2><span class="t">02:06</span>Lab step 2: Design the Environment API</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">02:06</span>The schema, as a resource definition. About forty lines.</p>
+<p><span class="t">02:15</span>Forty two lines. Owner required, size an enum.</p>
+</div></div>
+<div class="seg"><h2><span class="t">02:19</span>Slide 7: What an environment contains</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">02:19</span>And what an environment contains. A namespace, with restricted pod security. A quota sized by the size field. And a role binding for the owner. One object, and Crossplane builds the three.</p>
+</div></div>
+<div class="seg"><h2><span class="t">02:31</span>Lab step 3: Say what an environment contains</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">02:31</span>The composition, what an environment contains, and the permissions Crossplane needs to build it.</p>
+<p><span class="t">02:42</span>Seventy four lines for the composition, seventeen for the permissions.</p>
+</div></div>
+<div class="seg"><h2><span class="t">02:47</span>Lab step 4: Install the API and create one environment</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">02:47</span>Install the A P I. Apply all three files, wait for the definition to be established.</p>
+<p><span class="t">02:59</span>Installed. And look, the platform group now lists two kinds, Database, and Environment.</p>
+<p><span class="t">03:11</span>Now Marco creates an environment for himself. Two lines of spec. Owner marco.</p>
+</div></div>
+<div class="seg"><h2><span class="t">03:16</span>Slide 8: One object, three results</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">03:16</span>That&#x27;s one object, three results. Ready about three seconds after the request. And Crossplane keeps them in line. If someone deletes the quota, it comes back.</p>
+</div></div>
+<div class="seg"><h2><span class="t">03:26</span>Lab step 5: Open it to developers, and find the gap</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">03:26</span>Now we open it to developers. A role that lets people in the checkout team create, list and delete environments. Then let&#x27;s try some things as Priya.</p>
+<p><span class="t">03:40</span>The role is created.</p>
+<p><span class="t">03:47</span>Priya creates her own. Accepted. Priya creates one for Sam. Accepted. Priya deletes Marco&#x27;s. Accepted. Read that again. Every one of those worked.</p>
+</div></div>
+<div class="seg"><h2><span class="t">03:56</span>Slide 9: A role says what, not whose</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">03:56</span>This is the lesson of the module. Accepted is not correct. A role says what, not whose.</p>
+<p><span class="t">04:02</span>Every request was a valid object, from someone allowed to create and delete environments. The role can&#x27;t say, only your own. Role based access can&#x27;t see whose environment it is.</p>
+</div></div>
+<div class="seg"><h2><span class="t">04:14</span>Slide 10: The owner must be the caller</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">04:14</span>The fix is a rule about identity. A validating admission policy. A rule the A P I server runs on every request. It says, the spec dot owner must equal the caller&#x27;s user name, and the name must be dev dash that owner.</p>
+<p><span class="t">04:26</span>It&#x27;s checked for developers only, members of a team group. Controllers and admins are not affected.</p>
+</div></div>
+<div class="seg"><h2><span class="t">04:33</span>Lab step 6: Close the gap with a rule about identity</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">04:33</span>I write the policy and its binding. Then repeat the same three requests.</p>
+<p><span class="t">04:42</span>The policy is created.</p>
+<p><span class="t">04:50</span>Same requests, different result. Priya creating one for Sam, denied. You can only manage your own environment, owner must be your own username. Priya deleting Marco&#x27;s, denied, same message. Priya re applying her own, unchanged, fine. And the platform admin is not affected. Refused, with a reason Priya can read.</p>
+</div></div>
+<div class="seg"><h2><span class="t">05:10</span>Slide 11: The same requests, now refused</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">05:10</span>The same requests, now refused. And with a reason. Her own environment still works, and so does the admin. A role can&#x27;t do this. Policy can.</p>
+</div></div>
+<div class="seg"><h2><span class="t">05:19</span>Lab step 7: Bad requests never get in</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">05:19</span>Schema checks next. Three bad requests. A size that doesn&#x27;t exist, an owner with an exclamation mark, and no owner at all.</p>
+<p><span class="t">05:32</span>All three refused, before any policy or controller runs. Unsupported value. Doesn&#x27;t match the pattern. Required value. The messages are accurate, but they&#x27;re written for Kubernetes people. That&#x27;s what the command line will improve.</p>
+</div></div>
+<div class="seg"><h2><span class="t">05:46</span>Slide 12: Bad requests never get in</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">05:46</span>Bad requests never get in. The schema refuses all three. The messages are accurate, but they are written for Kubernetes people, not for Priya.</p>
+</div></div>
+<div class="seg"><h2><span class="t">05:55</span>Slide 13: A friendlier door, with no power of its own</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">05:55</span>So, a command line. A friendlier door, with no power of its own. Use nouns and verbs, the A P I&#x27;s own words. Help on every level. Errors that say what went wrong and what to do next. And it just calls the same A P I, with the same identity, so every rule still applies.</p>
+</div></div>
+<div class="seg"><h2><span class="t">06:13</span>Lab step 8: Write the command line</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">06:13</span>I write the command line. About a hundred lines of Python, named f b.</p>
+<p><span class="t">06:22</span>A hundred and six lines.</p>
+<p><span class="t">06:29</span>Help. Usage, f b, with commands. A command line with a help page, which is the first thing a newcomer will try.</p>
+</div></div>
+<div class="seg"><h2><span class="t">06:37</span>Lab step 9: Use it, and break it</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">06:37</span>Use it as Priya. First, who am I. Then create an environment, and list them.</p>
+<p><span class="t">06:49</span>Priya, in the checkout team&#x27;s group. Create, ready, namespace dev priya, small, try kubectl get pods. Took zero seconds, the lab clock counts whole seconds. And list, a clean table, with Marco&#x27;s and Priya&#x27;s.</p>
+<p><span class="t">07:10</span>Now break it. A size that doesn&#x27;t exist.</p>
+</div></div>
+<div class="seg"><h2><span class="t">07:14</span>Slide 14: Priya&#x27;s day with one command</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">07:14</span>Priya&#x27;s day with one command. Who am I, create, list. Environment ready in under a second, and the same tool asks for databases.</p>
+</div></div>
+<div class="seg"><h2><span class="t">07:23</span>Slide 15: Failures that say what to do</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">07:23</span>And failures that say what to do. Error says what went wrong. Hint says what to do next. Exit codes are two for a usage mistake, one for a refused request.</p>
+</div></div>
+<div class="seg"><h2><span class="t">07:33</span>Lab step 10: Make it scriptable</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">07:33</span>Now make it scriptable. A table for people, and J S O N for programs, with the exit code deciding the next step.</p>
+<p><span class="t">07:46</span>A table of two environments. A count, two environments, two ready. And the script knows it failed with exit one.</p>
+<p><span class="t">07:57</span>And the same A P I serves databases too. I delete the loyalty database the same way.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:03</span>Slide 16: Tables for people, JSON for programs</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">08:03</span>Tables for people, J S O N for programs. The dash o json flag gives a script data instead of text to parse. And the exit code decides the if, so the script knows the delete failed.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:16</span>Slide 17: Change the API without breaking anyone</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">08:16</span>How do you change the A P I without breaking anyone? Safe changes. Add an optional field with a default. Add a new value to an enum. Breaking changes. Rename or remove a field, or make an optional field required. Version the A P I when you must, and give people time to move.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:32</span>Lab step 11: Change the API without breaking anyone</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">08:32</span>Let&#x27;s do a safe change. Add an optional field, time to live in hours, with a default, to a running A P I.</p>
+<p><span class="t">08:44</span>Before, the field doesn&#x27;t exist on Priya&#x27;s existing environment. After the change, existing environments keep working, nobody changes a thing, and new ones can use the field. That&#x27;s a safe change.</p>
+</div></div>
+<div class="seg"><h2><span class="t">08:57</span>Lab step 12: Record the capability, and clean up</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">08:57</span>Finally, record the capability, and clean up.</p>
+<p><span class="t">09:05</span>Developer control reaches four of four. Golden paths, portal, command line, and environments.</p>
+<p><span class="t">09:18</span>Then delete the environments, and they go.</p>
+</div></div>
+<div class="seg"><h2><span class="t">09:22</span>Slide 18: The inventory moves again</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">09:22</span>The inventory moves again. Developer control is four of four. Golden paths, portal, C L I and A P I, and developer environments. The developer facing half of the platform is complete.</p>
+</div></div>
+<div class="seg"><h2><span class="t">09:34</span>Slide 19: What this lab did not do</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">09:34</span>Honest limits. The identity is simulated. F B user stands in for logging in, and a real C L I reads it from a login. No versioned A P I yet. And the policy checks the name, but real ownership needs a real identity provider.</p>
+</div></div>
+<div class="seg"><h2><span class="t">09:49</span>Slide 20: Quiz</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">09:49</span>Quiz. Priya may create environments. Why could she also delete Marco&#x27;s? A role says what, not whose. Answer b.</p>
+</div></div>
+<div class="seg"><h2><span class="t">09:59</span>Slide 21: Module 11: Observability</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">09:59</span>That&#x27;s Module ten. A discoverable A P I, a policy that closes a gap a role couldn&#x27;t see, and a command line that makes the whole thing friendly.</p>
+<p><span class="t">10:08</span>In Module eleven, we let the platform see what&#x27;s happening inside it. Observability. See you there.</p>
+</div></div>
+</div></body></html>

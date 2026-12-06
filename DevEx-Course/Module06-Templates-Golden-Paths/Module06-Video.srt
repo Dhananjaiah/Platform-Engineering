@@ -1,0 +1,247 @@
+1
+00:00:00,000 --> 00:00:05,851
+Welcome to Module six. The\1\n
+
+2
+00:00:06,401 --> 00:00:11,475
+Today we build a sof\1\n
+
+3
+00:00:12,525 --> 00:00:20,443
+Tuesday morning. Priya's team needs a new service. Last time, a \1\n
+
+4
+00:00:20,993 --> 00:00:29,375
+Marco doesn't want a rule that says please copy carefully. Rules like that fai\1\n
+
+5
+00:00:30,425 --> 00:00:45,716
+The plan. Understand golden paths, and what a template is made of. Write a skeleton with the Module one safe defaults baked in. Write the template, the form, the steps, the output. Write our own scaf\1\n
+
+6
+00:00:46,766 --> 00:00:56,588
+A golden path is the paved road. An opinionated, supported way to do a common thing. It's the easiest route, so peo\1\n
+
+7
+00:00:57,138 --> 00:01:03,338
+What it isn't. It's not a mandate. Remember the g\1\n
+
+8
+00:01:04,388 --> 00:01:11,644
+A template has three parts. Parameters, which is the for\1\n
+
+9
+00:01:12,194 --> 00:01:20,112
+A template is itself a catalog entity, kind Template\1\n
+
+10
+00:01:21,162 --> 00:01:30,786
+The skeleton is where the safe defaults live. A catalog entry, with the owner filled in, and a\1\n
+
+11
+00:01:31,336 --> 00:01:43,724
+Non root. No privilege escalation. All capabilities dropped. Resource requests and limits. Readiness and liveness probes. A develop\1\n
+
+12
+00:01:44,774 --> 00:01:53,935
+And there are optional pieces. A database folder, which asks for a database through the Mod\1\n
+
+13
+00:01:54,485 --> 00:01:59,605
+Each folder runs only w\1\n
+
+14
+00:02:00,655 --> 00:02:07,830
+Let's check what Module five left behind. Files, the team\1\n
+
+15
+00:02:13,775 --> 00:02:20,776
+Good. The catalog folder, the generator, the portal app, and \1\n
+
+16
+00:02:21,976 --> 00:02:30,208
+Backstage ships an example template. Before writing ours, let's\1\n
+
+17
+00:02:37,468 --> 00:02:50,262
+There they are. Kind Template. Parameters at line fourteen. Steps at thirty nine, with fetch template, publish to GitHub, register in the catalog, a\1\n
+
+18
+00:02:51,462 --> 00:03:00,216
+Now the skeleton. Three folders. The main one with the catalog entry and the Kube\1\n
+
+19
+00:03:05,416 --> 00:03:13,206
+Four files, and the manifest is sixty lines. It's the same saf\1\n
+
+20
+00:03:14,406 --> 00:03:26,875
+Now the form. Four questions. A name, matching a pattern, letters, digits and dashes. A description. A team\1\n
+
+21
+00:03:27,425 --> 00:03:38,396
+Everything else is decided by the platform. And the rules are enforced by the server, not only by the web page. That matters, and we'll \1\n
+
+22
+00:03:39,446 --> 00:03:43,498
+\1\n
+
+23
+00:03:48,378 --> 00:03:51,583
+\1\n
+
+24
+00:03:52,783 --> 00:04:02,001
+The steps. Fetch the service skeleton. Fetch the database skeleton, if asked. Fetch th\1\n
+
+25
+00:04:02,551 --> 00:04:10,504
+And that last step doesn't exist in Backstage. Normally you'd publish \1\n
+
+26
+00:04:11,554 --> 00:04:23,419
+Here's the shape of a custom action in TypeScript. An I D, typed input and output, and a handler. Ours refuses to overwr\1\n
+
+27
+00:04:23,969 --> 00:04:28,834
+On\1\n
+
+28
+00:04:29,884 --> 00:04:33,483
+\1\n
+
+29
+00:04:38,603 --> 00:04:45,093
+The dependency lines confirm the package\1\n
+
+30
+00:04:46,293 --> 00:05:02,268
+Then we register it all. Allow Template as a catalog kind. Add the template file as a location. One catch. The catalog only registers U R L locations from outside, never file pa\1\n
+
+31
+00:05:03,318 --> 00:05:09,692
+Let's wire it. A config that allows the\1\n
+
+32
+00:05:14,492 --> 00:05:19,519
+Confi\1\n
+
+33
+00:05:25,019 --> 00:05:28,723
+N\1\n
+
+34
+00:05:34,303 --> 00:05:39,864
+Ready after about twelve seco\1\n
+
+35
+00:05:46,404 --> 00:05:54,763
+Guardrails at the front door. Let's try to break the form. A bad name gets rejecte\1\n
+
+36
+00:05:55,313 --> 00:06:01,455
+And a script, a pipeline or an A I assistant gets \1\n
+
+37
+00:06:02,505 --> 00:06:07,787
+Let's try. First a name with a sp\1\n
+
+38
+00:06:14,407 --> 00:06:22,314
+Rejected both times. The name doesn't match the pattern. And the form requ\1\n
+
+39
+00:06:23,514 --> 00:06:29,365
+Now a good request\1\n
+
+40
+00:06:36,545 --> 00:06:46,344
+Look at the steps. Create the service files, two files written. Add the database request, skipped,\1\n
+
+41
+00:06:53,173 --> 00:06:59,535
+Two files in the new folder. And the generated cat\1\n
+
+42
+00:07:00,735 --> 00:07:11,625
+And look at the timing. A complete service in under a second. Name and team filled in everywhere, owner is team checkout. Compare \1\n
+
+43
+00:07:12,175 --> 00:07:15,403
+\1\n
+
+44
+00:07:16,453 --> 00:07:20,841
+Now \1\n
+
+45
+00:07:27,701 --> 00:07:41,424
+It comes up, one of one. But look at that last line, an event. Failed create, service account not found. The deployment tried to start a pod before its service account existed. \1\n
+
+46
+00:07:47,164 --> 00:07:54,304
+The template creates a service account, and Priya's role has \1\n
+
+47
+00:08:02,184 --> 00:08:09,905
+Priya can create service accounts in checkout, and not in \1\n
+
+48
+00:08:16,922 --> 00:08:21,067
+And the s\1\n
+
+49
+00:08:22,267 --> 00:08:33,470
+That's the finding. The template and the role disagreed. The template makes a service account, and the role didn't allow it. An admin would never ha\1\n
+
+50
+00:08:34,020 --> 00:08:38,873
+The fix goes in t\1\n
+
+51
+00:08:39,923 --> 00:08:48,225
+Now closing the gap from Module five. Remember the dangling owner? Let's\1\n
+
+52
+00:08:55,645 --> 00:09:02,053
+Look at the steps now. The team step runs this \1\n
+
+53
+00:09:09,693 --> 00:09:19,748
+I register both. And watch. Before the team entry is registered, the check shows one dangling relation,\1\n
+
+54
+00:09:20,948 --> 00:09:33,626
+Module five found the gap. This module fixed it at the source. When the form says new team, the template writes the team's entry too, so an ownerless service can't be\1\n
+
+55
+00:09:34,676 --> 00:09:38,762
+\1\n
+
+56
+00:09:45,222 --> 00:09:50,249
+Recorded. Any\1\n
+
+57
+00:09:57,889 --> 00:10:04,948
+And the portal stops, the demo service is del\1\n
+
+58
+00:10:06,148 --> 00:10:12,151
+That's recorded in the cluster. The\1\n
+
+59
+00:10:13,201 --> 00:10:24,857
+Honest limits. The publish step writes to a local folder, not a Git host. Registration is a manual step here, where a real Git provid\1\n
+
+60
+00:10:25,907 --> 00:10:36,507
+Quiz. A developer's apply half worked. Deployment created, pods never start. Likely cause? A resource the template mak\1\n
+
+61
+00:10:37,557 --> 00:10:44,186
+That's Module six. A template, a custom\1\n
+
+62
+00:10:44,736 --> 00:10:49,438
+In Module \1\n

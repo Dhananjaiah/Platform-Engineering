@@ -1,0 +1,32 @@
+00:00  Slide 1: Infrastructure Foundations
+00:16  Slide 2: “We need a database”
+00:34  Slide 3: What you will do in this module
+00:53  Slide 4: What “a database” really means
+01:15  Slide 5: Infrastructure as Code
+01:38  Lab step 1: Check the starting point and create the lab folder
+02:02  Lab step 2: Way 1 — Infrastructure as Code: install OpenTofu
+02:24  Lab step 3: Describe the database as code, then initialise
+03:02  Slide 6: One file, 177 lines — written once
+03:14  Lab step 4: Plan, apply, and use the database
+03:44  Slide 7: Plan first, then apply
+04:07  Lab step 5: Drift: when reality changes behind the tool's back
+04:49  Slide 8: Drift: nobody noticed
+05:03  Lab step 6: Destroy the IaC database
+05:17  Slide 9: Where IaC stops being enough
+05:41  Slide 10: Crossplane: a control plane for your own API
+06:02  Lab step 7: Way 2 — a platform API: install Crossplane with Helm 4
+06:23  Lab step 8: Give Crossplane its functions — and only the permissions it needs
+07:04  Slide 11: Functions, and only the permissions they need
+07:16  Lab step 9: Define the platform API: the Database resource
+08:00  Slide 12: The XRD: the schema developers see
+08:22  Slide 13: The Composition: what a Database contains
+08:48  Lab step 10: Self-service: the developer asks for a database
+09:31  Slide 14: Priya self-serves: seven lines
+09:44  Lab step 11: Self-healing: the contrast with Way 1
+10:04  Slide 15: Self-healing: the contrast with Way 1
+10:26  Lab step 12: Test the guardrails on the new API
+10:58  Slide 16: Two layers stop a bad request
+11:11  Lab step 13: Record what you built and compare the two ways
+11:50  Slide 17: The two ways, with measured numbers
+12:13  Slide 18: Quiz
+12:29  Slide 19: Module 5: Backstage
