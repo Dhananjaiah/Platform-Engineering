@@ -1,30 +1,30 @@
 00:00  Slide 1: The Platform Engineering Mindset
 00:35  Slide 2: Meet Priya
 01:31  Slide 3: What you will do in this module
-02:22  Slide 5: DevOps → SRE → Platform Engineering
-03:19  Slide 6: An Internal Developer Platform (IDP)
-04:06  Slide 14: Your toolbelt
-04:14  Lab step 1: Check your toolbelt
-05:06  Slide 15: The Fastbite platform cluster
-05:43  Lab step 2: Create the Fastbite platform cluster
-06:47  Slide 16: What a fresh cluster contains
-07:35  Lab step 3: Meet your cluster
-08:15  Slide 4: What Priya actually waited for
-09:20  Lab step 4: Before the platform: what Priya has to ask for
-10:43  Slide 7: Deploying one service by hand
-11:19  Slide 8: Knowledge that has nothing to do with payments
-12:07  Lab step 5: Before the platform: Priya writes the YAML by hand
-12:41  Lab step 6: Deploy it and time it
-14:00  Slide 9: The machine is fast. The human is slow.
-14:19  Slide 10: Golden paths
-15:42  Slide 11: A golden path removes the YAML. Self-service removes the tickets.
-16:41  Slide 13: Marco, from the platform team
-17:36  Lab step 7: After the platform: the first golden path, a Helm chart
-19:20  Slide 12: Golden path ≠ golden cage
-20:01  Lab step 8: Prove both services work
-20:37  Lab step 9: Guardrails: the platform rejects an unsafe pod
-21:33  Slide 17: You cannot improve what you do not measure
-21:51  Lab step 10: Measure the difference and record a baseline
-22:43  Slide 18: The platform is a product
-23:02  Slide 19: Quiz
-23:33  Slide 20: Module 2: DevEx Fundamentals
+02:20  Slide 5: DevOps → SRE → Platform Engineering
+03:17  Slide 6: An Internal Developer Platform (IDP)
+04:05  Slide 14: Your toolbelt
+04:12  Lab step 1: Check your toolbelt
+05:05  Slide 15: The Fastbite platform cluster
+05:41  Lab step 2: Create the Fastbite platform cluster
+06:46  Slide 16: What a fresh cluster contains
+07:33  Lab step 3: Meet your cluster
+08:13  Slide 4: What Priya actually waited for
+09:19  Lab step 4: Before the platform: what Priya has to ask for
+10:41  Slide 7: Deploying one service by hand
+11:17  Slide 8: Knowledge that has nothing to do with payments
+12:04  Lab step 5: Before the platform: Priya writes the YAML by hand
+12:40  Lab step 6: Deploy it and time it
+13:58  Slide 9: The machine is fast. The human is slow.
+14:17  Slide 10: Golden paths
+15:32  Slide 11: A golden path removes the YAML. Self-service removes the tickets.
+16:30  Slide 13: Marco, a platform engineer
+17:53  Lab step 7: After the platform: Marco builds the first golden path
+19:15  Slide 12: Golden path ≠ golden cage
+19:56  Lab step 8: Prove both services work
+20:32  Lab step 9: Guardrails: the platform rejects an unsafe pod
+21:27  Slide 17: You cannot improve what you do not measure
+21:45  Lab step 10: Measure the difference and record a baseline
+22:37  Slide 18: The platform is a product
+22:57  Slide 19: Quiz
+23:28  Slide 20: Module 2: DevEx Fundamentals

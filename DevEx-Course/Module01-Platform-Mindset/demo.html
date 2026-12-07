@@ -54,8 +54,8 @@ main{padding:30px 34px 100px;min-width:0}
 .file{margin:12px 0;border-radius:8px;overflow:hidden;background:var(--code)}
 </style></head><body>
 <header class="top"><div class="in"><div class="eyebrow">Platform Engineering &amp; DevEx · Module 1</div><h1>Module 1 Lab — The Platform Engineering Mindset</h1>
-<p>Feel the problem before building the solution. You deploy a service the hard way, then collect the same decisions into a first <b>golden path</b> as a Helm chart, and measure the difference.</p><div class="meta"><span>Level: beginner</span><span>~45 min</span><span>Runs on: kind (local)</span><span>Needs: Docker</span></div></div></header>
-<div class="wrap"><nav class="side"><div class="grp">Lab steps</div><a href="#step-1"><span class="n">1</span><span>Check your toolbelt</span></a><a href="#step-2"><span class="n">2</span><span>Create the Fastbite platform cluster</span></a><a href="#step-3"><span class="n">3</span><span>Meet your cluster</span></a><a href="#step-4"><span class="n">4</span><span>Before the platform: what Priya has to ask for</span></a><a href="#step-5"><span class="n">5</span><span>Before the platform: Priya writes the YAML by hand</span></a><a href="#step-6"><span class="n">6</span><span>Deploy it and time it</span></a><a href="#step-7"><span class="n">7</span><span>After the platform: the first golden path, a Helm chart</span></a><a href="#step-8"><span class="n">8</span><span>Prove both services work</span></a><a href="#step-9"><span class="n">9</span><span>Guardrails: the platform rejects an unsafe pod</span></a><a href="#step-10"><span class="n">10</span><span>Measure the difference and record a baseline</span></a></nav><main>
+<p>Feel the problem before building the solution. You deploy a service the hard way, then collect the same decisions into a first <b>golden path</b>, and measure the difference.</p><div class="meta"><span>Level: beginner</span><span>~45 min</span><span>Runs on: kind (local)</span><span>Needs: Docker</span></div></div></header>
+<div class="wrap"><nav class="side"><div class="grp">Lab steps</div><a href="#step-1"><span class="n">1</span><span>Check your toolbelt</span></a><a href="#step-2"><span class="n">2</span><span>Create the Fastbite platform cluster</span></a><a href="#step-3"><span class="n">3</span><span>Meet your cluster</span></a><a href="#step-4"><span class="n">4</span><span>Before the platform: what Priya has to ask for</span></a><a href="#step-5"><span class="n">5</span><span>Before the platform: Priya writes the YAML by hand</span></a><a href="#step-6"><span class="n">6</span><span>Deploy it and time it</span></a><a href="#step-7"><span class="n">7</span><span>After the platform: Marco builds the first golden path</span></a><a href="#step-8"><span class="n">8</span><span>Prove both services work</span></a><a href="#step-9"><span class="n">9</span><span>Guardrails: the platform rejects an unsafe pod</span></a><a href="#step-10"><span class="n">10</span><span>Measure the difference and record a baseline</span></a></nav><main>
 <div class="card"><h2>The story so far</h2><p>Priya is a new developer at <b>Fastbite</b>, a 40-developer food-delivery startup. Over this course she will go from “it took me 11 days to deploy” to a self-service platform where a new service is live in minutes. You will build every piece of that platform. This lab is Monday and Tuesday of her first week.</p><p>Everything runs on a local <b>kind</b> cluster named <code>fastbite-platform</code>. Keep it — every later module builds on it.</p></div>
 <section class="step" id="step-1"><div class="step-top"><div class="step-num">1</div><div><h2>Check your toolbelt</h2><div class="tags"><span>Slide 14</span><span>~3 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 09:05.</b> Priya joins Fastbite, a food-delivery startup with 40 developers. Her laptop is ready. Her manager says: <i>“Ship the new <code>payments-api</code> this week.”</i> Nobody has told her <i>how</i>. Before she asks, she checks her tools.</div><p class="goal"><b>Goal:</b> Confirm the four tools every platform engineer uses daily are installed: Docker, kind, kubectl, Helm.</p><div class="folder">Run from: <code>anywhere</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p pe-lab &amp;&amp; cd pe-lab
 docker --version
@@ -65,7 +65,7 @@ helm version --short</code></pre></div><div class="output real"><div class="outp
 kind v0.33.0 go1.26.7 linux/amd64
 Client Version: v1.37.3
 Kustomize Version: v5.8.1
-v4.3.2+g8346aaa</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>Docker</b> runs the containers. <b>kind</b> (Kubernetes in Docker) turns Docker containers into cluster nodes — a throwaway platform on your laptop.</li><li><b>kubectl</b> is the CLI for the Kubernetes API. <b>Helm</b> installs packaged software. This course uses <b>Helm 4</b>; Helm 3 reached the end of its feature releases in September 2026.</li><li>Versions in your terminal may be newer. Any recent release works for this module.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">All four commands print a version and none say <code>command not found</code>.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Create the Fastbite platform cluster</h2><div class="tags"><span>Slides 15–16</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Build the cluster that every later module in this course adds to: one control-plane node and one worker.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Create kind-cluster.yaml</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; kind-cluster.yaml &lt;&lt;'EOF'
+v4.3.2+g8346aaa</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>Docker</b> runs the containers. <b>kind</b> (Kubernetes in Docker) turns Docker containers into cluster nodes — a throwaway platform on your laptop.</li><li><b>kubectl</b> is the CLI for the Kubernetes API. <b>Helm</b> installs packaged software. This course uses <b>Helm 4</b> in later modules; Helm 3 reached the end of its feature releases in September 2026.</li><li>Versions in your terminal may be newer. Any recent release works for this module.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">All four commands print a version and none say <code>command not found</code>.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Create the Fastbite platform cluster</h2><div class="tags"><span>Slides 15–16</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Build the cluster that every later module in this course adds to: one control-plane node and one worker.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Create kind-cluster.yaml</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; kind-cluster.yaml &lt;&lt;'EOF'
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 name: fastbite-platform
@@ -99,33 +99,33 @@ nodes:
  ✓ Joining worker nodes 🚜
  • Waiting ≤ 3m0s for control-plane = Ready ⏳  ...
  ✓ Waiting ≤ 3m0s for control-plane = Ready ⏳
- • Ready after 11s 💚
+ • Ready after 8s 💚
 Set kubectl context to "kind-fastbite-platform"
 You can now use your cluster with:
 
 kubectl cluster-info --context kind-fastbite-platform
 
-Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The config file is the first <b>platform-as-code</b> artifact: anyone on the team can recreate this cluster with one command.</li><li>The worker has a label so later modules can <b>schedule platform tools and apps onto different nodes</b>.</li><li><code>--wait 180s</code> blocks until the control plane reports Ready, so the next step never races the cluster.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The output contains <b>Set kubectl context to "kind-fastbite-platform"</b>. (The friendly closing line varies between kind versions.)</div></div></section><section class="step" id="step-3"><div class="step-top"><div class="step-num">3</div><div><h2>Meet your cluster</h2><div class="tags"><span>Slide 16</span><span>~3 min</span></div></div></div><p class="goal"><b>Goal:</b> Look at what a fresh cluster contains, so you know what is <i>already</i> there before you add anything.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl wait --for=condition=Ready node --all --timeout=120s
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The config file is the first <b>platform-as-code</b> artifact: anyone on the team can recreate this cluster with one command.</li><li>The worker has a label so later modules can <b>schedule platform tools and apps onto different nodes</b>.</li><li><code>--wait 180s</code> blocks until the control plane reports Ready, so the next step never races the cluster.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The output contains <b>Set kubectl context to "kind-fastbite-platform"</b>. (The friendly closing line varies between kind versions.)</div></div></section><section class="step" id="step-3"><div class="step-top"><div class="step-num">3</div><div><h2>Meet your cluster</h2><div class="tags"><span>Slide 16</span><span>~3 min</span></div></div></div><p class="goal"><b>Goal:</b> Look at what a fresh cluster contains, so you know what is <i>already</i> there before you add anything.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl wait --for=condition=Ready node --all --timeout=120s
 kubectl config current-context
 kubectl get nodes -o wide --show-labels | cut -c1-170
 kubectl get pods -A</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>node/fastbite-platform-control-plane condition met
 node/fastbite-platform-worker condition met
 kind-fastbite-platform
 NAME                              STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION             CONTAINER
-fastbite-platform-control-plane   Ready    control-plane   30s   v1.37.0   172.18.0.3    &lt;none&gt;        Debian GNU/Linux 13 (trixie)   6.18.44-fc-v1300 (amd64)   container
-fastbite-platform-worker          Ready    &lt;none&gt;          19s   v1.37.0   172.18.0.2    &lt;none&gt;        Debian GNU/Linux 13 (trixie)   6.18.44-fc-v1300 (amd64)   container
+fastbite-platform-control-plane   Ready    control-plane   28s   v1.37.0   172.18.0.2    &lt;none&gt;        Debian GNU/Linux 13 (trixie)   6.18.44-fc-v1300 (amd64)   container
+fastbite-platform-worker          Ready    &lt;none&gt;          16s   v1.37.0   172.18.0.3    &lt;none&gt;        Debian GNU/Linux 13 (trixie)   6.18.44-fc-v1300 (amd64)   container
 NAMESPACE            NAME                                                      READY   STATUS    RESTARTS   AGE
-kube-system          coredns-559f6c778d-tqln2                                  1/1     Running   0          21s
-kube-system          coredns-559f6c778d-ttrtd                                  1/1     Running   0          21s
-kube-system          etcd-fastbite-platform-control-plane                      1/1     Running   0          27s
-kube-system          kindnet-b9zqv                                             1/1     Running   0          21s
-kube-system          kindnet-xdchg                                             1/1     Running   0          19s
+kube-system          coredns-559f6c778d-7prhr                                  1/1     Running   0          19s
+kube-system          coredns-559f6c778d-9dmcp                                  1/1     Running   0          19s
+kube-system          etcd-fastbite-platform-control-plane                      1/1     Running   0          26s
+kube-system          kindnet-b9s8f                                             1/1     Running   0          20s
+kube-system          kindnet-jm4tp                                             1/1     Running   0          16s
 kube-system          kube-apiserver-fastbite-platform-control-plane            1/1     Running   0          27s
-kube-system          kube-controller-manager-fastbite-platform-control-plane   1/1     Running   0          27s
-kube-system          kube-proxy-2qdn9                                          1/1     Running   0          19s
-kube-system          kube-proxy-9xjdh                                          1/1     Running   0          21s
-kube-system          kube-scheduler-fastbite-platform-control-plane            1/1     Running   0          27s
-local-path-storage   local-path-provisioner-75f7fc7dc5-v2mwz                   1/1     Running   0          21s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>kubectl wait</code> blocks until both nodes are <code>Ready</code> — a freshly joined worker can take a few seconds. Two nodes, both <code>Ready</code>. The control plane runs <code>kube-apiserver</code>, <code>etcd</code>, scheduler and controller-manager as pods in <code>kube-system</code>.</li><li>There are <b>no application pods</b> and no namespaces for teams yet. Everything above that line is what a platform team builds.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">You can name the 2 nodes and see pods only in <code>kube-system</code> and <code>local-path-storage</code>.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Before the platform: what Priya has to ask for</h2><div class="tags"><span>Slide 4</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 09:30.</b> Priya has the repo link, but no namespace and no permissions. She opens the first of seven tickets.</div><p class="goal"><b>Goal:</b> See the wall a new developer hits before writing any YAML: no permissions yet, and a list of approvals to chase.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Try as Priya, a developer, not an admin</span><button class="copy" type="button">Copy</button></div><pre><code>echo "--- what Priya is allowed to do on day one ---"
+kube-system          kube-controller-manager-fastbite-platform-control-plane   1/1     Running   0          26s
+kube-system          kube-proxy-7fw9z                                          1/1     Running   0          16s
+kube-system          kube-proxy-hjk6l                                          1/1     Running   0          20s
+kube-system          kube-scheduler-fastbite-platform-control-plane            1/1     Running   0          26s
+local-path-storage   local-path-provisioner-75f7fc7dc5-qtqrh                   1/1     Running   0          19s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>kubectl wait</code> blocks until both nodes are <code>Ready</code> — a freshly joined worker can take a few seconds. Two nodes, both <code>Ready</code>. The control plane runs <code>kube-apiserver</code>, <code>etcd</code>, scheduler and controller-manager as pods in <code>kube-system</code>.</li><li>There are <b>no application pods</b> and no namespaces for teams yet. Everything above that line is what a platform team builds.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">You can name the 2 nodes and see pods only in <code>kube-system</code> and <code>local-path-storage</code>.</div></div></section><section class="step" id="step-4"><div class="step-top"><div class="step-num">4</div><div><h2>Before the platform: what Priya has to ask for</h2><div class="tags"><span>Slide 4</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Monday 09:30.</b> Priya has the repo link, but no namespace and no permissions. She opens the first of seven tickets.</div><p class="goal"><b>Goal:</b> See the wall a new developer hits before writing any YAML: no permissions yet, and a list of approvals to chase.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Try as Priya, a developer, not an admin</span><button class="copy" type="button">Copy</button></div><pre><code>echo "--- what Priya is allowed to do on day one ---"
 kubectl auth can-i create namespaces --all-namespaces --as=priya
 kubectl auth can-i create deployments --namespace payments --as=priya
 echo "--- so she tries anyway ---"
@@ -245,132 +245,98 @@ Waiting for deployment "payments-api" rollout to finish: 1 of 2 updated replicas
 deployment "payments-api" successfully rolled out
 cluster time: 2s
 NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/payments-api   2/2     2            2           1s
+deployment.apps/payments-api   2/2     2            2           2s
 
-NAME                   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
-service/payments-api   ClusterIP   10.96.175.208   &lt;none&gt;        80/TCP    1s
+NAME                   TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE
+service/payments-api   ClusterIP   10.96.57.18   &lt;none&gt;        80/TCP    2s
 
 NAME                                      MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
-poddisruptionbudget.policy/payments-api   1               N/A               1                     1s
+poddisruptionbudget.policy/payments-api   1               N/A               1                     2s
 
 NAME                                READY   STATUS    RESTARTS   AGE
-pod/payments-api-764b4bcbcb-n2mfc   1/1     Running   0          1s
-pod/payments-api-764b4bcbcb-pdl48   1/1     Running   0          1s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>apply</code> returns instantly — Kubernetes is <b>declarative</b>: it records what you want and controllers converge.</li><li><code>rollout status</code> waits for both replicas to pass readiness. With <code>maxUnavailable: 0</code> old pods are never removed before new ones are ready.</li><li>The <b>machine</b> part takes seconds. The <b>human</b> part — knowing what to write — took Priya a morning. That asymmetry is what platform engineering attacks.</li><li><b>Why <code>kubectl apply</code> and not GitOps?</b> To keep every step visible while you learn. Many organisations deliver the same YAML through <b>GitOps</b>: it is committed to Git and a controller such as Argo CD applies it. That changes <i>who runs the apply</i>, not <i>who has to write the YAML</i>, so Priya's problem is the same either way. Module 8 adds GitOps on top of this cluster.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>payments-api</code> shows <b>2/2</b> ready and two pods are <code>Running</code>.</div></div></section><section class="step" id="step-7"><div class="step-top"><div class="step-num">7</div><div><h2>After the platform: the first golden path, a Helm chart</h2><div class="tags"><span>Slides 10–13</span><span>~8 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 09:30.</b> Marco on the platform team sees Priya's struggle. “Give me an hour.” He turns her YAML into a Helm chart and hands her one command. Her colleague Sam, on the catalog team, deploys <code>menu-api</code> with it in under a minute.</div><p class="goal"><b>Goal:</b> Capture the same decisions <b>once</b>, in a Helm chart, so a developer supplies only four values.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Create the chart and the command that uses it</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p golden/chart/templates
-cat &gt; golden/chart/Chart.yaml &lt;&lt;'EOF'
-apiVersion: v2
-name: fastbite-service
-description: The Fastbite golden path for a small HTTP service
-version: 0.1.0
-EOF
-cat &gt; golden/chart/values.yaml &lt;&lt;'EOF'
-# The four things a developer supplies. Everything else is decided by the platform team.
-name: my-service
-team: my-team
-image: example/image:1.0
-port: 8080
-EOF
-cat &gt; golden/chart/templates/serviceaccount.yaml &lt;&lt;'EOF'
+pod/payments-api-764b4bcbcb-tsnwr   1/1     Running   0          2s
+pod/payments-api-764b4bcbcb-zrtql   1/1     Running   0          2s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>apply</code> returns instantly — Kubernetes is <b>declarative</b>: it records what you want and controllers converge.</li><li><code>rollout status</code> waits for both replicas to pass readiness. With <code>maxUnavailable: 0</code> old pods are never removed before new ones are ready.</li><li>The <b>machine</b> part takes seconds. The <b>human</b> part — knowing what to write — took Priya a morning. That asymmetry is what platform engineering attacks.</li><li><b>Why <code>kubectl apply</code> and not GitOps?</b> To keep every step visible while you learn. Many organisations deliver the same YAML through <b>GitOps</b>: it is committed to Git and a controller such as Argo CD applies it. That changes <i>who runs the apply</i>, not <i>who has to write the YAML</i>, so Priya's problem is the same either way. Module 8 adds GitOps on top of this cluster.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>payments-api</code> shows <b>2/2</b> ready and two pods are <code>Running</code>.</div></div></section><section class="step" id="step-7"><div class="step-top"><div class="step-num">7</div><div><h2>After the platform: Marco builds the first golden path</h2><div class="tags"><span>Slides 10–13</span><span>~6 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Tuesday 09:30.</b> Marco, a platform engineer, sees Priya's struggle. “Give me an hour.” He turns her YAML into a reviewed template and hands her a script. Her colleague Sam, on the catalog team, deploys <code>menu-api</code> with it in under a minute.</div><p class="goal"><b>Goal:</b> Capture the same decisions <b>once</b>, in a template, so a developer supplies only four values.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Create the golden-path template and script</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p golden &amp;&amp; cat &gt; golden/app.tmpl.yaml &lt;&lt;'EOF'
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${TEAM}
+  labels: {team: ${TEAM}, pod-security.kubernetes.io/enforce: restricted}
+---
 apiVersion: v1
 kind: ServiceAccount
-metadata: {name: {{ .Values.name }}, namespace: {{ .Release.Namespace }}}
+metadata: {name: ${NAME}, namespace: ${TEAM}}
 automountServiceAccountToken: false
-EOF
-cat &gt; golden/chart/templates/deployment.yaml &lt;&lt;'EOF'
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.name }}
-  namespace: {{ .Release.Namespace }}
-  labels: {app: {{ .Values.name }}, team: {{ .Values.team }}}
+  name: ${NAME}
+  namespace: ${TEAM}
+  labels: {app: ${NAME}, team: ${TEAM}}
 spec:
   replicas: 2
-  selector: {matchLabels: {app: {{ .Values.name }}}}
+  selector: {matchLabels: {app: ${NAME}}}
   strategy: {rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
   template:
-    metadata: {labels: {app: {{ .Values.name }}, team: {{ .Values.team }}}}
+    metadata: {labels: {app: ${NAME}, team: ${TEAM}}}
     spec:
-      serviceAccountName: {{ .Values.name }}
+      serviceAccountName: ${NAME}
       securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: app
-          image: {{ .Values.image }}
-          ports: [{containerPort: {{ .Values.port }}}]
+          image: ${IMAGE}
+          ports: [{containerPort: ${PORT}}]
           resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {cpu: 200m, memory: 128Mi}}
-          readinessProbe: {httpGet: {path: /, port: {{ .Values.port }}}, periodSeconds: 5}
-          livenessProbe: {httpGet: {path: /, port: {{ .Values.port }}}, initialDelaySeconds: 10}
+          readinessProbe: {httpGet: {path: /, port: ${PORT}}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /, port: ${PORT}}, initialDelaySeconds: 10}
           securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
-EOF
-cat &gt; golden/chart/templates/service.yaml &lt;&lt;'EOF'
+---
 apiVersion: v1
 kind: Service
-metadata: {name: {{ .Values.name }}, namespace: {{ .Release.Namespace }}}
+metadata: {name: ${NAME}, namespace: ${TEAM}}
 spec:
-  selector: {app: {{ .Values.name }}}
-  ports: [{port: 80, targetPort: {{ .Values.port }}}]
-EOF
-cat &gt; golden/chart/templates/pdb.yaml &lt;&lt;'EOF'
+  selector: {app: ${NAME}}
+  ports: [{port: 80, targetPort: ${PORT}}]
+---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
-metadata: {name: {{ .Values.name }}, namespace: {{ .Release.Namespace }}}
+metadata: {name: ${NAME}, namespace: ${TEAM}}
 spec:
   minAvailable: 1
-  selector: {matchLabels: {app: {{ .Values.name }}}}
+  selector: {matchLabels: {app: ${NAME}}}
 EOF
 cat &gt; golden/deploy.sh &lt;&lt;'EOF'
 #!/usr/bin/env bash
 # usage: deploy.sh &lt;name&gt; &lt;team&gt; &lt;image&gt; &lt;port&gt;
 set -euo pipefail
-NAME=$1 TEAM=$2 IMAGE=$3 PORT=$4
-# The team's namespace belongs to the platform: it is created with the guardrail label.
-kubectl apply -f - &lt;&lt;NS
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: $TEAM
-  labels: {team: $TEAM, pod-security.kubernetes.io/enforce: restricted}
-NS
-helm upgrade --install "$NAME" "$(dirname "$0")/chart" --namespace "$TEAM" \
-  --set name="$NAME" --set team="$TEAM" --set image="$IMAGE" --set port="$PORT" \
-  --wait --timeout 120s
+export NAME=$1 TEAM=$2 IMAGE=$3 PORT=$4
+envsubst &lt; "$(dirname "$0")/app.tmpl.yaml" | kubectl apply -f -
+kubectl -n "$TEAM" rollout status "deploy/$NAME" --timeout=120s
 EOF
 chmod +x golden/deploy.sh
-helm lint golden/chart
-cat golden/chart/values.yaml | grep -v '^#'
-wc -l golden/chart/templates/*.yaml golden/deploy.sh | tail -6</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>==&gt; Linting golden/chart
-[INFO] Chart.yaml: icon is recommended
-
-1 chart(s) linted, 0 chart(s) failed
-name: my-service
-team: my-team
-image: example/image:1.0
-port: 8080
-  23 golden/chart/templates/deployment.yaml
-   6 golden/chart/templates/pdb.yaml
-   6 golden/chart/templates/service.yaml
-   4 golden/chart/templates/serviceaccount.yaml
-  15 golden/deploy.sh
+wc -l golden/app.tmpl.yaml golden/deploy.sh</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>  48 golden/app.tmpl.yaml
+   6 golden/deploy.sh
   54 total</pre></div><div class="code"><div class="code-bar"><span>Deploy a brand-new service with four inputs</span><button class="copy" type="button">Copy</button></div><pre><code>./golden/deploy.sh menu-api catalog quay.io/nginx/nginx-unprivileged:1.31.10-alpine 8080
 kubectl -n catalog get deploy,svc,pdb,pods</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>namespace/catalog created
-Release "menu-api" does not exist. Installing it now.
-NAME: menu-api
-LAST DEPLOYED: Mon Dec  7 14:44:57 2026
-NAMESPACE: catalog
-STATUS: deployed
-REVISION: 1
-DESCRIPTION: Install complete
-TEST SUITE: None
+serviceaccount/menu-api created
+deployment.apps/menu-api created
+service/menu-api created
+poddisruptionbudget.policy/menu-api created
+Waiting for deployment "menu-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "menu-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "menu-api" successfully rolled out
 NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
 deployment.apps/menu-api   2/2     2            2           1s
 
-NAME               TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
-service/menu-api   ClusterIP   10.96.8.63   &lt;none&gt;        80/TCP    1s
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/menu-api   ClusterIP   10.96.133.72   &lt;none&gt;        80/TCP    1s
 
 NAME                                  MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
-poddisruptionbudget.policy/menu-api   1               N/A               1                     2s
+poddisruptionbudget.policy/menu-api   1               N/A               1                     1s
 
 NAME                            READY   STATUS    RESTARTS   AGE
-pod/menu-api-678f54f7d6-5gk9l   1/1     Running   0          1s
-pod/menu-api-678f54f7d6-95d7n   1/1     Running   0          1s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>What is the 'template' here?</b> A <b>Helm chart</b>. It is Priya's 73 lines of YAML with the parts that change turned into <code>{{ .Values.name }}</code>-style placeholders, plus a <code>values.yaml</code> that lists the four things a developer may set. The platform team owns the chart, in one place.</li><li><b>What are the four inputs?</b> <code>name</code>, <code>team</code>, <code>image</code> and <code>port</code>. The security settings, limits, probes and rollout rules are <i>inside</i> the chart, so the developer cannot forget them.</li><li><b>What does <code>deploy.sh</code> do?</b> It creates the team's namespace with the Pod Security label (the platform's job), then runs <code>helm upgrade --install</code>. Module 3 turns that namespace step into proper team onboarding, and Module 6 puts a Backstage form in front of the same chart.</li><li><b>Why Helm?</b> It is what most teams already use for packaging, and you know it from DevOps. Kustomize, or a Backstage template that generates manifests, are other ways to package the same idea. The lesson is not the tool: it is <b>deciding once, reviewing once, and fixing once</b>.</li><li><b>What about GitOps?</b> Helm here installs straight into the cluster so you can see every step. In many companies the chart's output is committed to Git and Argo CD applies it. That changes who applies the YAML, not who has to write it. Module 8 builds that.</li><li>This is a <b>golden path</b>: the easiest route is also the safe route. It is not a gate: Priya can still write raw YAML when she needs to.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>helm lint</code> reports <b>0 chart(s) failed</b>, and <code>menu-api</code> in namespace <code>catalog</code> is <b>2/2</b> with the same security settings as <code>payments-api</code>, without Priya writing them.</div></div></section><section class="step" id="step-8"><div class="step-top"><div class="step-num">8</div><div><h2>Prove both services work</h2><div class="tags"><span>Slide 12</span><span>~3 min</span></div></div></div><p class="goal"><b>Goal:</b> Call each service through the cluster to show the golden-path service behaves like the hand-written one.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>for t in payments/payments-api catalog/menu-api; do
+pod/menu-api-678f54f7d6-mkl5l   1/1     Running   0          1s
+pod/menu-api-678f54f7d6-sxxxd   1/1     Running   0          1s</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><b>Marco is a platform engineer.</b> His job is not to deploy Priya's service. It is to notice that every developer faces the same 73 lines, and to remove that burden <b>once, for everyone</b>.</li><li><b>What did he build?</b> A reviewed copy of Priya's manifest with the four things that change (<code>NAME TEAM IMAGE PORT</code>) left as blanks, and a six-line script that fills the blanks in and applies the result. Everything else (non-root, dropped capabilities, limits, probes, rollout rules) is fixed inside it, so a developer cannot forget it.</li><li><b>Why is this plain on purpose?</b> So you can see everything inside it. How a platform <i>packages</i> this idea can change: a form in a portal (Module 6), delivery through GitOps (Module 8). What does not change is the job: decide once, review once, fix once, and own it like a product.</li><li><b>What about GitOps?</b> The script applies straight into the cluster so every step is visible. In many companies the result would be committed to Git and applied by a controller such as Argo CD. That changes who applies the YAML, not who has to write it. Module 8 builds that.</li><li>This is a <b>golden path</b>: the easiest route is also the safe route. It is not a gate: Priya can still write raw YAML when she needs to.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>menu-api</code> in namespace <code>catalog</code> is <b>2/2</b> and has the same security settings as <code>payments-api</code> — without Priya writing them.</div></div></section><section class="step" id="step-8"><div class="step-top"><div class="step-num">8</div><div><h2>Prove both services work</h2><div class="tags"><span>Slide 12</span><span>~3 min</span></div></div></div><p class="goal"><b>Goal:</b> Call each service through the cluster to show the golden-path service behaves like the hand-written one.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>for t in payments/payments-api catalog/menu-api; do
   ns=${t%/*}; svc=${t#*/}
   kubectl -n $ns port-forward svc/$svc 8081:80 &gt;/dev/null 2&gt;&amp;1 &amp;
   pf=$!; sleep 3
@@ -387,12 +353,12 @@ done</code></pre></div><div class="output real"><div class="output-label">Output
 menu-api               HTTP 200
 --- security settings, side by side ---
 payments-api   runAsNonRoot=true  drop=["ALL"]
-menu-api       runAsNonRoot=true  drop=["ALL"]</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>kubectl port-forward</code> tunnels a local port to a Service through the API server — a quick way to test without an Ingress (Module 7 adds one).</li><li>Same HTTP 200, same hardening. Consistency is the platform's product.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Both services print <b>HTTP 200</b> and both show <code>runAsNonRoot=true</code>.</div></div></section><section class="step" id="step-9"><div class="step-top"><div class="step-num">9</div><div><h2>Guardrails: the platform rejects an unsafe pod</h2><div class="tags"><span>Slide 12</span><span>~3 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 14:00.</b> Priya tests a quick debug pod in the catalog namespace. It is rejected in milliseconds, with the exact fields to fix. No ticket, no reviewer, no waiting.</div><p class="goal"><b>Goal:</b> Try to start a pod that breaks the rules — the namespace the platform created refuses it, with no human reviewer involved.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog run root-test --image=quay.io/nginx/nginx-unprivileged:1.31.10-alpine --restart=Never
+menu-api       runAsNonRoot=true  drop=["ALL"]</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li><code>kubectl port-forward</code> tunnels a local port to a Service through the API server — a quick way to test without an Ingress (Module 7 adds one).</li><li>Same HTTP 200, same hardening. Consistency is the platform's product.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">Both services print <b>HTTP 200</b> and both show <code>runAsNonRoot=true</code>.</div></div></section><section class="step" id="step-9"><div class="step-top"><div class="step-num">9</div><div><h2>Guardrails: the platform rejects an unsafe pod</h2><div class="tags"><span>Slide 12</span><span>~3 min</span></div></div></div><div class="story"><div class="story-label">Priya's day</div><b>Wednesday 14:00.</b> Priya tests a quick debug pod in the catalog namespace. It is rejected in milliseconds, with the exact fields to fix. No ticket, no reviewer, no waiting.</div><p class="goal"><b>Goal:</b> Try to start a pod that breaks the rules — the namespace the template created refuses it, with no human reviewer involved.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>kubectl -n catalog run root-test --image=quay.io/nginx/nginx-unprivileged:1.31.10-alpine --restart=Never
 echo "exit code: $?"
 kubectl -n catalog get pods -l run=root-test --no-headers | wc -l | sed 's/^/root-test pods created: /'</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Error from server (Forbidden): pods "root-test" is forbidden: violates PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "root-test" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "root-test" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "root-test" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "root-test" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
 exit code: 1
 No resources found in catalog namespace.
-root-test pods created: 0</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The platform's <code>deploy.sh</code> labelled the namespace <code>pod-security.kubernetes.io/enforce: restricted</code>. That turns on the built-in <b>Pod Security Admission</b> controller for it.</li><li><code>kubectl run</code> sends a bare pod: no <code>runAsNonRoot</code>, no seccomp profile, no dropped capabilities. The API server rejects it at <b>admission</b>, before anything is scheduled, and lists every violated rule.</li><li>The golden path's own pods pass, because the chart sets exactly those fields. This is a <b>guardrail, not a gate</b>: the safe path is the easy path, and the unsafe path fails fast with a clear message.</li><li>We use <code>restricted</code>, the strictest standard profile, because Priya's manifest already meets it. <code>baseline</code> would have let an unsafe pod through.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The output contains <b>forbidden: violates PodSecurity "restricted:latest"</b> and <b>root-test pods created: 0</b>.</div></div></section><section class="step" id="step-10"><div class="step-top"><div class="step-num">10</div><div><h2>Measure the difference and record a baseline</h2><div class="tags"><span>Slides 17–18</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Turn the comparison into numbers and save them in the cluster. Module 2 builds on this baseline.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>manual_lines=$(wc -l &lt; manual/payments-api.yaml)
+root-test pods created: 0</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>The template labelled the namespace <code>pod-security.kubernetes.io/enforce: restricted</code>. That turns on the built-in <b>Pod Security Admission</b> controller for it.</li><li><code>kubectl run</code> sends a bare pod: no <code>runAsNonRoot</code>, no seccomp profile, no dropped capabilities. The API server rejects it at <b>admission</b>, before anything is scheduled, and lists every violated rule.</li><li>The golden path's own pods pass, because the template sets exactly those fields. This is a <b>guardrail, not a gate</b>: the safe path is the easy path, and the unsafe path fails fast with a clear message.</li><li>We use <code>restricted</code>, the strictest standard profile, because Priya's manifest already meets it. <code>baseline</code> would have let an unsafe pod through.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The output contains <b>forbidden: violates PodSecurity "restricted:latest"</b> and <b>root-test pods created: 0</b>.</div></div></section><section class="step" id="step-10"><div class="step-top"><div class="step-num">10</div><div><h2>Measure the difference and record a baseline</h2><div class="tags"><span>Slides 17–18</span><span>~4 min</span></div></div></div><p class="goal"><b>Goal:</b> Turn the comparison into numbers and save them in the cluster. Module 2 builds on this baseline.</p><div class="folder">Run from: <code>pe-lab/</code></div><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>manual_lines=$(wc -l &lt; manual/payments-api.yaml)
 golden_inputs=4
 manual_objs=$(grep -c '^kind:' manual/payments-api.yaml)
 kubectl create namespace platform-system
@@ -411,7 +377,7 @@ configmap/platform-baseline created
 Developer-facing surface: 73 lines  -&gt;  4 values  (95% less)
 Ticket trail (example data from tickets.csv): 7 tickets, about 11 days of waiting</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>A <code>ConfigMap</code> is a handy place to keep small facts. Module 2 reads this baseline to compute a DevEx score; Module 11 charts it.</li><li><b>You cannot improve what you do not measure</b> — the first rule of platform-as-a-product.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct">The ConfigMap prints the line count, object count and <code>golden_path_inputs: 4</code>.</div></div></section>
 <div class="card"><h2>Clean up</h2><p><b>Keep the cluster</b> — Module 2 uses it. To remove everything later:</p><div class="code"><div class="code-bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>kind delete cluster --name fastbite-platform</code></pre></div></div>
-<div class="card"><h2>What you built</h2><ul class="rules"><li>A working <b>platform cluster</b> from a config file (<code>kind-cluster.yaml</code>).</li><li>The <b>ticket trail</b> a new developer faces (7 tickets, example data), and a <b>manual deployment</b> that shows the cognitive load of raw Kubernetes.</li><li>Your first <b>golden path</b>: a Helm chart, 73 lines → 4 inputs.</li><li>A recorded <b>baseline</b> (<code>platform-baseline</code> ConfigMap) for Module 2.</li></ul></div>
+<div class="card"><h2>What you built</h2><ul class="rules"><li>A working <b>platform cluster</b> from a config file (<code>kind-cluster.yaml</code>).</li><li>The <b>ticket trail</b> a new developer faces (7 tickets, example data), and a <b>manual deployment</b> that shows the cognitive load of raw Kubernetes.</li><li>Your first <b>golden path</b>: a reviewed template and script, 73 lines → 4 inputs.</li><li>A recorded <b>baseline</b> (<code>platform-baseline</code> ConfigMap) for Module 2.</li></ul></div>
 </main></div><script>document.querySelectorAll('.copy').forEach(function (b) {
   b.addEventListener('click', function () {
     var text = b.closest('.code').querySelector('pre').innerText;

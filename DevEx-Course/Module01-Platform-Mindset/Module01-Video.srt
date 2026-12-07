@@ -1,355 +1,355 @@
 1
-00:00:00,000 --> 00:00:04,876
+00:00:00,000 --> 00:00:04,923
 Hi, and\1\n
 
 2
-00:00:05,426 --> 00:00:22,017
+00:00:05,473 --> 00:00:21,738
 Let me say who this course is for. You know some DevOps. You've used Docker, you've seen Kubernetes, maybe you've written a pipeline. But you've never worked on a platform team, and you're not sure what that job actually is. That's exactly \1\n
 
 3
-00:00:22,567 --> 00:00:34,490
+00:00:22,288 --> 00:00:34,711
 And I want to start with a question you'll hear in almost every company. We already run Kubernetes. So why do we need a platform on top of it? By the end of th\1\n
 
 4
-00:00:35,540 --> 00:00:39,546
+00:00:35,761 --> 00:00:39,581
 \1\n
 
 5
-00:00:40,096 --> 00:00:52,019
+00:00:40,131 --> 00:00:52,309
 Priya has just joined a company called Fastbite. It's a food delivery startup, about forty developers and a hundred and twenty services. On Monday mor\1\n
 
 6
-00:00:52,569 --> 00:01:06,733
+00:00:52,859 --> 00:01:06,977
 That sounds simple. But nobody tells her how. So she does what we all do. She searches. She finds a wiki page from twenty twenty two. She asks in Slack and gets three di\1\n
 
 7
-00:01:07,283 --> 00:01:14,389
+00:01:07,527 --> 00:01:14,563
 Then she learns something worse. Before anything can \1\n
 
 8
-00:01:14,939 --> 00:01:29,974
+00:01:15,113 --> 00:01:30,020
 Notice that Priya is a good developer. Writing the payments code is not the problem. The problem is everything around the code. Hold on to that, because the whole course is built on one question. Why is ship\1\n
 
 9
-00:01:31,024 --> 00:01:34,658
+00:01:31,070 --> 00:01:34,658
 \1\n
 
 10
-00:01:35,208 --> 00:02:14,798
-Step one. We'll place platform engineering on the map, next to DevOps and S R E, and say what an internal developer platform is. Step two. We'll build a small Kubernetes cluster on your laptop. That's our practice playground. Step three. We'll play Priya. We'll see the approvals she has to chase, and then deploy the payments service the hard way, by hand, and count how much she has to know. Step four. We'll play Marco, who works on the platform team, and turn her work into something every developer can reuse. That reusable thing is called a golden path, and we'll build it as a Helm chart. Step five. \1\n
+00:01:35,208 --> 00:02:13,358
+Step one. We'll place platform engineering on the map, next to DevOps and S R E, and say what an internal developer platform is. Step two. We'll build a small Kubernetes cluster on your laptop. That's our practice playground. Step three. We'll play Priya. We'll see the approvals she has to chase, and then deploy the payments service the hard way, by hand, and count how much she has to know. Step four. We'll play Marco, who works on the platform team, and turn her work into something every developer can reuse. That reusable thing is called a golden path. Step five. \1\n
 
 11
-00:02:15,348 --> 00:02:21,292
+00:02:13,908 --> 00:02:19,736
 And that same cluster stays with u\1\n
 
 12
-00:02:22,342 --> 00:02:28,600
+00:02:20,786 --> 00:02:26,870
 A little history first, because p\1\n
 
 13
-00:02:29,150 --> 00:02:51,116
+00:02:27,420 --> 00:02:48,956
 A long time ago it was silos. Developers wrote code and threw it over the wall to an operations team, who ran it. Then DevOps said, tear the wall down. You build it, you run it. That was a big improvement. But look at what it also did. It handed every developer the whole stack to learn\1\n
 
 14
-00:02:51,666 --> 00:03:03,752
+00:02:49,506 --> 00:03:01,592
 Then S R E, site reliability engineering, made reliability something you can measure, with targets and error budgets. Also a big\1\n
 
 15
-00:03:04,302 --> 00:03:18,419
+00:03:02,142 --> 00:03:16,376
 Platform engineering is the next step. A small team builds the paved road once, for everybody, and packages the hard parts as a product that developers choos\1\n
 
 16
-00:03:19,469 --> 00:03:28,003
+00:03:17,426 --> 00:03:26,145
 So what exactly is an internal developer platform? First a definition, \1\n
 
 17
-00:03:28,553 --> 00:03:44,029
+00:03:26,695 --> 00:03:42,194
 It's the self-service layer that a platform team builds, so developers can build, ship and run software without being experts in the infrastructure underneath. Self-service means a developer can\1\n
 
 18
-00:03:44,579 --> 00:03:51,382
+00:03:42,744 --> 00:03:49,629
 It's built mostly from tools you already \1\n
 
 19
-00:03:51,932 --> 00:04:05,551
+00:03:50,179 --> 00:04:04,076
 What is it not? It's not a new name for the operations team. It's not one giant tool you buy. It's not a rule that forbids people from using Kubernetes directly. And it's definitely not a ticke\1\n
 
 20
-00:04:06,601 --> 00:04:13,149
+00:04:05,126 --> 00:04:11,628
 Okay. That's enough talking. Let's get our hands dir\1\n
 
 21
-00:04:14,199 --> 00:04:38,162
-Four tools. Docker runs containers. kind, spelled k i n d, means Kubernetes in Docker. It turns Docker containers into the machines of a small Kubernetes cluster, so you get a throwaway cluster on your laptop. kubectl is the command line for talking to Kubernetes. And Helm installs packaged\1\n
+00:04:12,678 --> 00:04:36,490
+Four tools. Docker runs containers. kind, spelled k i n d, means Kubernetes in Docker. It turns Docker containers into the machines of a small Kubernetes cluster, so you get a throwaway cluster on your laptop. kubectl is the command line for talking to Kubernetes. And Helm instal\1\n
 
 22
-00:04:38,662 --> 00:04:42,574
+00:04:36,990 --> 00:04:40,984
 \1\n
 
 23
-00:04:47,246 --> 00:05:05,555
+00:04:45,655 --> 00:05:03,976
 There we go. Docker twenty nine, kind zero point thirty three, kubectl one point thirty seven, Helm four. These are the exact versions I'm using, and the course pins them so your output matches mine. If yours is a little different, that's usu\1\n
 
 24
-00:05:06,755 --> 00:05:15,660
+00:05:05,176 --> 00:05:13,883
 Next, the cluster. A Kubernetes cluster is a group of machines that run your appli\1\n
 
 25
-00:05:16,210 --> 00:05:33,427
+00:05:14,433 --> 00:05:31,825
 And notice how we create it. Not by clicking around. We write one small config file, and run one command. That's the first idea of platform engineering, and it's worth saying out loud. Everything is written down as code, so\1\n
 
 26
-00:05:33,977 --> 00:05:42,151
+00:05:32,375 --> 00:05:40,757
 Every later module in this course adds something to this clust\1\n
 
 27
-00:05:43,201 --> 00:06:03,878
+00:05:41,807 --> 00:06:02,415
 Here's the config file. Read it with me. The name is fastbite platform. Then two nodes. A node is just one machine in the cluster. One is the control plane, which is the brain that makes decisions. The other is a worker, which is where applications actually run. I'm putting a label on \1\n
 
 28
-00:06:10,818 --> 00:06:14,707
+00:06:09,355 --> 00:06:13,001
 That's \1\n
 
 29
-00:06:20,284 --> 00:06:46,569
+00:06:18,578 --> 00:06:45,455
 This takes a few seconds, and the output is worth reading. Kind pulls the node image, starts two containers that act as nodes, writes the Kubernetes configuration, installs networking and storage, joins the worker to the control plane, and waits until the control plane is ready. And look at the last line. Ready after eight seconds. A whole Kubernetes cluster in \1\n
 
 30
-00:06:47,769 --> 00:06:51,450
+00:06:46,655 --> 00:06:50,463
 So wh\1\n
 
 31
-00:06:52,000 --> 00:07:19,899
+00:06:51,013 --> 00:07:18,761
 On the control plane there are four main parts. The A P I server, which is the front door, every command you type goes through it. etcd, a small database where the cluster keeps its state. The scheduler, which decides which machine each application runs on. And the controller manager, which keeps looking at what you asked for and what actually exists, and fixes any difference. They run as pods, in a namespace call\1\n
 
 32
-00:07:20,449 --> 00:07:34,381
+00:07:19,311 --> 00:07:32,709
 The worker is where your applications will run. Now notice what is missing. There are no team folders, no safety rules, no pipelines, no monitoring. Everything above th\1\n
 
 33
-00:07:35,431 --> 00:07:44,126
+00:07:33,759 --> 00:07:42,362
 Let's look around the new cluster. I'll wait until both nodes are ready. Then I'll check which \1\n
 
 34
-00:07:51,581 --> 00:08:14,534
+00:07:49,816 --> 00:08:12,630
 Two nodes, both ready. And the context says kind fastbite platform, so I know I'm talking to my practice cluster and not by accident to a real production cluster. That check is a habit worth building. Scroll down and you'll see the system pods, the A P I server, etcd and the others, exactly like the slide. And ther\1\n
 
 35
-00:08:15,734 --> 00:08:24,197
+00:08:13,830 --> 00:08:22,595
 Now, the cluster is ready. Let's play Priya, on her first day. And I want to show y\1\n
 
 36
-00:08:24,747 --> 00:08:53,587
+00:08:23,145 --> 00:08:51,891
 Remember, she's been asked to ship the payments service. To do that, she needs seven things from seven places. Access to the Git repository, from the developer tooling team. A Kubernetes namespace, from the platform team. Permission to deploy into it, also platform. A C I pipeline, from the DevOps team. Permission to push to the container registry, DevOps again. A safe place for the data\1\n
 
 37
-00:08:54,137 --> 00:09:19,702
+00:08:52,441 --> 00:09:18,274
 Each one is a ticket. Seven tickets, five different teams. And every team is doing its job properly. But she waits for them one after another. In our Fastbite story that adds up to about eleven days. Please note, those day counts are an illustrative example, not a measurement. Your company's numbers will be different, and in Module two I'll show you how to collect them. This waitin\1\n
 
 38
-00:09:20,752 --> 00:09:41,487
+00:09:19,324 --> 00:09:39,676
 Let me show you what that looks like for real. In this practice cluster I'm the administrator. But I can ask Kubernetes to answer the way it would for Priya, using the dash dash as flag. She's a developer, so she has no special permissions. I'll ask whether she can create a namespace, whether she can cre\1\n
 
 39
-00:09:48,187 --> 00:10:05,997
+00:09:46,376 --> 00:10:03,744
 Both answers are no. And when she tries to create the namespace, Kubernetes replies, Forbidden. User Priya cannot create resource namespaces at the cluster scope. That is a perfectly reasonable security answer. A new developer shoul\1\n
 
 40
-00:10:12,297 --> 00:10:42,494
+00:10:10,044 --> 00:10:40,660
 So she raises tickets. Here are the seven, written down in a simple file. And the last line adds them up. Seven tickets to five different teams, about eleven days of waiting. Again, the days are sample data. But look at the shape of the problem. Nothing here is hard. Nobody is slow or unhelpful. The process is the problem. And the cure for that part is self-service, which later modules build. In this module we start with the other half of the problem. Even wit\1\n
 
 41
-00:10:43,694 --> 00:10:48,582
+00:10:41,860 --> 00:10:46,864
 So now sh\1\n
 
 42
-00:10:49,132 --> 00:11:18,772
+00:10:47,414 --> 00:11:16,822
 To do that in Kubernetes, you describe what you want in a file. People call it a manifest. It's a YAML file, and it says things like, run this container, two copies of it, give it this much memory, and expose it on this port. She writes a correct, production minded manifest. This is the real file from our lab. Five Kubernetes objects, seventy three lines of YAML, and somewhere around thirty decisions to get right. That thirty i\1\n
 
 43
-00:11:19,822 --> 00:11:23,294
+00:11:17,872 --> 00:11:21,332
 \1\n
 
 44
-00:11:23,844 --> 00:11:47,342
+00:11:21,882 --> 00:11:44,939
 She has to know what max surge and max unavailable do during a rolling update. Why running as a non root user matters, and what it means to drop all capabilities. The difference between a readiness probe and a liveness probe, and which one restarts your container. What requests and limits are for, and what happens when you get them wrong. And\1\n
 
 45
-00:11:47,892 --> 00:12:06,085
+00:11:45,489 --> 00:12:03,636
 Now look at that list carefully. None of it is about payments. Psychologists have a name for this, cognitive load. Her business logic, the payments code, is the useful load, that's her job. Everything on this list is extra load. Knowledge she needs only \1\n
 
 46
-00:12:07,135 --> 00:12:21,566
+00:12:04,686 --> 00:12:19,628
 So let me do it the way Priya would. I'm going to write the whole manifest by hand. I won't read every line, you can see it on screen and it's in the lab page. Just watch the shape of it. A namespace, a \1\n
 
 47
-00:12:26,526 --> 00:12:40,598
+00:12:24,588 --> 00:12:38,938
 And there it is. Seventy three lines, five objects. Every one of those lines is a decision, and a wrong decision can mean an outage or a security hole. Remember, Pri\1\n
 
 48
-00:12:41,798 --> 00:13:14,073
+00:12:40,138 --> 00:13:12,448
 Now let's deploy it, and time it. One honest note first. I'm using kubectl apply, typed by hand, so you can see every step. In many real companies the same file would be delivered with GitOps. That means the file is committed to a Git repository, and a tool such as Argo C D notices the change and applies it for you. We build exactly that in Module eight. But notice, GitOps changes who runs the apply. It does not change who has to write the file. Priya would still have to k\1\n
 
 49
-00:13:14,573 --> 00:13:19,949
+00:13:12,948 --> 00:13:18,138
 I'll note the start time, apply\1\n
 
 50
-00:13:27,929 --> 00:13:59,601
+00:13:26,118 --> 00:13:57,662
 Look at that. Five objects created. The rollout waits while the first copy comes up, then the second. And the cluster time is six seconds. Six seconds for the machine. Now compare that with the story. In our Fastbite story, Priya needed eleven days. That number is illustrative, I'm not claiming it's a measurement. But it makes the point. The machine took six seconds. The human took days. Not because the cluster is slow, but because of approvals, knowledge, copy and paste,\1\n
 
 51
-00:14:00,801 --> 00:14:04,992
+00:13:58,862 --> 00:14:02,926
 Tha\1\n
 
 52
-00:14:05,542 --> 00:14:18,708
+00:14:03,476 --> 00:14:16,572
 Priya's path was, find the right YAML, fix the security gaps, raise seven tickets, wait for each team, and only then deploy. The deplo\1\n
 
 53
-00:14:19,758 --> 00:14:25,969
+00:14:17,622 --> 00:14:23,786
 So what's the fix? A gol\1\n
 
 54
-00:14:26,519 --> 00:14:54,255
+00:14:24,336 --> 00:14:53,152
 Think of a meal kit. The chef has already chosen the ingredients, the amounts, and the recipe. You only decide what you're cooking tonight. A golden path is the same idea for software. The platform team captures the right answers once, in a reviewed template. The developer only supplies what is unique to their service. Four things. Name, team, container image and port. The template turns those four val\1\n
 
 55
-00:14:54,805 --> 00:15:32,178
-And now an important point, because it's easy to guess wrong. What is the template here? In this module it's a Helm chart. You already know Helm from DevOps. A Helm chart is a folder. Inside it you have Priya's YAML, with the parts that change turned into placeholders, and a values file that lists the four things a developer may set. Is that how every company does it? Many do use a standard Helm chart. Others use Kustomize, or a Backstage template that generates the files, or a platform A P I. They are different packaging for the same idea. So don't mem\1\n
+00:14:53,702 --> 00:15:21,497
+So what is the template here? Nothing fancy. It's Priya's own YAML file, with the four things that change left as blanks. And a small script that fills in the blanks and applies the result. I'm keeping it plain on purpose, so you can see exactly what's inside. How a platform packages this idea can change. Later it can be a form in a portal, and it can be delivered through GitOps. The pa\1\n
 
 56
-00:15:32,728 --> 00:15:41,935
+00:15:22,047 --> 00:15:31,265
 And here's the big benefit. When a security fix is needed, it happens in one place,\1\n
 
 57
-00:15:42,985 --> 00:15:49,533
+00:15:32,315 --> 00:15:38,863
 Now there's something important I want to be very clear about. \1\n
 
 58
-00:15:50,083 --> 00:16:00,149
-The first problem is the YAML. All those decisions. A golden path solves that. That's what\1\n
+00:15:39,413 --> 00:15:49,247
+The first problem is the YAML. All those decisions. A golden path solves that. That's what we\1\n
 
 59
-00:16:00,699 --> 00:16:25,648
+00:15:49,797 --> 00:16:14,863
 The second problem is the tickets. Seven approvals from five teams. A golden path alone does not solve that. That's solved by self-service, and we build it in later modules. Namespace and access, as code, in Module three. Repository, pipeline and registry, in Modules six and seven. Secrets, in Module twelve.\1\n
 
 60
-00:16:26,198 --> 00:16:40,223
+00:16:15,413 --> 00:16:29,043
 And what about GitOps? It's how the finished result reaches the cluster, in Module eight. It changes who applies the YAML. It doesn't remove the need to write it, or the need for self-se\1\n
 
 61
-00:16:41,273 --> 00:16:48,669
-Here's how it plays out in our story. Marco is on the \1\n
+00:16:30,093 --> 00:16:37,837
+Here's how it plays out in our story. And this is where I want to \1\n
 
 62
-00:16:49,219 --> 00:17:18,046
-So what does Marco actually do? Three small things. One. He takes her finished, working YAML. Two. He moves it into a Helm chart. The parts that change from service to service, the name, the team, the image and the port, become values. Everything else, all the security settings and the limits, stays fixed inside the chart, because those are the right answers. Three. He wraps it in a tiny command that creates the \1\n
+00:16:38,387 --> 00:16:53,572
+Marco is on the platform team. His job is not to deploy Priya's service for her. His job is to notice pain that many developers share, and to remove it once, for everyone. He sees Priya str\1\n
 
 63
-00:17:18,596 --> 00:17:28,825
-The next day, Sam, on the catalog team, uses it to launch a brand new service called menu A P I, in und\1\n
+00:16:54,122 --> 00:17:20,187
+So what does he actually do? Three small things. One. He takes her finished, working YAML. Two. He picks out the parts that change from service to service, the name, the team, the image and the port, and leaves them as blanks. Everything else, all the security settings and the limits, stays fixed, because those are the right answers. Three. He wraps it in a tiny script that takes four argumen\1\n
 
 64
-00:17:29,375 --> 00:17:35,191
-Now notice something. Marco did not\1\n
+00:17:20,737 --> 00:17:31,128
+The next day, Sam, on the catalog team, uses it to launch a brand new service called menu A P I, in und\1\n
 
 65
-00:17:36,241 --> 00:18:00,378
-Let's do what Marco did. First, the chart. Look at the folder layout. Chart dot yaml is the chart's name card. Values dot yaml lists the four inputs, name, team, image and port. And the templates folder holds Priya's objects, a service account, a deployment, a service and a disruption budget, with the changing parts w\1\n
+00:17:31,678 --> 00:17:52,390
+Notice what Marco did and didn't do. He didn't take Priya's job. He took away the part of it that was never her job. And he doesn't stop here. He owns this template now. He keeps it up to date, he fixes it in one place, and he checks whether developers actually use it. That's a platform en\1\n
 
 66
-00:18:00,878 --> 00:18:17,829
-Then a small script that does two things. It creates the team's namespace, with the pod security label already on it, because the namespace is the platform's job and not the developer's. Then it runs helm upgrade install\1\n
+00:17:53,440 --> 00:18:18,947
+Let's do what Marco did. First, the template. It's the same five objects as Priya's file. Look for the dollar and curly brackets. Name, team, image, port. Those are the four blanks. Everything else is copied from her file. Then the script. Read it, it's only six lines. It takes four arguments, uses a standard tool called envsubst to fill in the blanks,\1\n
 
 67
-00:18:23,749 --> 00:18:39,713
-Helm lint says, zero charts failed. The one note about an icon is just a suggestion. And the values file shows the whole developer interface. Four lines. Then the file sizes. Under forty lines for\1\n
+00:18:23,987 --> 00:18:40,241
+Forty eight lines for the template, six for the script. The security settings are baked in, and nobody has to remember them. And a quick reminder. Because it ends in a normal YAML file, the same output could just as well be committed to Gi\1\n
 
 68
-00:18:47,136 --> 00:19:19,527
-Now I'm Sam. I run the script with four things. A name, menu A P I. A team, catalog. An image. And a port. That's all. Look at the output. The namespace was created. Then Helm says, release menu A P I does not exist, installing it now. Status deployed, revision one. And below, a deployment with two of two ready, a service, a disruption budget, and two pods running. Sam typed one line and got everything Priya spent a morning on. He d\1\n
+00:18:47,584 --> 00:19:14,090
+Now I'm Sam. I run the script with four things. A name, menu A P I. A team, catalog. An image. And a port. That's all. Look at the output. It's the same five objects, and the same rollout. Sam typed one line and got a namespace, a service account, a deployment with two copies, a service, and a disruption budget. I want you to notice what Sam did not do. He d\1\n
 
 69
-00:19:20,727 --> 00:19:24,733
+00:19:15,290 --> 00:19:19,341
 I\1\n
 
 70
-00:19:25,283 --> 00:19:37,288
+00:19:19,891 --> 00:19:32,268
 A golden path means the easiest route is also the safe route. Developers choose it because it's faster. There's an escape hatch, raw Y\1\n
 
 71
-00:19:37,838 --> 00:19:47,172
+00:19:32,818 --> 00:19:41,653
 A golden cage is the only allowed route. It's mandated, not earned. Every edge case beco\1\n
 
 72
-00:19:47,722 --> 00:20:00,307
+00:19:42,203 --> 00:19:55,102
 So here's the test I'd like you to remember. If you removed the mandate tomorrow, would developers still use it? If the answer is no, you built a cage. And one mor\1\n
 
 73
-00:20:01,357 --> 00:20:12,410
+00:19:56,152 --> 00:20:07,541
 Let's prove both services actually work. I'll forward a local port to each service, call it with curl, and print the status code. Then I\1\n
 
 74
-00:20:17,610 --> 00:20:36,441
+00:20:12,741 --> 00:20:31,630
 Both come back with H T T P two hundred, which means success. Priya's hand written service and Sam's golden path one both answer. And the security settings are identical. Run as non root is true, and all capabilities are dropped. One wa\1\n
 
 75
-00:20:37,641 --> 00:20:52,351
+00:20:32,830 --> 00:20:46,786
 Now the guardrail. This shows why a golden path is a road with guardrails and not a cage. I'll try to run a pod that breaks the rules, a plain pod with none of the secu\1\n
 
 76
-00:20:58,971 --> 00:21:32,687
-Rejected. Forbidden. And read the message, because it explains itself. It violates the pod security standard called restricted. It names each problem. Privilege escalation must be false. Capabilities must be dropped. Run as non root must be true. And a seccomp profile must be set. It's a clear, fixable message, not a mystery. The exit code is one, and zero pods were created. That's the namespace enforcing the rule. The platform's script switched this on with a single label. And notice, it's not a person in\1\n
+00:20:53,406 --> 00:21:25,960
+Rejected. Forbidden. And read the message, because it explains itself. It violates the pod security standard called restricted. It names each problem. Privilege escalation must be false. Capabilities must be dropped. Run as non root must be true. And a seccomp profile must be set. It's a clear, fixable message, not a mystery. The exit code is one, and zero pods were created. That's the namespace enforcing the rule. The template switched this on with a single label. And notice, it's not a person in\1\n
 
 77
-00:21:33,887 --> 00:21:39,738
+00:21:27,160 --> 00:21:33,313
 One last thing before we wrap up, and it mi\1\n
 
 78
-00:21:40,288 --> 00:21:50,807
+00:21:33,863 --> 00:21:44,637
 So the lab records a baseline, right inside the cluster. How much does a developer have to deal with by hand, c\1\n
 
 79
-00:21:51,857 --> 00:22:07,495
+00:21:45,687 --> 00:22:01,488
 I'll count the lines and the objects in the manual file, and compare them with the four inputs the golden path needs. Then I'll save those numbers in a config map, in a new namespace called platform system, so the ne\1\n
 
 80
-00:22:12,775 --> 00:22:41,847
+00:22:06,768 --> 00:22:36,304
 Seventy three lines down to four values. That's ninety five percent less for a developer to deal with. And look where it's stored. In the cluster, with the date I measured it. That's our baseline. The last line repeats the ticket trail, seven tickets and about eleven days. That one is example data, so I haven't stored it. In Module two we'll use it to turn the feeling that it's slow into numbers, from your own team. One honest caveat. This measures the surface a developer\1\n
 
 81
-00:22:43,047 --> 00:22:46,123
+00:22:37,504 --> 00:22:40,662
 \1\n
 
 82
-00:22:46,673 --> 00:23:01,197
+00:22:41,212 --> 00:22:56,038
 Its customers are developers. It needs product thinking, which means listening to them, and measuring whether it helps. And the success metric isn't how many features we shipped. It's how long it takes Pr\1\n
 
 83
-00:23:02,247 --> 00:23:06,311
+00:22:57,088 --> 00:23:01,233
 A qu\1\n
 
 84
-00:23:06,861 --> 00:23:15,313
+00:23:01,783 --> 00:23:10,548
 One. What is extraneous cognitive load for a developer? The answer is b. Knowledge yo\1\n
 
 85
-00:23:15,863 --> 00:23:21,900
+00:23:11,098 --> 00:23:16,903
 Two. A golden path becomes a golden ca\1\n
 
 86
-00:23:22,450 --> 00:23:32,005
+00:23:17,453 --> 00:23:27,194
 Three. In the lab, which was slower, the cluster rollout or the human preparation? The huma\1\n
 
 87
-00:23:33,055 --> 00:23:36,689
+00:23:28,244 --> 00:23:32,006
 \1\n
 
 88
-00:23:37,239 --> 00:24:12,812
-We built a Kubernetes practice cluster from one config file. We played Priya. We saw that on day one she can't even create a namespace, and that she needs seven approvals from five teams, about eleven days in our example. Then we deployed by hand. Seventy three lines, five objects, about thirty decisions, six seconds for the machine and days for the human. Then we played Marco. He turned her working YAML into a Helm chart with four values. Sam used it and got the same secure result with one command. We saw a g\1\n
+00:23:32,556 --> 00:24:10,126
+We built a Kubernetes practice cluster from one config file. We played Priya. We saw that on day one she can't even create a namespace, and that she needs seven approvals from five teams, about eleven days in our example. Then we deployed by hand. Seventy three lines, five objects, about thirty decisions, six seconds for the machine and days for the human. Then we met Marco, the platform engineer. He turned her working YAML into a reviewed template with four blanks. Sam used it and got the same secure result with one command. We saw a g\1\n
 
 89
-00:24:13,362 --> 00:24:38,428
-Where do the other pieces fit? The chart removes the YAML burden. The tickets are removed by self-service, which starts in Module three with onboarding as code. In Module five and six we put a Backstage portal in front of the chart, so a developer fills in a form. In Module eight we deliver it with GitOps. In Module two, next, we turn it feels slow i\1\n
+00:24:10,676 --> 00:24:37,088
+Where do the other pieces fit? The template removes the YAML burden. The tickets are removed by self-service, which starts in Module three with onboarding as code. In Module five and six we put a Backstage portal in front of it, so a developer fills in a form instead of running a script. In Module eight we deliver it with GitOps. In Module two, next, we turn it feels slow i\1\n

@@ -27,7 +27,7 @@ step("Check your toolbelt",
      ["Slide 14", "~3 min"],
      [("cmd", "Terminal", "mkdir -p pe-lab && cd pe-lab\ndocker --version\nkind version\nkubectl version --client\nhelm version --short")],
      why=["<b>Docker</b> runs the containers. <b>kind</b> (Kubernetes in Docker) turns Docker containers into cluster nodes — a throwaway platform on your laptop.",
-          "<b>kubectl</b> is the CLI for the Kubernetes API. <b>Helm</b> installs packaged software. This course uses <b>Helm 4</b>; Helm 3 reached the end of its feature releases in September 2026.",
+          "<b>kubectl</b> is the CLI for the Kubernetes API. <b>Helm</b> installs packaged software. This course uses <b>Helm 4</b> in later modules; Helm 3 reached the end of its feature releases in September 2026.",
           "Versions in your terminal may be newer. Any recent release works for this module."],
      check="All four commands print a version and none say <code>command not found</code>.",
      story="<b>Monday 09:05.</b> Priya joins Fastbite, a food-delivery startup with 40 developers. Her laptop is ready. Her manager says: <i>“Ship the new <code>payments-api</code> this week.”</i> Nobody has told her <i>how</i>. Before she asks, she checks her tools.",
@@ -200,102 +200,79 @@ kubectl -n payments get deploy,svc,pdb,pods"""),
           "<b>Why <code>kubectl apply</code> and not GitOps?</b> To keep every step visible while you learn. Many organisations deliver the same YAML through <b>GitOps</b>: it is committed to Git and a controller such as Argo CD applies it. That changes <i>who runs the apply</i>, not <i>who has to write the YAML</i>, so Priya's problem is the same either way. Module 8 adds GitOps on top of this cluster."],
      check="<code>payments-api</code> shows <b>2/2</b> ready and two pods are <code>Running</code>.")
 
-# ---- 6 golden path: a Helm chart
-chart = """mkdir -p golden/chart/templates
-cat > golden/chart/Chart.yaml <<'EOF'
-apiVersion: v2
-name: fastbite-service
-description: The Fastbite golden path for a small HTTP service
-version: 0.1.0
-EOF
-cat > golden/chart/values.yaml <<'EOF'
-# The four things a developer supplies. Everything else is decided by the platform team.
-name: my-service
-team: my-team
-image: example/image:1.0
-port: 8080
-EOF
-cat > golden/chart/templates/serviceaccount.yaml <<'EOF'
+# ---- 6 golden path teaser
+tmpl = """mkdir -p golden && cat > golden/app.tmpl.yaml <<'EOF'
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${TEAM}
+  labels: {team: ${TEAM}, pod-security.kubernetes.io/enforce: restricted}
+---
 apiVersion: v1
 kind: ServiceAccount
-metadata: {name: {{ .Values.name }}, namespace: {{ .Release.Namespace }}}
+metadata: {name: ${NAME}, namespace: ${TEAM}}
 automountServiceAccountToken: false
-EOF
-cat > golden/chart/templates/deployment.yaml <<'EOF'
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.name }}
-  namespace: {{ .Release.Namespace }}
-  labels: {app: {{ .Values.name }}, team: {{ .Values.team }}}
+  name: ${NAME}
+  namespace: ${TEAM}
+  labels: {app: ${NAME}, team: ${TEAM}}
 spec:
   replicas: 2
-  selector: {matchLabels: {app: {{ .Values.name }}}}
+  selector: {matchLabels: {app: ${NAME}}}
   strategy: {rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
   template:
-    metadata: {labels: {app: {{ .Values.name }}, team: {{ .Values.team }}}}
+    metadata: {labels: {app: ${NAME}, team: ${TEAM}}}
     spec:
-      serviceAccountName: {{ .Values.name }}
+      serviceAccountName: ${NAME}
       securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: app
-          image: {{ .Values.image }}
-          ports: [{containerPort: {{ .Values.port }}}]
+          image: ${IMAGE}
+          ports: [{containerPort: ${PORT}}]
           resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {cpu: 200m, memory: 128Mi}}
-          readinessProbe: {httpGet: {path: /, port: {{ .Values.port }}}, periodSeconds: 5}
-          livenessProbe: {httpGet: {path: /, port: {{ .Values.port }}}, initialDelaySeconds: 10}
+          readinessProbe: {httpGet: {path: /, port: ${PORT}}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /, port: ${PORT}}, initialDelaySeconds: 10}
           securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
-EOF
-cat > golden/chart/templates/service.yaml <<'EOF'
+---
 apiVersion: v1
 kind: Service
-metadata: {name: {{ .Values.name }}, namespace: {{ .Release.Namespace }}}
+metadata: {name: ${NAME}, namespace: ${TEAM}}
 spec:
-  selector: {app: {{ .Values.name }}}
-  ports: [{port: 80, targetPort: {{ .Values.port }}}]
-EOF
-cat > golden/chart/templates/pdb.yaml <<'EOF'
+  selector: {app: ${NAME}}
+  ports: [{port: 80, targetPort: ${PORT}}]
+---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
-metadata: {name: {{ .Values.name }}, namespace: {{ .Release.Namespace }}}
+metadata: {name: ${NAME}, namespace: ${TEAM}}
 spec:
   minAvailable: 1
-  selector: {matchLabels: {app: {{ .Values.name }}}}
+  selector: {matchLabels: {app: ${NAME}}}
 EOF
 cat > golden/deploy.sh <<'EOF'
 #!/usr/bin/env bash
 # usage: deploy.sh <name> <team> <image> <port>
 set -euo pipefail
-NAME=$1 TEAM=$2 IMAGE=$3 PORT=$4
-# The team's namespace belongs to the platform: it is created with the guardrail label.
-kubectl apply -f - <<NS
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: $TEAM
-  labels: {team: $TEAM, pod-security.kubernetes.io/enforce: restricted}
-NS
-helm upgrade --install "$NAME" "$(dirname "$0")/chart" --namespace "$TEAM" \\
-  --set name="$NAME" --set team="$TEAM" --set image="$IMAGE" --set port="$PORT" \\
-  --wait --timeout 120s
+export NAME=$1 TEAM=$2 IMAGE=$3 PORT=$4
+envsubst < "$(dirname "$0")/app.tmpl.yaml" | kubectl apply -f -
+kubectl -n "$TEAM" rollout status "deploy/$NAME" --timeout=120s
 EOF
 chmod +x golden/deploy.sh
-helm lint golden/chart
-cat golden/chart/values.yaml | grep -v '^#'
-wc -l golden/chart/templates/*.yaml golden/deploy.sh | tail -6"""
-step("After the platform: the first golden path, a Helm chart",
-     "Capture the same decisions <b>once</b>, in a Helm chart, so a developer supplies only four values.",
-     ["Slides 10–13", "~8 min"],
-     [("cmd", "Create the chart and the command that uses it", chart, {"max_lines": 24}),
-      ("cmd", "Deploy a brand-new service with four inputs", "./golden/deploy.sh menu-api catalog " + APP_IMG + " 8080\nkubectl -n catalog get deploy,svc,pdb,pods", {"max_lines": 30})],
-     why=["<b>What is the 'template' here?</b> A <b>Helm chart</b>. It is Priya's 73 lines of YAML with the parts that change turned into <code>{{ .Values.name }}</code>-style placeholders, plus a <code>values.yaml</code> that lists the four things a developer may set. The platform team owns the chart, in one place.",
-          "<b>What are the four inputs?</b> <code>name</code>, <code>team</code>, <code>image</code> and <code>port</code>. The security settings, limits, probes and rollout rules are <i>inside</i> the chart, so the developer cannot forget them.",
-          "<b>What does <code>deploy.sh</code> do?</b> It creates the team's namespace with the Pod Security label (the platform's job), then runs <code>helm upgrade --install</code>. Module 3 turns that namespace step into proper team onboarding, and Module 6 puts a Backstage form in front of the same chart.",
-          "<b>Why Helm?</b> It is what most teams already use for packaging, and you know it from DevOps. Kustomize, or a Backstage template that generates manifests, are other ways to package the same idea. The lesson is not the tool: it is <b>deciding once, reviewing once, and fixing once</b>.",
-          "<b>What about GitOps?</b> Helm here installs straight into the cluster so you can see every step. In many companies the chart's output is committed to Git and Argo CD applies it. That changes who applies the YAML, not who has to write it. Module 8 builds that.",
+wc -l golden/app.tmpl.yaml golden/deploy.sh"""
+step("After the platform: Marco builds the first golden path",
+     "Capture the same decisions <b>once</b>, in a template, so a developer supplies only four values.",
+     ["Slides 10–13", "~6 min"],
+     [("cmd", "Create the golden-path template and script", tmpl),
+      ("cmd", "Deploy a brand-new service with four inputs", "./golden/deploy.sh menu-api catalog quay.io/nginx/nginx-unprivileged:1.31.10-alpine 8080\nkubectl -n catalog get deploy,svc,pdb,pods", {"max_lines": 25})],
+     why=["<b>Marco is a platform engineer.</b> His job is not to deploy Priya's service. It is to notice that every developer faces the same 73 lines, and to remove that burden <b>once, for everyone</b>.",
+          "<b>What did he build?</b> A reviewed copy of Priya's manifest with the four things that change (<code>NAME TEAM IMAGE PORT</code>) left as blanks, and a six-line script that fills the blanks in and applies the result. Everything else (non-root, dropped capabilities, limits, probes, rollout rules) is fixed inside it, so a developer cannot forget it.",
+          "<b>Why is this plain on purpose?</b> So you can see everything inside it. How a platform <i>packages</i> this idea can change: a form in a portal (Module 6), delivery through GitOps (Module 8). What does not change is the job: decide once, review once, fix once, and own it like a product.",
+          "<b>What about GitOps?</b> The script applies straight into the cluster so every step is visible. In many companies the result would be committed to Git and applied by a controller such as Argo CD. That changes who applies the YAML, not who has to write it. Module 8 builds that.",
           "This is a <b>golden path</b>: the easiest route is also the safe route. It is not a gate: Priya can still write raw YAML when she needs to."],
-     check="<code>helm lint</code> reports <b>0 chart(s) failed</b>, and <code>menu-api</code> in namespace <code>catalog</code> is <b>2/2</b> with the same security settings as <code>payments-api</code>, without Priya writing them.",
-     story="<b>Tuesday 09:30.</b> Marco on the platform team sees Priya's struggle. “Give me an hour.” He turns her YAML into a Helm chart and hands her one command. Her colleague Sam, on the catalog team, deploys <code>menu-api</code> with it in under a minute.")
+     check="<code>menu-api</code> in namespace <code>catalog</code> is <b>2/2</b> and has the same security settings as <code>payments-api</code> — without Priya writing them.",
+     story="<b>Tuesday 09:30.</b> Marco, a platform engineer, sees Priya's struggle. “Give me an hour.” He turns her YAML into a reviewed template and hands her a script. Her colleague Sam, on the catalog team, deploys <code>menu-api</code> with it in under a minute.")
 
 # ---- 7 verify via port-forward
 step("Prove both services work",
@@ -321,14 +298,14 @@ done""")],
 
 # ---- 7b guardrail
 step("Guardrails: the platform rejects an unsafe pod",
-     "Try to start a pod that breaks the rules — the namespace the platform created refuses it, with no human reviewer involved.",
+     "Try to start a pod that breaks the rules — the namespace the template created refuses it, with no human reviewer involved.",
      ["Slide 12", "~3 min"],
      [("cmd", "Terminal", """kubectl -n catalog run root-test --image=quay.io/nginx/nginx-unprivileged:1.31.10-alpine --restart=Never
 echo "exit code: $?"
 kubectl -n catalog get pods -l run=root-test --no-headers | wc -l | sed 's/^/root-test pods created: /'""", {"allow_fail": True})],
-     why=["The platform's <code>deploy.sh</code> labelled the namespace <code>pod-security.kubernetes.io/enforce: restricted</code>. That turns on the built-in <b>Pod Security Admission</b> controller for it.",
+     why=["The template labelled the namespace <code>pod-security.kubernetes.io/enforce: restricted</code>. That turns on the built-in <b>Pod Security Admission</b> controller for it.",
           "<code>kubectl run</code> sends a bare pod: no <code>runAsNonRoot</code>, no seccomp profile, no dropped capabilities. The API server rejects it at <b>admission</b>, before anything is scheduled, and lists every violated rule.",
-          "The golden path's own pods pass, because the chart sets exactly those fields. This is a <b>guardrail, not a gate</b>: the safe path is the easy path, and the unsafe path fails fast with a clear message.",
+          "The golden path's own pods pass, because the template sets exactly those fields. This is a <b>guardrail, not a gate</b>: the safe path is the easy path, and the unsafe path fails fast with a clear message.",
           "We use <code>restricted</code>, the strictest standard profile, because Priya's manifest already meets it. <code>baseline</code> would have let an unsafe pod through."],
      check="The output contains <b>forbidden: violates PodSecurity \"restricted:latest\"</b> and <b>root-test pods created: 0</b>.",
      story="<b>Wednesday 14:00.</b> Priya tests a quick debug pod in the catalog namespace. It is rejected in milliseconds, with the exact fields to fix. No ticket, no reviewer, no waiting.")
@@ -358,13 +335,13 @@ meta = ["Level: beginner", "~45 min", "Runs on: kind (local)", "Needs: Docker"]
 mod = dict(
     title="Module 1 Lab — The Platform Engineering Mindset",
     eyebrow="Platform Engineering & DevEx · Module 1",
-    intro="Feel the problem before building the solution. You deploy a service the hard way, then collect the same decisions into a first <b>golden path</b> as a Helm chart, and measure the difference.",
+    intro="Feel the problem before building the solution. You deploy a service the hard way, then collect the same decisions into a first <b>golden path</b>, and measure the difference.",
     meta=meta,
     story="<p>Priya is a new developer at <b>Fastbite</b>, a 40-developer food-delivery startup. Over this course she will go from “it took me 11 days to deploy” to a self-service platform where a new service is live in minutes. You will build every piece of that platform. This lab is Monday and Tuesday of her first week.</p>"
           "<p>Everything runs on a local <b>kind</b> cluster named <code>fastbite-platform</code>. Keep it — every later module builds on it.</p>",
     steps=steps,
     cleanup="<p><b>Keep the cluster</b> — Module 2 uses it. To remove everything later:</p><div class=\"code\"><div class=\"code-bar\"><span>Terminal</span><button class=\"copy\" type=\"button\">Copy</button></div><pre><code>kind delete cluster --name fastbite-platform</code></pre></div>",
-    summary="<ul class=\"rules\"><li>A working <b>platform cluster</b> from a config file (<code>kind-cluster.yaml</code>).</li><li>The <b>ticket trail</b> a new developer faces (7 tickets, example data), and a <b>manual deployment</b> that shows the cognitive load of raw Kubernetes.</li><li>Your first <b>golden path</b>: a Helm chart, 73 lines → 4 inputs.</li><li>A recorded <b>baseline</b> (<code>platform-baseline</code> ConfigMap) for Module 2.</li></ul>",
+    summary="<ul class=\"rules\"><li>A working <b>platform cluster</b> from a config file (<code>kind-cluster.yaml</code>).</li><li>The <b>ticket trail</b> a new developer faces (7 tickets, example data), and a <b>manual deployment</b> that shows the cognitive load of raw Kubernetes.</li><li>Your first <b>golden path</b>: a reviewed template and script, 73 lines → 4 inputs.</li><li>A recorded <b>baseline</b> (<code>platform-baseline</code> ConfigMap) for Module 2.</li></ul>",
 )
 (MOD / "demo.html").write_text(lab_page(mod))
 # keep the artifacts students create, for the repo

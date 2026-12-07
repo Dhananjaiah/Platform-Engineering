@@ -63,8 +63,8 @@ kubectl -n platform-system get cm devex-scorecard -o jsonpath='{.data.top_fricti
 pe-lab
 NAME                DATA   AGE
 devex-scorecard     6      1s
-kube-root-ca.crt    1      75s
-platform-baseline   4      75s
+kube-root-ca.crt    1      55s
+platform-baseline   4      55s
 deploy_yaml</pre></div><div class="code"><div class="code-bar"><span>Create this module's lab folder</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir -p arch-lab &amp;&amp; cd arch-lab &amp;&amp; echo "now in: $(basename "$PWD")"</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>now in: arch-lab</pre></div><div class="why"><div class="why-label">What just happened</div><ul><li>Your folder should contain <code>pe-lab/</code> (Module 1), <code>devex-lab/</code> (Module 2) and, after this step, <code>arch-lab/</code>. Later commands refer to the others as <code>../pe-lab</code> and <code>../devex-lab</code>.</li><li>The scorecard's <code>top_friction</code> — the number-one pain from Module 2 — is the starting point for every decision in this module.</li></ul></div><div class="check"><span>Checkpoint</span><div class="ct"><code>ls</code> shows <code>pe-lab</code> and <code>devex-lab</code>, and the scorecard prints <code>deploy_yaml</code>.</div></div></section><section class="step" id="step-2"><div class="step-top"><div class="step-num">2</div><div><h2>Write the capability inventory</h2><div class="tags"><span>Slides 5–8</span><span>~6 min</span></div></div></div><p class="goal"><b>Goal:</b> List every capability the platform should offer, which of the five planes it lives on, and whether it exists yet.</p><div class="folder">Run from: <code>arch-lab/</code></div><div class="code"><div class="code-bar"><span>Create the inventory</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; capabilities.csv &lt;&lt;'EOF'
 capability,cncf_domain,plane,module,status
 golden_paths,Golden path templates and docs,developer-control,1,built
@@ -153,7 +153,7 @@ EOF
 cat adr-0001-thin-platform.md</code></pre></div><div class="output real"><div class="output-label">Output</div><pre># ADR 0001: Start with the thinnest viable platform
 
 Status: accepted
-Date: 2026-12-07
+Date: 2026-12-06
 
 ## Context
 Module 2 measured developer friction. The worst pain is `deploy_yaml`, already removed by the Module 1 golden path.
@@ -253,20 +253,19 @@ rolebinding.rbac.authorization.k8s.io/team-developers serverside-applied</pre></
 kubectl -n checkout get deploy,pods
 kubectl -n checkout describe resourcequota checkout-quota | sed -n '1,16p'</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>Warning: resource namespaces/checkout is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
 namespace/checkout configured
-Release "cart-api" does not exist. Installing it now.
-NAME: cart-api
-LAST DEPLOYED: Mon Dec  7 14:46:23 2026
-NAMESPACE: checkout
-STATUS: deployed
-REVISION: 1
-DESCRIPTION: Install complete
-TEST SUITE: None
+serviceaccount/cart-api created
+deployment.apps/cart-api created
+service/cart-api created
+poddisruptionbudget.policy/cart-api created
+Waiting for deployment "cart-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "cart-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "cart-api" successfully rolled out
 NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/cart-api   2/2     2            2           1s
+deployment.apps/cart-api   2/2     2            2           6s
 
 NAME                           READY   STATUS    RESTARTS   AGE
-pod/cart-api-bd47fc87d-rbgzk   1/1     Running   0          1s
-pod/cart-api-bd47fc87d-s2g4r   1/1     Running   0          1s
+pod/cart-api-bd47fc87d-9fvsk   1/1     Running   0          6s
+pod/cart-api-bd47fc87d-jszjk   1/1     Running   0          6s
 Name:            checkout-quota
 Namespace:       checkout
 Resource         Used   Hard
@@ -284,12 +283,12 @@ kubectl -n checkout scale deploy/cart-api --replicas=2 &gt;/dev/null
 until [ "$(kubectl -n checkout get resourcequota checkout-quota -o jsonpath='{.status.used.pods}')" = 2 ]; do sleep 1; done
 kubectl -n checkout get resourcequota checkout-quota</code></pre></div><div class="output real"><div class="output-label">Output</div><pre>deployment.apps/cart-api scaled
 NAME       READY   UP-TO-DATE   AVAILABLE   AGE
-cart-api   5/8     5            5           8s
+cart-api   5/8     5            5           12s
 MESSAGE
-Error creating: pods "cart-api-bd47fc87d-cthnz" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
-Error creating: pods "cart-api-bd47fc87d-vlzd2" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
+Error creating: pods "cart-api-bd47fc87d-wn9qf" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
+Error creating: pods "cart-api-bd47fc87d-gjb4t" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
 NAME             REQUEST                                                             LIMIT                                          AGE
-checkout-quota   pods: 2/10, requests.cpu: 100m/500m, requests.memory: 128Mi/512Mi   limits.cpu: 400m/1, limits.memory: 256Mi/1Gi   11s</pre></div><div class="code"><div class="code-bar"><span>Apply a manifest with no resources</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; sloppy.yaml &lt;&lt;'EOF'
+checkout-quota   pods: 2/10, requests.cpu: 100m/500m, requests.memory: 128Mi/512Mi   limits.cpu: 400m/1, limits.memory: 256Mi/1Gi   14s</pre></div><div class="code"><div class="code-bar"><span>Apply a manifest with no resources</span><button class="copy" type="button">Copy</button></div><pre><code>cat &gt; sloppy.yaml &lt;&lt;'EOF'
 apiVersion: v1
 kind: Pod
 metadata: {name: sloppy, namespace: checkout, labels: {app: sloppy}}
