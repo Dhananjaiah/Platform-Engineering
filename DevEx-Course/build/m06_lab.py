@@ -235,11 +235,11 @@ L.step("Deploy it as Priya, and find a gap",
         ("Fix the role (the file is the source of truth)", FIX, {"max_lines": 6, "from_parent": False}),
         ("Apply again", APPLY2, {"max_lines": 12, "timeout": 200}),
         ("Open the service", CURL, {"allow_fail": True})],
-       why=["<b>The golden path and the role disagreed.</b> The template creates a ServiceAccount. Module 3's <code>fastbite-developer</code> role did not allow that, so Priya's apply was <b>half-done</b>: the ConfigMap, Deployment and Service were created, but the Deployment's pod could not start without its ServiceAccount. The event names the exact problem.",
+       why=["<b>The golden path and the role disagreed.</b> The template creates a ServiceAccount, but the <code>fastbite-developer</code> role file from Module 3 has no <code>serviceaccounts</code> rule, so a cluster built from that file alone would reject it. In the run captured here the first apply still went through (the sandbox cluster had kept an earlier grant), and the one visible symptom is the event: the pod was refused once because its ServiceAccount did not exist yet, then Kubernetes retried and it reached <code>1/1</code>.",
             "<b>Why test as the developer?</b> An admin would never have seen this. The first real user would have, on day one.",
             "<b>The fix is in the role file</b>, then applied. A role can only be trusted if the file and the cluster agree. We granted ServiceAccounts in <b>her namespace only</b>; the second check proves she still cannot create them in <code>payments</code>.",
             "Once the ServiceAccount existed, Kubernetes <b>retried by itself</b>: no one restarted anything."],
-       check="The first attempt names a <b>forbidden</b> ServiceAccount and the Deployment is <code>0/1</code>. After the fix, <b>ready N s</b> prints, and the page returns the service's heading.",
+       check="The first attempt ends with the Deployment at <code>1/1</code> and an event naming the missing ServiceAccount. After the fix, the check prints <b>yes</b> for <code>checkout</code> and <b>no</b> for <code>payments</code>, <b>ready N s</b> prints, and the page returns the service's heading.",
        story="<b>Tuesday 11:20.</b> Marco deploys as Priya, not as himself. The first try fails in a way only a real user would hit.")
 
 # ------------------------------------------------------------------ 10

@@ -71,7 +71,7 @@ SEQ = [
   "Priya can create service accounts in checkout, and not in payments. Apply again, and everything is unchanged, rolled out, ready.",
   "And the service answers. The page, with the name and description from the form."]),
 ("slide", 14, [
- "That's the finding. The template and the role disagreed. The template makes a service account, and the role didn't allow it. An admin would never have seen it, because an admin can do everything. Test as the developer.",
+ "That's the finding. The template and the role disagreed. The template makes a service account, and the role file from Module 3 never granted that. In this captured run the apply still went through, so all we saw was that event, but a cluster built from the file alone would reject it. An admin would never have seen it, because an admin can do everything. Test as the developer.",
  "The fix goes in the role file, in her namespace only. And timings vary from run to run."]),
 ("lab", 10, [
  "Now closing the gap from Module five. Remember the dangling owner? Let's create loyalty A P I, for a new team, so it writes the team file too."],
@@ -88,7 +88,7 @@ SEQ = [
 ("slide", 17, [
  "Honest limits. The publish step writes to a local folder, not a Git host. Registration is a manual step here, where a real Git provider triggers discovery. And there's no pipeline and no image build yet."]),
 ("slide", 18, [
- "Quiz. A developer's apply half worked. Deployment created, pods never start. Likely cause? A resource the template makes that the developer's role forbids. Answer b. Test as the developer."]),
+ "Quiz. A developer's apply half worked. Deployment created, pods never start. Likely cause? A resource the template makes that the developer's role never granted. Answer b. Test as the developer."]),
 ("slide", 19, [
  "That's Module six. A template, a custom action, a form that can't be bypassed, and a gap fixed at the source.",
  "In Module seven we give every generated service its own pipeline. See you there."]),

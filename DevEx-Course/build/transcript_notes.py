@@ -68,7 +68,7 @@ NOTES = {
   hook="Show Priya copying an old service and forgetting the security settings. Ask: <i>\"How many of you have done this?\"</i> The template makes the safe version the easy version.",
   prep=["Module 5 portal and catalog present", "TypeScript action compile step is part of the lab: allow time"],
   flow=[("0–20 min","Slides 1–9: golden path, template anatomy, safe defaults"),("20–55 min","Lab steps 1–6: skeleton, template, custom action, register"),("55–80 min","Lab steps 7–9: break the form, create the service, deploy as Priya"),("80–90 min","Steps 10–11, fix the owner, the quiz")],
-  pitfalls=["Step 9 deploys as Priya and fails: the template and the role disagreed. This is the lesson, so do not fix it silently.","Keep the form short. Four questions is the design, more is the anti-pattern.","Do not read the TypeScript line by line; explain what the action does and why."],
+  pitfalls=["Step 9 deploys as Priya: the template needs a ServiceAccount the role file never granted. The captured run went through with only a brief FailedCreate event; the role-file gap is the lesson, so do not fix it silently.","Keep the form short. Four questions is the design, more is the anti-pattern.","Do not read the TypeScript line by line; explain what the action does and why."],
   faq=[("Golden path or golden cage?","The cage slide: paved, not mandatory. Developers can leave the road but then own the consequences."),
        ("Can a template change after services exist?","Existing services do not update. That is a real limit; Module 8 starts to address it with GitOps."),
        ("Why test as the developer?","Because what you tested as an admin proves nothing about what Priya can do.")],

@@ -43,15 +43,16 @@ exit code: 2</pre><ul><li>A script, a pipeline or an AI assistant gets <b>the sa
 Skipping step database because its if condition was false
 Skipping step team because its if condition was false
 Beginning step Publish
-status: completed, 0.6 s</pre><ul><li>Name and team are filled in everywhere; owner is <code>group:default/team-checkout</code></li><li>Compare with the <b>days</b> Module 2's survey reported for new services</li><li>Timing is from the portal's request to finished, on this machine</li></ul><div class="foot"><span>Module 6 — Templates and Golden Paths</span><span>13 / 19</span></div></section><section class="slide plain"><div class="kicker">Lab finding</div><h2>The template and the role disagreed</h2><div class="cols"><div class="bad"><h3>Priya applies it</h3><pre>configmap, deployment, service created
-serviceaccounts "order-status-api" is forbidden
+status: completed, 0.6 s</pre><ul><li>Name and team are filled in everywhere; owner is <code>group:default/team-checkout</code></li><li>Compare with the <b>days</b> Module 2's survey reported for new services</li><li>Timing is from the portal's request to finished, on this machine</li></ul><div class="foot"><span>Module 6 — Templates and Golden Paths</span><span>13 / 19</span></div></section><section class="slide plain"><div class="kicker">Lab finding</div><h2>The template and the role disagreed</h2><div class="cols"><div class="bad"><h3>Priya applies it</h3><pre>configmap, serviceaccount, deployment,
+service created
 
-Deployment 0/1
-serviceaccount not found</pre></div><div class="good"><h3>After the role fix</h3><pre>can create serviceaccounts
+Deployment 1/1 after 8 s
+event: serviceaccount not found
+(a brief ordering retry)</pre></div><div class="good"><h3>After the role fix</h3><pre>can create serviceaccounts
   in checkout: yes
   in payments: no
 
-ready 0 s after the apply (timings vary)</pre></div></div><p>An admin would never have seen this. <b>Test as the developer.</b> The fix goes in the role file, in her namespace only.</p><div class="foot"><span>Module 6 — Templates and Golden Paths</span><span>14 / 19</span></div></section><section class="slide plain"><div class="kicker">Closing the gap</div><h2>Impossible by template</h2><pre>MISSING  component:default/loyalty-api
+ready 0 s after the apply (timings vary)</pre></div></div><p>Module 3's role file never granted ServiceAccounts, so a cluster built from that file alone would reject the apply. An admin would never have seen this. <b>Test as the developer.</b> The fix goes in the role file, in her namespace only.</p><div class="foot"><span>Module 6 — Templates and Golden Paths</span><span>14 / 19</span></div></section><section class="slide plain"><div class="kicker">Closing the gap</div><h2>Impossible by template</h2><pre>MISSING  component:default/loyalty-api
          --ownedBy--&gt; group:default/team-loyalty
 1 dangling relation(s)
 

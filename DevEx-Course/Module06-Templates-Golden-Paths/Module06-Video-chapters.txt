@@ -8,23 +8,23 @@
 02:00  Lab step 1: Check what Module 5 left behind
 02:21  Lab step 2: Read a template the way the scaffolder does
 02:51  Lab step 3: Write the golden-path skeleton
-03:14  Slide 8: Four questions, and rules that stick
-03:39  Lab step 4: Write the template: the form and the steps
+03:13  Slide 8: Four questions, and rules that stick
+03:38  Lab step 4: Write the template: the form and the steps
 03:52  Slide 9: Four steps, two of them optional
 04:11  Slide 10: Your own action in TypeScript
 04:29  Lab step 5: Extend the scaffolder with your own action
-04:46  Slide 11: Register the template and the action
+04:45  Slide 11: Register the template and the action
 05:03  Lab step 6: Register the template and restart the portal
-05:46  Slide 12: Bad requests never reach a step
+05:45  Slide 12: Bad requests never reach a step
 06:02  Lab step 7: Try to break the form
 06:23  Lab step 8: Create the service from the template
 07:00  Slide 13: A complete service in under a second
 07:16  Lab step 9: Deploy it as Priya, and find a gap
 08:22  Slide 14: The template and the role disagreed
-08:39  Lab step 10: Fix the dangling owner for good
-09:20  Slide 15: Impossible by template
-09:34  Lab step 11: Record the result and clean up
-10:06  Slide 16: Recorded in the cluster
-10:13  Slide 17: What this lab did not do
-10:25  Slide 18: Quiz
-10:37  Slide 19: Module 7: CI/CD
+08:48  Lab step 10: Fix the dangling owner for good
+09:29  Slide 15: Impossible by template
+09:43  Lab step 11: Record the result and clean up
+10:15  Slide 16: Recorded in the cluster
+10:22  Slide 17: What this lab did not do
+10:35  Slide 18: Quiz
+10:47  Slide 19: Module 7: CI/CD
