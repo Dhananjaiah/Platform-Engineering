@@ -1,30 +1,30 @@
 00:00  Slide 1: CI/CD: A Pipeline in Every Golden Path
 00:16  Slide 2: Files are not a service
 00:34  Slide 3: What you will do in this module
-00:52  Slide 4: CI, CD, and what sits between
-01:18  Slide 5: One workflow file, run on your machine
-01:38  Slide 6: Somewhere to put the result
-02:00  Lab step 1: Check what Module 6 left behind
-02:17  Lab step 2: Get a pipeline runner
-02:49  Lab step 3: Run a registry next to the cluster
-03:20  Slide 7: Every new service gets all of this
-03:45  Lab step 4: Teach the template about pipelines
-04:02  Slide 8: Five steps, each must pass
-04:14  Slide 9: Tag or digest?
-04:32  Lab step 5: Create a service and put it in Git
-05:06  Slide 10: Create the service, then put it in Git
-05:19  Lab step 6: Run the pipeline
-05:53  Slide 11: The first green run
-06:07  Lab step 7: Look at what the pipeline left behind
-06:30  Slide 12: What the pipeline left behind
-06:45  Lab step 8: Break it on purpose: a failing test
-07:20  Slide 13: A failing test stops the change
-07:32  Lab step 9: Break it again: a policy violation
-08:07  Slide 14: A policy violation stops even earlier
-08:24  Lab step 10: Deploy the tested image, as Priya
-08:58  Slide 15: The tested image, by digest, as Priya
-09:21  Lab step 11: Measure it, record it, clean up
-09:57  Slide 16: The inventory moves again
-10:13  Slide 17: What this lab did not do
-10:29  Slide 18: Quiz
-10:37  Slide 19: Module 8: GitOps and Progressive Delivery
+00:53  Slide 4: CI, CD, and what sits between
+01:19  Slide 5: One workflow file, run on your machine
+01:39  Slide 6: Somewhere to put the result
+02:01  Lab step 1: Check what Module 6 left behind
+02:18  Lab step 2: Get a pipeline runner
+02:50  Lab step 3: Run a registry next to the cluster
+03:21  Slide 7: Every new service gets all of this
+03:47  Lab step 4: Teach the template about pipelines
+04:03  Slide 8: Five steps, each must pass
+04:16  Slide 9: Tag or digest?
+04:34  Lab step 5: Create a service and put it in Git
+05:08  Slide 10: Create the service, then put it in Git
+05:21  Lab step 6: Run the pipeline
+06:01  Slide 11: The first green run
+06:15  Lab step 7: Look at what the pipeline left behind
+06:37  Slide 12: What the pipeline left behind
+06:53  Lab step 8: Break it on purpose: a failing test
+07:28  Slide 13: A failing test stops the change
+07:40  Lab step 9: Break it again: a policy violation
+08:15  Slide 14: A policy violation stops even earlier
+08:33  Lab step 10: Deploy the tested image, as Priya
+09:06  Slide 15: The tested image, by digest, as Priya
+09:30  Lab step 11: Measure it, record it, clean up
+10:05  Slide 16: The inventory moves again
+10:21  Slide 17: What this lab did not do
+10:37  Slide 18: Quiz
+10:45  Slide 19: Module 8: GitOps and Progressive Delivery

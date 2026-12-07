@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 1 — Spoken transcript</title><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 1 — The Platform Engineering Mindset — Spoken transcript</title><style>
 body{font-family:-apple-system,Segoe UI,Arial,sans-serif;background:#f3f5f8;color:#17212b;margin:0;line-height:1.65}
 header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32px 6%}header h1{margin:0 0 6px;font-size:1.8em}header p{margin:4px 0;opacity:.9}
 .wrap{max-width:900px;margin:0 auto;padding:24px 5%}
@@ -6,187 +6,216 @@ header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32p
 .seg h2{margin:0 0 4px;font-size:1.15em;color:#21295c}.t{font:700 .8em monospace;color:#1c7293;margin-right:8px}
 .screen{font-size:.85em;color:#5b6b7a;margin:0 0 10px}.say p{margin:.6em 0}.lab{border-left:4px solid #1c7293;padding-left:12px}
 .note{background:#fff8e8;border:1px solid #e0a526;border-radius:10px;padding:12px 16px;font-size:.9em}
-</style></head><body><header><h1>Module 1 — Spoken transcript</h1><p>Exactly what is said in the video, in order, with timestamps. Written as speech, not as slide text.</p></header><div class="wrap">
+</style></head><body><header><h1>Module 1 — The Platform Engineering Mindset — Spoken transcript</h1><p>Exactly what is said in the video, in order, with timestamps. Written as speech, not as slide text.</p></header><div class="wrap">
 <div class="note"><b>About the voice.</b> The video is narrated by a synthetic voice (Piper, <code>en_US-ryan-high</code>) reading this script. Use the script as the lines for your own recording: the words are written to be said out loud, with asides and pauses, and every number comes from the lab run.</div>
-<p>Teaching order: concepts, then the cluster, then the problem, then the fix, then the measurement. Slide numbers refer to <code>Slides.html</code>.</p>
+<p>Slide numbers refer to <code>Slides.html</code>.</p>
 <div class="seg"><h2><span class="t">00:00</span>Slide 1: The Platform Engineering Mindset</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
 <p><span class="t">00:00</span>Hi, and welcome. This is the first module of the platform engineering course.</p>
-<p><span class="t">00:05</span>I want to start with a question I hear in almost every company. We already run Kubernetes. So why do we need a platform on top of it?</p>
-<p><span class="t">00:12</span>By the end of this module you&#x27;ll have a real answer. And more than that, you&#x27;ll have felt it. Because we&#x27;re going to deploy a service by hand, count what it costs, and then fix it ourselves. Let&#x27;s get started.</p>
+<p><span class="t">00:05</span>Let me say who this course is for. You know some DevOps. You&#x27;ve used Docker, you&#x27;ve seen Kubernetes, maybe you&#x27;ve written a pipeline. But you&#x27;ve never worked on a platform team, and you&#x27;re not sure what that job actually is. That&#x27;s exactly where we start. I&#x27;ll explain every new word the first time it appears.</p>
+<p><span class="t">00:22</span>And I want to start with a question you&#x27;ll hear in almost every company. We already run Kubernetes. So why do we need a platform on top of it? By the end of this module you&#x27;ll have a real answer, and you&#x27;ll have felt it yourself.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:24</span>Slide 2: Meet Priya</h2>
+<div class="seg"><h2><span class="t">00:35</span>Slide 2: Meet Priya</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:24</span>Let me tell you about Priya.</p>
-<p><span class="t">00:26</span>Priya has just joined Fastbite. It&#x27;s a food delivery startup, about forty developers, a hundred and twenty services. It&#x27;s Monday morning, and her manager says, ship the new payments API this week.</p>
-<p><span class="t">00:38</span>Sounds simple. But nobody tells her how. So she does what we all do. She searches. She finds a wiki page from twenty twenty two. She asks in Slack and gets three different answers. And she finds a Jenkins job that, as far as anyone can tell, nobody owns.</p>
-<p><span class="t">00:53</span>Hold on to that picture, because the whole course is built on one question. Why is shipping one small service so hard, and whose job is it to make it easier?</p>
+<p><span class="t">00:35</span>Let me tell you a short story, because we&#x27;ll use it all course long.</p>
+<p><span class="t">00:40</span>Priya has just joined a company called Fastbite. It&#x27;s a food delivery startup, about forty developers and a hundred and twenty services. On Monday morning her manager says, please ship the new payments service this week.</p>
+<p><span class="t">00:52</span>That sounds simple. But nobody tells her how. So she does what we all do. She searches. She finds a wiki page from twenty twenty two. She asks in Slack and gets three different answers. And she finds a Jenkins job that nobody seems to own.</p>
+<p><span class="t">01:07</span>Then she learns something worse. Before anything can run, she needs seven separate approvals. We&#x27;ll count them in a moment.</p>
+<p><span class="t">01:14</span>Notice that Priya is a good developer. Writing the payments code is not the problem. The problem is everything around the code. Hold on to that, because the whole course is built on one question. Why is shipping one small service so hard, and whose job is it to make it easier?</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:03</span>Slide 3: What you will do in this module</h2>
+<div class="seg"><h2><span class="t">01:31</span>Slide 3: What you will do in this module</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:03</span>Here&#x27;s what we&#x27;ll do. First, we&#x27;ll place platform engineering on the map, between DevOps and S R E, and define what an internal developer platform actually is. And what it isn&#x27;t.</p>
-<p><span class="t">01:14</span>Then comes the fun part. We&#x27;ll feel the problem. We&#x27;ll deploy a service by hand and count what it costs. Then we&#x27;ll build our first golden path, and we&#x27;ll talk about why a platform is a product, with customers.</p>
-<p><span class="t">01:26</span>And in the lab, you&#x27;ll build the Fastbite platform cluster. We&#x27;ll keep adding to that same cluster in every module, all the way to the end of the course.</p>
+<p><span class="t">01:31</span>So here&#x27;s what we&#x27;ll do in this module, in plain steps.</p>
+<p><span class="t">01:35</span>Step one. We&#x27;ll place platform engineering on the map, next to DevOps and S R E, and say what an internal developer platform is. Step two. We&#x27;ll build a small Kubernetes cluster on your laptop. That&#x27;s our practice playground. Step three. We&#x27;ll play Priya. We&#x27;ll see the approvals she has to chase, and then deploy the payments service the hard way, by hand, and count how much she has to know. Step four. We&#x27;ll play Marco, who works on the platform team, and turn her work into something every developer can reuse. That reusable thing is called a golden path, and we&#x27;ll build it as a Helm chart. Step five. We&#x27;ll measure the difference, so it&#x27;s a number and not just a feeling.</p>
+<p><span class="t">02:15</span>And that same cluster stays with us for the whole course. Every module adds one more layer on top of it.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:36</span>Slide 4: DevOps → SRE → Platform Engineering</h2>
+<div class="seg"><h2><span class="t">02:22</span>Slide 5: DevOps → SRE → Platform Engineering</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:36</span>A little history first, because platform engineering didn&#x27;t appear out of nowhere.</p>
-<p><span class="t">01:41</span>It used to be silos. Developers wrote code, and threw it over the wall to operations. Then DevOps came along and said, you build it, you run it. That removed the wall. But look at what it did. It handed every team the whole stack to learn. Containers, networking, security, pipelines. Everything.</p>
-<p><span class="t">01:59</span>Then S R E made reliability something you can measure, with error budgets and S L Os. That was a huge step. But it didn&#x27;t shrink what developers have to know.</p>
-<p><span class="t">02:08</span>Platform engineering is the next move. Build the paved road once, for everyone, and package the stack as a product that developers choose to use. Not a rulebook. A product.</p>
+<p><span class="t">02:22</span>A little history first, because platform engineering didn&#x27;t appear out of nowhere. I&#x27;ll go slowly here.</p>
+<p><span class="t">02:29</span>A long time ago it was silos. Developers wrote code and threw it over the wall to an operations team, who ran it. Then DevOps said, tear the wall down. You build it, you run it. That was a big improvement. But look at what it also did. It handed every developer the whole stack to learn. Containers, networking, security, pipelines, monitoring. Everything.</p>
+<p><span class="t">02:51</span>Then S R E, site reliability engineering, made reliability something you can measure, with targets and error budgets. Also a big improvement. But it still didn&#x27;t shrink what a developer has to know.</p>
+<p><span class="t">03:04</span>Platform engineering is the next step. A small team builds the paved road once, for everybody, and packages the hard parts as a product that developers choose to use. Not a rulebook. A product, with developers as its customers.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:20</span>Slide 5: An Internal Developer Platform (IDP)</h2>
+<div class="seg"><h2><span class="t">03:19</span>Slide 6: An Internal Developer Platform (IDP)</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">02:20</span>So what&#x27;s an internal developer platform? I&#x27;ll give you a definition, and then a list of what it is not, because the list matters just as much.</p>
-<p><span class="t">02:28</span>It&#x27;s the self-service layer a platform team builds, so developers can build, ship and run software without being experts in the infrastructure underneath.</p>
-<p><span class="t">02:37</span>It has golden paths for the common jobs. It&#x27;s self service, so no tickets for routine work. It&#x27;s built from tools you already have, Git, Kubernetes, your C I system. And it&#x27;s treated as a product.</p>
-<p><span class="t">02:49</span>What is it not? It&#x27;s not a new name for the ops team. It&#x27;s not one big tool you buy. It&#x27;s not a mandate that blocks people from the raw Kubernetes A P I. And it&#x27;s definitely not a ticket queue with a nicer form on the front. I&#x27;ve seen that last one a lot.</p>
+<p><span class="t">03:19</span>So what exactly is an internal developer platform? First a definition, then a list of what it is not, because that list matters just as much.</p>
+<p><span class="t">03:28</span>It&#x27;s the self-service layer that a platform team builds, so developers can build, ship and run software without being experts in the infrastructure underneath. Self-service means a developer can do the routine thing themselves, without filing a ticket and waiting.</p>
+<p><span class="t">03:44</span>It&#x27;s built mostly from tools you already have. Git, Kubernetes, your C I system. And it&#x27;s treated as a product.</p>
+<p><span class="t">03:51</span>What is it not? It&#x27;s not a new name for the operations team. It&#x27;s not one giant tool you buy. It&#x27;s not a rule that forbids people from using Kubernetes directly. And it&#x27;s definitely not a ticket queue with a nicer form on the front. I&#x27;ve seen that last one a lot.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:03</span>Slide 12: Your toolbelt</h2>
+<div class="seg"><h2><span class="t">04:06</span>Slide 14: Your toolbelt</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">03:03</span>Okay. Enough talking. Let&#x27;s build something. We&#x27;ll start with the toolbelt.</p>
+<p><span class="t">04:06</span>Okay. That&#x27;s enough talking. Let&#x27;s get our hands dirty. We&#x27;ll start with the toolbelt, the four tools we use in every lab.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:08</span>Lab step 1: Check your toolbelt</h2>
+<div class="seg"><h2><span class="t">04:14</span>Lab step 1: Check your toolbelt</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">03:08</span>Four tools. Docker runs the containers. kind turns Docker containers into Kubernetes nodes, so you get a throwaway cluster on your laptop. kubectl talks to the Kubernetes A P I. And Helm installs packaged software.</p>
-<p><span class="t">03:21</span>I&#x27;ll make a folder for the lab, and ask each tool for its version.</p>
-<p><span class="t">03:29</span>There we go. Docker twenty nine, kind zero point thirty three, kubectl one point thirty seven, Helm four. These are the exact versions I&#x27;m using, and they&#x27;re pinned in the course so your output will match mine. If a version is a bit different on your machine, that&#x27;s usually fine. But if something behaves strangely later, check this first.</p>
+<p><span class="t">04:14</span>Four tools. Docker runs containers. kind, spelled k i n d, means Kubernetes in Docker. It turns Docker containers into the machines of a small Kubernetes cluster, so you get a throwaway cluster on your laptop. kubectl is the command line for talking to Kubernetes. And Helm installs packaged software onto Kubernetes. We&#x27;ll use Helm in a big way in this module.</p>
+<p><span class="t">04:38</span>I&#x27;ll make a folder for the lab, and ask each tool which version it is.</p>
+<p><span class="t">04:47</span>There we go. Docker twenty nine, kind zero point thirty three, kubectl one point thirty seven, Helm four. These are the exact versions I&#x27;m using, and the course pins them so your output matches mine. If yours is a little different, that&#x27;s usually fine. But if something behaves strangely later, check this first.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:49</span>Slide 13: The Fastbite platform cluster</h2>
+<div class="seg"><h2><span class="t">05:06</span>Slide 15: The Fastbite platform cluster</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">03:49</span>Next, the cluster. And notice how I&#x27;m going to create it. Not with a bunch of clicking. One small config file, and one command.</p>
-<p><span class="t">03:56</span>That&#x27;s platform as code, from minute one. Anyone on the team can recreate this cluster exactly, any time. And every module in this course will add to it. GitOps, a portal, policy, observability. It all lands on this cluster.</p>
+<p><span class="t">05:06</span>Next, the cluster. A Kubernetes cluster is a group of machines that run your applications. Here those machines will be Docker containers on your laptop.</p>
+<p><span class="t">05:16</span>And notice how we create it. Not by clicking around. We write one small config file, and run one command. That&#x27;s the first idea of platform engineering, and it&#x27;s worth saying out loud. Everything is written down as code, so anyone on the team can recreate the same thing, exactly, at any time.</p>
+<p><span class="t">05:33</span>Every later module in this course adds something to this cluster. GitOps, a developer portal, policy, monitoring. It all lands here.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:10</span>Lab step 2: Create the Fastbite platform cluster</h2>
+<div class="seg"><h2><span class="t">05:43</span>Lab step 2: Create the Fastbite platform cluster</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">04:10</span>Here&#x27;s the config. Two nodes. A control plane, and a worker, and I&#x27;m labelling the worker as the pool for apps.</p>
-<p><span class="t">04:23</span>That&#x27;s the whole definition. Now I&#x27;ll create the cluster.</p>
-<p><span class="t">04:32</span>And this takes a few seconds. Watch what kind is doing. It pulls the node image, starts two containers that act as nodes, writes the Kubernetes configuration, installs a network plugin and a storage class, joins the worker, and waits for the control plane to be ready. And look at the end. Ready after eight seconds. A whole Kubernetes cluster, in eight seconds. Keep that number in your head, because it&#x27;s going to matter in a minute.</p>
+<p><span class="t">05:43</span>Here&#x27;s the config file. Read it with me. The name is fastbite platform. Then two nodes. A node is just one machine in the cluster. One is the control plane, which is the brain that makes decisions. The other is a worker, which is where applications actually run. I&#x27;m putting a label on the worker that says it&#x27;s the pool for apps. That&#x27;s all the file says.</p>
+<p><span class="t">06:10</span>That&#x27;s the whole definition. Now I&#x27;ll ask kind to create the cluster from it.</p>
+<p><span class="t">06:20</span>This takes a few seconds, and the output is worth reading. Kind pulls the node image, starts two containers that act as nodes, writes the Kubernetes configuration, installs networking and storage, joins the worker to the control plane, and waits until the control plane is ready. And look at the last line. Ready after eight seconds. A whole Kubernetes cluster in eight seconds. Keep that number in your head, because it matters soon.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:57</span>Slide 14: What a fresh cluster contains</h2>
+<div class="seg"><h2><span class="t">06:47</span>Slide 16: What a fresh cluster contains</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">04:57</span>So what did we just get? Let me show you what&#x27;s in a fresh cluster.</p>
-<p><span class="t">05:01</span>On the control plane, four components. The A P I server, which is the front door. etcd, where the state lives. The scheduler, which decides where pods go. And the controller manager, which keeps reality matching what you asked for. These run as pods in the kube-system namespace.</p>
-<p><span class="t">05:18</span>The worker is where your applications will run. And notice what&#x27;s missing. No team namespaces. No policies. No pipelines. Everything above the A P I is what a platform team builds. That&#x27;s our job in this course.</p>
+<p><span class="t">06:47</span>So what did we just get? Let me show you what&#x27;s inside a brand new cluster.</p>
+<p><span class="t">06:51</span>On the control plane there are four main parts. The A P I server, which is the front door, every command you type goes through it. etcd, a small database where the cluster keeps its state. The scheduler, which decides which machine each application runs on. And the controller manager, which keeps looking at what you asked for and what actually exists, and fixes any difference. They run as pods, in a namespace called kube system. A namespace is just a named folder inside the cluster.</p>
+<p><span class="t">07:20</span>The worker is where your applications will run. Now notice what is missing. There are no team folders, no safety rules, no pipelines, no monitoring. Everything above the A P I is what a platform team builds. That&#x27;s our job in this course.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:30</span>Lab step 3: Meet your cluster</h2>
+<div class="seg"><h2><span class="t">07:35</span>Lab step 3: Meet your cluster</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">05:30</span>Let&#x27;s meet the cluster. I&#x27;ll wait until the nodes are ready, check which context I&#x27;m talking to, and list the nodes and every pod.</p>
-<p><span class="t">05:44</span>Two nodes, both ready, and the context is kind fastbite platform, so I know I&#x27;m not accidentally pointed at some production cluster. That check is a habit worth building. Scroll down and you&#x27;ll see the system pods, the A P I server, etcd and so on, exactly like the slide. There are no pods from any team, because nobody&#x27;s deployed anything yet.</p>
+<p><span class="t">07:35</span>Let&#x27;s look around the new cluster. I&#x27;ll wait until both nodes are ready. Then I&#x27;ll check which cluster my commands are pointed at, then list the nodes and every pod.</p>
+<p><span class="t">07:51</span>Two nodes, both ready. And the context says kind fastbite platform, so I know I&#x27;m talking to my practice cluster and not by accident to a real production cluster. That check is a habit worth building. Scroll down and you&#x27;ll see the system pods, the A P I server, etcd and the others, exactly like the slide. And there are no pods from any team, because nobody has deployed anything yet.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:06</span>Slide 6: Deploying one service by hand</h2>
+<div class="seg"><h2><span class="t">08:15</span>Slide 4: What Priya actually waited for</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">06:06</span>Now we get to Priya&#x27;s problem. Her task is to deploy one service.</p>
-<p><span class="t">06:10</span>She writes a correct, production minded manifest. And this is the real file from our lab. Five Kubernetes objects. Seventy three lines of YAML. And somewhere around thirty decisions to get right. That thirty is my own estimate, so treat it as a ballpark, not a measurement.</p>
+<p><span class="t">08:15</span>Now, the cluster is ready. Let&#x27;s play Priya, on her first day. And I want to show you the real pain of being a developer before we even look at any YAML.</p>
+<p><span class="t">08:24</span>Remember, she&#x27;s been asked to ship the payments service. To do that, she needs seven things from seven places. Access to the Git repository, from the developer tooling team. A Kubernetes namespace, from the platform team. Permission to deploy into it, also platform. A C I pipeline, from the DevOps team. Permission to push to the container registry, DevOps again. A safe place for the database password, from security. And a D N S name, from the network team.</p>
+<p><span class="t">08:54</span>Each one is a ticket. Seven tickets, five different teams. And every team is doing its job properly. But she waits for them one after another. In our Fastbite story that adds up to about eleven days. Please note, those day counts are an illustrative example, not a measurement. Your company&#x27;s numbers will be different, and in Module two I&#x27;ll show you how to collect them. This waiting is the real cost, and for most companies it is bigger than the YAML.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:26</span>Slide 7: Knowledge that has nothing to do with payments</h2>
-<p class="screen">On screen: the slide.</p>
-<div class="say">
-<p><span class="t">06:26</span>Now ask yourself, what does Priya need to know to write that file?</p>
-<p><span class="t">06:30</span>She has to know what max surge and max unavailable do to a rollout. Why run as non root and dropping all capabilities matter. The difference between a readiness probe and a liveness probe, and which one restarts your pods. Requests versus limits, and what happens when you get them wrong. And what a pod disruption budget protects during a node upgrade.</p>
-<p><span class="t">06:51</span>None of that is about payments. There&#x27;s a name for this in psychology, cognitive load. Her business logic is the intrinsic load. That&#x27;s the job. Everything on this list is extraneous load. Knowledge she needs only to operate the platform. And platforms exist to cut that extraneous part.</p>
-</div></div>
-<div class="seg"><h2><span class="t">07:07</span>Lab step 4: Before the platform: Priya deploys by hand</h2>
+<div class="seg"><h2><span class="t">09:20</span>Lab step 4: Before the platform: what Priya has to ask for</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">07:07</span>So let me do it the way Priya would. I&#x27;m going to write the manifest by hand. I won&#x27;t read the whole thing, you can see it on screen and it&#x27;s in the lab page. Just watch the shape of it.</p>
-<p><span class="t">07:21</span>And there it is. Seventy three lines, and five objects. A namespace, a service account, a deployment, a service, and a pod disruption budget. Every one of those lines is a decision, and a wrong decision means an outage or a security hole.</p>
+<p><span class="t">09:20</span>Let me show you what that looks like for real. In this practice cluster I&#x27;m the administrator. But I can ask Kubernetes to answer the way it would for Priya, using the dash dash as flag. She&#x27;s a developer, so she has no special permissions. I&#x27;ll ask whether she can create a namespace, whether she can create a deployment in the payments namespace, and then I&#x27;ll let her try.</p>
+<p><span class="t">09:48</span>Both answers are no. And when she tries to create the namespace, Kubernetes replies, Forbidden. User Priya cannot create resource namespaces at the cluster scope. That is a perfectly reasonable security answer. A new developer shouldn&#x27;t have the keys to everything. But it means she has to ask someone.</p>
+<p><span class="t">10:12</span>So she raises tickets. Here are the seven, written down in a simple file. And the last line adds them up. Seven tickets to five different teams, about eleven days of waiting. Again, the days are sample data. But look at the shape of the problem. Nothing here is hard. Nobody is slow or unhelpful. The process is the problem. And the cure for that part is self-service, which later modules build. In this module we start with the other half of the problem. Even with every approval in hand, what does she have to know to deploy safely?</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:36</span>Lab step 5: Deploy it and time it</h2>
+<div class="seg"><h2><span class="t">10:43</span>Slide 7: Deploying one service by hand</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">10:43</span>So now she has her access. Her task is to deploy one service onto this cluster.</p>
+<p><span class="t">10:49</span>To do that in Kubernetes, you describe what you want in a file. People call it a manifest. It&#x27;s a YAML file, and it says things like, run this container, two copies of it, give it this much memory, and expose it on this port. She writes a correct, production minded manifest. This is the real file from our lab. Five Kubernetes objects, seventy three lines of YAML, and somewhere around thirty decisions to get right. That thirty is my own rough estimate, so treat it as a ballpark, not a measurement.</p>
+</div></div>
+<div class="seg"><h2><span class="t">11:19</span>Slide 8: Knowledge that has nothing to do with payments</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">11:19</span>Now ask yourself, what does Priya need to know to write that file?</p>
+<p><span class="t">11:23</span>She has to know what max surge and max unavailable do during a rolling update. Why running as a non root user matters, and what it means to drop all capabilities. The difference between a readiness probe and a liveness probe, and which one restarts your container. What requests and limits are for, and what happens when you get them wrong. And what a pod disruption budget protects while a node is being upgraded.</p>
+<p><span class="t">11:47</span>Now look at that list carefully. None of it is about payments. Psychologists have a name for this, cognitive load. Her business logic, the payments code, is the useful load, that&#x27;s her job. Everything on this list is extra load. Knowledge she needs only to operate the platform. And a platform exists to cut that extra part.</p>
+</div></div>
+<div class="seg"><h2><span class="t">12:07</span>Lab step 5: Before the platform: Priya writes the YAML by hand</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">07:36</span>Now let&#x27;s deploy it and time it. I&#x27;ll note the start time, apply the file, wait for the rollout to finish, and print how long it took.</p>
-<p><span class="t">07:50</span>Look at that. Five objects created. The rollout waits while the first pod comes up, then the second. And the cluster time is six seconds. Six seconds for the machine.</p>
+<p><span class="t">12:07</span>So let me do it the way Priya would. I&#x27;m going to write the whole manifest by hand. I won&#x27;t read every line, you can see it on screen and it&#x27;s in the lab page. Just watch the shape of it. A namespace, a service account, a deployment, a service, and a pod disruption budget.</p>
+<p><span class="t">12:26</span>And there it is. Seventy three lines, five objects. Every one of those lines is a decision, and a wrong decision can mean an outage or a security hole. Remember, Priya is a good developer, and she still needed a whole morning for this.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:01</span>Slide 8: The machine is fast. The human is slow.</h2>
-<p class="screen">On screen: the slide.</p>
-<div class="say">
-<p><span class="t">08:01</span>That&#x27;s what this slide is saying. The machine is fast. The human is slow.</p>
-<p><span class="t">08:05</span>Priya&#x27;s path was, find the right YAML, fix the security gaps, ask for a namespace, wait for review, and then finally deploy. And the deploy is the part that takes seconds. All of the waiting is everything before it.</p>
-</div></div>
-<div class="seg"><h2><span class="t">08:19</span>Slide 9: Golden paths</h2>
-<p class="screen">On screen: the slide.</p>
-<div class="say">
-<p><span class="t">08:19</span>So what&#x27;s the fix? A golden path.</p>
-<p><span class="t">08:22</span>The idea is simple. Capture the right answers once. The developer only supplies what&#x27;s unique to their service. Four inputs, name, team, image and port. Those go into a reviewed template, which produces five hardened objects, and you get a running service.</p>
-<p><span class="t">08:37</span>And here&#x27;s the big benefit. When there&#x27;s a security fix, it happens in one place, and it reaches every service. Not a hundred and twenty pull requests.</p>
-</div></div>
-<div class="seg"><h2><span class="t">08:47</span>Slide 11: Marco, from the platform team</h2>
-<p class="screen">On screen: the slide.</p>
-<div class="say">
-<p><span class="t">08:47</span>Here&#x27;s how it plays out. Marco is on the platform team, and he sees Priya struggling. He says, give me an hour.</p>
-<p><span class="t">08:54</span>He takes her finished YAML, turns it into a template, and wraps it in a script with four arguments. The next day, Sam, on the catalog team, uses it to launch a brand new service, menu API, in under a minute. Same security settings. And Sam didn&#x27;t write any of them.</p>
-<p><span class="t">09:09</span>Now notice something. Marco did not take Priya&#x27;s job. He took away the part of it that was never her job.</p>
-</div></div>
-<div class="seg"><h2><span class="t">09:16</span>Lab step 6: After the platform: the first golden path</h2>
+<div class="seg"><h2><span class="t">12:41</span>Lab step 6: Deploy it and time it</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">09:16</span>Let&#x27;s do what Marco did. I&#x27;ll turn the manifest into a template. Same objects, but the team, name, image and port are placeholders, and I&#x27;ll wrap it in a tiny deploy script.</p>
-<p><span class="t">09:31</span>Forty eight lines for the template, six for the script. The security settings are baked in, and nobody has to remember them. Now I&#x27;m Sam. I run the script with four things. A name, menu API. A team, catalog. An image. And a port. And that&#x27;s it.</p>
-<p><span class="t">09:53</span>Look at that output. It&#x27;s the same five objects, and the same rollout. Sam typed one line, and got a namespace, a service account, a deployment with two replicas, a service, and a disruption budget. I want you to notice what Sam did not do. He didn&#x27;t write any YAML. And he didn&#x27;t need to know what max surge means.</p>
+<p><span class="t">12:41</span>Now let&#x27;s deploy it, and time it. One honest note first. I&#x27;m using kubectl apply, typed by hand, so you can see every step. In many real companies the same file would be delivered with GitOps. That means the file is committed to a Git repository, and a tool such as Argo C D notices the change and applies it for you. We build exactly that in Module eight. But notice, GitOps changes who runs the apply. It does not change who has to write the file. Priya would still have to know all of this. So the problem we&#x27;re studying is the same either way.</p>
+<p><span class="t">13:14</span>I&#x27;ll note the start time, apply the file, wait for the rollout to finish, and print how long it took.</p>
+<p><span class="t">13:27</span>Look at that. Five objects created. The rollout waits while the first copy comes up, then the second. And the cluster time is six seconds. Six seconds for the machine. Now compare that with the story. In our Fastbite story, Priya needed eleven days. That number is illustrative, I&#x27;m not claiming it&#x27;s a measurement. But it makes the point. The machine took six seconds. The human took days. Not because the cluster is slow, but because of approvals, knowledge, copy and paste, and waiting for someone. That gap is exactly what a platform removes.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:12</span>Slide 10: Golden path ≠ golden cage</h2>
+<div class="seg"><h2><span class="t">14:00</span>Slide 9: The machine is fast. The human is slow.</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:12</span>But I need to warn you about something. A golden path is not a golden cage.</p>
-<p><span class="t">10:17</span>A golden path means the easiest route is the safe route. Developers choose it because it&#x27;s faster. There&#x27;s an escape hatch, raw YAML still works. And the platform team owns it and keeps improving it.</p>
-<p><span class="t">10:28</span>A golden cage is the only allowed route. It&#x27;s mandated, not earned. Every edge case becomes a ticket, and teams route around it. That&#x27;s shadow I T.</p>
-<p><span class="t">10:37</span>So here&#x27;s the test I&#x27;d like you to remember. If you removed the mandate tomorrow, would developers still use it? If the answer is no, you built a cage. And one more thing. The platform still has guardrails. We&#x27;ll see one in a moment.</p>
+<p><span class="t">14:00</span>That&#x27;s what this slide is saying. The machine is fast. The human is slow.</p>
+<p><span class="t">14:05</span>Priya&#x27;s path was, find the right YAML, fix the security gaps, raise seven tickets, wait for each team, and only then deploy. The deploy is the part that takes seconds. The waiting is everything before it.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:50</span>Lab step 7: Prove both services work</h2>
+<div class="seg"><h2><span class="t">14:19</span>Slide 10: Golden paths</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">14:19</span>So what&#x27;s the fix? A golden path. Let me explain that slowly, because the name is not obvious.</p>
+<p><span class="t">14:26</span>Think of a meal kit. The chef has already chosen the ingredients, the amounts, and the recipe. You only decide what you&#x27;re cooking tonight. A golden path is the same idea for software. The platform team captures the right answers once, in a reviewed template. The developer only supplies what is unique to their service. Four things. Name, team, container image and port. The template turns those four values into five properly secured objects, and you get a running service.</p>
+<p><span class="t">14:54</span>And now an important point, because it&#x27;s easy to guess wrong. What is the template here? In this module it&#x27;s a Helm chart. You already know Helm from DevOps. A Helm chart is a folder. Inside it you have Priya&#x27;s YAML, with the parts that change turned into placeholders, and a values file that lists the four things a developer may set. Is that how every company does it? Many do use a standard Helm chart. Others use Kustomize, or a Backstage template that generates the files, or a platform A P I. They are different packaging for the same idea. So don&#x27;t memorise the tool. Remember the idea. Decide once, review once, fix once.</p>
+<p><span class="t">15:32</span>And here&#x27;s the big benefit. When a security fix is needed, it happens in one place, and it reaches every service. Not a hundred and twenty pull requests.</p>
+</div></div>
+<div class="seg"><h2><span class="t">15:42</span>Slide 11: A golden path removes the YAML. Self-service removes the tickets.</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">15:42</span>Now there&#x27;s something important I want to be very clear about. We have two different problems, and they have two different solutions.</p>
+<p><span class="t">15:50</span>The first problem is the YAML. All those decisions. A golden path solves that. That&#x27;s what we build in this module, one chart, four values, security fixed once.</p>
+<p><span class="t">16:00</span>The second problem is the tickets. Seven approvals from five teams. A golden path alone does not solve that. That&#x27;s solved by self-service, and we build it in later modules. Namespace and access, as code, in Module three. Repository, pipeline and registry, in Modules six and seven. Secrets, in Module twelve. And one front door for all of it, a developer portal, in Module five.</p>
+<p><span class="t">16:26</span>And what about GitOps? It&#x27;s how the finished result reaches the cluster, in Module eight. It changes who applies the YAML. It doesn&#x27;t remove the need to write it, or the need for self-service. So all of these pieces fit together, and none replaces another.</p>
+</div></div>
+<div class="seg"><h2><span class="t">16:41</span>Slide 13: Marco, from the platform team</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">16:41</span>Here&#x27;s how it plays out in our story. Marco is on the platform team, and he sees Priya struggling. He says, give me an hour.</p>
+<p><span class="t">16:49</span>So what does Marco actually do? Three small things. One. He takes her finished, working YAML. Two. He moves it into a Helm chart. The parts that change from service to service, the name, the team, the image and the port, become values. Everything else, all the security settings and the limits, stays fixed inside the chart, because those are the right answers. Three. He wraps it in a tiny command that creates the team&#x27;s namespace and installs the chart. That&#x27;s all. There&#x27;s no magic.</p>
+<p><span class="t">17:18</span>The next day, Sam, on the catalog team, uses it to launch a brand new service called menu A P I, in under a minute. Same security settings, and Sam didn&#x27;t write any of them.</p>
+<p><span class="t">17:29</span>Now notice something. Marco did not take Priya&#x27;s job. He took away the part of it that was never her job.</p>
+</div></div>
+<div class="seg"><h2><span class="t">17:36</span>Lab step 7: After the platform: the first golden path, a Helm chart</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">10:50</span>Let&#x27;s prove both services actually work. I&#x27;ll forward a local port to each service, call it with curl, and print the status. Then I&#x27;ll compare the security settings side by side.</p>
-<p><span class="t">11:05</span>Both come back with H T T P two hundred. Priya&#x27;s hand written service and Sam&#x27;s golden path one both answer. And the security settings are identical. Run as non root is true, and all capabilities are dropped. One was written by hand over a morning. The other was generated in a second.</p>
+<p><span class="t">17:36</span>Let&#x27;s do what Marco did. First, the chart. Look at the folder layout. Chart dot yaml is the chart&#x27;s name card. Values dot yaml lists the four inputs, name, team, image and port. And the templates folder holds Priya&#x27;s objects, a service account, a deployment, a service and a disruption budget, with the changing parts written as double curly brackets. Helm fills those in when it installs.</p>
+<p><span class="t">18:00</span>Then a small script that does two things. It creates the team&#x27;s namespace, with the pod security label already on it, because the namespace is the platform&#x27;s job and not the developer&#x27;s. Then it runs helm upgrade install. I&#x27;ll create all of it, and ask Helm to check the chart for mistakes.</p>
+<p><span class="t">18:23</span>Helm lint says, zero charts failed. The one note about an icon is just a suggestion. And the values file shows the whole developer interface. Four lines. Then the file sizes. Under forty lines for all the templates, and a short script. That&#x27;s the entire golden path.</p>
+<p><span class="t">18:47</span>Now I&#x27;m Sam. I run the script with four things. A name, menu A P I. A team, catalog. An image. And a port. That&#x27;s all. Look at the output. The namespace was created. Then Helm says, release menu A P I does not exist, installing it now. Status deployed, revision one. And below, a deployment with two of two ready, a service, a disruption budget, and two pods running. Sam typed one line and got everything Priya spent a morning on. He didn&#x27;t write any YAML, and he didn&#x27;t need to know what max surge means.</p>
 </div></div>
-<div class="seg"><h2><span class="t">11:23</span>Lab step 8: Guardrails: the platform rejects an unsafe pod</h2>
+<div class="seg"><h2><span class="t">19:20</span>Slide 12: Golden path ≠ golden cage</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">19:20</span>I need to warn you about something. A golden path is not a golden cage.</p>
+<p><span class="t">19:25</span>A golden path means the easiest route is also the safe route. Developers choose it because it&#x27;s faster. There&#x27;s an escape hatch, raw YAML still works. And the platform team owns it and keeps improving it.</p>
+<p><span class="t">19:37</span>A golden cage is the only allowed route. It&#x27;s mandated, not earned. Every edge case becomes a ticket, and teams find ways around it. That&#x27;s called shadow I T.</p>
+<p><span class="t">19:47</span>So here&#x27;s the test I&#x27;d like you to remember. If you removed the mandate tomorrow, would developers still use it? If the answer is no, you built a cage. And one more thing. The platform still has guardrails. We&#x27;ll see one in a moment.</p>
+</div></div>
+<div class="seg"><h2><span class="t">20:01</span>Lab step 8: Prove both services work</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">11:23</span>Now the guardrail. This is the part that shows a golden path isn&#x27;t a cage, it&#x27;s a road with guardrails. I&#x27;ll try to run a pod that breaks the rules. A plain pod, with none of the security settings.</p>
-<p><span class="t">11:41</span>Rejected. Forbidden. And read the message, because it&#x27;s doing a lot of work. Violates pod security, restricted. It tells you exactly what&#x27;s wrong. Allow privilege escalation must be false. Capabilities must be dropped. Run as non root must be true. And the seccomp profile must be set. It&#x27;s a clear, fixable message, not a mystery.</p>
+<p><span class="t">20:01</span>Let&#x27;s prove both services actually work. I&#x27;ll forward a local port to each service, call it with curl, and print the status code. Then I&#x27;ll compare the security settings of the two deployments side by side.</p>
+<p><span class="t">20:17</span>Both come back with H T T P two hundred, which means success. Priya&#x27;s hand written service and Sam&#x27;s golden path one both answer. And the security settings are identical. Run as non root is true, and all capabilities are dropped. One was written by hand over a morning. The other was installed in a second.</p>
 </div></div>
-<div class="seg"><h2><span class="t">12:01</span>Slide 15: You cannot improve what you do not measure</h2>
-<p class="screen">On screen: the slide.</p>
-<div class="say">
-<p><span class="t">12:01</span>One last thing before we finish, and it might be the most important. You cannot improve what you do not measure.</p>
-<p><span class="t">12:07</span>So the lab records a baseline, right in the cluster. How much does a developer have to deal with, by hand, versus with the golden path. Seventy three lines against four values.</p>
-</div></div>
-<div class="seg"><h2><span class="t">12:18</span>Lab step 9: Measure the difference and record a baseline</h2>
+<div class="seg"><h2><span class="t">20:37</span>Lab step 9: Guardrails: the platform rejects an unsafe pod</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">12:18</span>I&#x27;ll count the lines and the objects in the manual file, and compare them with the four inputs the golden path needs. Then I&#x27;ll save those numbers in a config map, in a new namespace called platform system, so the next module can read them.</p>
-<p><span class="t">12:36</span>Seventy three lines down to four values. That&#x27;s ninety five percent less for a developer to deal with. And look where it&#x27;s stored. In the cluster, with the date I measured it. This is our baseline. In Module two we&#x27;ll use it to turn the feeling that it&#x27;s slow into numbers.</p>
+<p><span class="t">20:37</span>Now the guardrail. This shows why a golden path is a road with guardrails and not a cage. I&#x27;ll try to run a pod that breaks the rules, a plain pod with none of the security settings, inside the catalog namespace that the platform created.</p>
+<p><span class="t">20:58</span>Rejected. Forbidden. And read the message, because it explains itself. It violates the pod security standard called restricted. It names each problem. Privilege escalation must be false. Capabilities must be dropped. Run as non root must be true. And a seccomp profile must be set. It&#x27;s a clear, fixable message, not a mystery. The exit code is one, and zero pods were created. That&#x27;s the namespace enforcing the rule. The platform&#x27;s script switched this on with a single label. And notice, it&#x27;s not a person in a review meeting. It&#x27;s automatic, instant, and the same for everyone.</p>
 </div></div>
-<div class="seg"><h2><span class="t">12:51</span>Slide 16: The platform is a product</h2>
+<div class="seg"><h2><span class="t">21:33</span>Slide 17: You cannot improve what you do not measure</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">12:51</span>So let me pull it together. The platform is a product.</p>
-<p><span class="t">12:54</span>Its customers are developers. It needs product thinking, which means listening to them, and measuring whether it helps. And the success metric isn&#x27;t how many features we shipped. It&#x27;s how long it takes Priya to reach her first deploy. Which, as of this lab, we&#x27;ve baselined.</p>
+<p><span class="t">21:33</span>One last thing before we wrap up, and it might be the most important. You cannot improve what you do not measure.</p>
+<p><span class="t">21:40</span>So the lab records a baseline, right inside the cluster. How much does a developer have to deal with by hand, compared with the golden path. Seventy three lines against four values.</p>
 </div></div>
-<div class="seg"><h2><span class="t">13:09</span>Slide 17: Quiz</h2>
+<div class="seg"><h2><span class="t">21:51</span>Lab step 10: Measure the difference and record a baseline</h2>
+<p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
+<div class="say lab">
+<p><span class="t">21:51</span>I&#x27;ll count the lines and the objects in the manual file, and compare them with the four inputs the golden path needs. Then I&#x27;ll save those numbers in a config map, in a new namespace called platform system, so the next module can read them. I&#x27;ll also print the ticket total from before.</p>
+<p><span class="t">22:12</span>Seventy three lines down to four values. That&#x27;s ninety five percent less for a developer to deal with. And look where it&#x27;s stored. In the cluster, with the date I measured it. That&#x27;s our baseline. The last line repeats the ticket trail, seven tickets and about eleven days. That one is example data, so I haven&#x27;t stored it. In Module two we&#x27;ll use it to turn the feeling that it&#x27;s slow into numbers, from your own team. One honest caveat. This measures the surface a developer touches, not their productivity. It&#x27;s a start, not the whole picture.</p>
+</div></div>
+<div class="seg"><h2><span class="t">22:43</span>Slide 18: The platform is a product</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">13:09</span>A quick check before you go. Three questions. Pause the video if you like.</p>
-<p><span class="t">13:14</span>One. What is extraneous cognitive load for a developer? The answer is b. Knowledge you only need to operate the platform, not to write your business logic.</p>
-<p><span class="t">13:22</span>Two. A golden path becomes a golden cage when what? The answer is b again. When it&#x27;s the only allowed route.</p>
-<p><span class="t">13:29</span>Three. In the lab, which was slower, the cluster rollout or the human preparation? The human preparation. Six seconds for the cluster, against a morning of work.</p>
+<p><span class="t">22:43</span>So let me pull it together. The platform is a product.</p>
+<p><span class="t">22:46</span>Its customers are developers. It needs product thinking, which means listening to them, and measuring whether it helps. And the success metric isn&#x27;t how many features we shipped. It&#x27;s how long it takes Priya to reach her first deploy. And as of this lab, we&#x27;ve baselined it.</p>
 </div></div>
-<div class="seg"><h2><span class="t">13:39</span>Slide 18: Module 2: DevEx Fundamentals</h2>
+<div class="seg"><h2><span class="t">23:02</span>Slide 19: Quiz</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">13:39</span>That&#x27;s Module one. You built the Fastbite platform cluster, you felt the problem, and you built your first golden path.</p>
-<p><span class="t">13:46</span>In Module two we turn it feels slow into numbers. D O R A, SPACE, and a friction audit of Fastbite, using the baseline you just recorded. See you there.</p>
+<p><span class="t">23:02</span>A quick check before you go. Three questions. Pause the video if you like.</p>
+<p><span class="t">23:06</span>One. What is extraneous cognitive load for a developer? The answer is b. Knowledge you only need to operate the platform, not to write your business logic.</p>
+<p><span class="t">23:15</span>Two. A golden path becomes a golden cage when what? The answer is b again. When it&#x27;s the only allowed route.</p>
+<p><span class="t">23:22</span>Three. In the lab, which was slower, the cluster rollout or the human preparation? The human preparation. Six seconds for the cluster, against a morning of work.</p>
+</div></div>
+<div class="seg"><h2><span class="t">23:33</span>Slide 20: Module 2: DevEx Fundamentals</h2>
+<p class="screen">On screen: the slide.</p>
+<div class="say">
+<p><span class="t">23:33</span>Let&#x27;s recap what we did, in order, because we covered a lot.</p>
+<p><span class="t">23:37</span>We built a Kubernetes practice cluster from one config file. We played Priya. We saw that on day one she can&#x27;t even create a namespace, and that she needs seven approvals from five teams, about eleven days in our example. Then we deployed by hand. Seventy three lines, five objects, about thirty decisions, six seconds for the machine and days for the human. Then we played Marco. He turned her working YAML into a Helm chart with four values. Sam used it and got the same secure result with one command. We saw a guardrail reject an unsafe pod. And we saved a baseline in the cluster.</p>
+<p><span class="t">24:13</span>Where do the other pieces fit? The chart removes the YAML burden. The tickets are removed by self-service, which starts in Module three with onboarding as code. In Module five and six we put a Backstage portal in front of the chart, so a developer fills in a form. In Module eight we deliver it with GitOps. In Module two, next, we turn it feels slow into real numbers, using the baseline you just recorded. See you there.</p>
 </div></div>
 </div></body></html>

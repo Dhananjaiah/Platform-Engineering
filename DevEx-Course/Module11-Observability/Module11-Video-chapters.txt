@@ -8,24 +8,24 @@
 01:56  Lab step 2: A service that explains itself
 02:40  Slide 7: It asks the service, every few seconds
 02:53  Lab step 3: The platform's monitoring: Prometheus
-03:25  Slide 8: Both pods are found and healthy
-03:38  Slide 9: Three questions for any service
-03:52  Lab step 4: Send traffic and ask the first questions
-04:23  Slide 10: A healthy service, in numbers
-04:35  Slide 11: Say what "good" means, in one sentence
-04:55  Slide 12: How fast is the budget being spent?
-05:22  Slide 13: An alert is worthless if nobody reads it
-05:37  Lab step 5: Say what good means, and who gets told
-06:00  Slide 14: Priya ships a bad release
-06:21  Lab step 6: Ship a bad release and watch the alert
-06:51  Slide 15: A message with the facts
-07:08  Lab step 7: Metrics say what, logs say why
-07:33  Slide 16: From a number to a cause
-07:48  Lab step 8: Roll back, and count the cost
-08:10  Slide 17: Roll back, and the page ends
-08:21  Slide 18: What did the incident cost?
-08:39  Lab step 9: Record the capability, and clean up
-09:07  Slide 19: The inventory moves again
-09:16  Slide 20: What this lab did not do
-09:32  Slide 21: Quiz
-09:37  Slide 22: Module 12: Security and Policy
+03:24  Slide 8: Both pods are found and healthy
+03:37  Slide 9: Three questions for any service
+03:51  Lab step 4: Send traffic and ask the first questions
+04:21  Slide 10: A healthy service, in numbers
+04:34  Slide 11: Say what "good" means, in one sentence
+04:54  Slide 12: How fast is the budget being spent?
+05:21  Slide 13: An alert is worthless if nobody reads it
+05:36  Lab step 5: Say what good means, and who gets told
+05:58  Slide 14: Priya ships a bad release
+06:19  Lab step 6: Ship a bad release and watch the alert
+06:50  Slide 15: A message with the facts
+07:07  Lab step 7: Metrics say what, logs say why
+07:41  Slide 16: From a number to a cause
+07:56  Lab step 8: Roll back, and count the cost
+08:18  Slide 17: Roll back, and the page ends
+08:29  Slide 18: What did the incident cost?
+08:47  Lab step 9: Record the capability, and clean up
+09:16  Slide 19: The inventory moves again
+09:25  Slide 20: What this lab did not do
+09:41  Slide 21: Quiz
+09:47  Slide 22: Module 12: Security and Policy

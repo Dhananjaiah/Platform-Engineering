@@ -1,35 +1,35 @@
 00:00  Slide 1: GitOps and Progressive Delivery
 00:15  Slide 2: Who deployed that, and how do we undo it?
 00:32  Slide 3: What you will do in this module
-00:49  Slide 4: Push versus pull
-01:13  Slide 5: What gets installed
-01:26  Lab step 1: Check what Modules 3, 4 and 7 left behind
-01:52  Lab step 2: Install Argo CD with Helm 4
+00:50  Slide 4: Push versus pull
+01:14  Slide 5: What gets installed
+01:27  Lab step 1: Check what Modules 3, 4 and 7 left behind
+01:53  Lab step 2: Install Argo CD with Helm 4
 02:32  Slide 6: Two controllers, a few seconds apart
 02:47  Lab step 3: Install Argo Rollouts
 03:13  Slide 7: Desired state lives in Git
 03:37  Lab step 4: Make a Git repository for the cluster's desired state
 04:19  Slide 8: Three versions, three digests
-04:42  Lab step 5: Build three versions of the service
+04:43  Lab step 5: Build three versions of the service
 05:07  Lab step 6: Describe what should run, in Git
-05:24  Slide 9: Watch this folder, keep the cluster equal to it
+05:25  Slide 9: Watch this folder, keep the cluster equal to it
 05:46  Lab step 7: Tell Argo CD to watch it, inside a boundary
 06:15  Slide 10: A project says where an application may deploy
 06:30  Lab step 8: Change the cluster by hand, and watch Git win
 06:58  Slide 12: Change it by hand. Git wins.
 07:11  Lab step 9: Release by commit, roll back by revert
 07:54  Slide 13: Both are Git operations
-08:09  Slide 11: A Deployment that can be careful
-08:20  Slide 14: Half the pods first, then measure
-08:33  Lab step 10: Describe a gradual release
-08:55  Lab step 11: Release the good version gradually
-09:25  Slide 15: The good release finishes
-09:35  Lab step 12: Release the broken version and watch it stop itself
-09:57  Slide 16: The faulty release stops itself
-10:09  Lab step 13: Fix the repository: revert the bad release
-10:36  Slide 17: Fix it where it was made: in Git
-10:48  Lab step 14: Record the capability, and clean up
-11:19  Slide 18: The inventory moves again
-11:30  Slide 19: What this lab did not do
-11:47  Slide 20: Quiz
-11:58  Slide 21: Module 9: Developer Environments
+08:08  Slide 11: A Deployment that can be careful
+08:19  Slide 14: Half the pods first, then measure
+08:32  Lab step 10: Describe a gradual release
+08:53  Lab step 11: Release the good version gradually
+09:23  Slide 15: The good release finishes
+09:33  Lab step 12: Release the broken version and watch it stop itself
+10:01  Slide 16: The faulty release stops itself
+10:14  Lab step 13: Fix the repository: revert the bad release
+10:40  Slide 17: Fix it where it was made: in Git
+10:52  Lab step 14: Record the capability, and clean up
+11:23  Slide 18: The inventory moves again
+11:35  Slide 19: What this lab did not do
+11:51  Slide 20: Quiz
+12:02  Slide 21: Module 9: Developer Environments

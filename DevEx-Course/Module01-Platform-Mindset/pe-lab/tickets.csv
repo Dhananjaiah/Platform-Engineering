@@ -1,0 +1,8 @@
+ticket,asked_of,what_priya_needs,example_wait_days
+1,Developer tooling,Access to the payments Git repository,1
+2,Platform,A Kubernetes namespace for payments,2
+3,Platform,Permission to deploy into that namespace,2
+4,DevOps,A CI pipeline for the repository,2
+5,DevOps,Permission to push to the container registry,1
+6,Security,A safe place to keep the database password,2
+7,Network,A DNS name for the service,1

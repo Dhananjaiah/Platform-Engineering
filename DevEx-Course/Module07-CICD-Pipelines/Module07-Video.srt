@@ -1,231 +1,231 @@
 1
-00:00:00,000 --> 00:00:15,023
+00:00:00,000 --> 00:00:15,186
 Welcome to Module seven. Last time Priya got a service made from a template. But that service is just files. Today we put a pipeline in every golden path. Lint, build, t\1\n
 
 2
-00:00:16,073 --> 00:00:23,817
+00:00:16,236 --> 00:00:24,177
 Wednesday morning. Priya's service from last week is only files. Nothing\1\n
 
 3
-00:00:24,367 --> 00:00:33,655
+00:00:24,727 --> 00:00:33,783
 She wants her change live without asking anyone, and Marco wants every change tested the same way. \1\n
 
 4
-00:00:34,705 --> 00:00:51,563
+00:00:34,833 --> 00:00:52,190
 The plan. Run a real pipeline locally with a tool called act, using a GitHub Actions workflow. Run a container registry beside the cluster. Add a Dockerfile, a test, a workflow and a deploy script to the template. Then break the \1\n
 
 5
-00:00:52,613 --> 00:01:04,722
+00:00:53,240 --> 00:01:05,361
 Quick concepts. Continuous integration means every change is built and tested automatically. Continuous delivery means the tested result can\1\n
 
 6
-00:01:05,272 --> 00:01:17,335
+00:01:05,911 --> 00:01:18,380
 Commit, then C I, lint, build, test. Then an artifact in a registry. Then C D, deploy. That artifact in the middle i\1\n
 
 7
-00:01:18,385 --> 00:01:26,071
+00:01:19,430 --> 00:01:27,197
 The runner. A pipeline is a file in the repository. Here, a Git\1\n
 
 8
-00:01:26,621 --> 00:01:37,580
+00:01:27,747 --> 00:01:38,219
 A tool called act, version zero point two point ninety nine, runs the same file locally in a container, so you can tes\1\n
 
 9
-00:01:38,630 --> 00:01:49,613
+00:01:39,269 --> 00:01:50,357
 A pipeline needs somewhere to put the result. So we run a registry next to the cluster. The pipeline pushes to localhost five thousand one,\1\n
 
 10
-00:01:50,163 --> 00:01:59,092
+00:01:50,907 --> 00:01:59,951
 Inside the cluster, localhost means the node itself, not your laptop. It's a classic tr\1\n
 
 11
-00:02:00,142 --> 00:02:02,313
+00:02:01,001 --> 00:02:03,346
 \1\n
 
 12
-00:02:09,653 --> 00:02:16,108
+00:02:10,686 --> 00:02:17,164
 The lab folder, the template, Docker, and \1\n
 
 13
-00:02:17,308 --> 00:02:23,031
+00:02:18,364 --> 00:02:24,018
 First, the runner. I i\1\n
 
 14
-00:02:26,491 --> 00:02:31,762
+00:02:27,478 --> 00:02:32,796
 Act is installed. An\1\n
 
 15
-00:02:38,088 --> 00:02:48,096
+00:02:39,121 --> 00:02:49,106
 Now pull the three images the pipeline uses. A base runner image, hadolint, which lints Dockerf\1\n
 
 16
-00:02:49,296 --> 00:02:54,962
+00:02:50,306 --> 00:02:56,157
 Now run a registry next to the cluster\1\n
 
 17
-00:03:01,502 --> 00:03:05,043
+00:03:02,697 --> 00:03:05,960
 \1\n
 
 18
-00:03:12,203 --> 00:03:19,633
+00:03:13,120 --> 00:03:20,666
 Then tell each node how to reach it. A small config on eac\1\n
 
 19
-00:03:20,833 --> 00:03:38,654
+00:03:21,866 --> 00:03:40,129
 Now the golden path grows. Every new service gets all of this. A two line Dockerfile, a pinned non root base plus the site. The page itself, baked into the image. A smoke test. The pipeline workflow. A deploy script that applies the recorde\1\n
 
 20
-00:03:39,204 --> 00:03:44,115
+00:03:40,679 --> 00:03:46,077
 And it's written once, into the te\1\n
 
 21
-00:03:45,165 --> 00:03:51,342
+00:03:47,127 --> 00:03:53,165
 I add all of those to the template skeleton.\1\n
 
 22
-00:03:56,782 --> 00:04:00,845
+00:03:58,605 --> 00:04:02,761
 Seven f\1\n
 
 23
-00:04:02,045 --> 00:04:13,388
+00:04:03,961 --> 00:04:15,339
 The pipeline has five steps, and each must pass. Lint. Build. Smoke test. S B O M. Push, and record the di\1\n
 
 24
-00:04:14,438 --> 00:04:27,534
+00:04:16,389 --> 00:04:29,299
 One idea I want you to take away. Tag, or digest? A tag is a label, like eta A P I colon a commit hash. It can be moved to differe\1\n
 
 25
-00:04:28,084 --> 00:04:31,776
+00:04:29,849 --> 00:04:33,460
 \1\n
 
 26
-00:04:32,826 --> 00:04:37,691
+00:04:34,510 --> 00:04:39,351
 Now create a service fr\1\n
 
 27
-00:04:42,571 --> 00:04:44,626
+00:04:44,231 --> 00:04:46,344
 \1\n
 
 28
-00:04:52,986 --> 00:04:58,768
+00:04:54,704 --> 00:05:00,323
 Now ask for a service. Eta A\1\n
 
 29
-00:05:06,648 --> 00:05:18,827
+00:05:08,203 --> 00:05:20,638
 That's what we have. The service folder with its workflow, Dockerfile, deploy script, catalog entry, manifest, page and test. And one commi\1\n
 
 30
-00:05:19,877 --> 00:05:24,462
+00:05:21,688 --> 00:05:26,007
 Time to ru\1\n
 
 31
-00:05:32,122 --> 00:05:52,510
-Look at each step. Lint the Dockerfile, success. Build the image. Success, and it names the image after the commit hash. The smoke test starts the image and checks what a customer would see. Pass, the page contains the service name. Pass, it contains owned by team checkout. Then the \1\n
+00:05:33,667 --> 00:06:00,520
+Look at each step. Lint the Dockerfile, success. Build the image. Success, and it names the image after the commit hash. The smoke test starts the image and checks what a customer would see. Pass, the page contains the service name. Pass, it contains owned by team checkout. Then the S B O M, with over twelve hundred components. And the push, by digest. The whole thing took six seconds, because Docker already \1\n
 
 32
-00:05:53,710 --> 00:06:06,039
+00:06:01,720 --> 00:06:14,027
 That's the first green run on a slide. Lint, build, smoke test, S B O M, push. Job succeeded, pipeline took six seco\1\n
 
 33
-00:06:07,089 --> 00:06:09,295
+00:06:15,077 --> 00:06:17,236
 \1\n
 
 34
-00:06:15,615 --> 00:06:29,048
+00:06:23,556 --> 00:06:36,769
 Three things. The image file, which records the digest reference to deploy. The registry, with exactly one tag, the commit hash. And the S B O M\1\n
 
 35
-00:06:30,248 --> 00:06:44,087
+00:06:37,969 --> 00:06:52,063
 That's the pipeline's output. A file with the digest to deploy. A registry with one tag. And an S B O M, a list of everything inside the image. A bill of materials. Ma\1\n
 
 36
-00:06:45,137 --> 00:06:53,171
+00:06:53,113 --> 00:07:00,950
 Now break it on purpose. Priya makes a small tidy up change, and by \1\n
 
 37
-00:06:59,011 --> 00:07:09,565
+00:07:06,790 --> 00:07:17,146
 Lint passes, build passes, and then the smoke test. Fail. The home page is missing the text owned b\1\n
 
 38
-00:07:13,845 --> 00:07:19,197
+00:07:21,426 --> 00:07:26,976
 And the registry still has only the\1\n
 
 39
-00:07:20,397 --> 00:07:31,705
+00:07:28,176 --> 00:07:39,727
 That's a failing test stopping a change. Priya deleted the owner line by accident. The S B O M and push never ran. And the registry tags\1\n
 
 40
-00:07:32,755 --> 00:07:39,663
+00:07:40,777 --> 00:07:47,453
 Second break. A policy violation. Priya thi\1\n
 
 41
-00:07:45,023 --> 00:07:57,364
+00:07:52,813 --> 00:08:05,398
 And this time it fails even earlier. The very first step. Lint the Dockerfile. Job failed. And hadolint tells us why. D L three thousand and t\1\n
 
 42
-00:08:02,433 --> 00:08:06,206
+00:08:10,467 --> 00:08:14,043
 \1\n
 
 43
-00:08:07,406 --> 00:08:18,180
+00:08:15,243 --> 00:08:26,284
 Look at where that failed. The first step. Nothing was built, tested or pushed. Module one made the cluster refuse a root pod. Thi\1\n
 
 44
-00:08:18,730 --> 00:08:23,653
+00:08:26,834 --> 00:08:32,082
 Two layers, s\1\n
 
 45
-00:08:24,703 --> 00:08:33,306
+00:08:33,132 --> 00:08:41,584
 Now deploy the tested image. First the pipeline again on the good commit. Then the deploy\1\n
 
 46
-00:08:39,946 --> 00:08:45,286
+00:08:48,224 --> 00:08:53,367
 Green again. The deploy script appl\1\n
 
 47
-00:08:52,029 --> 00:08:57,091
+00:09:00,110 --> 00:09:05,172
 And the service answ\1\n
 
 48
-00:08:58,291 --> 00:09:06,314
+00:09:06,372 --> 00:09:14,394
 That's the deploy. The tested image, by digest, as Priya. Pipeline five \1\n
 
 49
-00:09:06,864 --> 00:09:20,831
+00:09:14,944 --> 00:09:29,352
 But I found something worth telling you. Two pipeline runs on the same commit gave two different digests. Builds are not bit for bit repeatable, and the tag moved. That's why we deploy the digest. And the catc\1\n
 
 50
-00:09:21,881 --> 00:09:25,224
+00:09:30,402 --> 00:09:33,618
 \1\n
 
 51
-00:09:29,204 --> 00:09:30,655
+00:09:37,598 --> 00:09:38,945
 \1\n
 
 52
-00:09:36,715 --> 00:09:47,524
+00:09:45,005 --> 00:09:55,663
 Now update the inventory. Build and test, and artifact storage, are built. Integration and de\1\n
 
 53
-00:09:53,433 --> 00:09:56,393
+00:10:01,571 --> 00:10:04,416
 \1\n
 
 54
-00:09:57,593 --> 00:10:12,547
+00:10:05,616 --> 00:10:20,628
 The inventory moves again. Eight of fourteen built. Build and test, and artifact storage, are done. The next slice, by data, is deliver and verify. And lead time, from comm\1\n
 
 55
-00:10:13,597 --> 00:10:28,168
+00:10:21,678 --> 00:10:36,097
 Honest limits. No vulnerability scan. The S B O M lists what's inside, and matching it to known flaws is Module twelve. And we ran locally with act, not on GitHub's mac\1\n
 
 56
-00:10:29,218 --> 00:10:36,335
+00:10:37,147 --> 00:10:44,253
 Quiz. Why deploy an image digest instead of a tag? Be\1\n
 
 57
-00:10:37,385 --> 00:10:44,629
+00:10:45,303 --> 00:10:52,025
 That's Module seven. A pipeline in every golden\1\n
 
 58
-00:10:45,179 --> 00:10:49,928
+00:10:52,575 --> 00:10:57,474
 In Module eight we repl\1\n

@@ -1,26 +1,26 @@
 00:00  Slide 1: Capstone
-00:11  Slide 2: A new team starts
-00:28  Slide 3: What you will do in this module
-00:44  Slide 4: Fourteen modules of parts. Do they work together?
-00:59  Lab step 1: Meet the new team, and check the platform
-01:29  Slide 5: "Ready" has to be testable
-01:58  Lab step 2: Write the readiness review, and run it on a team that does not exist yet
-02:42  Slide 6: It must fail first
-02:53  Slide 7: One command, because it is code
-03:06  Lab step 3: Onboard the team
-03:35  Slide 8: Ten checks pass. The platform has done its half.
-03:45  Slide 9: The quick way is refused, with a reason
-04:01  Lab step 4: Ship the first service
-04:56  Slide 10: The golden-path version, and a real answer
-05:08  Slide 11: Seven lines of YAML
-05:19  Lab step 5: Ask for the database
-05:58  Slide 12: Fourteen of fourteen, with nobody's help
-06:14  Slide 13: Does the review notice when something breaks?
-06:24  Lab step 6: Does the review catch regressions?
-07:07  Slide 14: Caught, refused, repaired
-07:17  Lab step 7: Write up the journey, and clean up
-08:07  Slide 15: A good capstone lists its gaps
-08:27  Slide 16: What you built
-08:42  Slide 17: What this capstone did not do
-08:56  Slide 18: Quiz
-09:05  Slide 19: Module 16: Career and Next Steps
+00:12  Slide 2: A new team starts
+00:29  Slide 3: What you will do in this module
+00:45  Slide 4: Fourteen modules of parts. Do they work together?
+01:00  Lab step 1: Meet the new team, and check the platform
+01:31  Slide 5: "Ready" has to be testable
+02:00  Lab step 2: Write the readiness review, and run it on a team that does not exist yet
+02:44  Slide 6: It must fail first
+02:55  Slide 7: One command, because it is code
+03:09  Lab step 3: Onboard the team
+03:37  Slide 8: Ten checks pass. The platform has done its half.
+03:48  Slide 9: The quick way is refused, with a reason
+04:04  Lab step 4: Ship the first service
+05:05  Slide 10: The golden-path version, and a real answer
+05:17  Slide 11: Seven lines of YAML
+05:28  Lab step 5: Ask for the database
+06:07  Slide 12: Fourteen of fourteen, with nobody's help
+06:23  Slide 13: Does the review notice when something breaks?
+06:34  Lab step 6: Does the review catch regressions?
+07:18  Slide 14: Caught, refused, repaired
+07:28  Lab step 7: Write up the journey, and clean up
+08:18  Slide 15: A good capstone lists its gaps
+08:38  Slide 16: What you built
+08:53  Slide 17: What this capstone did not do
+09:08  Slide 18: Quiz
+09:16  Slide 19: Module 16: Career and Next Steps

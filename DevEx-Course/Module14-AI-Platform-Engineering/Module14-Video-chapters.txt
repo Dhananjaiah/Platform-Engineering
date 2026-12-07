@@ -1,31 +1,31 @@
 00:00  Slide 1: AI in Platform Engineering and DevEx
-00:09  Slide 2: Developers are asking a chatbot
+00:08  Slide 2: Developers are asking a chatbot
 00:30  Slide 3: What you will do in this module
 00:53  Slide 4: Where an assistant helps, and who owns the safety
 01:16  Lab step 1: Check what the platform offers an assistant
-01:43  Slide 5: Its own name, and only what it needs to read
-01:53  Lab step 2: Give the assistant its own identity, and make it read-only
-02:35  Slide 6: Asking the cluster what it may do
-02:47  Slide 7: One standard way to give an assistant tools
-03:11  Lab step 3: Build an MCP server for the platform
-04:26  Slide 8: What is this server, and what can it do?
-04:37  Lab step 4: Use the tools
-05:18  Slide 9: Answers from the live cluster
-05:29  Slide 10: Two kinds of failure
-05:43  Lab step 5: Test the safety: errors, limits and an audit trail
-06:15  Slide 11: The cluster says no, one layer below the code
-06:24  Slide 12: Prompt injection: text that gives orders
-06:50  Lab step 6: Attack it: text that tries to give orders
-07:42  Slide 13: It fooled the model, and failed at the platform
-07:56  Slide 14: "It seems to work" is how trust breaks
-08:08  Lab step 7: Measure the answers: an evaluation set
-08:59  Slide 15: The honest number is the lower one
-09:15  Slide 16: The model proposes, the platform checks, a person approves
-09:27  Lab step 8: Gate what an assistant proposes
-10:13  Slide 17: Four proposals, one passes
-10:26  Slide 18: What the platform team owns around any model
-10:39  Lab step 9: Record it, and clean up
-11:03  Slide 19: Recorded in the architecture
-11:12  Slide 20: What this lab did not do
-11:27  Slide 21: Quiz
-11:37  Slide 22: Module 15: Capstone
+01:42  Slide 5: Its own name, and only what it needs to read
+01:52  Lab step 2: Give the assistant its own identity, and make it read-only
+02:33  Slide 6: Asking the cluster what it may do
+02:46  Slide 7: One standard way to give an assistant tools
+03:10  Lab step 3: Build an MCP server for the platform
+04:24  Slide 8: What is this server, and what can it do?
+04:35  Lab step 4: Use the tools
+05:17  Slide 9: Answers from the live cluster
+05:28  Slide 10: Two kinds of failure
+05:41  Lab step 5: Test the safety: errors, limits and an audit trail
+06:23  Slide 11: The cluster says no, one layer below the code
+06:33  Slide 12: Prompt injection: text that gives orders
+06:58  Lab step 6: Attack it: text that tries to give orders
+07:50  Slide 13: It fooled the model, and failed at the platform
+08:04  Slide 14: "It seems to work" is how trust breaks
+08:16  Lab step 7: Measure the answers: an evaluation set
+09:07  Slide 15: The honest number is the lower one
+09:23  Slide 16: The model proposes, the platform checks, a person approves
+09:35  Lab step 8: Gate what an assistant proposes
+10:24  Slide 17: Four proposals, one passes
+10:38  Slide 18: What the platform team owns around any model
+10:50  Lab step 9: Record it, and clean up
+11:15  Slide 19: Recorded in the architecture
+11:23  Slide 20: What this lab did not do
+11:38  Slide 21: Quiz
+11:48  Slide 22: Module 15: Capstone

@@ -1,0 +1,4 @@
+apiVersion: v2
+name: fastbite-service
+description: The Fastbite golden path for a small HTTP service
+version: 0.1.0

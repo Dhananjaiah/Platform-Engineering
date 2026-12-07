@@ -38,8 +38,8 @@ kubectl -n platform-system get cm devex-scorecard -o jsonpath='{.data.top_fricti
 pe-lab
 NAME                DATA   AGE
 devex-scorecard     6      1s
-kube-root-ca.crt    1      55s
-platform-baseline   4      55s
+kube-root-ca.crt    1      75s
+platform-baseline   4      75s
 deploy_yaml</pre><div class="lbl">Type · Create this module's lab folder</div><pre>mkdir -p arch-lab &amp;&amp; cd arch-lab &amp;&amp; echo "now in: $(basename "$PWD")"</pre><div class="lbl">Expect</div><pre>now in: arch-lab</pre></div><div class="lbl">Explain</div><ul><li>Your folder should contain <code>pe-lab/</code> (Module 1), <code>devex-lab/</code> (Module 2) and, after this step, <code>arch-lab/</code>. Later commands refer to the others as <code>../pe-lab</code> and <code>../devex-lab</code>.</li><li>The scorecard's <code>top_friction</code> — the number-one pain from Module 2 — is the starting point for every decision in this module.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>ls</code> shows <code>pe-lab</code> and <code>devex-lab</code>, and the scorecard prints <code>deploy_yaml</code>.</p></section><section class="step" id="l2"><div class="meta"><b>Step 2</b> · Slides 5–8, ~6 min · run from arch-lab/</div><h3>Write the capability inventory</h3><div class="say"><div class="lbl">Say</div><p>List every capability the platform should offer, which of the five planes it lives on, and whether it exists yet.</p></div><div class="do"><div class="lbl">Type · Create the inventory</div><pre>cat &gt; capabilities.csv &lt;&lt;'EOF'
 capability,cncf_domain,plane,module,status
 golden_paths,Golden path templates and docs,developer-control,1,built
@@ -128,7 +128,7 @@ EOF
 cat adr-0001-thin-platform.md</pre><div class="lbl">Expect</div><pre># ADR 0001: Start with the thinnest viable platform
 
 Status: accepted
-Date: 2026-12-06
+Date: 2026-12-07
 
 ## Context
 Module 2 measured developer friction. The worst pain is `deploy_yaml`, already removed by the Module 1 golden path.
@@ -215,15 +215,15 @@ limitrange/payments-defaults serverside-applied
 kubectl -n checkout get deploy,pods
 kubectl -n checkout describe resourcequota checkout-quota | sed -n '1,16p'</pre><div class="lbl">Expect</div><pre>Warning: resource namespaces/checkout is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
 namespace/checkout configured
-serviceaccount/cart-api created
-deployment.apps/cart-api created
-service/cart-api created
-poddisruptionbudget.policy/cart-api created
-Waiting for deployment "cart-api" rollout to finish: 0 of 2 updated replicas are available...
-Waiting for deployment "cart-api" rollout to finish: 1 of 2 updated replicas are available...
-deployment "cart-api" successfully rolled out
-NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
-… (14 more lines)</pre></div><div class="lbl">Explain</div><ul><li>The golden path and the tenancy template are <b>independent products</b> that compose: the template makes the safe room; the path puts a safe service in it.</li><li><b>About the warning:</b> <code>checkout</code> was created by <b>server-side</b> apply (the onboarding script), and the Module 1 script re-applies the namespace with <b>client-side</b> apply, which expects a saved 'last-applied' note that server-side apply never writes. kubectl patches it automatically, so nothing breaks — but it is the same two-tools-one-object drift you met in Module 2. Module 8 (GitOps) removes it by giving each object exactly one owner.</li><li>The quota's <code>Used</code> column is the live bill: two pods at 50m/64Mi requests and 200m/128Mi limits each. The limits quota is the tight one — it will hit its ceiling first.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>cart-api</code> is <b>2/2</b> and the quota shows <code>limits.cpu 400m / 1</code> and <code>pods 2 / 10</code>.</p></section><section class="step" id="l7"><div class="meta"><b>Step 7</b> · Slide 13, ~5 min · run from arch-lab/</div><h3>Test the guardrails: quota and defaults</h3><div class="say"><div class="lbl">Say</div><p>Try to exceed the team's quota, and apply a sloppy manifest with no resource settings. See the platform contain both.</p></div><div class="do"><div class="lbl">Type · Scale past the quota</div><pre>kubectl -n checkout scale deploy/cart-api --replicas=8
+Release "cart-api" does not exist. Installing it now.
+NAME: cart-api
+LAST DEPLOYED: Mon Dec  7 14:46:23 2026
+NAMESPACE: checkout
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+… (15 more lines)</pre></div><div class="lbl">Explain</div><ul><li>The golden path and the tenancy template are <b>independent products</b> that compose: the template makes the safe room; the path puts a safe service in it.</li><li><b>About the warning:</b> <code>checkout</code> was created by <b>server-side</b> apply (the onboarding script), and the Module 1 script re-applies the namespace with <b>client-side</b> apply, which expects a saved 'last-applied' note that server-side apply never writes. kubectl patches it automatically, so nothing breaks — but it is the same two-tools-one-object drift you met in Module 2. Module 8 (GitOps) removes it by giving each object exactly one owner.</li><li>The quota's <code>Used</code> column is the live bill: two pods at 50m/64Mi requests and 200m/128Mi limits each. The limits quota is the tight one — it will hit its ceiling first.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><code>cart-api</code> is <b>2/2</b> and the quota shows <code>limits.cpu 400m / 1</code> and <code>pods 2 / 10</code>.</p></section><section class="step" id="l7"><div class="meta"><b>Step 7</b> · Slide 13, ~5 min · run from arch-lab/</div><h3>Test the guardrails: quota and defaults</h3><div class="say"><div class="lbl">Say</div><p>Try to exceed the team's quota, and apply a sloppy manifest with no resource settings. See the platform contain both.</p></div><div class="do"><div class="lbl">Type · Scale past the quota</div><pre>kubectl -n checkout scale deploy/cart-api --replicas=8
 sleep 6
 kubectl -n checkout get deploy cart-api
 kubectl -n checkout get events --field-selector reason=FailedCreate -o custom-columns=MESSAGE:.message | head -3 | cut -c1-230
@@ -232,12 +232,12 @@ kubectl -n checkout scale deploy/cart-api --replicas=2 &gt;/dev/null
 until [ "$(kubectl -n checkout get resourcequota checkout-quota -o jsonpath='{.status.used.pods}')" = 2 ]; do sleep 1; done
 kubectl -n checkout get resourcequota checkout-quota</pre><div class="lbl">Expect</div><pre>deployment.apps/cart-api scaled
 NAME       READY   UP-TO-DATE   AVAILABLE   AGE
-cart-api   5/8     5            5           12s
+cart-api   5/8     5            5           8s
 MESSAGE
-Error creating: pods "cart-api-bd47fc87d-wn9qf" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
-Error creating: pods "cart-api-bd47fc87d-gjb4t" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
+Error creating: pods "cart-api-bd47fc87d-cthnz" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
+Error creating: pods "cart-api-bd47fc87d-vlzd2" is forbidden: exceeded quota: checkout-quota, requested: limits.cpu=200m, used: limits.cpu=1, limited: limits.cpu=1
 NAME             REQUEST                                                             LIMIT                                          AGE
-checkout-quota   pods: 2/10, requests.cpu: 100m/500m, requests.memory: 128Mi/512Mi   limits.cpu: 400m/1, limits.memory: 256Mi/1Gi   14s</pre><div class="lbl">Type · Apply a manifest with no resources</div><pre>cat &gt; sloppy.yaml &lt;&lt;'EOF'
+checkout-quota   pods: 2/10, requests.cpu: 100m/500m, requests.memory: 128Mi/512Mi   limits.cpu: 400m/1, limits.memory: 256Mi/1Gi   11s</pre><div class="lbl">Type · Apply a manifest with no resources</div><pre>cat &gt; sloppy.yaml &lt;&lt;'EOF'
 apiVersion: v1
 kind: Pod
 metadata: {name: sloppy, namespace: checkout, labels: {app: sloppy}}

@@ -13,120 +13,120 @@ header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32p
 <p class="screen">On screen: the slide.</p>
 <div class="say">
 <p><span class="t">00:00</span>Welcome to Module three. So far we&#x27;ve built a cluster, deployed on it, and measured it. Now we step back and ask, what is this thing we&#x27;re building? What&#x27;s its architecture?</p>
-<p><span class="t">00:09</span>We&#x27;ll cover the five planes of a platform, the thinnest viable platform, and then the part I love, multi team tenancy that you can actually test. And I&#x27;ll warn you now, we&#x27;ll find real flaws in our own work. That&#x27;s on purpose.</p>
+<p><span class="t">00:10</span>We&#x27;ll cover the five planes of a platform, the thinnest viable platform, and then the part I love, multi team tenancy that you can actually test. And I&#x27;ll warn you now, we&#x27;ll find real flaws in our own work. That&#x27;s on purpose.</p>
 </div></div>
 <div class="seg"><h2><span class="t">00:23</span>Slide 2: A new team, a ticket, three days</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
 <p><span class="t">00:23</span>Thursday morning. A new team, checkout, joins Fastbite. Their lead files a ticket. They need a namespace, a quota, access, network rules.</p>
 <p><span class="t">00:32</span>The old process takes three days and four people. Marco opens a terminal instead. By lunch, checkout has a safe environment, and so do the two teams that already existed. And by three in the afternoon, Marco has found two flaws in his own work.</p>
-<p><span class="t">00:48</span>Hold on to that. The interesting part of this module isn&#x27;t the success. It&#x27;s the two flaws.</p>
+<p><span class="t">00:47</span>Hold on to that. The interesting part of this module isn&#x27;t the success. It&#x27;s the two flaws.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:54</span>Slide 3: What you will do in this module</h2>
+<div class="seg"><h2><span class="t">00:53</span>Slide 3: What you will do in this module</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:54</span>Here&#x27;s the plan. We&#x27;ll define a platform and map its capabilities onto five planes. We&#x27;ll choose the thinnest viable platform, using the evidence from Module two. We&#x27;ll build team onboarding as code, with pod security, quota, defaults, role based access and network policy.</p>
-<p><span class="t">01:11</span>Then we test every guardrail, and fix what fails. And we finish with a self assessment against the C N C F maturity model.</p>
+<p><span class="t">00:53</span>Here&#x27;s the plan. We&#x27;ll define a platform and map its capabilities onto five planes. We&#x27;ll choose the thinnest viable platform, using the evidence from Module two. We&#x27;ll build team onboarding as code, with pod security, quota, defaults, role based access and network policy.</p>
+<p><span class="t">01:10</span>Then we test every guardrail, and fix what fails. And we finish with a self assessment against the C N C F maturity model.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:20</span>Slide 4: What is a platform?</h2>
+<div class="seg"><h2><span class="t">01:19</span>Slide 4: What is a platform?</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:20</span>What is a platform? I like the C N C F definition. An integrated collection of capabilities, defined and presented according to the needs of the platform&#x27;s users.</p>
-<p><span class="t">01:30</span>Notice the words. Capabilities, and needs of the users. It&#x27;s a cross cutting layer that gives a consistent way to get typical capabilities, through portals, templates, self service A P Is.</p>
-<p><span class="t">01:41</span>And it&#x27;s not always built by you. The guidance says the thinnest reasonable layer that provides consistency. Remember that phrase, thinnest reasonable layer. We&#x27;ll come back to it.</p>
+<p><span class="t">01:19</span>What is a platform? I like the C N C F definition. An integrated collection of capabilities, defined and presented according to the needs of the platform&#x27;s users.</p>
+<p><span class="t">01:29</span>Notice the words. Capabilities, and needs of the users. It&#x27;s a cross cutting layer that gives a consistent way to get typical capabilities, through portals, templates, self service A P Is.</p>
+<p><span class="t">01:40</span>And it&#x27;s not always built by you. The guidance says the thinnest reasonable layer that provides consistency. Remember that phrase, thinnest reasonable layer. We&#x27;ll come back to it.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:51</span>Slide 5: The five planes</h2>
+<div class="seg"><h2><span class="t">01:50</span>Slide 5: The five planes</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:51</span>To draw the map, people use five planes. Developer control. Integration and delivery. Resource. Monitoring and logging. And security.</p>
-<p><span class="t">02:00</span>A plane is a way of drawing the map. Where does each capability live, and what has to be wired to what?</p>
-<p><span class="t">02:06</span>One honest note. This five plane model comes from platform vendors and community groups, like Humanitec and platformengineering dot org. It&#x27;s widely used, but it&#x27;s a convention, not a standard. Don&#x27;t let anyone tell you it&#x27;s an official specification.</p>
+<p><span class="t">01:50</span>To draw the map, people use five planes. Developer control. Integration and delivery. Resource. Monitoring and logging. And security.</p>
+<p><span class="t">01:59</span>A plane is a way of drawing the map. Where does each capability live, and what has to be wired to what?</p>
+<p><span class="t">02:05</span>One honest note. This five plane model comes from platform vendors and community groups, like Humanitec and platformengineering dot org. It&#x27;s widely used, but it&#x27;s a convention, not a standard. Don&#x27;t let anyone tell you it&#x27;s an official specification.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:21</span>Slide 6: What lives where</h2>
+<div class="seg"><h2><span class="t">02:20</span>Slide 6: What lives where</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">02:21</span>Here&#x27;s what lives where. Developer control has the portal, the C L I and A P I, templates and dev environments. That&#x27;s modules one, five, six, nine and ten.</p>
+<p><span class="t">02:20</span>Here&#x27;s what lives where. Developer control has the portal, the C L I and A P I, templates and dev environments. That&#x27;s modules one, five, six, nine and ten.</p>
 <p><span class="t">02:32</span>Integration and delivery has C I, the registry, and C D or GitOps. Modules seven and eight. Resource has clusters, tenancy, databases and networking. Modules one, three and four. Monitoring is module eleven. And security, identity, secrets and policy, is modules three and twelve.</p>
 <p><span class="t">02:53</span>So this table is also a map of the course.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:56</span>Slide 7: 13 platform capability domains</h2>
+<div class="seg"><h2><span class="t">02:57</span>Slide 7: 13 platform capability domains</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">02:56</span>If you want a more detailed list, the C N C F platforms white paper names thirteen capability domains. Web portals, A P Is and C L Is, golden path templates, build and test automation, delivery automation, development environments, observability, infrastructure services, data services, messaging, identity and secrets, security services, artifact storage.</p>
-<p><span class="t">03:21</span>And a note to check the date on that paper before you quote it. These documents get revised.</p>
+<p><span class="t">02:57</span>If you want a more detailed list, the C N C F platforms white paper names thirteen capability domains. Web portals, A P Is and C L Is, golden path templates, build and test automation, delivery automation, development environments, observability, infrastructure services, data services, messaging, identity and secrets, security services, artifact storage.</p>
+<p><span class="t">03:20</span>And a note to check the date on that paper before you quote it. These documents get revised.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:26</span>Lab step 1: Check what Modules 1 and 2 left behind</h2>
+<div class="seg"><h2><span class="t">03:25</span>Lab step 1: Check what Modules 1 and 2 left behind</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">03:26</span>Let&#x27;s start. First I check what the earlier modules left behind, and I make a folder for this module.</p>
-<p><span class="t">03:37</span>Good. The baseline from Module one is there, and the scorecard from Module two. Two lab folders. And now I&#x27;m in the new architecture lab folder.</p>
+<p><span class="t">03:25</span>Let&#x27;s start. First I check what the earlier modules left behind, and I make a folder for this module.</p>
+<p><span class="t">03:36</span>Good. The baseline from Module one is there, and the scorecard from Module two. Two lab folders. And now I&#x27;m in the new architecture lab folder.</p>
 <p><span class="t">03:49</span>That&#x27;s the new folder.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:52</span>Lab step 2: Write the capability inventory</h2>
+<div class="seg"><h2><span class="t">03:51</span>Lab step 2: Write the capability inventory</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">03:52</span>Now I write the capability inventory. A simple CSV. Every capability a platform might offer, which C N C F domain it belongs to, which plane, which module builds it, and its status.</p>
+<p><span class="t">03:51</span>Now I write the capability inventory. A simple CSV. Every capability a platform might offer, which C N C F domain it belongs to, which plane, which module builds it, and its status.</p>
 <p><span class="t">04:08</span>Fifteen lines, one header and fourteen capabilities. Each one is built, planned, or later.</p>
-<p><span class="t">04:22</span>And a tiny script that counts coverage per plane. Let&#x27;s see it.</p>
+<p><span class="t">04:21</span>And a tiny script that counts coverage per plane. Let&#x27;s see it.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:26</span>Slide 8: Our inventory: 3 of 14 built on day one</h2>
+<div class="seg"><h2><span class="t">04:25</span>Slide 8: Our inventory: 3 of 14 built on day one</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">04:26</span>That&#x27;s the inventory. Look at it honestly. Three of fourteen capabilities are built on day one.</p>
+<p><span class="t">04:25</span>That&#x27;s the inventory. Look at it honestly. Three of fourteen capabilities are built on day one.</p>
 <p><span class="t">04:32</span>Developer control, one of four. Resource, one of four. Security, one of two. Everything else is zero. Only golden paths, compute and policy exist, from Module one.</p>
-<p><span class="t">04:43</span>And look at messaging. I marked it later, deliberately. A platform that offers everything is a platform nobody can run.</p>
+<p><span class="t">04:42</span>And look at messaging. I marked it later, deliberately. A platform that offers everything is a platform nobody can run.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:51</span>Slide 9: The thinnest viable platform (TVP)</h2>
+<div class="seg"><h2><span class="t">04:50</span>Slide 9: The thinnest viable platform (TVP)</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">04:51</span>This is the principle that matters most in this module. The thinnest viable platform. The phrase is from Team Topologies, by Skelton and Pais. Provide just enough capability, without unnecessary complexity.</p>
+<p><span class="t">04:50</span>This is the principle that matters most in this module. The thinnest viable platform. The phrase is from Team Topologies, by Skelton and Pais. Provide just enough capability, without unnecessary complexity.</p>
 <p><span class="t">05:03</span>You&#x27;re still on a platform. You just don&#x27;t make it thicker than necessary. And the authors say a thinnest viable platform could be just a wiki page, if that&#x27;s all you need.</p>
-<p><span class="t">05:13</span>So how do you decide what to build next? You let the evidence choose.</p>
+<p><span class="t">05:12</span>So how do you decide what to build next? You let the evidence choose.</p>
 </div></div>
 <div class="seg"><h2><span class="t">05:17</span>Lab step 3: Choose the thinnest viable platform from data</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
 <p><span class="t">05:17</span>Remember the survey from Module two? I&#x27;m going to map each friction area to the capability that would fix it.</p>
 <p><span class="t">05:29</span>A simple lookup. Deploy YAML maps to golden paths. Finding docs maps to the portal. C I wait maps to build and test.</p>
-<p><span class="t">05:43</span>Now a script joins the two. Highest pain first, and whether the capability is built.</p>
+<p><span class="t">05:42</span>Now a script joins the two. Highest pain first, and whether the capability is built.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:49</span>Slide 10: Let the survey choose the next slice</h2>
+<div class="seg"><h2><span class="t">05:48</span>Slide 10: Let the survey choose the next slice</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">05:49</span>And there&#x27;s the answer. Deploy YAML, the top pain, is already built. That&#x27;s the golden path from Module one. The next by data is build automation, then dev environments, then the portal.</p>
-<p><span class="t">06:00</span>Now the course order is portal first. Why? Because later modules attach to the portal. A real team makes that trade off, and writes it down. Which is exactly what we do next.</p>
+<p><span class="t">05:48</span>And there&#x27;s the answer. Deploy YAML, the top pain, is already built. That&#x27;s the golden path from Module one. The next by data is build automation, then dev environments, then the portal.</p>
+<p><span class="t">05:59</span>Now the course order is portal first. Why? Because later modules attach to the portal. A real team makes that trade off, and writes it down. Which is exactly what we do next.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:11</span>Lab step 4: Record the decision as an ADR</h2>
+<div class="seg"><h2><span class="t">06:10</span>Lab step 4: Record the decision as an ADR</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">06:11</span>We record the decision as an A D R. An architecture decision record. Short, dated, with context, decision and consequences.</p>
-<p><span class="t">06:25</span>I&#x27;ve pulled the top friction straight from the cluster, so the record cites the evidence. Status accepted, today&#x27;s date, and the reasoning. Six months from now, when someone asks why we built the portal before build automation, the answer is in the repo.</p>
+<p><span class="t">06:10</span>We record the decision as an A D R. An architecture decision record. Short, dated, with context, decision and consequences.</p>
+<p><span class="t">06:24</span>I&#x27;ve pulled the top friction straight from the cluster, so the record cites the evidence. Status accepted, today&#x27;s date, and the reasoning. Six months from now, when someone asks why we built the portal before build automation, the answer is in the repo.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:40</span>Slide 11: Many teams, one cluster: five guardrails</h2>
+<div class="seg"><h2><span class="t">06:39</span>Slide 11: Many teams, one cluster: five guardrails</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">06:40</span>Now tenancy. Many teams, one cluster. Five guardrails, in two groups.</p>
-<p><span class="t">06:45</span>Preventing harm. Pod security at restricted. Network policy with default deny. And role based access, each team gets its own namespace only. Preventing waste. A resource quota, a hard ceiling per team. And a limit range, which gives defaults to careless manifests.</p>
-<p><span class="t">07:02</span>And here&#x27;s the definition I want you to keep. A guardrail is automatic and preventive. It acts at admission, before anything runs. An incident report is not a guardrail.</p>
+<p><span class="t">06:39</span>Now tenancy. Many teams, one cluster. Five guardrails, in two groups.</p>
+<p><span class="t">06:44</span>Preventing harm. Pod security at restricted. Network policy with default deny. And role based access, each team gets its own namespace only. Preventing waste. A resource quota, a hard ceiling per team. And a limit range, which gives defaults to careless manifests.</p>
+<p><span class="t">07:01</span>And here&#x27;s the definition I want you to keep. A guardrail is automatic and preventive. It acts at admission, before anything runs. An incident report is not a guardrail.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:12</span>Slide 12: One command replaces the ticket</h2>
+<div class="seg"><h2><span class="t">07:11</span>Slide 12: One command replaces the ticket</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">07:12</span>And we make it one command. Onboard team, checkout. One template, five objects, labelled by plane, and the team is ready in seconds.</p>
-<p><span class="t">07:21</span>The same command retrofits teams that already exist. Platforms improve what exists, not only greenfield. And it uses server side apply with a named field manager.</p>
+<p><span class="t">07:11</span>And we make it one command. Onboard team, checkout. One template, five objects, labelled by plane, and the team is ready in seconds.</p>
+<p><span class="t">07:20</span>The same command retrofits teams that already exist. Platforms improve what exists, not only greenfield. And it uses server side apply with a named field manager.</p>
 </div></div>
 <div class="seg"><h2><span class="t">07:31</span>Lab step 5: Build team onboarding as code</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
 <p><span class="t">07:31</span>Let&#x27;s build it. The template is about fifty lines, with the team name as a variable. I won&#x27;t read it, but watch the five kinds of object. Namespace, quota, limit range, network policy, role binding.</p>
-<p><span class="t">07:48</span>Fifty three lines for the template, and a six line script around it.</p>
-<p><span class="t">07:58</span>Now I run it for three teams, checkout, payments, catalog. Look at each. The namespace, the quota, the defaults, the network policy, and the role binding. Five objects each, applied in seconds. That&#x27;s the ticket that used to take three days.</p>
+<p><span class="t">07:47</span>Fifty three lines for the template, and a six line script around it.</p>
+<p><span class="t">07:57</span>Now I run it for three teams, checkout, payments, catalog. Look at each. The namespace, the quota, the defaults, the network policy, and the role binding. Five objects each, applied in seconds. That&#x27;s the ticket that used to take three days.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:13</span>Lab step 6: Deploy the checkout team&#x27;s first service</h2>
+<div class="seg"><h2><span class="t">08:12</span>Lab step 6: Deploy the checkout team&#x27;s first service</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">08:13</span>Now the checkout team deploys its first service, using the golden path from Module one.</p>
-<p><span class="t">08:26</span>It works. The golden path script landed inside the new namespace, and the quota shows what the team has used so far. There&#x27;s a warning about a missing annotation, because the namespace was created earlier with a different tool, and the server side apply adopted it. It&#x27;s harmless, but I left it in so you see what real output looks like.</p>
+<p><span class="t">08:12</span>Now the checkout team deploys its first service, using the golden path from Module one.</p>
+<p><span class="t">08:25</span>It works. The golden path script landed inside the new namespace, and the quota shows what the team has used so far. There&#x27;s a warning about a missing annotation, because the namespace was created earlier with a different tool, and the server side apply adopted it. It&#x27;s harmless, but I left it in so you see what real output looks like.</p>
 </div></div>
 <div class="seg"><h2><span class="t">08:45</span>Lab step 7: Test the guardrails: quota and defaults</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
@@ -141,67 +141,67 @@ header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32p
 <p><span class="t">09:35</span>So on the slide, the quota says no, precisely. Eight replicas asked, five created, and the C P U limit quota is the tight one.</p>
 <p><span class="t">09:44</span>And a surprise that caught me. Terminating pods still count against the quota until they&#x27;re gone. So if you scale down and immediately scale up, you may hit the ceiling while the old ones are shutting down.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:55</span>Lab step 8: Test access control — and find a gap</h2>
+<div class="seg"><h2><span class="t">09:56</span>Lab step 8: Test access control — and find a gap</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">09:55</span>Now access control. I act as Priya, in the checkout team&#x27;s group, and ask the A P I server what she may do.</p>
-<p><span class="t">10:07</span>Read it top to bottom. Create deployments in checkout, yes. In payments, no. List nodes, no. Create role bindings, no. All good so far. Delete resource quotas, no. Good. But look at the line above it. Delete network policies in checkout. Yes.</p>
+<p><span class="t">09:56</span>Now access control. I act as Priya, in the checkout team&#x27;s group, and ask the A P I server what she may do.</p>
+<p><span class="t">10:08</span>Read it top to bottom. Create deployments in checkout, yes. In payments, no. List nodes, no. Create role bindings, no. All good so far. Delete resource quotas, no. Good. But look at the line above it. Delete network policies in checkout. Yes. Priya can delete her own team&#x27;s network policy. That&#x27;s the thing that bothered Marco at three in the afternoon, and I&#x27;ll explain why it matters on the next slide.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:23</span>Slide 14: Built-in roles are not a security design</h2>
+<div class="seg"><h2><span class="t">10:32</span>Slide 14: Built-in roles are not a security design</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:23</span>Here&#x27;s the first flaw. Built in roles are not a security design.</p>
-<p><span class="t">10:27</span>I gave developers the built in edit role. It lets them create deployments in their own namespace, good. Not in others, good. Can&#x27;t create role bindings, good. But look at the last line. Delete network policies, yes. That&#x27;s a gap.</p>
-<p><span class="t">10:41</span>The team could remove its own guardrail. Role based access says what you may do, not what you should be able to undo. The fix is a role that lists exactly what developers need, and nothing else.</p>
+<p><span class="t">10:32</span>Here&#x27;s the first flaw. Built in roles are not a security design.</p>
+<p><span class="t">10:36</span>I gave developers the built in edit role. It lets them create deployments in their own namespace, good. Not in others, good. Can&#x27;t create role bindings, good. But look at the last line. Delete network policies, yes. That&#x27;s a gap.</p>
+<p><span class="t">10:49</span>The team could remove its own guardrail. Role based access says what you may do, not what you should be able to undo. The fix is a role that lists exactly what developers need, and nothing else.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:52</span>Lab step 9: Close the gap with a purpose-built role</h2>
+<div class="seg"><h2><span class="t">11:01</span>Lab step 9: Close the gap with a purpose-built role</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">10:52</span>So I write a purpose built cluster role, called fastbite developer, listing exactly the verbs developers need.</p>
-<p><span class="t">11:04</span>And the test again. Create deployments in checkout, yes. Delete network policies, now no. Create deployments in payments, no. The gap is closed. Notice how I tested it. Not by reading the role, by asking the A P I with can I, as the user.</p>
+<p><span class="t">11:01</span>So I write a purpose built cluster role, called fastbite developer, listing exactly the verbs developers need.</p>
+<p><span class="t">11:13</span>And the test again. Create deployments in checkout, yes. Delete network policies, now no. Create deployments in payments, no. The gap is closed. Notice how I tested it. Not by reading the role, by asking the A P I with can I, as the user.</p>
 </div></div>
-<div class="seg"><h2><span class="t">11:19</span>Lab step 10: Test whether the network policy is actually enforced</h2>
+<div class="seg"><h2><span class="t">11:28</span>Lab step 10: Test whether the network policy is actually enforced</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">11:19</span>Second flaw. Is the network policy actually enforced? I applied default deny. So traffic from another namespace into checkout should be blocked. Let me test it, with a probe pod in the default namespace.</p>
-<p><span class="t">11:35</span>First, a script that tries it and returns a verdict.</p>
-<p><span class="t">11:46</span>Same namespace, allowed, as expected. Now the other namespace. Allowed. The policy exists, but this cluster does not enforce it. Exit code one.</p>
+<p><span class="t">11:28</span>Second flaw. Is the network policy actually enforced? I applied default deny. So traffic from another namespace into checkout should be blocked. Let me test it, with a probe pod in the default namespace.</p>
+<p><span class="t">11:44</span>First, a script that tries it and returns a verdict.</p>
+<p><span class="t">11:55</span>Same namespace, allowed, as expected. Now the other namespace. Allowed. The policy exists, but this cluster does not enforce it. Exit code one.</p>
 </div></div>
-<div class="seg"><h2><span class="t">11:56</span>Slide 15: An accepted policy is not an enforced policy</h2>
+<div class="seg"><h2><span class="t">12:04</span>Slide 15: An accepted policy is not an enforced policy</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">11:56</span>That&#x27;s the second flaw, and it&#x27;s the most important lesson in the module. An accepted policy is not an enforced policy.</p>
-<p><span class="t">12:03</span>The A P I server accepts a network policy whatever network plugin you run. Enforcement is the plugin&#x27;s job. On the cluster where this was captured, the request went straight through. Sources disagree on kind&#x27;s default plugin, so we test, we don&#x27;t trust.</p>
-<p><span class="t">12:18</span>Your result may differ, and that&#x27;s fine. Not checking is the unsafe outcome. We&#x27;ll come back and test this properly in Module twelve.</p>
+<p><span class="t">12:04</span>That&#x27;s the second flaw, and it&#x27;s the most important lesson in the module. An accepted policy is not an enforced policy.</p>
+<p><span class="t">12:12</span>The A P I server accepts a network policy whatever network plugin you run. Enforcement is the plugin&#x27;s job. On the cluster where this was captured, the request went straight through. Sources disagree on kind&#x27;s default plugin, so we test, we don&#x27;t trust.</p>
+<p><span class="t">12:26</span>Your result may differ, and that&#x27;s fine. Not checking is the unsafe outcome. We&#x27;ll come back and test this properly in Module twelve.</p>
 </div></div>
-<div class="seg"><h2><span class="t">12:26</span>Lab step 11: Map the cluster back onto the five planes and record the architecture</h2>
+<div class="seg"><h2><span class="t">12:35</span>Lab step 11: Map the cluster back onto the five planes and record the architecture</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">12:26</span>Last step. Ask the cluster what the platform is. Because every object we created carries a plane label, the architecture diagram is queryable, not just a picture.</p>
-<p><span class="t">12:44</span>Resource plane objects, and security plane objects, found by label. Namespaces, quotas, limit ranges, network policies, role bindings.</p>
-<p><span class="t">12:59</span>Then I flip tenancy to built, run the coverage again, and the resource plane goes from one of four to two of four. And I record all of it in a config map, including the measured fact that network policy is not enforced here. The architecture lives in the cluster.</p>
+<p><span class="t">12:35</span>Last step. Ask the cluster what the platform is. Because every object we created carries a plane label, the architecture diagram is queryable, not just a picture.</p>
+<p><span class="t">12:52</span>Resource plane objects, and security plane objects, found by label. Namespaces, quotas, limit ranges, network policies, role bindings.</p>
+<p><span class="t">13:08</span>Then I flip tenancy to built, run the coverage again, and the resource plane goes from one of four to two of four. And I record all of it in a config map, including the measured fact that network policy is not enforced here. The architecture lives in the cluster.</p>
 </div></div>
-<div class="seg"><h2><span class="t">13:15</span>Slide 16: Ask the cluster what the platform is</h2>
+<div class="seg"><h2><span class="t">13:24</span>Slide 16: Ask the cluster what the platform is</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">13:15</span>So that&#x27;s queryable architecture. Tenancy flips to built. Capabilities built goes from three to four of fourteen. And net pol enforced false is recorded as measured, in the platform architecture config map.</p>
+<p><span class="t">13:24</span>So that&#x27;s queryable architecture. Tenancy flips to built. Capabilities built goes from three to four of fourteen. And net pol enforced false is recorded as measured, in the platform architecture config map.</p>
 </div></div>
-<div class="seg"><h2><span class="t">13:28</span>Slide 17: CNCF Platform Engineering Maturity Model</h2>
+<div class="seg"><h2><span class="t">13:37</span>Slide 17: CNCF Platform Engineering Maturity Model</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">13:28</span>One more tool. The C N C F platform engineering maturity model. Four levels, provisional, operational, scalable, optimizing. And five aspects, investment, adoption, interfaces, operations and measurement, each scored independently.</p>
-<p><span class="t">13:44</span>Use it to be honest about where you are. An honest level one is worth more than a made up level three.</p>
+<p><span class="t">13:37</span>One more tool. The C N C F platform engineering maturity model. Four levels, provisional, operational, scalable, optimizing. And five aspects, investment, adoption, interfaces, operations and measurement, each scored independently.</p>
+<p><span class="t">13:54</span>Use it to be honest about where you are. An honest level one is worth more than a made up level three.</p>
 </div></div>
-<div class="seg"><h2><span class="t">13:50</span>Slide 18: Quiz</h2>
+<div class="seg"><h2><span class="t">14:00</span>Slide 18: Quiz</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">13:50</span>Quiz. The five plane model is a community and vendor convention for drawing the map. Answer b.</p>
-<p><span class="t">13:56</span>A deny all network policy was applied, yet traffic still flowed. Most likely reason? The network plugin doesn&#x27;t enforce policies. Answer b.</p>
+<p><span class="t">14:00</span>Quiz. The five plane model is a community and vendor convention for drawing the map. Answer b.</p>
+<p><span class="t">14:06</span>A deny all network policy was applied, yet traffic still flowed. Most likely reason? The network plugin doesn&#x27;t enforce policies. Answer b.</p>
 </div></div>
-<div class="seg"><h2><span class="t">14:05</span>Slide 19: Module 4: Infrastructure Foundations</h2>
+<div class="seg"><h2><span class="t">14:15</span>Slide 19: Module 4: Infrastructure Foundations</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">14:05</span>That&#x27;s Module three. We designed the architecture, built team onboarding as code, and found two real flaws in our own work, and fixed one of them.</p>
-<p><span class="t">14:14</span>In Module four we add the data capability. Databases and cloud resources as self service, with Terraform and Crossplane. See you there.</p>
+<p><span class="t">14:15</span>That&#x27;s Module three. We designed the architecture, built team onboarding as code, and found two real flaws in our own work, and fixed one of them.</p>
+<p><span class="t">14:24</span>In Module four we add the data capability. Databases and cloud resources as self service, with Terraform and Crossplane. See you there.</p>
 </div></div>
 </div></body></html>

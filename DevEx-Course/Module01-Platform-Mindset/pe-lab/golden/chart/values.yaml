@@ -1,0 +1,5 @@
+# The four things a developer supplies. Everything else is decided by the platform team.
+name: my-service
+team: my-team
+image: example/image:1.0
+port: 8080

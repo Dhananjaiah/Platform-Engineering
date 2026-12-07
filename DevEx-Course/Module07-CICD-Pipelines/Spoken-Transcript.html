@@ -25,166 +25,166 @@ header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32p
 <div class="say">
 <p><span class="t">00:34</span>The plan. Run a real pipeline locally with a tool called act, using a GitHub Actions workflow. Run a container registry beside the cluster. Add a Dockerfile, a test, a workflow and a deploy script to the template. Then break the pipeline on purpose, twice, and deploy the tested image by its digest.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:52</span>Slide 4: CI, CD, and what sits between</h2>
+<div class="seg"><h2><span class="t">00:53</span>Slide 4: CI, CD, and what sits between</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:52</span>Quick concepts. Continuous integration means every change is built and tested automatically. Continuous delivery means the tested result can be deployed, with the artifact sitting in a registry between the two.</p>
+<p><span class="t">00:53</span>Quick concepts. Continuous integration means every change is built and tested automatically. Continuous delivery means the tested result can be deployed, with the artifact sitting in a registry between the two.</p>
 <p><span class="t">01:05</span>Commit, then C I, lint, build, test. Then an artifact in a registry. Then C D, deploy. That artifact in the middle is the important bit. We test one thing, and we deploy that same thing.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:18</span>Slide 5: One workflow file, run on your machine</h2>
+<div class="seg"><h2><span class="t">01:19</span>Slide 5: One workflow file, run on your machine</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:18</span>The runner. A pipeline is a file in the repository. Here, a GitHub Actions workflow with a few steps. The first lints the Dockerfile.</p>
-<p><span class="t">01:26</span>A tool called act, version zero point two point ninety nine, runs the same file locally in a container, so you can test it before pushing. All the tool versions in the workflow are pinned.</p>
+<p><span class="t">01:19</span>The runner. A pipeline is a file in the repository. Here, a GitHub Actions workflow with a few steps. The first lints the Dockerfile.</p>
+<p><span class="t">01:27</span>A tool called act, version zero point two point ninety nine, runs the same file locally in a container, so you can test it before pushing. All the tool versions in the workflow are pinned.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:38</span>Slide 6: Somewhere to put the result</h2>
+<div class="seg"><h2><span class="t">01:39</span>Slide 6: Somewhere to put the result</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:38</span>A pipeline needs somewhere to put the result. So we run a registry next to the cluster. The pipeline pushes to localhost five thousand one, and nodes pull through the registry&#x27;s name inside the Docker network.</p>
+<p><span class="t">01:39</span>A pipeline needs somewhere to put the result. So we run a registry next to the cluster. The pipeline pushes to localhost five thousand one, and nodes pull through the registry&#x27;s name inside the Docker network.</p>
 <p><span class="t">01:50</span>Inside the cluster, localhost means the node itself, not your laptop. It&#x27;s a classic trap, and that&#x27;s why the second command in the lab configures the nodes.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:00</span>Lab step 1: Check what Module 6 left behind</h2>
+<div class="seg"><h2><span class="t">02:01</span>Lab step 1: Check what Module 6 left behind</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">02:00</span>Let&#x27;s check what Module six left behind.</p>
-<p><span class="t">02:09</span>The lab folder, the template, Docker, and Priya can still create service accounts, from last module&#x27;s fix. Good.</p>
+<p><span class="t">02:01</span>Let&#x27;s check what Module six left behind.</p>
+<p><span class="t">02:10</span>The lab folder, the template, Docker, and Priya can still create service accounts, from last module&#x27;s fix. Good.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:17</span>Lab step 2: Get a pipeline runner</h2>
+<div class="seg"><h2><span class="t">02:18</span>Lab step 2: Get a pipeline runner</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">02:17</span>First, the runner. I install act, version zero point two point ninety nine, with go install.</p>
-<p><span class="t">02:26</span>Act is installed. And Go decided to switch to a newer toolchain on its own, which is fine.</p>
-<p><span class="t">02:38</span>Now pull the three images the pipeline uses. A base runner image, hadolint, which lints Dockerfiles, and syft, which builds a software bill of materials. All pinned.</p>
+<p><span class="t">02:18</span>First, the runner. I install act, version zero point two point ninety nine, with go install.</p>
+<p><span class="t">02:27</span>Act is installed. And Go decided to switch to a newer toolchain on its own, which is fine.</p>
+<p><span class="t">02:39</span>Now pull the three images the pipeline uses. A base runner image, hadolint, which lints Dockerfiles, and syft, which builds a software bill of materials. All pinned.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:49</span>Lab step 3: Run a registry next to the cluster</h2>
+<div class="seg"><h2><span class="t">02:50</span>Lab step 3: Run a registry next to the cluster</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">02:49</span>Now run a registry next to the cluster. Registry version three, attached to the same Docker network as kind.</p>
-<p><span class="t">03:01</span>It answers, and the catalog is empty. Nothing pushed yet.</p>
-<p><span class="t">03:12</span>Then tell each node how to reach it. A small config on each node, mapping localhost five thousand one to the registry container.</p>
+<p><span class="t">02:50</span>Now run a registry next to the cluster. Registry version three, attached to the same Docker network as kind.</p>
+<p><span class="t">03:02</span>It answers, and the catalog is empty. Nothing pushed yet.</p>
+<p><span class="t">03:13</span>Then tell each node how to reach it. A small config on each node, mapping localhost five thousand one to the registry container.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:20</span>Slide 7: Every new service gets all of this</h2>
+<div class="seg"><h2><span class="t">03:21</span>Slide 7: Every new service gets all of this</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">03:20</span>Now the golden path grows. Every new service gets all of this. A two line Dockerfile, a pinned non root base plus the site. The page itself, baked into the image. A smoke test. The pipeline workflow. A deploy script that applies the recorded image digest. And the Kubernetes manifest with an image placeholder.</p>
-<p><span class="t">03:39</span>And it&#x27;s written once, into the template, not once per service. That&#x27;s the whole point of a golden path.</p>
+<p><span class="t">03:21</span>Now the golden path grows. Every new service gets all of this. A two line Dockerfile, a pinned non root base plus the site. The page itself, baked into the image. A smoke test. The pipeline workflow. A deploy script that applies the recorded image digest. And the Kubernetes manifest with an image placeholder.</p>
+<p><span class="t">03:40</span>And it&#x27;s written once, into the template, not once per service. That&#x27;s the whole point of a golden path.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:45</span>Lab step 4: Teach the template about pipelines</h2>
+<div class="seg"><h2><span class="t">03:47</span>Lab step 4: Teach the template about pipelines</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">03:45</span>I add all of those to the template skeleton. The Dockerfile first. Then the test, the workflow, the deploy script.</p>
-<p><span class="t">03:56</span>Seven files in the skeleton. That&#x27;s everything a new service now starts with.</p>
+<p><span class="t">03:47</span>I add all of those to the template skeleton. The Dockerfile first. Then the test, the workflow, the deploy script.</p>
+<p><span class="t">03:58</span>Seven files in the skeleton. That&#x27;s everything a new service now starts with.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:02</span>Slide 8: Five steps, each must pass</h2>
+<div class="seg"><h2><span class="t">04:03</span>Slide 8: Five steps, each must pass</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">04:02</span>The pipeline has five steps, and each must pass. Lint. Build. Smoke test. S B O M. Push, and record the digest. A failure stops the pipeline right there. Later steps never run.</p>
+<p><span class="t">04:03</span>The pipeline has five steps, and each must pass. Lint. Build. Smoke test. S B O M. Push, and record the digest. A failure stops the pipeline right there. Later steps never run.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:14</span>Slide 9: Tag or digest?</h2>
+<div class="seg"><h2><span class="t">04:16</span>Slide 9: Tag or digest?</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">04:14</span>One idea I want you to take away. Tag, or digest? A tag is a label, like eta A P I colon a commit hash. It can be moved to different bytes. A digest is a fingerprint of the exact bytes. It can&#x27;t move.</p>
-<p><span class="t">04:28</span>So we deploy the digest. The thing we tested is the thing that runs.</p>
+<p><span class="t">04:16</span>One idea I want you to take away. Tag, or digest? A tag is a label, like eta A P I colon a commit hash. It can be moved to different bytes. A digest is a fingerprint of the exact bytes. It can&#x27;t move.</p>
+<p><span class="t">04:29</span>So we deploy the digest. The thing we tested is the thing that runs.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:32</span>Lab step 5: Create a service and put it in Git</h2>
+<div class="seg"><h2><span class="t">04:34</span>Lab step 5: Create a service and put it in Git</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">04:32</span>Now create a service from the template. Start the portal and the local git server, as before.</p>
-<p><span class="t">04:42</span>Ready after about twelve seconds.</p>
-<p><span class="t">04:52</span>Now ask for a service. Eta A P I, tells a customer when their food arrives, for the checkout team.</p>
+<p><span class="t">04:34</span>Now create a service from the template. Start the portal and the local git server, as before.</p>
+<p><span class="t">04:44</span>Ready after about twelve seconds.</p>
+<p><span class="t">04:54</span>Now ask for a service. Eta A P I, tells a customer when their food arrives, for the checkout team.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:06</span>Slide 10: Create the service, then put it in Git</h2>
+<div class="seg"><h2><span class="t">05:08</span>Slide 10: Create the service, then put it in Git</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">05:06</span>That&#x27;s what we have. The service folder with its workflow, Dockerfile, deploy script, catalog entry, manifest, page and test. And one commit. The portal is only needed to create the service. Then it&#x27;s stopped.</p>
+<p><span class="t">05:08</span>That&#x27;s what we have. The service folder with its workflow, Dockerfile, deploy script, catalog entry, manifest, page and test. And one commit. The portal is only needed to create the service. Then it&#x27;s stopped.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:19</span>Lab step 6: Run the pipeline</h2>
+<div class="seg"><h2><span class="t">05:21</span>Lab step 6: Run the pipeline</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">05:19</span>Time to run the pipeline. With act, on this machine. This is the first real run.</p>
-<p><span class="t">05:32</span>Look at each step. Lint the Dockerfile, success. Build the image. Success, and it names the image after the commit hash. The smoke test starts the image and checks what a customer would see. Pass, the page contains the service name. Pass, it contains owned by team checkout. Then the S B O M, with over twelve hundred components. And the push, by digest.</p>
+<p><span class="t">05:21</span>Time to run the pipeline. With act, on this machine. This is the first real run.</p>
+<p><span class="t">05:33</span>Look at each step. Lint the Dockerfile, success. Build the image. Success, and it names the image after the commit hash. The smoke test starts the image and checks what a customer would see. Pass, the page contains the service name. Pass, it contains owned by team checkout. Then the S B O M, with over twelve hundred components. And the push, by digest. The whole thing took six seconds, because Docker already had the base image cached. On a fresh machine the first run is slower.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:53</span>Slide 11: The first green run</h2>
+<div class="seg"><h2><span class="t">06:01</span>Slide 11: The first green run</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">05:53</span>That&#x27;s the first green run on a slide. Lint, build, smoke test, S B O M, push. Job succeeded, pipeline took six seconds. A thing to remember. It&#x27;s fast because the base image was cached.</p>
+<p><span class="t">06:01</span>That&#x27;s the first green run on a slide. Lint, build, smoke test, S B O M, push. Job succeeded, pipeline took six seconds. A thing to remember. It&#x27;s fast because the base image was cached.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:07</span>Lab step 7: Look at what the pipeline left behind</h2>
+<div class="seg"><h2><span class="t">06:15</span>Lab step 7: Look at what the pipeline left behind</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">06:07</span>Let&#x27;s look at what the pipeline left behind.</p>
-<p><span class="t">06:15</span>Three things. The image file, which records the digest reference to deploy. The registry, with exactly one tag, the commit hash. And the S B O M. A CycloneDX document, with twelve hundred and eighty two components.</p>
+<p><span class="t">06:15</span>Let&#x27;s look at what the pipeline left behind.</p>
+<p><span class="t">06:23</span>Three things. The image file, which records the digest reference to deploy. The registry, with exactly one tag, the commit hash. And the S B O M. A CycloneDX document, with twelve hundred and eighty two components.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:30</span>Slide 12: What the pipeline left behind</h2>
+<div class="seg"><h2><span class="t">06:37</span>Slide 12: What the pipeline left behind</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">06:30</span>That&#x27;s the pipeline&#x27;s output. A file with the digest to deploy. A registry with one tag. And an S B O M, a list of everything inside the image. A bill of materials. Matching it against known vulnerabilities comes later, in Module twelve.</p>
+<p><span class="t">06:37</span>That&#x27;s the pipeline&#x27;s output. A file with the digest to deploy. A registry with one tag. And an S B O M, a list of everything inside the image. A bill of materials. Matching it against known vulnerabilities comes later, in Module twelve.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:45</span>Lab step 8: Break it on purpose: a failing test</h2>
+<div class="seg"><h2><span class="t">06:53</span>Lab step 8: Break it on purpose: a failing test</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">06:45</span>Now break it on purpose. Priya makes a small tidy up change, and by accident deletes the line that says who owns the service. Then pushes.</p>
-<p><span class="t">06:59</span>Lint passes, build passes, and then the smoke test. Fail. The home page is missing the text owned by team checkout. The pipeline stops there. S B O M and push never ran.</p>
-<p><span class="t">07:13</span>And the registry still has only the first tag. Unchanged. Then I reset the repository to the good commit.</p>
+<p><span class="t">06:53</span>Now break it on purpose. Priya makes a small tidy up change, and by accident deletes the line that says who owns the service. Then pushes.</p>
+<p><span class="t">07:06</span>Lint passes, build passes, and then the smoke test. Fail. The home page is missing the text owned by team checkout. The pipeline stops there. S B O M and push never ran.</p>
+<p><span class="t">07:21</span>And the registry still has only the first tag. Unchanged. Then I reset the repository to the good commit.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:20</span>Slide 13: A failing test stops the change</h2>
+<div class="seg"><h2><span class="t">07:28</span>Slide 13: A failing test stops the change</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">07:20</span>That&#x27;s a failing test stopping a change. Priya deleted the owner line by accident. The S B O M and push never ran. And the registry tags are unchanged. A change that breaks the page can&#x27;t reach the cluster.</p>
+<p><span class="t">07:28</span>That&#x27;s a failing test stopping a change. Priya deleted the owner line by accident. The S B O M and push never ran. And the registry tags are unchanged. A change that breaks the page can&#x27;t reach the cluster.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:32</span>Lab step 9: Break it again: a policy violation</h2>
+<div class="seg"><h2><span class="t">07:40</span>Lab step 9: Break it again: a policy violation</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">07:32</span>Second break. A policy violation. Priya thinks it&#x27;s simpler to run as root, and adds user root to the Dockerfile.</p>
-<p><span class="t">07:45</span>And this time it fails even earlier. The very first step. Lint the Dockerfile. Job failed. And hadolint tells us why. D L three thousand and two. Last user should not be root. Nothing was built, tested or pushed.</p>
-<p><span class="t">08:02</span>Reset again, and the Dockerfile is back to its two safe lines.</p>
+<p><span class="t">07:40</span>Second break. A policy violation. Priya thinks it&#x27;s simpler to run as root, and adds user root to the Dockerfile.</p>
+<p><span class="t">07:52</span>And this time it fails even earlier. The very first step. Lint the Dockerfile. Job failed. And hadolint tells us why. D L three thousand and two. Last user should not be root. Nothing was built, tested or pushed.</p>
+<p><span class="t">08:10</span>Reset again, and the Dockerfile is back to its two safe lines.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:07</span>Slide 14: A policy violation stops even earlier</h2>
+<div class="seg"><h2><span class="t">08:15</span>Slide 14: A policy violation stops even earlier</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">08:07</span>Look at where that failed. The first step. Nothing was built, tested or pushed. Module one made the cluster refuse a root pod. This catches it a stage earlier, with a message that says what to change.</p>
-<p><span class="t">08:18</span>Two layers, same rule. Catch it at lint, and if it gets past, the cluster stops it.</p>
+<p><span class="t">08:15</span>Look at where that failed. The first step. Nothing was built, tested or pushed. Module one made the cluster refuse a root pod. This catches it a stage earlier, with a message that says what to change.</p>
+<p><span class="t">08:26</span>Two layers, same rule. Catch it at lint, and if it gets past, the cluster stops it.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:24</span>Lab step 10: Deploy the tested image, as Priya</h2>
+<div class="seg"><h2><span class="t">08:33</span>Lab step 10: Deploy the tested image, as Priya</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">08:24</span>Now deploy the tested image. First the pipeline again on the good commit. Then the deploy script, run as Priya, which applies the digest the pipeline recorded.</p>
-<p><span class="t">08:39</span>Green again. The deploy script applied the manifest with the recorded digest, and waited for the rollout.</p>
-<p><span class="t">08:52</span>And the service answers. The title, the name, the description, and owned by team checkout.</p>
+<p><span class="t">08:33</span>Now deploy the tested image. First the pipeline again on the good commit. Then the deploy script, run as Priya, which applies the digest the pipeline recorded.</p>
+<p><span class="t">08:48</span>Green again. The deploy script applied the manifest with the recorded digest, and waited for the rollout.</p>
+<p><span class="t">09:00</span>And the service answers. The title, the name, the description, and owned by team checkout.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:58</span>Slide 15: The tested image, by digest, as Priya</h2>
+<div class="seg"><h2><span class="t">09:06</span>Slide 15: The tested image, by digest, as Priya</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">08:58</span>That&#x27;s the deploy. The tested image, by digest, as Priya. Pipeline five seconds plus deploy two seconds, seven seconds from commit to running.</p>
-<p><span class="t">09:06</span>But I found something worth telling you. Two pipeline runs on the same commit gave two different digests. Builds are not bit for bit repeatable, and the tag moved. That&#x27;s why we deploy the digest. And the catch? Someone still has to run the deploy script. That&#x27;s the next module.</p>
+<p><span class="t">09:06</span>That&#x27;s the deploy. The tested image, by digest, as Priya. Pipeline five seconds plus deploy two seconds, seven seconds from commit to running.</p>
+<p><span class="t">09:14</span>But I found something worth telling you. Two pipeline runs on the same commit gave two different digests. Builds are not bit for bit repeatable, and the tag moved. That&#x27;s why we deploy the digest. And the catch? Someone still has to run the deploy script. That&#x27;s the next module.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:21</span>Lab step 11: Measure it, record it, clean up</h2>
+<div class="seg"><h2><span class="t">09:30</span>Lab step 11: Measure it, record it, clean up</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">09:21</span>Let&#x27;s measure and record, and clean up. First, the pod.</p>
-<p><span class="t">09:29</span>One pod, running.</p>
-<p><span class="t">09:36</span>Now update the inventory. Build and test, and artifact storage, are built. Integration and delivery goes to two of three. Eight of fourteen capabilities now built.</p>
-<p><span class="t">09:53</span>And remove the demo service, so the quota is free.</p>
+<p><span class="t">09:30</span>Let&#x27;s measure and record, and clean up. First, the pod.</p>
+<p><span class="t">09:37</span>One pod, running.</p>
+<p><span class="t">09:45</span>Now update the inventory. Build and test, and artifact storage, are built. Integration and delivery goes to two of three. Eight of fourteen capabilities now built.</p>
+<p><span class="t">10:01</span>And remove the demo service, so the quota is free.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:57</span>Slide 16: The inventory moves again</h2>
+<div class="seg"><h2><span class="t">10:05</span>Slide 16: The inventory moves again</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">09:57</span>The inventory moves again. Eight of fourteen built. Build and test, and artifact storage, are done. The next slice, by data, is deliver and verify. And lead time, from commit to running, is now seconds, compared with the days from the survey.</p>
+<p><span class="t">10:05</span>The inventory moves again. Eight of fourteen built. Build and test, and artifact storage, are done. The next slice, by data, is deliver and verify. And lead time, from commit to running, is now seconds, compared with the days from the survey.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:13</span>Slide 17: What this lab did not do</h2>
+<div class="seg"><h2><span class="t">10:21</span>Slide 17: What this lab did not do</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:13</span>Honest limits. No vulnerability scan. The S B O M lists what&#x27;s inside, and matching it to known flaws is Module twelve. And we ran locally with act, not on GitHub&#x27;s machines. The workflow is the same, but the environment is not identical.</p>
+<p><span class="t">10:21</span>Honest limits. No vulnerability scan. The S B O M lists what&#x27;s inside, and matching it to known flaws is Module twelve. And we ran locally with act, not on GitHub&#x27;s machines. The workflow is the same, but the environment is not identical.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:29</span>Slide 18: Quiz</h2>
+<div class="seg"><h2><span class="t">10:37</span>Slide 18: Quiz</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:29</span>Quiz. Why deploy an image digest instead of a tag? Because a tag can move to different bytes, and a digest can&#x27;t. Answer b.</p>
+<p><span class="t">10:37</span>Quiz. Why deploy an image digest instead of a tag? Because a tag can move to different bytes, and a digest can&#x27;t. Answer b.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:37</span>Slide 19: Module 8: GitOps and Progressive Delivery</h2>
+<div class="seg"><h2><span class="t">10:45</span>Slide 19: Module 8: GitOps and Progressive Delivery</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:37</span>That&#x27;s Module seven. A pipeline in every golden path, two deliberate failures, and a tested image deployed by digest.</p>
-<p><span class="t">10:45</span>In Module eight we replace the person who runs the deploy script, with GitOps. See you there.</p>
+<p><span class="t">10:45</span>That&#x27;s Module seven. A pipeline in every golden path, two deliberate failures, and a tested image deployed by digest.</p>
+<p><span class="t">10:52</span>In Module eight we replace the person who runs the deploy script, with GitOps. See you there.</p>
 </div></div>
 </div></body></html>

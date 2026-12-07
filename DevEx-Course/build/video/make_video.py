@@ -8,7 +8,7 @@ from piper import PiperVoice, SynthesisConfig
 M = pathlib.Path("/home/user/platform-engineering/DevEx-Course") / MODDIR
 O = WORKDIR / "v"; O.mkdir(parents=True, exist_ok=True)
 voice = PiperVoice.load(str(pathlib.Path(__file__).parent / "en_US-ryan-high.onnx")) if (pathlib.Path(__file__).parent / "en_US-ryan-high.onnx").exists() else PiperVoice.load("/tmp/claude-0/s/328153418567/scratchpad/vid/en_US-ryan-high.onnx")
-CFG = SynthesisConfig(length_scale=1.06, noise_scale=0.75, noise_w_scale=0.9)
+CFG = SynthesisConfig(length_scale=float(__import__("os").environ.get("VOICE_SCALE","1.06")), noise_scale=0.75, noise_w_scale=0.9)
 RATE = voice.config.sample_rate
 def sh(*a): subprocess.run(a, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -140,8 +140,7 @@ for si, seg in enumerate(SEQ):
             files.append(silence(odur, "outwait")); off += odur
             buf = cur_cmd + olines + [prompt_line("")]
             # comment narration
-            c = comments[bi] if bi < len(comments) - 1 else " ".join(comments[bi:])
-            if bi >= len(comments): c = ""
+            c = comments[bi] if (bi < len(comments) - 1 and bi < len(blocks) - 1) else " ".join(comments[bi:])
             if c:
                 f, d = tts(c, f"l{n}_c{bi}")
                 add_frame(buf, d + 1.2)

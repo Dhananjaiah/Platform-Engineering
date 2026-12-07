@@ -1,199 +1,199 @@
 1
-00:00:00,000 --> 00:00:10,612
+00:00:00,000 --> 00:00:10,960
 Welcome to Module fifteen. The capstone. We've built fourteen modules of parts. Today we ask the only question that really matters. D\1\n
 
 2
-00:00:11,662 --> 00:00:19,789
+00:00:12,010 --> 00:00:20,067
 Monday morning, nine o'clock. A new team starts. Loyalty\1\n
 
 3
-00:00:20,339 --> 00:00:27,804
+00:00:20,617 --> 00:00:28,500
 They haven't read this course. Marco told the C T O, they'll be live by lunch, a\1\n
 
 4
-00:00:28,854 --> 00:00:43,900
+00:00:29,550 --> 00:00:44,667
 The plan. Write a readiness review, and watch it fail. Onboard the team with one command. Ship a first service, as a developer. Ask for a database through the platform's A P I. And break something, and see the review catc\1\n
 
 5
-00:00:44,950 --> 00:00:57,953
+00:00:45,717 --> 00:00:59,440
 The test is a stranger. Someone who wasn't there. Tenancy, golden path, policy, data A P I, and a review that ties them together. If it only works for the p\1\n
 
 6
-00:00:59,003 --> 00:01:05,203
+00:01:00,490 --> 00:01:06,689
 First, meet the team and check the \1\n
 
 7
-00:01:12,143 --> 00:01:20,224
+00:01:13,629 --> 00:01:22,058
 Every plane built, except messaging, which I marked later. T\1\n
 
 8
-00:01:25,018 --> 00:01:28,768
+00:01:26,852 --> 00:01:30,626
 I \1\n
 
 9
-00:01:29,968 --> 00:01:50,820
+00:01:31,826 --> 00:01:52,874
 Ready has to be testable. Fourteen yes or no checks. About the team's space. Namespace, pod security, quota, limits, network rule, role binding. About what it can't do. Read secrets, reach neighbours, weaken its own guardrails. And about what it buil\1\n
 
 10
-00:01:51,370 --> 00:01:57,430
+00:01:53,424 --> 00:01:59,334
 One sentence each. A person or a \1\n
 
 11
-00:01:58,480 --> 00:02:06,061
+00:02:00,384 --> 00:02:08,232
 Write the review. A shell script, using only kubectl and a little Pytho\1\n
 
 12
-00:02:10,861 --> 00:02:13,253
+00:02:13,032 --> 00:02:15,389
 \1\n
 
 13
-00:02:17,953 --> 00:02:41,161
+00:02:20,089 --> 00:02:43,402
 Fail. Fail. All fourteen. Zero of fourteen checks pass, for team loyalty. And that matters. A test that has never failed has not been shown to test anything. There's a subtle thing here. The checks about what a developer cannot do would pass trivially for a team that doesn't exist, because cannot is true of nothing. So the script first chec\1\n
 
 14
-00:02:42,361 --> 00:02:51,986
+00:02:44,602 --> 00:02:54,296
 It must fail first. Zero of fourteen. A test that's never failed has not been shown to test an\1\n
 
 15
-00:02:53,036 --> 00:03:05,540
+00:02:55,346 --> 00:03:08,036
 Onboarding. One command, because it's code. A namespace, a quota, defaults, a network policy, a role binding. Module three's work p\1\n
 
 16
-00:03:06,590 --> 00:03:09,272
+00:03:09,086 --> 00:03:11,803
 \1\n
 
 17
-00:03:13,172 --> 00:03:18,745
+00:03:15,703 --> 00:03:21,426
 Five o\1\n
 
 18
-00:03:23,445 --> 00:03:27,032
+00:03:26,126 --> 00:03:29,621
 \1\n
 
 19
-00:03:31,341 --> 00:03:34,034
+00:03:33,930 --> 00:03:36,797
 \1\n
 
 20
-00:03:35,234 --> 00:03:44,917
+00:03:37,997 --> 00:03:47,552
 Ten of fourteen after onboarding. The platform has done its half. The platform owns the space. The team owns \1\n
 
 21
-00:03:45,967 --> 00:04:00,862
+00:03:48,602 --> 00:04:03,498
 Now the first service. Sam, on the loyalty team, does what every developer does first. Kubectl create deployment, nginx latest. Refused. Not from an approved source. T\1\n
 
 22
-00:04:01,912 --> 00:04:06,940
+00:04:04,548 --> 00:04:09,215
 Let's do \1\n
 
 23
-00:04:13,285 --> 00:04:20,100
+00:04:15,561 --> 00:04:22,666
 A warning from pod security, and then refused. Th\1\n
 
 24
-00:04:26,000 --> 00:04:36,043
+00:04:28,566 --> 00:04:38,319
 Now the golden path version. A deployment and a service, non root, limits, probe, a pi\1\n
 
 25
-00:04:41,094 --> 00:04:44,647
+00:04:43,370 --> 00:04:46,865
 \1\n
 
 26
-00:04:50,967 --> 00:04:55,553
-\1\n
+00:04:53,185 --> 00:05:03,959
+Welcome to nginx. A real answer from a real service. Now the review. Twelve of fourteen. The two that fail are ab\1\n
 
 27
-00:04:56,753 --> 00:05:07,945
+00:05:05,159 --> 00:05:16,444
 The golden path version, and a real answer. Non root, limits, probe, pinned image, two replicas. Twelve of \1\n
 
 28
-00:05:08,995 --> 00:05:18,910
+00:05:17,494 --> 00:05:27,896
 Data. Seven lines of YAML. The platform makes the database, the service and the credentials. And the password is\1\n
 
 29
-00:05:19,960 --> 00:05:24,221
+00:05:28,946 --> 00:05:33,300
 \1\n
 
 30
-00:05:30,681 --> 00:05:33,316
+00:05:39,760 --> 00:05:42,593
 \1\n
 
 31
-00:05:38,016 --> 00:05:48,872
+00:05:47,293 --> 00:05:58,160
 Now the review. Every check, one by one. Namespace, pod security, quota, limits, netwo\1\n
 
 32
-00:05:53,466 --> 00:05:57,448
+00:06:02,754 --> 00:06:06,655
 \1\n
 
 33
-00:05:58,648 --> 00:06:13,277
+00:06:07,855 --> 00:06:22,855
 Fourteen of fourteen, with nobody's help. Onboarded after two seconds. First service ready after seven. All fourteen checks green after fifteen. Machine time only. A person writing the YAML tak\1\n
 
 34
-00:06:14,327 --> 00:06:23,382
+00:06:23,905 --> 00:06:33,204
 But does the review notice when something breaks? An administrator deletes the wrong quota. A developer tries to d\1\n
 
 35
-00:06:24,432 --> 00:06:28,136
+00:06:34,254 --> 00:06:38,132
 \1\n
 
 36
-00:06:33,876 --> 00:06:39,356
+00:06:43,872 --> 00:06:49,526
 Deleted, and the revie\1\n
 
 37
-00:06:46,150 --> 00:06:52,989
+00:06:56,321 --> 00:07:03,379
 Now Sam, the developer, tries to delete the netw\1\n
 
 38
-00:06:57,640 --> 00:07:06,440
+00:07:08,031 --> 00:07:17,087
 Repair. The same onboarding command. And fourteen of fourteen. The review names the e\1\n
 
 39
-00:07:07,640 --> 00:07:16,522
+00:07:18,287 --> 00:07:27,749
 Caught, refused, repaired. The review names the exact check. The developer can't weaken a guardrail. \1\n
 
 40
-00:07:17,572 --> 00:07:20,358
+00:07:28,799 --> 00:07:31,481
 \1\n
 
 41
-00:07:23,398 --> 00:07:25,279
+00:07:34,521 --> 00:07:36,390
 \1\n
 
 42
-00:07:32,759 --> 00:07:37,206
+00:07:43,870 --> 00:07:48,467
 Now record it in\1\n
 
 43
-00:07:43,186 --> 00:07:59,521
+00:07:54,447 --> 00:08:10,585
 And the open list, what is still open. The network policy accepted but not enforced. Old databases keep derived passwords. No secret manager, single sign on, or image signature checks. Sy\1\n
 
 44
-00:08:04,058 --> 00:08:05,893
+00:08:15,122 --> 00:08:16,968
 \1\n
 
 45
-00:08:07,093 --> 00:08:26,284
+00:08:18,168 --> 00:08:37,545
 A good capstone lists its gaps. Network policy accepted but not enforced. Old databases with derived passwords. No secret manager, no single sign on, no image signature checks. Synthetic data. Messaging later. These are what earlier modules said they \1\n
 
 46
-00:08:27,334 --> 00:08:41,440
+00:08:38,595 --> 00:08:52,644
 The whole platform. Developer control, four of four. Integration and delivery, three of three. Monitoring, one of one. Security, two of two. Resource, three of\1\n
 
 47
-00:08:42,490 --> 00:08:55,702
+00:08:53,694 --> 00:09:06,964
 Honest limits. A teaching platform. The network plugin didn't enforce policy, there's no secret manager, no single sign on. Machine time, not human \1\n
 
 48
-00:08:56,752 --> 00:09:04,740
+00:09:08,014 --> 00:09:15,874
 Quiz. Why must a readiness review fail before it passes? Because a \1\n
 
 49
-00:09:05,790 --> 00:09:12,686
+00:09:16,924 --> 00:09:23,460
 That's the capstone. A new team, onboarded\1\n
 
 50
-00:09:13,236 --> 00:09:20,190
+00:09:24,010 --> 00:09:30,883
 In Module sixteen, the last one, we turn all of \1\n

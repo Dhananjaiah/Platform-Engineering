@@ -1,26 +1,26 @@
 00:00  Slide 1: DevEx Fundamentals: Measure Before You Build
-00:30  Slide 2: “Are developers actually faster?”
+00:29  Slide 2: “Are developers actually faster?”
 00:57  Slide 3: What you will do in this module
 01:27  Slide 4: Measure the system, not the people
 02:00  Slide 5: Five software delivery metrics
 02:30  Slide 6: What each metric actually measures
-03:18  Slide 7: Two timestamps and two flags
+03:17  Slide 7: Two timestamps and two flags
 03:44  Lab step 1: Check what Module 1 left behind
-04:10  Lab step 2: Set up a deploy ledger and a source repo
+04:11  Lab step 2: Set up a deploy ledger and a source repo
 04:53  Lab step 3: Ship four normal changes
-05:38  Lab step 4: Break a deploy on purpose, then recover
-06:24  Slide 8: A bad deploy that did not hurt users
-06:54  Lab step 5: Compute the five DORA metrics
-07:29  Slide 9: Three dimensions of developer experience
-08:07  Slide 10: Five dimensions — never one metric alone
-08:26  Slide 11: Which framework answers which question?
-08:47  Slide 12: Numbers say what ; developers say why
-09:20  Slide 13: Ask about friction, not satisfaction
-09:54  Lab step 6: Collect friction data from developers
-10:58  Slide 14: Breadth × depth ÷ effort
-11:20  Lab step 7: Turn friction into a prioritised backlog
-11:46  Slide 15: What to refuse to measure
-12:16  Lab step 8: Save the scorecard in the cluster
-12:49  Slide 16: The scorecard, next to the baseline
-13:00  Slide 17: Quiz
-13:21  Slide 18: Module 3: Platform Architecture
+05:39  Lab step 4: Break a deploy on purpose, then recover
+06:25  Slide 8: A bad deploy that did not hurt users
+06:55  Lab step 5: Compute the five DORA metrics
+07:43  Slide 9: Three dimensions of developer experience
+08:22  Slide 10: Five dimensions — never one metric alone
+08:41  Slide 11: Which framework answers which question?
+09:02  Slide 12: Numbers say what ; developers say why
+09:35  Slide 13: Ask about friction, not satisfaction
+10:09  Lab step 6: Collect friction data from developers
+11:12  Slide 14: Breadth × depth ÷ effort
+11:35  Lab step 7: Turn friction into a prioritised backlog
+12:01  Slide 15: What to refuse to measure
+12:31  Lab step 8: Save the scorecard in the cluster
+13:03  Slide 16: The scorecard, next to the baseline
+13:14  Slide 17: Quiz
+13:35  Slide 18: Module 3: Platform Architecture

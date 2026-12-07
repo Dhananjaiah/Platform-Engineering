@@ -1,30 +1,30 @@
 00:00  Slide 1: Platform Architecture and Reference Design
 00:23  Slide 2: A new team, a ticket, three days
-00:54  Slide 3: What you will do in this module
-01:20  Slide 4: What is a platform?
-01:51  Slide 5: The five planes
-02:21  Slide 6: What lives where
-02:56  Slide 7: 13 platform capability domains
-03:26  Lab step 1: Check what Modules 1 and 2 left behind
-03:52  Lab step 2: Write the capability inventory
-04:26  Slide 8: Our inventory: 3 of 14 built on day one
-04:51  Slide 9: The thinnest viable platform (TVP)
+00:53  Slide 3: What you will do in this module
+01:19  Slide 4: What is a platform?
+01:50  Slide 5: The five planes
+02:20  Slide 6: What lives where
+02:57  Slide 7: 13 platform capability domains
+03:25  Lab step 1: Check what Modules 1 and 2 left behind
+03:51  Lab step 2: Write the capability inventory
+04:25  Slide 8: Our inventory: 3 of 14 built on day one
+04:50  Slide 9: The thinnest viable platform (TVP)
 05:17  Lab step 3: Choose the thinnest viable platform from data
-05:49  Slide 10: Let the survey choose the next slice
-06:11  Lab step 4: Record the decision as an ADR
-06:40  Slide 11: Many teams, one cluster: five guardrails
-07:12  Slide 12: One command replaces the ticket
+05:48  Slide 10: Let the survey choose the next slice
+06:10  Lab step 4: Record the decision as an ADR
+06:39  Slide 11: Many teams, one cluster: five guardrails
+07:11  Slide 12: One command replaces the ticket
 07:31  Lab step 5: Build team onboarding as code
-08:13  Lab step 6: Deploy the checkout team's first service
+08:12  Lab step 6: Deploy the checkout team's first service
 08:45  Lab step 7: Test the guardrails: quota and defaults
 09:35  Slide 13: The quota says no — precisely
-09:55  Lab step 8: Test access control — and find a gap
-10:23  Slide 14: Built-in roles are not a security design
-10:52  Lab step 9: Close the gap with a purpose-built role
-11:19  Lab step 10: Test whether the network policy is actually enforced
-11:56  Slide 15: An accepted policy is not an enforced policy
-12:26  Lab step 11: Map the cluster back onto the five planes and record the architecture
-13:15  Slide 16: Ask the cluster what the platform is
-13:28  Slide 17: CNCF Platform Engineering Maturity Model
-13:50  Slide 18: Quiz
-14:05  Slide 19: Module 4: Infrastructure Foundations
+09:56  Lab step 8: Test access control — and find a gap
+10:32  Slide 14: Built-in roles are not a security design
+11:01  Lab step 9: Close the gap with a purpose-built role
+11:28  Lab step 10: Test whether the network policy is actually enforced
+12:04  Slide 15: An accepted policy is not an enforced policy
+12:35  Lab step 11: Map the cluster back onto the five planes and record the architecture
+13:24  Slide 16: Ask the cluster what the platform is
+13:37  Slide 17: CNCF Platform Engineering Maturity Model
+14:00  Slide 18: Quiz
+14:15  Slide 19: Module 4: Infrastructure Foundations

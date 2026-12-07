@@ -1,203 +1,203 @@
 1
-00:00:00,000 --> 00:00:06,014
+00:00:00,000 --> 00:00:06,002
 Welcome to Module eleven. Observabi\1\n
 
 2
-00:00:07,064 --> 00:00:13,751
+00:00:07,052 --> 00:00:13,600
 Tuesday afternoon, twenty past three. Priy\1\n
 
 3
-00:00:14,301 --> 00:00:23,659
+00:00:14,150 --> 00:00:23,589
 Today, the first sign of trouble would be a customer tweeting about it. We can do better. We want the platfor\1\n
 
 4
-00:00:24,709 --> 00:00:45,050
+00:00:24,639 --> 00:00:45,502
 The plan. Deploy a service that explains itself, with metrics and structured logs. Install Prometheus and Alertmanager. Ask the three questions you should ask of any service. Write an S L O, and an alert that watches how fast the error budget is being spent. Then ship a bad release on pu\1\n
 
 5
-00:00:46,100 --> 00:01:02,191
+00:00:46,552 --> 00:01:02,446
 A distinction worth knowing. Monitoring tells you it's broken. Observability tells you why. Metrics are numbers over time. Cheap, fast, good for alerts. Logs are the detailed story of individual requests\1\n
 
 6
-00:01:03,241 --> 00:01:07,084
+00:01:03,496 --> 00:01:07,444
 Check t\1\n
 
 7
-00:01:13,470 --> 00:01:21,190
+00:01:13,830 --> 00:01:21,840
 Registry answers. Cart A P I and cart D B are the only things runn\1\n
 
 8
-00:01:25,185 --> 00:01:26,009
+00:01:25,835 --> 00:01:26,636
 \1\n
 
 9
-00:01:27,209 --> 00:01:42,395
+00:01:27,836 --> 00:01:42,824
 Here's what observable by default means. The service explains itself. A slash metrics endpoint with counts by path and status, and how long requests took. And one J\1\n
 
 10
-00:01:43,445 --> 00:01:55,484
+00:01:43,874 --> 00:01:55,449
 One log line, built to be searched. A timestamp, a level, a message, a request I D, the path, the status code. Structured, \1\n
 
 11
-00:01:56,534 --> 00:02:03,198
+00:01:56,499 --> 00:02:03,106
 I write the service. About sixty lines of\1\n
 
 12
-00:02:08,078 --> 00:02:09,100
+00:02:07,986 --> 00:02:09,054
 \1\n
 
 13
-00:02:16,180 --> 00:02:21,579
+00:02:16,134 --> 00:02:21,567
 Build it, push it \1\n
 
 14
-00:02:27,479 --> 00:02:29,743
+00:02:27,467 --> 00:02:29,650
 \1\n
 
 15
-00:02:35,963 --> 00:02:39,237
+00:02:35,870 --> 00:02:39,155
 \1\n
 
 16
-00:02:40,437 --> 00:02:52,941
+00:02:40,355 --> 00:02:52,674
 Now Prometheus. It asks the service, every few seconds. Prometheus scrapes the metrics endpoint, evaluates rules and alerts, and\1\n
 
 17
-00:02:53,991 --> 00:03:00,353
+00:02:53,724 --> 00:02:59,958
 A little tool first.\1\n
 
 18
-00:03:05,233 --> 00:03:06,289
+00:03:04,838 --> 00:03:05,790
 \1\n
 
 19
-00:03:12,109 --> 00:03:24,358
+00:03:11,610 --> 00:03:23,534
 Now install Prometheus itself, in its own namespace, with restricted pod security like everything else. It discovers the pods\1\n
 
 20
-00:03:25,558 --> 00:03:37,052
+00:03:24,734 --> 00:03:36,274
 Both pods found and healthy. A one means the last scrape worked. And notice, the labels came along for free, \1\n
 
 21
-00:03:38,102 --> 00:03:51,836
+00:03:37,324 --> 00:03:50,594
 Three questions for any service. Rate. How many requests per second? Errors. What share of them fail? Duration. How long do they take? Rate, errors, duration. It's ca\1\n
 
 22
-00:03:52,886 --> 00:04:04,009
+00:03:51,644 --> 00:04:02,616
 I need traffic. So I add a small load generator, and wait a minute for numbers to build up. Then ask the three questions. Im\1\n
 
 23
-00:04:09,609 --> 00:04:21,985
+00:04:08,216 --> 00:04:20,778
 About seven requests per second, all two hundreds, none returning five hundreds. The share failing is zero. And the ninety fifth percentile lat\1\n
 
 24
-00:04:23,185 --> 00:04:34,400
+00:04:21,978 --> 00:04:33,483
 That's a healthy service in numbers. About seven requests per second, none failing. Ninety five percent of requests finish within about for\1\n
 
 25
-00:04:35,450 --> 00:04:48,314
+00:04:34,533 --> 00:04:47,258
 Now say what good means, in one sentence. The S L I is the measurement. The share of eta requests that succeed. The S L O is the target. Ninety nine p\1\n
 
 26
-00:04:48,864 --> 00:04:54,820
+00:04:47,808 --> 00:04:53,787
 It's a nice reframing. Failure isn't a \1\n
 
 27
-00:04:55,870 --> 00:05:06,307
+00:04:54,837 --> 00:05:05,181
 Burn rate is how fast the budget is being spent. The failure ratio divided by the allowed ratio. We alert when the burn ra\1\n
 
 28
-00:05:06,857 --> 00:05:21,474
+00:05:05,731 --> 00:05:20,255
 Fourteen point four means a whole month's budget would be gone in about two days. Two windows, because the long one says it's real, and the short one says it's still happening. In the lab the windows are t\1\n
 
 29
-00:05:22,524 --> 00:05:36,665
+00:05:21,305 --> 00:05:35,052
 And an alert is worthless if nobody reads it. Alertmanager receives alerts and decides who hears. Here, a route, a pager receiver, and a webhook to a small receiver that prints\1\n
 
 30
-00:05:37,715 --> 00:05:44,345
+00:05:36,102 --> 00:05:42,626
 I write the S L O rule, the alert, and the routing. T\1\n
 
 31
-00:05:50,025 --> 00:05:59,150
+00:05:48,306 --> 00:05:57,734
 Everything's rolled out. Prometheus, Alertmanager, and the receiver. And no alerts\1\n
 
 32
-00:06:00,350 --> 00:06:15,664
+00:05:58,934 --> 00:06:14,387
 Now the incident. Priya ships a bad release. At time zero, it starts failing thirty percent of eta requests. At a hundred and four seconds, the alert is firing in Prometheus. At a hundred and eight, \1\n
 
 33
-00:06:16,214 --> 00:06:20,173
+00:06:14,937 --> 00:06:18,919
 T\1\n
 
 34
-00:06:21,223 --> 00:06:29,779
+00:06:19,969 --> 00:06:28,839
 Let's do it. Priya releases a change with a bug that fails thirty percent of\1\n
 
 35
-00:06:35,219 --> 00:06:50,242
+00:06:34,279 --> 00:06:49,372
 Time zero, the release. And then we wait. A hundred and four seconds in, the alert is firing in Prometheus. Four seconds after that, the pager received it. And here's what it said, and the failure\1\n
 
 36
-00:06:51,442 --> 00:07:07,627
+00:06:50,572 --> 00:07:06,652
 What the pager said. A message with the facts. Which alert, how serious, and what it means in plain words. Error budget fast burn, severity page, eta A P I is using its error budget fourteen times too fa\1\n
 
 37
-00:07:08,677 --> 00:07:13,390
+00:07:07,702 --> 00:07:12,636
 Now fin\1\n
 
 38
-00:07:18,910 --> 00:07:32,343
-The metric points at slash eta. Now the logs, summarised by path and status. The home page, all two hundreds. Eta, a few hundred two hundreds, and a\1\n
+00:07:18,156 --> 00:07:40,203
+The metric points at slash eta. Now the logs, summarised by path and status. The home page, all two hundreds. Eta, a few hundred two hundreds, and a hundred and thirty three five hundreds. The failures are only on eta. And one failing request, with its request I D, shows the full log line, so \1\n
 
 39
-00:07:33,543 --> 00:07:47,127
+00:07:41,403 --> 00:07:55,091
 That's metrics saying what, and logs saying why. The metric pointed at slash eta. The logs, summarised by path and status, show five hundreds only on sl\1\n
 
 40
-00:07:48,177 --> 00:07:53,448
+00:07:56,141 --> 00:08:01,586
 Recovery. Priya rolls the \1\n
 
 41
-00:07:59,048 --> 00:08:09,369
+00:08:07,186 --> 00:08:17,380
 Rolled back. And the alert cleared about thirty four seconds later, and the pager was told it's resolved. The pager's\1\n
 
 42
-00:08:10,569 --> 00:08:20,925
+00:08:18,580 --> 00:08:28,948
 Roll back, and the page ends. About thirty four seconds until the alert cleared, then the pager is told it'\1\n
 
 43
-00:08:21,975 --> 00:08:38,403
+00:08:29,998 --> 00:08:46,681
 What did the incident cost? Thirteen point seven one. That's failures, divided by the failures the target allowed. A value of one means the budget is spent. This is far past one. Which is exactly the kind of number that sho\1\n
 
 44
-00:08:39,453 --> 00:08:42,298
+00:08:47,731 --> 00:08:50,889
 \1\n
 
 45
-00:08:47,658 --> 00:08:56,156
+00:08:56,249 --> 00:09:05,073
 Monitoring and logging goes to one of one. And the record names \1\n
 
 46
-00:09:03,636 --> 00:09:06,539
+00:09:12,553 --> 00:09:15,269
 \1\n
 
 47
-00:09:07,739 --> 00:09:15,622
+00:09:16,469 --> 00:09:24,364
 The inventory moves again. Monitoring and logging reaches one of one. The p\1\n
 
 48
-00:09:16,672 --> 00:09:31,556
+00:09:25,414 --> 00:09:40,902
 Honest limits. Synthetic traffic. Real traffic is noisier and needs tuned thresholds. Scaled windows. Thirty seconds and two minutes, not five minutes and an hour. And just metr\1\n
 
 49
-00:09:32,606 --> 00:09:36,936
+00:09:41,952 --> 00:09:46,143
 Quiz. \1\n
 
 50
-00:09:37,986 --> 00:09:47,170
+00:09:47,193 --> 00:09:56,435
 That's Module eleven. A service that explains itself, an S L O, an alert that fi\1\n
 
 51
-00:09:47,720 --> 00:09:55,777
+00:09:56,985 --> 00:10:04,961
 In Module twelve we close the gaps that the labs kept finding.\1\n
