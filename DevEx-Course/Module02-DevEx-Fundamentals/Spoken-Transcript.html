@@ -12,177 +12,183 @@ header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32p
 <div class="seg"><h2><span class="t">00:00</span>Slide 1: DevEx Fundamentals: Measure Before You Build</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:00</span>Welcome back. In Module one we built a platform, and we saw that it felt faster. Priya went from seventy three lines of YAML to four values.</p>
-<p><span class="t">00:09</span>But here&#x27;s the uncomfortable question. How do you know? Feelings don&#x27;t survive a budget meeting. So this module is about measurement. What should a platform team measure, and just as important, what should it refuse to measure?</p>
-<p><span class="t">00:20</span>We&#x27;ll cover D O R A, the DevEx framework, and SPACE. And then we&#x27;ll do it for real, on our cluster, with a friction audit of Fastbite.</p>
+<p><span class="t">00:00</span>Welcome back. In Module one you met Priya. You saw seven tickets and seventy three lines of YAML standing between her and her first deploy, and we built a first golden path that made it feel much faster.</p>
+<p><span class="t">00:12</span>But here&#x27;s an uncomfortable question. How do you know it&#x27;s faster? Feelings don&#x27;t survive a budget meeting. So this module is about measurement. What should a platform team measure, and just as important, what should it refuse to measure?</p>
+<p><span class="t">00:26</span>We&#x27;ll learn three frameworks, called D O R A, DevEx and SPACE. I&#x27;ll explain each one from scratch. Then we&#x27;ll do it for real, on our cluster. We&#x27;ll measure some deployments, and run a friction survey of Fastbite developers.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:29</span>Slide 2: “Are developers actually faster?”</h2>
+<div class="seg"><h2><span class="t">00:41</span>Slide 2: “Are developers actually faster?”</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:29</span>It&#x27;s Wednesday morning. The engineering director stops Marco in the corridor and asks a fair question. Are developers actually faster since the golden path launched?</p>
-<p><span class="t">00:39</span>Marco has a feeling. Yes. He has no evidence. And you know how that goes in a budget meeting. So he asks Priya, who still has fresh eyes, to help build the simplest honest measurement system they can.</p>
-<p><span class="t">00:50</span>Keep that phrase in mind. Simplest, and honest. We&#x27;re not building a giant dashboard.</p>
+<p><span class="t">00:41</span>It&#x27;s Wednesday morning. The engineering director stops Marco in the corridor. Remember Marco, he&#x27;s our platform engineer. And the director asks a fair question. Are developers actually faster since the golden path launched?</p>
+<p><span class="t">00:54</span>Marco has a feeling. Yes. But he has no evidence. And you know how that goes in a budget meeting. So he asks Priya, who still has fresh eyes, to help him build the simplest honest measurement system they can.</p>
+<p><span class="t">01:07</span>Keep that phrase in mind. Simplest, and honest. We&#x27;re not building a giant dashboard. We&#x27;re building something small that you can fully understand.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:57</span>Slide 3: What you will do in this module</h2>
+<div class="seg"><h2><span class="t">01:16</span>Slide 3: What you will do in this module</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:57</span>Here&#x27;s the plan. We&#x27;ll learn the five D O R A metrics as they&#x27;re defined today, because the older material you&#x27;ll find online is out of date. We&#x27;ll learn the DevEx framework, with three dimensions, and SPACE, with five.</p>
-<p><span class="t">01:09</span>Then we measure real deployments on your cluster. A normal deploy, a failed deploy, and a rollback. We run a developer friction survey and rank what we find. And we save a scorecard right next to the Module one baseline.</p>
-<p><span class="t">01:21</span>The only prerequisite is the Fastbite platform cluster from last time.</p>
+<p><span class="t">01:16</span>Here&#x27;s the plan, in plain steps. First we learn the five D O R A metrics, as they&#x27;re defined today. The older material you&#x27;ll find online is out of date, and I&#x27;ll show you how. Then we learn two more frameworks, DevEx and SPACE, that cover the human side.</p>
+<p><span class="t">01:31</span>Then we measure real deployments on your cluster. A normal deploy, a failed deploy, and a rollback. Next we run a developer survey about friction, and rank what we find. And we save a scorecard right next to the baseline from Module one.</p>
+<p><span class="t">01:45</span>Friction, by the way, just means anything that slows a developer down or breaks their focus. Waiting for a pipeline is friction. Hunting for documentation is friction.</p>
+<p><span class="t">01:56</span>The only prerequisite is the Fastbite platform cluster from last time.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:27</span>Slide 4: Measure the system, not the people</h2>
+<div class="seg"><h2><span class="t">02:01</span>Slide 4: Measure the system, not the people</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:27</span>Before any metric, a principle. Measure the system, not the people.</p>
-<p><span class="t">01:31</span>Good questions sound like this. How long does a change wait before it reaches users? What breaks when we ship, and how fast do we recover? Where do developers lose time and focus?</p>
-<p><span class="t">01:42</span>Bad questions sound like this. Who writes the most code? Who has the most commits? Who&#x27;s the slowest developer?</p>
-<p><span class="t">01:48</span>I&#x27;ll be blunt about why. Platform teams improve systems. The moment you rank individuals, people stop telling you the truth, and honest data is the only thing that makes any of this work.</p>
+<p><span class="t">02:01</span>Before any metric, a principle. Measure the system, not the people.</p>
+<p><span class="t">02:06</span>Good questions sound like this. How long does a change wait before it reaches users? What breaks when we ship, and how fast do we recover? Where do developers lose time and focus?</p>
+<p><span class="t">02:17</span>Bad questions sound like this. Who writes the most code? Who has the most commits? Who&#x27;s the slowest developer?</p>
+<p><span class="t">02:24</span>I&#x27;ll be blunt about why. Platform teams improve systems. The moment you rank individuals, people stop telling you the truth, and honest data is the only thing that makes any of this work.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:00</span>Slide 5: Five software delivery metrics</h2>
+<div class="seg"><h2><span class="t">02:35</span>Slide 5: Five software delivery metrics</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">02:00</span>Now D O R A. If you learned it a few years ago, you learned four key metrics. That&#x27;s out of date. The current model has five, in two groups.</p>
-<p><span class="t">02:08</span>Throughput has three. Change lead time, deployment frequency, and failed deployment recovery time. Instability has two. Change fail rate, and a newer one, deployment rework rate.</p>
-<p><span class="t">02:19</span>I&#x27;m taking this from the D O R A site itself, page updated in January twenty twenty six. If you see four keys in a blog post, that blog post is old.</p>
+<p><span class="t">02:35</span>Now D O R A. First, what is it? D O R A stands for DevOps Research and Assessment. It&#x27;s a long running research programme, run by Google Cloud. For years it has studied how software teams deliver, and which habits go along with good results. When people talk about the key metrics of software delivery, this is usually where they come from.</p>
+<p><span class="t">02:56</span>If you learned this a few years ago, you learned four key metrics. That&#x27;s out of date. The current model has five, in two groups.</p>
+<p><span class="t">03:04</span>The first group is throughput. That means, how fast and how often do changes reach users? It has three metrics. Change lead time, deployment frequency, and failed deployment recovery time. The second group is instability. That means, how often do changes go wrong? It has two. Change fail rate, and a newer one, deployment rework rate.</p>
+<p><span class="t">03:25</span>I&#x27;m taking this from the D O R A site itself, page updated in January twenty twenty six. If you see four keys in a blog post, that blog post is old.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:30</span>Slide 6: What each metric actually measures</h2>
+<div class="seg"><h2><span class="t">03:36</span>Slide 6: What each metric actually measures</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">02:30</span>Let me say what each one actually measures, because people are loose with these.</p>
-<p><span class="t">02:34</span>Change lead time. From the change being committed to version control, to it running in production. Deployment frequency. How many deployments over a period, or the time between them. Failed deployment recovery time. How long to recover from a deployment that failed and needed immediate intervention.</p>
-<p><span class="t">02:52</span>Change fail rate. What fraction of deployments needed immediate intervention, like a rollback or a hotfix. And deployment rework rate. What fraction of deployments were unplanned, made only because something went wrong.</p>
-<p><span class="t">03:06</span>That last one is the subtle one. A rollback is a deployment, but it&#x27;s an unplanned one. It exists only because of a failure. So it counts as rework. We&#x27;ll see that in the lab.</p>
+<p><span class="t">03:36</span>Let me say what each one actually measures, because people are loose with these. I&#x27;ll use a tiny example for each.</p>
+<p><span class="t">03:43</span>Change lead time. From the change being committed to version control, to it running in production. If you commit at nine, and it&#x27;s live at nine fifteen, your lead time is fifteen minutes. Deployment frequency. How many deployments over a period, or the time between them. Failed deployment recovery time. If a deployment breaks things and needs fixing straight away, how long until it&#x27;s recovered?</p>
+<p><span class="t">04:08</span>Change fail rate. What fraction of deployments needed immediate intervention, like a rollback or a hotfix. If one deployment in ten needed a rollback, your fail rate is ten percent. And deployment rework rate. What fraction of deployments were unplanned, made only because something went wrong.</p>
+<p><span class="t">04:27</span>That last one is the subtle one. A rollback is a deployment, but it&#x27;s an unplanned one. It exists only because of a failure. So it counts as rework. We&#x27;ll see that in the lab.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:17</span>Slide 7: Two timestamps and two flags</h2>
+<div class="seg"><h2><span class="t">04:39</span>Slide 7: Two timestamps and two flags</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">03:17</span>How do you measure this without buying a product? Two timestamps and two flags.</p>
-<p><span class="t">03:22</span>When was the change committed? When did it go live? Was it planned, and did it succeed? That&#x27;s a five column file. You can see the shape on screen, and notice the failed deploy and the rollback in the last two rows.</p>
-<p><span class="t">03:34</span>Lead time needs git and the cluster. Fail rate and rework only need the two flags. And my honest opinion is that a ledger you keep beats a dashboard nobody trusts.</p>
+<p><span class="t">04:39</span>So how do you measure this without buying a product? You need two timestamps and two flags.</p>
+<p><span class="t">04:44</span>When was the change committed? When did it go live? Was it planned, and did it succeed? Keep those in a simple log file, one line per deployment. People call that a ledger. You can see the shape on screen, and notice the failed deploy and the rollback in the last two rows.</p>
+<p><span class="t">05:00</span>Now, an honest note. In a real company, these timestamps come from your Git and C I C D systems, or from an analytics tool. We&#x27;re writing the ledger ourselves so you can see exactly where every number comes from. The calculations are the same either way.</p>
+<p><span class="t">05:15</span>And my honest opinion is that a ledger you understand beats a dashboard nobody trusts.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:44</span>Lab step 1: Check what Module 1 left behind</h2>
+<div class="seg"><h2><span class="t">05:22</span>Lab step 1: Check what Module 1 left behind</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">03:44</span>Let&#x27;s check what Module one left behind. I want to be sure the cluster is there, the menu API is running, and the baseline is saved.</p>
-<p><span class="t">03:58</span>Good. Right context, the menu API has both replicas ready, and the baseline from Module one is sitting in the cluster, seventy three lines, five objects, four inputs. We build on that.</p>
+<p><span class="t">05:22</span>Let&#x27;s start by checking what Module one left behind. I want to be sure the cluster is there, the menu A P I from Module one is running, and the baseline is still saved. If any of those is missing, go back and repeat Module one before continuing.</p>
+<p><span class="t">05:42</span>Good. Right context. The menu A P I has both copies ready, two of two. And the baseline from Module one is sitting in the cluster. Seventy three lines of YAML, five objects, four inputs. That&#x27;s our before picture, and we&#x27;re about to add an after.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:11</span>Lab step 2: Set up a deploy ledger and a source repo</h2>
+<div class="seg"><h2><span class="t">05:58</span>Lab step 2: Set up a deploy ledger and a source repo</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">04:11</span>Now I set up the ledger and a small source repo. A real git repo, because lead time needs real commit timestamps. And a CSV with the five columns we just saw.</p>
-<p><span class="t">04:27</span>That&#x27;s our empty ledger, and a second file for recoveries.</p>
-<p><span class="t">04:37</span>Next, a small helper library. Three functions. One makes a real commit and prints its hash. One reads the commit&#x27;s real timestamp. And one, called ship, deploys that commit, waits for the rollout, and appends a row to the ledger. Everything measured comes from these.</p>
+<p><span class="t">05:58</span>Now we set up the ledger. First a small source code repository. It&#x27;s a real git repo, because lead time needs real commit timestamps, and git records those for us. Then two files, in a format called C S V, comma separated values. That&#x27;s just a plain text table. One file for deployments with five columns, and one for recoveries.</p>
+<p><span class="t">06:26</span>That&#x27;s our empty ledger, and the second file for recoveries.</p>
+<p><span class="t">06:35</span>Next, a small helper file with three functions. Read the comments with me. Commit makes a real git commit and prints its short code. Commit time reads that commit&#x27;s real timestamp. And ship does the important work. It deploys a commit, waits for the rollout to finish, and then adds a row to the ledger. Everything we measure comes from these three small functions.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:53</span>Lab step 3: Ship four normal changes</h2>
+<div class="seg"><h2><span class="t">06:57</span>Lab step 3: Ship four normal changes</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">04:53</span>Time to ship four normal changes. Each one is a real commit, with a short sleep standing in for review and C I wait. Then ship it, and the ledger records it.</p>
-<p><span class="t">05:09</span>Four deploys, four rows, each with the commit time and the deploy time. Notice the gap between them is only a few seconds, because it&#x27;s a laptop. I&#x27;ll come back to that caveat at the end.</p>
-<p><span class="t">05:27</span>And the replica sets tell the same story. Revision one through five, and only the newest has desired two. The old ones are scaled to zero but kept, and that&#x27;s exactly what lets us roll back.</p>
+<p><span class="t">06:57</span>Time to ship four normal changes. Each one is a real commit. Between the commit and the deploy there&#x27;s a short sleep, which stands in for code review and C I wait. Each wait is a little longer than the last. Then ship deploys it, and the ledger records it. In this lab, ship works by changing a setting on the menu A P I deployment, which makes Kubernetes roll out a new version. It stands in for a real release.</p>
+<p><span class="t">07:28</span>Four deploys, four rows. Each row has the time of the commit and the time of the deploy. Notice the gap between the two is only a few seconds, because this is a laptop. I&#x27;ll come back to that caveat in a minute.</p>
+<p><span class="t">07:48</span>And now the Kubernetes view. Every deploy created a new revision. Revision one through five, and only the newest has desired two, meaning two running copies. The old ones are scaled to zero but kept. Hold that thought, because that&#x27;s exactly what makes a rollback possible.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:39</span>Lab step 4: Break a deploy on purpose, then recover</h2>
+<div class="seg"><h2><span class="t">08:05</span>Lab step 4: Break a deploy on purpose, then recover</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">05:39</span>Now the fun part. I&#x27;m going to break a deploy on purpose. I&#x27;ll make a commit, and then deploy it with a typo in the image tag.</p>
-<p><span class="t">05:52</span>The rollout times out. Exactly what you&#x27;d expect. The new pod can&#x27;t pull an image that doesn&#x27;t exist.</p>
-<p><span class="t">06:05</span>But look at what users see. Two old pods, still running and ready. One new pod, stuck in image pull back off. And the service still answers with H T T P two hundred. Nobody noticed.</p>
+<p><span class="t">08:05</span>Now the part I like. I&#x27;m going to break a deploy on purpose. I&#x27;ll make a commit, and then deploy it with a typo in the container image name. That means Kubernetes will try to download an image that doesn&#x27;t exist. Let&#x27;s see what happens.</p>
+<p><span class="t">08:24</span>The rollout times out. Exactly what you&#x27;d expect. The new pod can&#x27;t download an image that doesn&#x27;t exist, so it never becomes ready. The command gives up after twenty seconds, with exit code one, which means failure. And I&#x27;ve written that failed deploy into the ledger.</p>
+<p><span class="t">08:47</span>But look at what users see. Two old pods, still running and ready. One new pod, stuck in image pull back off, which is Kubernetes&#x27;s name for, I can&#x27;t download this image and I&#x27;ll keep retrying. And the service still answers with H T T P two hundred. Nobody noticed anything.</p>
+<p><span class="t">09:12</span>Now we recover. I roll back, which tells Kubernetes to return to the previous revision, and wait for it to finish. Kubernetes prints a warning there about the apply annotation. That&#x27;s only because we mixed two ways of changing the deployment. It&#x27;s harmless for this lab. Then I write down two things. When the failure started and when it recovered, for the recovery time. And a ledger row for the rollback, marked unplanned, because it&#x27;s rework. Now read the ledger. The failed deploy has succeeded set to zero. The rollback has planned set to zero and succeeded set to one. And the recovery file says it took twenty four seconds from failure to recovery.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:25</span>Slide 8: A bad deploy that did not hurt users</h2>
+<div class="seg"><h2><span class="t">09:51</span>Slide 8: A bad deploy that did not hurt users</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">06:25</span>This slide is why I like this lab. A bad deploy that did not hurt users.</p>
-<p><span class="t">06:30</span>Typo in the image tag. A new pod fails. The two old pods keep serving. We rolled back, and the whole thing recovered in twenty four seconds, with the service answering the entire time.</p>
-<p><span class="t">06:41</span>Why? Because the template from Module one sets max unavailable to zero. Kubernetes won&#x27;t take an old pod away until a new one is ready. A safety default turned a failed change into a non event. Safety defaults are part of the product.</p>
+<p><span class="t">09:51</span>This slide is why I like this lab. A bad deploy that did not hurt users.</p>
+<p><span class="t">09:56</span>Typo in the image tag. A new pod fails. The two old pods keep serving. We rolled back, and the whole thing recovered in twenty four seconds, with the service answering the entire time.</p>
+<p><span class="t">10:07</span>Why? Because the standard settings in Module one tell Kubernetes, max unavailable zero. That means it won&#x27;t take an old pod away until a new one is ready. A safety default turned a failed change into a non event. Safety defaults are part of the product a platform team builds.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:55</span>Lab step 5: Compute the five DORA metrics</h2>
+<div class="seg"><h2><span class="t">10:25</span>Lab step 5: Compute the five DORA metrics</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">06:55</span>Now we compute the five metrics. This script reads the two files and prints the D O R A numbers. It&#x27;s about twenty lines of awk, and you can read every one of them. No magic.</p>
-<p><span class="t">07:10</span>Here they are. Change lead time, median seven seconds. Deployment frequency, six deploys in forty eight seconds. Change fail rate, one of six, sixteen point seven percent. Rework rate, the same, one of six. And failed deployment recovery time, twenty four seconds, from one incident. Now, please read these with the right level of skepticism. These are laptop seconds, on a throwaway cluster, from a lab I scripted. The numbers are real but they only mean something compared with your own history, not with anyone else&#x27;s.</p>
+<p><span class="t">10:25</span>Now we compute the five metrics. This script reads the two files and prints the D O R A numbers. It&#x27;s about twenty lines of awk, which is a little text processing tool, and you can read every line. No magic. One word first. Median means the middle value when you sort them. It&#x27;s less distorted by one odd run than an average.</p>
+<p><span class="t">10:49</span>Here they are. Change lead time, median seven seconds, from the four planned, successful deploys. Deployment frequency, six deploys in forty eight seconds. Change fail rate, one of six, sixteen point seven percent. Rework rate, the same, one of six, because the rollback was unplanned. And failed deployment recovery time, twenty four seconds, from one incident. Now, please read these with the right level of skepticism. These are laptop seconds, on a throwaway cluster, from a lab I scripted. The numbers are real, but they only mean something compared with your own history, not with anyone else&#x27;s. In your company, lead time might be days, and the method is exactly the same.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:43</span>Slide 9: Three dimensions of developer experience</h2>
+<div class="seg"><h2><span class="t">11:33</span>Slide 9: Three dimensions of developer experience</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">07:43</span>D O R A tells you how the delivery system performs. It doesn&#x27;t tell you what it feels like to be a developer inside it. For that, there&#x27;s the DevEx framework, by Noda, Storey, Forsgren and Greiler.</p>
-<p><span class="t">07:55</span>Three dimensions. Feedback loops. How fast and clear are the responses to what a developer does? C I wait, test speed, review turnaround. Cognitive load. How much must a developer hold in their head? Docs, config, tooling, unclear ownership. And flow state. How often can a developer work uninterrupted? Meetings, interruptions, on call toil.</p>
-<p><span class="t">08:17</span>Notice cognitive load. That&#x27;s exactly what Module one was about.</p>
+<p><span class="t">11:33</span>D O R A tells you how the delivery system performs. It doesn&#x27;t tell you what it feels like to be a developer inside it. For that, there&#x27;s the DevEx framework, by Noda, Storey, Forsgren and Greiler.</p>
+<p><span class="t">11:46</span>It has three dimensions. Feedback loops. How fast and clear are the responses to what a developer does? C I wait, test speed, review turnaround. Cognitive load. How much must a developer hold in their head? Docs, config, tooling, unclear ownership. And flow state. How often can a developer work uninterrupted? Meetings, interruptions, on call toil.</p>
+<p><span class="t">12:09</span>Notice cognitive load. That&#x27;s exactly what Module one was about, all those decisions in Priya&#x27;s seventy three lines.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:22</span>Slide 10: Five dimensions — never one metric alone</h2>
+<div class="seg"><h2><span class="t">12:16</span>Slide 10: Five dimensions — never one metric alone</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">08:22</span>And then SPACE. Five dimensions. Satisfaction and well being. Performance. Activity. Communication and collaboration. And efficiency and flow.</p>
-<p><span class="t">08:31</span>The key message of SPACE is that productivity can&#x27;t be captured by one number. Use several metrics, in tension with each other, across at least three dimensions.</p>
+<p><span class="t">12:16</span>And then SPACE. Five dimensions. Satisfaction and well being. Performance. Activity. Communication and collaboration. And efficiency and flow.</p>
+<p><span class="t">12:26</span>The key message of SPACE is that productivity can&#x27;t be captured by one number. Use several metrics, in tension with each other, across at least three dimensions.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:41</span>Slide 11: Which framework answers which question?</h2>
+<div class="seg"><h2><span class="t">12:36</span>Slide 11: Which framework answers which question?</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">08:41</span>So which one do you use? They answer different questions.</p>
-<p><span class="t">08:44</span>D O R A asks how well the delivery system performs, and the data comes from git, C I and the cluster. DevEx asks where it feels hard and why, and the data is survey plus telemetry. SPACE is a checklist. Am I looking at enough dimensions?</p>
-<p><span class="t">08:59</span>They&#x27;re complementary, not rivals.</p>
+<p><span class="t">12:36</span>So which one do you use? They answer different questions.</p>
+<p><span class="t">12:40</span>D O R A asks how well the delivery system performs, and the data comes from git, C I and the cluster. DevEx asks where it feels hard and why, and the data is a survey plus telemetry. Telemetry just means data your systems record automatically. SPACE is a checklist. Am I looking at enough dimensions?</p>
+<p><span class="t">13:00</span>They&#x27;re complementary, not rivals.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:02</span>Slide 12: Numbers say what ; developers say why</h2>
+<div class="seg"><h2><span class="t">13:03</span>Slide 12: Numbers say what ; developers say why</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">09:02</span>Here&#x27;s the principle that ties it together. Numbers say what. Developers say why.</p>
-<p><span class="t">09:07</span>Our system data says lead time seven seconds, fail rate sixteen point seven percent, recovery twenty four seconds. Precise, but it&#x27;s silent on why a team is slow. A survey answer like writing deploy YAML is the worst part of my week is subjective, but it points straight at the cause.</p>
-<p><span class="t">09:25</span>Use both. And D O R A&#x27;s own guidance is that a baseline from conversations and a quick check is a perfectly fine start. A precise pipeline may not be worth it yet.</p>
+<p><span class="t">13:03</span>Here&#x27;s the principle that ties it together. Numbers say what. Developers say why.</p>
+<p><span class="t">13:08</span>Our system data says lead time seven seconds, fail rate sixteen point seven percent, recovery twenty four seconds. Precise, but it&#x27;s silent on why a team is slow. A survey answer like, writing deploy YAML is the worst part of my week, is subjective, but it points straight at the cause.</p>
+<p><span class="t">13:27</span>Use both. And D O R A&#x27;s own guidance is that a baseline from conversations and a quick check is a perfectly fine start. A precise pipeline may not be worth it yet.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:35</span>Slide 13: Ask about friction, not satisfaction</h2>
+<div class="seg"><h2><span class="t">13:37</span>Slide 13: Ask about friction, not satisfaction</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">09:35</span>A word on survey design, because most surveys are bad. Ask about friction, not satisfaction.</p>
-<p><span class="t">09:41</span>What works. Rate friction areas from one to five, grouped by dimension. Ask about specific parts of the week. Ask the same questions every quarter. And share the results and the actions back.</p>
-<p><span class="t">09:52</span>What fails. Are you happy? That&#x27;s vague. Long annoying forms. Never acting on the results. And tying answers to performance reviews.</p>
-<p><span class="t">10:00</span>And a note on honesty. The thirty developer survey in the lab is sample data. The method is real. Swap in your own export.</p>
+<p><span class="t">13:37</span>A word on survey design, because most surveys are bad. Ask about friction, not satisfaction.</p>
+<p><span class="t">13:44</span>What works. Rate friction areas from one to five, grouped by dimension. Ask about specific parts of the week. Ask the same questions every quarter. And share the results and the actions back.</p>
+<p><span class="t">13:56</span>What fails. Are you happy? That&#x27;s vague. Long annoying forms. Never acting on the results. And tying answers to performance reviews.</p>
+<p><span class="t">14:04</span>And a note on honesty. The thirty developer survey in the lab is sample data. I generate it with a script. The method is real. Swap in your own export.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:09</span>Lab step 6: Collect friction data from developers</h2>
+<div class="seg"><h2><span class="t">14:15</span>Lab step 6: Collect friction data from developers</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">10:09</span>Let&#x27;s collect friction data. I&#x27;m generating a file of thirty fictional developers, each rating ten friction areas from one to five. It&#x27;s seeded, so everyone gets the identical file. I&#x27;m saying it plainly, this is sample data.</p>
-<p><span class="t">10:27</span>Thirty one lines, one header and thirty developers. Real surveys replace this file.</p>
-<p><span class="t">10:39</span>Now rank the areas by average pain, and by how many people rated it four or five. Deploy YAML is on top, three point nine seven, seventy three percent of developers in pain. Then C I wait, environment setup, finding docs.</p>
-<p><span class="t">11:01</span>And grouped by the three DevEx dimensions. Cognitive load is highest, three point five nine. Feedback loops next, then flow state. Which matches the story we&#x27;ve been telling.</p>
+<p><span class="t">14:15</span>Let&#x27;s collect friction data. I&#x27;m generating a file of thirty fictional developers, each rating ten friction areas from one, no pain, to five, severe. It&#x27;s seeded, so everyone gets the identical file. I&#x27;m saying it plainly, this is sample data, made up for the lab.</p>
+<p><span class="t">14:37</span>Thirty one lines, one header and thirty developers. Here are the first few. Real surveys replace this file.</p>
+<p><span class="t">14:51</span>Now rank the areas. The first column is the average pain. The second is the percentage of developers who rated it four or five, so, the share who are really hurting. Deploy YAML is on top, three point nine seven, seventy three percent of developers in pain. Then C I wait, environment setup, finding docs.</p>
+<p><span class="t">15:18</span>And now grouped by the three DevEx dimensions. Cognitive load is highest, three point five nine. Feedback loops next, then flow state. Which matches the story we&#x27;ve been telling.</p>
 </div></div>
-<div class="seg"><h2><span class="t">11:12</span>Slide 14: Breadth × depth ÷ effort</h2>
+<div class="seg"><h2><span class="t">15:30</span>Slide 14: Breadth × depth ÷ effort</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">11:12</span>But a list of pains isn&#x27;t a backlog. You also need effort. So we prioritise with a simple score. Mean pain, times breadth, times ten, divided by effort.</p>
-<p><span class="t">11:23</span>Depth is mean pain. Breadth is the share of developers rating it four or five. Effort is the platform team&#x27;s own one to five estimate. It&#x27;s a heuristic, not a law. But it forces the conversation.</p>
+<p><span class="t">15:30</span>But a list of pains isn&#x27;t a backlog. A backlog is a ranked to do list. And to rank it, you also need effort, because something painful but cheap to fix should come first. So we use a simple score. Mean pain, times breadth, times ten, divided by effort.</p>
+<p><span class="t">15:47</span>Pain is the average rating. Breadth is the share of developers rating it four or five. Effort is the platform team&#x27;s own one to five estimate. For deploy YAML, that&#x27;s roughly three point nine seven, times point seven three, times ten, divided by one. About twenty nine. It&#x27;s a heuristic, not a law. But it forces the conversation.</p>
 </div></div>
-<div class="seg"><h2><span class="t">11:35</span>Lab step 7: Turn friction into a prioritised backlog</h2>
+<div class="seg"><h2><span class="t">16:08</span>Lab step 7: Turn friction into a prioritised backlog</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">11:35</span>Marco adds his effort estimates, and we compute the score.</p>
-<p><span class="t">11:43</span>Deploy YAML scores twenty nine point one, nearly three times the next item. It&#x27;s painful, it&#x27;s widespread, and it&#x27;s cheap to fix. Effort one. That&#x27;s why it goes first, and it&#x27;s exactly what the golden path from Module one already attacked. The data agrees with the intuition, and now you can show it.</p>
+<p><span class="t">16:08</span>Marco adds his effort estimates for each area, one cheap to five very expensive, and we compute the score.</p>
+<p><span class="t">16:20</span>Deploy YAML scores twenty nine point one, nearly three times the next item. It&#x27;s painful, it&#x27;s widespread, and it&#x27;s cheap to fix. Effort one. That&#x27;s why it goes first, and it&#x27;s exactly what the golden path from Module one already attacked. The data agrees with the intuition, and now you can show it. Next comes finding docs, then C I wait.</p>
 </div></div>
-<div class="seg"><h2><span class="t">12:01</span>Slide 15: What to refuse to measure</h2>
+<div class="seg"><h2><span class="t">16:41</span>Slide 15: What to refuse to measure</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">12:01</span>Before we save anything, let me list what to refuse to measure.</p>
-<p><span class="t">12:05</span>Lines of code, commits per person, velocity leaderboards. They measure activity, not outcomes. Metrics as targets. Once a measure becomes a goal, people optimise the number. That&#x27;s Goodhart&#x27;s law, and D O R A warns against it too. Comparing unrelated teams. Contexts differ, so compare a service with its own history. And one metric on its own. Speed without stability, or the reverse, hides the real story.</p>
+<p><span class="t">16:41</span>Before we save anything, let me list what to refuse to measure.</p>
+<p><span class="t">16:45</span>Lines of code, commits per person, velocity leaderboards. They measure activity, not outcomes. Metrics as targets. Once a measure becomes a goal, people optimise the number. That&#x27;s called Goodhart&#x27;s law, and D O R A warns against it too. Comparing unrelated teams. Contexts differ, so compare a service with its own history. And one metric on its own. Speed without stability, or the reverse, hides the real story.</p>
 </div></div>
-<div class="seg"><h2><span class="t">12:31</span>Lab step 8: Save the scorecard in the cluster</h2>
+<div class="seg"><h2><span class="t">17:13</span>Lab step 8: Save the scorecard in the cluster</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">12:31</span>Finally, we save the scorecard in the cluster, right next to the Module one baseline.</p>
-<p><span class="t">12:41</span>There they are, side by side. The baseline from Module one, and the scorecard from Module two. Lead time, deploys, fail rate, recovery time, and the top friction, deploy YAML. And the data note says the D O R A values are measured on the lab cluster while the survey is sample data. I wanted the cluster itself to carry that caveat.</p>
+<p><span class="t">17:13</span>Finally, we save the scorecard in the cluster, right next to the Module one baseline. A config map is just a small named note that lives in the cluster, so any later module can read it.</p>
+<p><span class="t">17:30</span>There they are, side by side. The baseline from Module one, and the scorecard from Module two. Lead time, number of deploys, fail rate, recovery time, and the top friction, deploy YAML. And the data note says the D O R A values were measured on the lab cluster, while the survey is sample data. I wanted the cluster itself to carry that caveat.</p>
 </div></div>
-<div class="seg"><h2><span class="t">13:03</span>Slide 16: The scorecard, next to the baseline</h2>
+<div class="seg"><h2><span class="t">17:54</span>Slide 16: The scorecard, next to the baseline</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">13:03</span>So that&#x27;s the scorecard next to the baseline. And again, these are lab scale numbers, seconds on a laptop. They&#x27;re meaningful only against your own history. In Module eleven we&#x27;ll chart them.</p>
+<p><span class="t">17:54</span>So that&#x27;s the scorecard next to the baseline. And again, these are lab scale numbers, seconds on a laptop. They only mean something against your own history. In Module eleven we&#x27;ll chart them.</p>
 </div></div>
-<div class="seg"><h2><span class="t">13:14</span>Slide 17: Quiz</h2>
+<div class="seg"><h2><span class="t">18:05</span>Slide 17: Quiz</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">13:14</span>Quick quiz. Which of these is not one of the five D O R A metrics? Lines of code per developer. Answer c.</p>
-<p><span class="t">13:21</span>Which DevEx dimension covers how much a developer must hold in their head? Cognitive load. Answer b.</p>
-<p><span class="t">13:27</span>And why is a rollback counted as an unplanned deployment? Because it exists only because of a failure. It&#x27;s rework. Answer b.</p>
+<p><span class="t">18:05</span>Quick quiz. Pause the video if you like.</p>
+<p><span class="t">18:08</span>Which of these is not one of the five D O R A metrics? Lines of code per developer. Answer c.</p>
+<p><span class="t">18:14</span>Which DevEx dimension covers how much a developer must hold in their head? Cognitive load. Answer b.</p>
+<p><span class="t">18:21</span>And why is a rollback counted as an unplanned deployment? Because it exists only because of a failure. It&#x27;s rework. Answer b.</p>
 </div></div>
-<div class="seg"><h2><span class="t">13:35</span>Slide 18: Module 3: Platform Architecture</h2>
+<div class="seg"><h2><span class="t">18:29</span>Slide 18: Module 3: Platform Architecture</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">13:35</span>That&#x27;s Module two. You measured real deployments, ranked real friction, and you have a scorecard next to a baseline.</p>
-<p><span class="t">13:42</span>In Module three we use the top ranked friction, deploy YAML, as the first capability to design. We&#x27;ll draw the reference architecture, the five planes of a platform. See you there.</p>
+<p><span class="t">18:29</span>Let&#x27;s recap, because we covered a lot. We started with a question, are developers actually faster? We learned the five D O R A metrics, and two frameworks that cover the human side, DevEx and SPACE. We measured real deployments, including a failed one that did no harm, because of a safe default. We ranked real friction from a survey, and turned it into a prioritised backlog. And we saved a scorecard next to the Module one baseline.</p>
+<p><span class="t">18:55</span>The most important idea is the pairing. Numbers say what is happening. Developers say why. You need both, and you should never use either to rank people.</p>
+<p><span class="t">19:05</span>In Module three we take the top ranked friction, deploy YAML, and use it to decide the first capability to design. We&#x27;ll draw the reference architecture, the five planes of a platform. See you there.</p>
 </div></div>
 </div></body></html>

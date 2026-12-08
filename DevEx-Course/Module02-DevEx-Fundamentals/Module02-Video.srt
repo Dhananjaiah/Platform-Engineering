@@ -1,287 +1,311 @@
 1
-00:00:00,000 --> 00:00:08,522
-Welcome back. In Module one we built a platform, and we saw that it fe\1\n
+00:00:00,000 --> 00:00:12,330
+Welcome back. In Module one you met Priya. You saw seven tickets and seventy three lines of YAML standing between her and her first d\1\n
 
 2
-00:00:09,072 --> 00:00:20,415
-But here's the uncomfortable question. How do you know? Feelings don't survive a budget meeting. So this module is about measurement. What should a platform \1\n
+00:00:12,880 --> 00:00:25,465
+But here's an uncomfortable question. How do you know it's faster? Feelings don't survive a budget meeting. So this module is about measurement. What should a platform \1\n
 
 3
-00:00:20,965 --> 00:00:28,894
-We'll cover D O R A, the DevEx framework, and SPACE. And then we\1\n
+00:00:26,015 --> 00:00:40,678
+We'll learn three frameworks, called D O R A, DevEx and SPACE. I'll explain each one from scratch. Then we'll do it for real, on our cluster. We'll measu\1\n
 
 4
-00:00:29,944 --> 00:00:39,000
-It's Wednesday morning. The engineering director stops Marco in the corridor and asks a fair qu\1\n
+00:00:41,728 --> 00:00:54,418
+It's Wednesday morning. The engineering director stops Marco in the corridor. Remember Marco, he's our platform engineer. And the director asks a fair qu\1\n
 
 5
-00:00:39,550 --> 00:00:50,405
-Marco has a feeling. Yes. He has no evidence. And you know how that goes in a budget meeting. So he asks Priya, who still has fres\1\n
+00:00:54,968 --> 00:01:06,636
+Marco has a feeling. Yes. But he has no evidence. And you know how that goes in a budget meeting. So he asks Priya, who still has fresh ey\1\n
 
 6
-00:00:50,955 --> 00:00:56,203
-Keep that phras\1\n
+00:01:07,186 --> 00:01:15,801
+Keep that phrase in mind. Simplest, and honest. We're not building a giant da\1\n
 
 7
-00:00:57,253 --> 00:01:08,724
-Here's the plan. We'll learn the five D O R A metrics as they're defined today, because the older material you'll find online is out of date. We'll l\1\n
+00:01:16,851 --> 00:01:30,899
+Here's the plan, in plain steps. First we learn the five D O R A metrics, as they're defined today. The older material you'll find online is out of date, and I'll show you how. Then we \1\n
 
 8
-00:01:09,274 --> 00:01:21,441
-Then we measure real deployments on your cluster. A normal deploy, a failed deploy, and a rollback. We run a developer friction survey and rank what w\1\n
+00:01:31,449 --> 00:01:45,195
+Then we measure real deployments on your cluster. A normal deploy, a failed deploy, and a rollback. Next we run a developer survey about friction, and rank what we fin\1\n
 
 9
-00:01:21,991 --> 00:01:26,240
-\1\n
+00:01:45,745 --> 00:01:55,753
+Friction, by the way, just means anything that slows a developer down or breaks their focus. Wait\1\n
 
 10
-00:01:27,290 --> 00:01:31,307
+00:01:56,303 --> 00:02:00,471
 \1\n
 
 11
-00:01:31,857 --> 00:01:41,981
-Good questions sound like this. How long does a change wait before it reaches users? What breaks when we ship\1\n
+00:02:01,521 --> 00:02:05,526
+\1\n
 
 12
-00:01:42,531 --> 00:01:48,371
-Bad questions sound like this. Who writes\1\n
+00:02:06,076 --> 00:02:16,734
+Good questions sound like this. How long does a change wait before it reaches users? What breaks when we ship\1\n
 
 13
-00:01:48,921 --> 00:01:59,126
-I'll be blunt about why. Platform teams improve systems. The moment you rank individuals, people stop telling you the\1\n
+00:02:17,284 --> 00:02:23,670
+Bad questions sound like this. Who writes\1\n
 
 14
-00:02:00,176 --> 00:02:07,723
-Now D O R A. If you learned it a few years ago, you learned four key m\1\n
+00:02:24,220 --> 00:02:34,866
+I'll be blunt about why. Platform teams improve systems. The moment you rank individuals, people stop telling you the\1\n
 
 15
-00:02:08,273 --> 00:02:19,209
-Throughput has three. Change lead time, deployment frequency, and failed deployment recovery time. Instabili\1\n
+00:02:35,916 --> 00:02:56,222
+Now D O R A. First, what is it? D O R A stands for DevOps Research and Assessment. It's a long running research programme, run by Google Cloud. For years it has studied how software teams deliver, and which habits go along with good results. When people talk about the k\1\n
 
 16
-00:02:19,759 --> 00:02:29,070
-I'm taking this from the D O R A site itself, page updated in January twenty t\1\n
+00:02:56,772 --> 00:03:03,599
+If you learned this a few years ago, you learned four key m\1\n
 
 17
-00:02:30,120 --> 00:02:34,149
-Let me say\1\n
+00:03:04,149 --> 00:03:25,116
+The first group is throughput. That means, how fast and how often do changes reach users? It has three metrics. Change lead time, deployment frequency, and failed deployment recovery time. The second group is instability. That means, how often do changes go wrong? \1\n
 
 18
-00:02:34,699 --> 00:02:52,230
-Change lead time. From the change being committed to version control, to it running in production. Deployment frequency. How many deployments over a period, or the time between them. Failed deployment recovery time. How long to re\1\n
+00:03:25,666 --> 00:03:35,186
+I'm taking this from the D O R A site itself, page updated in January twenty t\1\n
 
 19
-00:02:52,780 --> 00:03:06,027
-Change fail rate. What fraction of deployments needed immediate intervention, like a rollback or a hotfix. And deployment rework rate. What fraction \1\n
+00:03:36,236 --> 00:03:42,657
+Let me say what each one actually measures, \1\n
 
 20
-00:03:06,577 --> 00:03:16,620
-That last one is the subtle one. A rollback is a deployment, but it's an unplanned one. It exists only be\1\n
+00:03:43,207 --> 00:04:08,052
+Change lead time. From the change being committed to version control, to it running in production. If you commit at nine, and it's live at nine fifteen, your lead time is fifteen minutes. Deployment frequency. How many deployments over a period, or the time between them. Failed deployment recovery time. If a deployment breaks\1\n
 
 21
-00:03:17,670 --> 00:03:21,942
-How do yo\1\n
+00:04:08,602 --> 00:04:27,062
+Change fail rate. What fraction of deployments needed immediate intervention, like a rollback or a hotfix. If one deployment in ten needed a rollback, your fail rate is ten percent. And deployment rework rate. What fraction \1\n
 
 22
-00:03:22,492 --> 00:03:33,893
-When was the change committed? When did it go live? Was it planned, and did it succeed? That's a five column file. You can see the shape on scree\1\n
+00:04:27,612 --> 00:04:38,189
+That last one is the subtle one. A rollback is a deployment, but it's an unplanned one. It exists only be\1\n
 
 23
-00:03:34,443 --> 00:03:43,685
-Lead time needs git and the cluster. Fail rate and rework only need the two flags. And my hon\1\n
+00:04:39,239 --> 00:04:43,894
+So how do you measure\1\n
 
 24
-00:03:44,735 --> 00:03:52,363
-Let's check what Module one left behind. I want to be sure the\1\n
+00:04:44,444 --> 00:04:59,630
+When was the change committed? When did it go live? Was it planned, and did it succeed? Keep those in a simple log file, one line per deployment. People call that a ledger. You can see the shape on scree\1\n
 
 25
-00:03:58,240 --> 00:04:10,419
-Good. Right context, the menu API has both replicas ready, and the baseline from Module one is sitting in the clus\1\n
+00:05:00,180 --> 00:05:15,203
+Now, an honest note. In a real company, these timestamps come from your Git and C I C D systems, or from an analytics tool. We're writing the ledger ourselves so you can see exactly wh\1\n
 
 26
-00:04:11,619 --> 00:04:21,313
-Now I set up the ledger and a small source repo. A real git repo, because lead time need\1\n
+00:05:15,753 --> 00:05:21,071
+And my honest op\1\n
 
 27
-00:04:27,773 --> 00:04:30,942
-\1\n
+00:05:22,121 --> 00:05:36,146
+Let's start by checking what Module one left behind. I want to be sure the cluster is there, the menu A P I from Module one is running, and the baseline is still saved. If any\1\n
 
 28
-00:04:37,322 --> 00:04:52,427
-Next, a small helper library. Three functions. One makes a real commit and prints its hash. One reads the commit's real timestamp. And one, called ship, deploys that commit, waits for the rollout, \1\n
+00:05:42,023 --> 00:05:57,522
+Good. Right context. The menu A P I has both copies ready, two of two. And the baseline from Module one is sitting in the cluster. Seventy three lines of YAML, five objects, fo\1\n
 
 29
-00:04:53,627 --> 00:05:02,694
-Time to ship four normal changes. Each one is a real commit, with a short sleep standin\1\n
+00:05:58,722 --> 00:06:19,875
+Now we set up the ledger. First a small source code repository. It's a real git repo, because lead time needs real commit timestamps, and git records those for us. Then two files, in a format called C S V, comma separated values. That's just a plain text tabl\1\n
 
 30
-00:05:09,794 --> 00:05:20,499
-Four deploys, four rows, each with the commit time and the deploy time. Notice the gap between them is only a few sec\1\n
+00:06:26,335 --> 00:06:29,551
+\1\n
 
 31
-00:05:27,979 --> 00:05:38,370
-And the replica sets tell the same story. Revision one through five, and only the newest has desired two. The old ones a\1\n
+00:06:35,931 --> 00:06:56,307
+Next, a small helper file with three functions. Read the comments with me. Commit makes a real git commit and prints its short code. Commit time reads that commit's real timestamp. And ship does the important work. It deploys a commit, waits for the rollout to finish, and then adds a row to the\1\n
 
 32
-00:05:39,570 --> 00:05:46,234
-Now the fun part. I'm going to break a deploy on purpose\1\n
+00:06:57,507 --> 00:07:21,632
+Time to ship four normal changes. Each one is a real commit. Between the commit and the deploy there's a short sleep, which stands in for code review and C I wait. Each wait is a little longer than the last. Then ship deploys it, and the ledger records it. In this lab, ship works by changing a setting on the menu A P I deployment, which mak\1\n
 
 33
-00:05:52,774 --> 00:05:58,428
-The rollout times out. Exactly \1\n
+00:07:28,732 --> 00:07:41,062
+Four deploys, four rows. Each row has the time of the commit and the time of the deploy. Notice the gap between the two is only a few seconds\1\n
 
 34
-00:06:05,828 --> 00:06:16,660
-But look at what users see. Two old pods, still running and ready. One new pod, stuck in image pull back off. A\1\n
+00:07:48,542 --> 00:08:03,867
+And now the Kubernetes view. Every deploy created a new revision. Revision one through five, and only the newest has desired two, meaning two running copies. The old ones are scaled to zero but kept. Hol\1\n
 
 35
-00:06:25,580 --> 00:06:29,794
-Th\1\n
+00:08:05,067 --> 00:08:18,210
+Now the part I like. I'm going to break a deploy on purpose. I'll make a commit, and then deploy it with a typo in the container image name. That means Kubernetes wil\1\n
 
 36
-00:06:30,344 --> 00:06:40,492
-Typo in the image tag. A new pod fails. The two old pods keep serving. We rolled back, and the whole thing recover\1\n
+00:08:24,750 --> 00:08:39,866
+The rollout times out. Exactly what you'd expect. The new pod can't download an image that doesn't exist, so it never becomes ready. The command gives up after twenty seconds, with exit code one, whi\1\n
 
 37
-00:06:41,042 --> 00:06:54,625
-Why? Because the template from Module one sets max unavailable to zero. Kubernetes won't take an old pod away until a new one is ready. A safety default turned a fa\1\n
+00:08:47,266 --> 00:09:04,635
+But look at what users see. Two old pods, still running and ready. One new pod, stuck in image pull back off, which is Kubernetes's name for, I can't download this image and I'll keep retrying. And the se\1\n
 
 38
-00:06:55,675 --> 00:07:05,079
-Now we compute the five metrics. This script reads the two files and prints the D O R A numbers. It's ab\1\n
+00:09:12,755 --> 00:09:49,802
+Now we recover. I roll back, which tells Kubernetes to return to the previous revision, and wait for it to finish. Kubernetes prints a warning there about the apply annotation. That's only because we mixed two ways of changing the deployment. It's harmless for this lab. Then I write down two things. When the failure started and when it recovered, for the recovery time. And a ledger row for the rollback, marked unplanned, because it's rework. Now read the ledger. The failed deploy has succeeded set to zero. The rollback has planned set to zero and succeeded set to one. And the re\1\n
 
 39
-00:07:10,439 --> 00:07:42,088
-Here they are. Change lead time, median seven seconds. Deployment frequency, six deploys in forty eight seconds. Change fail rate, one of six, sixteen point seven percent. Rework rate, the same, one of six. And failed deployment recovery time, twenty four seconds, from one incident. Now, please read these with the right level of skepticism. These are laptop seconds, on a throwaway cluster, from a lab I scripted. The numbers are real but they only \1\n
+00:09:51,002 --> 00:09:55,542
+Th\1\n
 
 40
-00:07:43,288 --> 00:07:54,887
-D O R A tells you how the delivery system performs. It doesn't tell you what it feels like to be a developer inside it. For tha\1\n
+00:09:56,092 --> 00:10:06,680
+Typo in the image tag. A new pod fails. The two old pods keep serving. We rolled back, and the whole thing recover\1\n
 
 41
-00:07:55,437 --> 00:08:16,961
-Three dimensions. Feedback loops. How fast and clear are the responses to what a developer does? C I wait, test speed, review turnaround. Cognitive load. How much must a developer hold in their head? Docs, config, tooling, unclear ownership. And flow state. How often can \1\n
+00:10:07,230 --> 00:10:24,018
+Why? Because the standard settings in Module one tell Kubernetes, max unavailable zero. That means it won't take an old pod away until a new one is ready. A safety default turned a failed change into a non \1\n
 
 42
-00:08:17,511 --> 00:08:21,041
-\1\n
+00:10:25,068 --> 00:10:43,702
+Now we compute the five metrics. This script reads the two files and prints the D O R A numbers. It's about twenty lines of awk, which is a little text processing tool, and you can read every line. No magic. One word first. Median means the middle value w\1\n
 
 43
-00:08:22,091 --> 00:08:30,926
-And then SPACE. Five dimensions. Satisfaction and well being. Performanc\1\n
+00:10:49,062 --> 00:11:32,321
+Here they are. Change lead time, median seven seconds, from the four planned, successful deploys. Deployment frequency, six deploys in forty eight seconds. Change fail rate, one of six, sixteen point seven percent. Rework rate, the same, one of six, because the rollback was unplanned. And failed deployment recovery time, twenty four seconds, from one incident. Now, please read these with the right level of skepticism. These are laptop seconds, on a throwaway cluster, from a lab I scripted. The numbers are real, but they only mean something compared with your own history, not with anyone else's. In your\1\n
 
 44
-00:08:31,476 --> 00:08:40,091
-The key message of SPACE is that productivity can't be captured by one number. Use several \1\n
+00:11:33,521 --> 00:11:45,734
+D O R A tells you how the delivery system performs. It doesn't tell you what it feels like to be a developer inside it. For tha\1\n
 
 45
-00:08:41,141 --> 00:08:44,078
-\1\n
+00:11:46,284 --> 00:12:08,610
+It has three dimensions. Feedback loops. How fast and clear are the responses to what a developer does? C I wait, test speed, review turnaround. Cognitive load. How much must a developer hold in their head? Docs, config, tooling, unclear ownership. And flow state. How often can \1\n
 
 46
-00:08:44,628 --> 00:08:58,978
-D O R A asks how well the delivery system performs, and the data comes from git, C I and the cluster. DevEx asks where it feels hard and why, and the data is survey pl\1\n
+00:12:09,160 --> 00:12:15,743
+Notice cognitive load. That's exactly what Mod\1\n
 
 47
-00:08:59,528 --> 00:09:01,525
-\1\n
+00:12:16,793 --> 00:12:25,733
+And then SPACE. Five dimensions. Satisfaction and well being. Performanc\1\n
 
 48
-00:09:02,575 --> 00:09:06,987
-Here's the \1\n
+00:12:26,283 --> 00:12:35,617
+The key message of SPACE is that productivity can't be captured by one number. Use several \1\n
 
 49
-00:09:07,537 --> 00:09:24,592
-Our system data says lead time seven seconds, fail rate sixteen point seven percent, recovery twenty four seconds. Precise, but it's silent on why a team is slow. A survey answer like writing deploy YAML is the wor\1\n
+00:12:36,667 --> 00:12:39,930
+\1\n
 
 50
-00:09:25,142 --> 00:09:34,430
-Use both. And D O R A's own guidance is that a baseline from conversations and a quick check \1\n
+00:12:40,480 --> 00:12:59,857
+D O R A asks how well the delivery system performs, and the data comes from git, C I and the cluster. DevEx asks where it feels hard and why, and the data is a survey plus telemetry. Telemetry just means data your systems record a\1\n
 
 51
-00:09:35,480 --> 00:09:41,238
-A word on survey desig\1\n
+00:13:00,407 --> 00:13:02,462
+\1\n
 
 52
-00:09:41,788 --> 00:09:52,098
-What works. Rate friction areas from one to five, grouped by dimension. Ask about specific parts of the week. Ask the sam\1\n
+00:13:03,512 --> 00:13:08,016
+Here's the \1\n
 
 53
-00:09:52,648 --> 00:10:00,078
-What fails. Are you happy? That's vague. Long annoying forms. \1\n
+00:13:08,566 --> 00:13:26,515
+Our system data says lead time seven seconds, fail rate sixteen point seven percent, recovery twenty four seconds. Precise, but it's silent on why a team is slow. A survey answer like, writing deploy YAML is the wors\1\n
 
 54
-00:10:00,628 --> 00:10:08,082
-And a note on honesty. The thirty developer survey i\1\n
+00:13:27,065 --> 00:13:36,876
+Use both. And D O R A's own guidance is that a baseline from conversations and a quick check \1\n
 
 55
-00:10:09,132 --> 00:10:22,286
-Let's collect friction data. I'm generating a file of thirty fictional developers, each rating ten friction areas from one to five. It's seeded, so everyon\1\n
+00:13:37,926 --> 00:13:44,091
+A word on survey desig\1\n
 
 56
-00:10:27,486 --> 00:10:32,060
-Thirty one li\1\n
+00:13:44,641 --> 00:13:55,775
+What works. Rate friction areas from one to five, grouped by dimension. Ask about specific parts of the week. Ask the sam\1\n
 
 57
-00:10:39,940 --> 00:10:53,884
-Now rank the areas by average pain, and by how many people rated it four or five. Deploy YAML is on top, three point nine seven, seventy three percent \1\n
+00:13:56,325 --> 00:14:04,185
+What fails. Are you happy? That's vague. Long annoying forms. \1\n
 
 58
-00:11:01,124 --> 00:11:11,143
-And grouped by the three DevEx dimensions. Cognitive load is highest, three point five nine. Feedback lo\1\n
+00:14:04,735 --> 00:14:14,197
+And a note on honesty. The thirty developer survey in the lab is sample data. I g\1\n
 
 59
-00:11:12,343 --> 00:11:22,676
-But a list of pains isn't a backlog. You also need effort. So we prioritise with a\1\n
+00:14:15,247 --> 00:14:31,930
+Let's collect friction data. I'm generating a file of thirty fictional developers, each rating ten friction areas from one, no pain, to five, severe. It's seeded, so everyone gets the identical \1\n
 
 60
-00:11:23,226 --> 00:11:34,256
-Depth is mean pain. Breadth is the share of developers rating it four or five. Effort is the platform team's own one to five \1\n
+00:14:37,130 --> 00:14:43,597
+Thirty one lines, one header and thir\1\n
 
 61
-00:11:35,306 --> 00:11:38,556
-\1\n
+00:14:51,477 --> 00:15:10,901
+Now rank the areas. The first column is the average pain. The second is the percentage of developers who rated it four or five, so, the share who are really hurting. Deploy YAML is on top, three point nine seven, seventy three percent \1\n
 
 62
-00:11:43,756 --> 00:12:00,359
-Deploy YAML scores twenty nine point one, nearly three times the next item. It's painful, it's widespread, and it's cheap to fix. Effort one. That's why it goes first, and it's exactly what the golden path from Module one already \1\n
+00:15:18,141 --> 00:15:29,031
+And now grouped by the three DevEx dimensions. Cognitive load is highest, three point five nine. Feedback lo\1\n
 
 63
-00:12:01,559 --> 00:12:04,844
-\1\n
+00:15:30,231 --> 00:15:46,624
+But a list of pains isn't a backlog. A backlog is a ranked to do list. And to rank it, you also need effort, because something painful but cheap to fix should come first. So we use a\1\n
 
 64
-00:12:05,394 --> 00:12:30,367
-Lines of code, commits per person, velocity leaderboards. They measure activity, not outcomes. Metrics as targets. Once a measure becomes a goal, people optimise the number. That's Goodhart's law, and D O R A warns against it too. Comparing unrelated teams. Contexts differ, so compare a service with its own history. And one metric on i\1\n
+00:15:47,174 --> 00:16:07,573
+Pain is the average rating. Breadth is the share of developers rating it four or five. Effort is the platform team's own one to five estimate. For deploy YAML, that's roughly three point nine seven, times point seven three, times ten, divided by one. About twe\1\n
 
 65
-00:12:31,417 --> 00:12:36,119
-Finally, we sav\1\n
+00:16:08,623 --> 00:16:15,229
+Marco adds his effort estimates for \1\n
 
 66
-00:12:41,399 --> 00:13:02,123
-There they are, side by side. The baseline from Module one, and the scorecard from Module two. Lead time, deploys, fail rate, recovery time, and the top friction, deploy YAML. And the data note says the D O R A values are measured on the lab cluster while the su\1\n
+00:16:20,429 --> 00:16:40,549
+Deploy YAML scores twenty nine point one, nearly three times the next item. It's painful, it's widespread, and it's cheap to fix. Effort one. That's why it goes first, and it's exactly what the golden path from Module one already attacked. The data agrees with the intui\1\n
 
 67
-00:13:03,323 --> 00:13:13,621
-So that's the scorecard next to the baseline. And again, these are lab scale numbers, seconds on a laptop. They're meanin\1\n
+00:16:41,749 --> 00:16:45,000
+\1\n
 
 68
-00:13:14,671 --> 00:13:20,813
-Quick quiz. Which of these is not o\1\n
+00:16:45,550 --> 00:17:12,357
+Lines of code, commits per person, velocity leaderboards. They measure activity, not outcomes. Metrics as targets. Once a measure becomes a goal, people optimise the number. That's called Goodhart's law, and D O R A warns against it too. Comparing unrelated teams. Contexts differ, so compare a service with its own history. And one metric on i\1\n
 
 69
-00:13:21,363 --> 00:13:26,889
-Which DevEx dimension covers h\1\n
+00:17:13,407 --> 00:17:24,855
+Finally, we save the scorecard in the cluster, right next to the Module one baseline. A config map is just a small \1\n
 
 70
-00:13:27,439 --> 00:13:34,939
-And why is a rollback counted as an unplanned deploymen\1\n
+00:17:30,135 --> 00:17:52,937
+There they are, side by side. The baseline from Module one, and the scorecard from Module two. Lead time, number of deploys, fail rate, recovery time, and the top friction, deploy YAML. And the data note says the D O R A values were measured on the lab cluster, while the su\1\n
 
 71
-00:13:35,989 --> 00:13:42,177
-That's Module two. You measured real deploymen\1\n
+00:17:54,137 --> 00:18:04,644
+So that's the scorecard next to the baseline. And again, these are lab scale numbers, seconds on a laptop. They only mean \1\n
 
 72
-00:13:42,727 --> 00:13:53,037
-In Module three we use the top ranked friction, deploy YAML, as the first capability to design. We'll draw the\1\n
+00:18:05,694 --> 00:18:08,143
+\1\n
+
+73
+00:18:08,693 --> 00:18:14,336
+Which of these is not o\1\n
+
+74
+00:18:14,886 --> 00:18:20,900
+Which DevEx dimension covers h\1\n
+
+75
+00:18:21,450 --> 00:18:28,764
+And why is a rollback counted as an unplanned deploymen\1\n
+
+76
+00:18:29,814 --> 00:18:55,193
+Let's recap, because we covered a lot. We started with a question, are developers actually faster? We learned the five D O R A metrics, and two frameworks that cover the human side, DevEx and SPACE. We measured real deployments, including a failed one that did no harm, because of a safe default. We ranked real friction from a survey, and turned it into a prioriti\1\n
+
+77
+00:18:55,743 --> 00:19:04,648
+The most important idea is the pairing. Numbers say what is happening. Developers s\1\n
+
+78
+00:19:05,198 --> 00:19:16,924
+In Module three we take the top ranked friction, deploy YAML, and use it to decide the first capability to design. We'll draw the\1\n

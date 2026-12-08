@@ -3,7 +3,9 @@ sys.path.insert(0, ".")
 from bs4 import BeautifulSoup
 import importlib
 MODN = int(sys.argv[1]); MODDIR = sys.argv[2]; LABDIR = sys.argv[3]; WORKDIR = pathlib.Path(sys.argv[4])
-SEQ = importlib.import_module(f"spoken_m{MODN:02d}").SEQ
+_SM = importlib.import_module(f"spoken_m{MODN:02d}")
+SEQ = _SM.SEQ
+MAP = getattr(_SM, "MAP", {})   # optional: {lab: [[paragraph indexes for block 1], [for block 2], ...]}
 from piper import PiperVoice, SynthesisConfig
 M = pathlib.Path("/home/user/platform-engineering/DevEx-Course") / MODDIR
 O = WORKDIR / "v"; O.mkdir(parents=True, exist_ok=True)
@@ -96,7 +98,8 @@ for si, seg in enumerate(SEQ):
         files.append(silence(0.5, "gap2")); off += 0.5
         plans.append(dict(kind="slide", n=n, key=f"slide{n}", files=files, caps=caps, total=off, png=str(WORKDIR / f"seg/slide{n}.png"), frames=None, title=f"Slide {n}"))
     else:
-        intro, comments = seg[2], seg[3]
+        intro = seg[2]; comments = [c for lst in seg[3:] for c in lst]
+        if seg[1] in MAP: comments = [" ".join(comments[i] if isinstance(i, int) else i for i in idxs) for idxs in MAP[seg[1]]]
         blocks = LAB[n]
         files = []; caps = []; off = 0.0; frames = []; buf = []
         def add_frame(lines_, dur, title=None):
