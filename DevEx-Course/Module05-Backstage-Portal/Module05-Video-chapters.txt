@@ -1,28 +1,28 @@
 00:00  Slide 1: Backstage: Your Developer Portal
-00:11  Slide 2: The question nobody can answer
-00:30  Slide 3: What you will do in this module
-00:50  Slide 4: A portal is a front door, not the platform
-01:15  Slide 5: An open-source framework, not a product
-01:36  Lab step 1: Check the tools and the cluster
-02:02  Lab step 2: Create the Backstage app
-02:28  Slide 6: What the scaffolding gives you
-02:56  Lab step 3: Look inside the app
-03:28  Slide 7: Entities: small YAML files with a shared shape
-03:50  Slide 8: Generate the catalog from the cluster
-04:14  Lab step 4: Build the catalog from what is really running
-04:59  Slide 9: Real counts from the real cluster
-05:14  Lab step 5: Point the portal at your catalog, and start it
-05:50  Slide 10: Start the portal on your machine
-06:06  Lab step 6: Ask the catalog the question from Slack
-06:46  Slide 11: One API call answers Monday's Slack thread
-06:56  Lab step 7: Find the catalog's blind spot
-07:19  Slide 12: Accepted is not the same as correct
-07:38  Lab step 8: Validate an entity before it reaches the catalog
-08:11  Slide 13: Validate before you merge
-08:24  Lab step 9: See it in the browser
-08:46  Slide 14: What a developer sees
-09:00  Lab step 10: Record the capability and stop the portal
-09:28  Slide 15: The inventory moves again
-09:43  Slide 16: What this lab did not do
-10:01  Slide 17: Quiz
-10:18  Slide 18: Module 6: Software Templates and Golden Paths
+00:28  Slide 2: The question nobody can answer
+00:49  Slide 3: What you will do in this module
+01:09  Slide 4: A portal is a front door, not the platform
+01:35  Slide 5: An open-source framework, not a product
+01:57  Lab step 1: Check the tools and the cluster
+02:25  Lab step 2: Create the Backstage app
+02:52  Slide 6: What the scaffolding gives you
+03:22  Lab step 3: Look inside the app
+03:54  Slide 7: Entities: small YAML files with a shared shape
+04:21  Slide 8: Generate the catalog from the cluster
+04:45  Lab step 4: Build the catalog from what is really running
+05:32  Slide 9: Real counts from the real cluster
+05:47  Lab step 5: Point the portal at your catalog, and start it
+06:24  Slide 10: Start the portal on your machine
+06:41  Lab step 6: Ask the catalog the question from Slack
+07:23  Slide 11: One API call answers Monday's Slack thread
+07:33  Lab step 7: Find the catalog's blind spot
+07:57  Slide 12: Accepted is not the same as correct
+08:17  Lab step 8: Validate an entity before it reaches the catalog
+08:50  Slide 13: Validate before you merge
+09:04  Lab step 9: See it in the browser
+09:26  Slide 14: What a developer sees
+09:42  Lab step 10: Record the capability and stop the portal
+10:10  Slide 15: The inventory moves again
+10:25  Slide 16: What this lab did not do
+10:45  Slide 17: Quiz
+11:02  Slide 18: Module 6: Software Templates and Golden Paths

@@ -1,6 +1,7 @@
 SEQ = [
 ("slide", 1, [
- "Welcome to Module eleven. Observability. The goal is simple. Find out from a number, not from a customer."]),
+ "Welcome to Module eleven. Observability. The goal is simple. Find out from a number, not from a customer.",
+ "Observability just means being able to tell what is happening inside a system from the data it produces. We'll use three ideas. Metrics, which are numbers over time. Logs, which are the detailed story of requests. And an S L O, a service level objective, which is a target like, ninety nine percent of requests should succeed. By the end you'll have an alert that fires when a release goes wrong, before a customer notices."]),
 ("slide", 2, [
  "Tuesday afternoon, twenty past three. Priya's team ships often now, and that's good, until a release goes wrong.",
  "Today, the first sign of trouble would be a customer tweeting about it. We can do better. We want the platform to notice, and to tell the right person, before anyone outside does."]),
@@ -83,5 +84,9 @@ SEQ = [
  "Quiz. Which signal tells you why requests are failing? A log line. Answer b."]),
 ("slide", 22, [
  "That's Module eleven. A service that explains itself, an S L O, an alert that fired in about a hundred and four seconds, and a page that ended itself.",
- "In Module twelve we close the gaps that the labs kept finding. Network policy, scanning, secrets, and policy as code. See you there."]),
+ "In Module twelve we close the gaps that the labs kept finding. Network policy, scanning, secrets, and policy as code. See you there.",
+ "Let me recap. We made a service explain itself with metrics and logs. We installed Prometheus to collect them. We wrote an S L O and an alert that watches how fast the error budget is being used. Then we shipped a bad release on purpose, and the alert fired in about a hundred and four seconds. Remember that the traffic was synthetic, so the timing is for learning, not a benchmark. The point is that the platform noticed before a customer did."]),
 ]
+
+# lab -> list of paragraph indexes (or literal strings) spoken after each command block
+MAP = {2:[[0,1],[2],[3],[4]], 3:[[0,1],[2]]}

@@ -1,18 +1,19 @@
 SEQ = [
 ("slide", 1, [
  "Welcome to Module four. Today we answer a very ordinary request. We need a database.",
- "And we're going to build it twice, on the same cluster, two different ways, so you can see the difference. First as infrastructure as code. Then as a platform A P I."]),
+ "And we're going to build it twice, on the same cluster, two different ways, so you can see the difference. First as infrastructure as code. That means describing infrastructure in files, instead of clicking or typing commands one by one. Then as a platform A P I, where a developer just asks for a database and gets one.",
+ "Why does this matter? In Module one Priya lost days to tickets. A database is a classic ticket. By the end of this module you'll know two ways a platform team turns that ticket into something a developer can do alone, and when to pick which."]),
 ("slide", 2, [
  "Friday morning. Priya, on the checkout team, needs PostgreSQL for the cart service. Today that means a ticket, a wait, and a platform engineer's afternoon.",
  "Marco will build it twice, and let you see the difference. First as code he runs. Then as an A P I that Priya calls herself."]),
 ("slide", 3, [
- "Here's the plan. Define a database with OpenTofu. Init, plan, apply, destroy. Watch drift go undetected until someone runs the tool. Then install Crossplane and publish a Database A P I. Let Priya self serve it, and then break it on purpose. And test the guardrails, schema and quota."]),
+ "Here's the plan. Define a database with OpenTofu. Init, plan, apply, destroy. Watch drift go undetected until someone runs the tool. Drift just means reality no longer matches what the files say. Then install Crossplane and publish a Database A P I. Let Priya self serve it, and then break it on purpose. And test the guardrails, schema and quota."]),
 ("slide", 4, [
  "First, what does a database really mean? It's not one thing. It's a password, a secret, a deployment with non root settings, limits and a probe, a service, and then a ready database. Several objects that must agree.",
  "And every one of them must follow the cluster's rules from Module three. Restricted pod security, quota, labels. That's a lot to get right every time."]),
 ("slide", 5, [
  "Way one. Infrastructure as code. You declare the end state in files, and the tool works out the steps.",
- "A few words you need. Providers are plug ins that talk to an A P I. Here, kubernetes version three point six, and random three point nine, pinned exactly. State is the tool's memory of what it created. Plan shows the change before it happens. Apply does it."]),
+ "A few words you need. OpenTofu is an open source tool in the Terraform family, so if you've used Terraform it will feel familiar. Providers are plug ins that talk to an A P I. Here, kubernetes version three point six, and random three point nine, pinned exactly. State is the tool's memory of what it created. Plan shows the change before it happens. Apply does it."]),
 ("lab", 1, [
  "Let's start. I check where we are, and make a folder for this module."],
  ["The architecture lab is there, and data is still marked planned in the inventory. Four of fourteen capabilities built. That's about to change.",
@@ -50,7 +51,7 @@ SEQ = [
  "So where does infrastructure as code stop being enough? Its strengths are real. Excellent plan review, a huge provider ecosystem, familiar to ops teams.",
  "But for self service, the developer needs the tool, state access and credentials. Or files a ticket for a platform engineer. And there's no continuous repair. Marco's question was, can Priya just ask for a database?"]),
 ("slide", 10, [
- "Way two. Crossplane, a control plane for your own A P I. A developer applies a Database. Crossplane reconciles it. A composition builds the objects. And it's ready, and kept ready.",
+ "Way two. Crossplane, a control plane for your own A P I. A developer applies a Database. Crossplane reconciles it. Reconciling means a controller keeps comparing what you asked for with what actually exists, and fixes any difference. It's the same loop Kubernetes itself runs all day. A composition builds the objects. And it's ready, and kept ready.",
  "You define new Kubernetes resource kinds, here, Database. They work with kubectl, role based access and GitOps like any other."]),
 ("lab", 7, [
  "Install Crossplane with Helm four, pinned to two point five point zero."],
@@ -67,7 +68,7 @@ SEQ = [
   "The resource definition is established, and there's a new kind. Database, in platform dot fastbite dot I O, version one alpha one, namespaced.",
   "And kubectl explain documents it for free. Spec, size, with the allowed values."]),
 ("slide", 12, [
- "The X R D is the schema developers see. Kind Database, namespaced, with size as an enum, small or medium. That enum is guardrail layer one. An invalid size never reaches the composition.",
+ "The X R D, short for composite resource definition, is the schema developers see. Kind Database, namespaced, with size as an enum, small or medium. That enum is guardrail layer one. An invalid size never reaches the composition.",
  "Namespaced scope, new in version two, means a team's databases live in the team's namespace, under the team's quota and role based access."]),
 ("slide", 13, [
  "And the composition is what a database contains. Render with go templating, then auto ready. A hundred and sixteen lines, the same four objects as way one.",
@@ -105,5 +106,9 @@ SEQ = [
  "A medium Database is accepted but never becomes ready. Why? The team quota has no room for its pod. Answer b."]),
 ("slide", 19, [
  "That's Module four. The same database, two ways, with real numbers. And the data capability is now built.",
- "In Module five we build the portal, where Priya can find all of this."]),
+ "In Module five we build the portal, where Priya can find all of this.",
+ "Let's recap. We described a database as code with OpenTofu, and saw its strength, a very good plan before anything changes, and its weakness, that nobody repairs drift until someone runs it, and that every developer would need the tool. Then we published a Database A P I with Crossplane, where Priya asked in seven lines and got a database in seven seconds, repaired continuously, with guardrails at the schema and the quota. The lesson isn't a tool. It's that a platform team can offer a capability as something developers request, instead of a ticket they wait on."]),
 ]
+
+# lab -> list of paragraph indexes (or literal strings) spoken after each command block
+MAP = {3:[[0,1],[2]], 4:[[0,1],[2],[3]], 10:[[0,1],[2],[3]], 12:[[0,1],[2],[3]]}

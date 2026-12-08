@@ -1,6 +1,6 @@
 SEQ = [
 ("slide", 1, [
- "Welcome to Module twelve. Security and policy. And the theme is one sentence. Test every answer from the side of the person it's meant to stop."]),
+ "Welcome to Module twelve. Security and policy. And the theme is one sentence. Test every answer from the side of the person it's meant to stop. In plain terms, don't just read a security setting and trust it. Log in as the developer and try to get around it."]),
 ("slide", 2, [
  "Wednesday morning. A customer's security team sends Fastbite ten questions. Can a developer escalate their own access? Can one team see another's data? Can an unapproved image run?",
  "Marco could answer yes, we have that. But in this module we don't answer from memory. We answer by trying, as Priya, to break it."]),
@@ -82,5 +82,9 @@ SEQ = [
  "Quiz. Priya can't read the database secret, yet she can work out its password. Why? Because the password was derived from public data. Answer c, not a bug in role based access."]),
 ("slide", 20, [
  "That's Module twelve. Five attacks, a real weakness found and fixed, an image policy, and an honest gap on network enforcement.",
- "In Module thirteen we run the platform as a product. Users, feedback, roadmap, and the numbers that tell you it works. See you there."]),
+ "In Module thirteen we run the platform as a product. Users, feedback, roadmap, and the numbers that tell you it works. See you there.",
+ "Let me recap. We attacked the platform as a developer, five ways, instead of reading settings and hoping. We found a real weakness, a database password that could be worked out from public data, and fixed it with a random one. We turned an image scan into a decision, wrote a policy that only approved images may run, and tested network isolation, and we said honestly what that test could not prove. Security work is mostly this loop. Try to break it as the person it's meant to stop, then fix what you find."]),
 ]
+
+# lab -> list of paragraph indexes (or literal strings) spoken after each command block
+MAP = {3:[[0],[1,2],[3]], 4:[[0,1],["Applied. The composition is updated, and a brand new database, ledger D B, is created and ready."],[2,"And the database accepts the real password."],["Now I wait seventy seconds, long enough for Crossplane to reconcile, to check that the password stays put. It does. It is the same value as before, so a reconcile does not change it. And the first database, cart D B, was not touched."],["And I clean up. Ledger D B is deleted, and cart D B is still there."]]}

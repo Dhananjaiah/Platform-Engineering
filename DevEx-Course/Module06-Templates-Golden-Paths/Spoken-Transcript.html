@@ -13,182 +13,184 @@ header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32p
 <p class="screen">On screen: the slide.</p>
 <div class="say">
 <p><span class="t">00:00</span>Welcome to Module six. The goal is simple to say and hard to do. Make the safe way the easy way.</p>
-<p><span class="t">00:06</span>Today we build a software template, and we write the one step that makes it actually work.</p>
+<p><span class="t">00:06</span>Today we build a software template, and we write the one step that makes it actually work. A software template is a form in the developer portal that creates a new service with everything already set up. It&#x27;s the plain script from Module one, grown up. Instead of running a script, a developer answers four questions, and the safe settings come along automatically.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:12</span>Slide 2: Copy, paste, forget the security settings</h2>
+<div class="seg"><h2><span class="t">00:28</span>Slide 2: Copy, paste, forget the security settings</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:12</span>Tuesday morning. Priya&#x27;s team needs a new service. Last time, a developer copied cart A P I&#x27;s YAML and left out the security settings.</p>
-<p><span class="t">00:21</span>Marco doesn&#x27;t want a rule that says please copy carefully. Rules like that fail. He wants it to be impossible to get wrong. So he&#x27;ll build the form.</p>
+<p><span class="t">00:28</span>Tuesday morning. Priya&#x27;s team needs a new service. Last time, a developer copied cart A P I&#x27;s YAML and left out the security settings.</p>
+<p><span class="t">00:37</span>Marco doesn&#x27;t want a rule that says please copy carefully. Rules like that fail. He wants it to be impossible to get wrong. So he&#x27;ll build the form.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:30</span>Slide 3: What you will do in this module</h2>
+<div class="seg"><h2><span class="t">00:46</span>Slide 3: What you will do in this module</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:30</span>The plan. Understand golden paths, and what a template is made of. Write a skeleton with the Module one safe defaults baked in. Write the template, the form, the steps, the output. Write our own scaffolder action in TypeScript. And then try to break it, as a developer.</p>
+<p><span class="t">00:46</span>The plan. Understand golden paths, and what a template is made of. Write a skeleton with the Module one safe defaults baked in. Write the template, the form, the steps, the output. Write our own scaffolder action in TypeScript. And then try to break it, as a developer.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:46</span>Slide 4: A golden path is the paved road</h2>
+<div class="seg"><h2><span class="t">01:03</span>Slide 4: A golden path is the paved road</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:46</span>A golden path is the paved road. An opinionated, supported way to do a common thing. It&#x27;s the easiest route, so people choose it, and it has safe defaults they never have to know about.</p>
-<p><span class="t">00:57</span>What it isn&#x27;t. It&#x27;s not a mandate. Remember the golden cage from Module one. If it&#x27;s the only way, you&#x27;ve built a cage.</p>
+<p><span class="t">01:03</span>A golden path is the paved road. An opinionated, supported way to do a common thing. It&#x27;s the easiest route, so people choose it, and it has safe defaults they never have to know about.</p>
+<p><span class="t">01:15</span>What it isn&#x27;t. It&#x27;s not a mandate. Remember the golden cage from Module one. If it&#x27;s the only way, you&#x27;ve built a cage.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:04</span>Slide 5: A template has three parts</h2>
+<div class="seg"><h2><span class="t">01:22</span>Slide 5: A template has three parts</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:04</span>A template has three parts. Parameters, which is the form. Steps, the actions that run in order. And output, links at the end.</p>
-<p><span class="t">01:12</span>A template is itself a catalog entity, kind Template. And it copies a skeleton, which is ordinary files with placeholders.</p>
+<p><span class="t">01:22</span>A template has three parts. Parameters, which is the form. Steps, the actions that run in order. And output, links at the end.</p>
+<p><span class="t">01:31</span>A template is itself a catalog entity, kind Template. And it copies a skeleton, which is ordinary files with placeholders.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:21</span>Slide 6: Safe defaults, baked in</h2>
+<div class="seg"><h2><span class="t">01:39</span>Slide 6: Safe defaults, baked in</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:21</span>The skeleton is where the safe defaults live. A catalog entry, with the owner filled in, and an app YAML with a deployment, service, service account and config map.</p>
-<p><span class="t">01:31</span>Non root. No privilege escalation. All capabilities dropped. Resource requests and limits. Readiness and liveness probes. A developer who generates a service gets all of that without knowing it exists.</p>
+<p><span class="t">01:39</span>The skeleton is where the safe defaults live. A catalog entry, with the owner filled in, and an app YAML with a deployment, service, service account and config map.</p>
+<p><span class="t">01:50</span>Non root. No privilege escalation. All capabilities dropped. Resource requests and limits. Readiness and liveness probes. A developer who generates a service gets all of that without knowing it exists.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:44</span>Slide 7: Switch features on with a question</h2>
+<div class="seg"><h2><span class="t">02:04</span>Slide 7: Switch features on with a question</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:44</span>And there are optional pieces. A database folder, which asks for a database through the Module four A P I. A team folder, which creates the team&#x27;s catalog entry.</p>
-<p><span class="t">01:54</span>Each folder runs only when its if condition is true. Fewer questions means less to get wrong.</p>
+<p><span class="t">02:04</span>And there are optional pieces. A database folder, which asks for a database through the Module four A P I. A team folder, which creates the team&#x27;s catalog entry.</p>
+<p><span class="t">02:14</span>Each folder runs only when its if condition is true. Fewer questions means less to get wrong.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:00</span>Lab step 1: Check what Module 5 left behind</h2>
+<div class="seg"><h2><span class="t">02:20</span>Lab step 1: Check what Module 5 left behind</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">02:00</span>Let&#x27;s check what Module five left behind. Files, the team labelled deployments, and whether Priya can still create deployments.</p>
-<p><span class="t">02:13</span>Good. The catalog folder, the generator, the portal app, and the cluster&#x27;s three services. Priya can deploy in checkout. We&#x27;re set.</p>
+<p><span class="t">02:20</span>Let&#x27;s check what Module five left behind. Files, the team labelled deployments, and whether Priya can still create deployments.</p>
+<p><span class="t">02:34</span>Good. The catalog folder, the generator, the portal app, and the cluster&#x27;s three services. Priya can deploy in checkout. We&#x27;re set.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:21</span>Lab step 2: Read a template the way the scaffolder does</h2>
+<div class="seg"><h2><span class="t">02:42</span>Lab step 2: Read a template the way the scaffolder does</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">02:21</span>Backstage ships an example template. Before writing ours, let&#x27;s read it the way the scaffolder does. Kind, parameters, steps, output.</p>
-<p><span class="t">02:37</span>There they are. Kind Template. Parameters at line fourteen. Steps at thirty nine, with fetch template, publish to GitHub, register in the catalog, and a notification. And the output. We&#x27;ll write ours in the same shape.</p>
+<p><span class="t">02:42</span>Backstage ships an example template. Before writing ours, let&#x27;s read it the way the scaffolder does. Kind, parameters, steps, output.</p>
+<p><span class="t">02:58</span>There they are. Kind Template. Parameters at line fourteen. Steps at thirty nine, with fetch template, publish to GitHub, register in the catalog, and a notification. And the output. We&#x27;ll write ours in the same shape.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:51</span>Lab step 3: Write the golden-path skeleton</h2>
+<div class="seg"><h2><span class="t">03:13</span>Lab step 3: Write the golden-path skeleton</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">02:51</span>Now the skeleton. Three folders. The main one with the catalog entry and the Kubernetes manifest. And two optional ones, for the database and the team.</p>
-<p><span class="t">03:04</span>Four files, and the manifest is sixty lines. It&#x27;s the same safe defaults as Module one, but with placeholders for the name and team.</p>
+<p><span class="t">03:13</span>Now the skeleton. Three folders. The main one with the catalog entry and the Kubernetes manifest. And two optional ones, for the database and the team.</p>
+<p><span class="t">03:27</span>Four files, and the manifest is sixty lines. It&#x27;s the same safe defaults as Module one, but with placeholders for the name and team.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:13</span>Slide 8: Four questions, and rules that stick</h2>
+<div class="seg"><h2><span class="t">03:37</span>Slide 8: Four questions, and rules that stick</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">03:13</span>Now the form. Four questions. A name, matching a pattern, letters, digits and dashes. A description. A team. And two yes or no questions, database and new team, both default no.</p>
-<p><span class="t">03:26</span>Everything else is decided by the platform. And the rules are enforced by the server, not only by the web page. That matters, and we&#x27;ll test it. The template&#x27;s owner is the platform team, who answer for it.</p>
+<p><span class="t">03:37</span>Now the form. Four questions. A name, matching a pattern, letters, digits and dashes. A description. A team. And two yes or no questions, database and new team, both default no.</p>
+<p><span class="t">03:50</span>Everything else is decided by the platform. And the rules are enforced by the server, not only by the web page. That matters, and we&#x27;ll test it. The template&#x27;s owner is the platform team, who answer for it.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:38</span>Lab step 4: Write the template: the form and the steps</h2>
+<div class="seg"><h2><span class="t">04:03</span>Lab step 4: Write the template: the form and the steps</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">03:38</span>I write the template. Seventy four lines. A form, and four steps.</p>
-<p><span class="t">03:47</span>Seventy four lines. The form on top, the steps below.</p>
+<p><span class="t">04:03</span>I write the template. Seventy four lines. A form, and four steps.</p>
+<p><span class="t">04:12</span>Seventy four lines. The form on top, the steps below.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:52</span>Slide 9: Four steps, two of them optional</h2>
+<div class="seg"><h2><span class="t">04:16</span>Slide 9: Four steps, two of them optional</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">03:52</span>The steps. Fetch the service skeleton. Fetch the database skeleton, if asked. Fetch the team skeleton, if it&#x27;s a new team. And a final step, publish folder.</p>
-<p><span class="t">04:02</span>And that last step doesn&#x27;t exist in Backstage. Normally you&#x27;d publish to GitHub. In our lab there&#x27;s no Git host, so we write our own action.</p>
+<p><span class="t">04:16</span>The steps. Fetch the service skeleton. Fetch the database skeleton, if asked. Fetch the team skeleton, if it&#x27;s a new team. And a final step, publish folder.</p>
+<p><span class="t">04:27</span>And that last step doesn&#x27;t exist in Backstage. Normally you&#x27;d publish to GitHub. In our lab there&#x27;s no Git host, so we write our own action.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:11</span>Slide 10: Your own action in TypeScript</h2>
+<div class="seg"><h2><span class="t">04:36</span>Slide 10: Your own action in TypeScript</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">04:11</span>Here&#x27;s the shape of a custom action in TypeScript. An I D, typed input and output, and a handler. Ours refuses to overwrite existing work, then copies the workspace. The type checker passed.</p>
-<p><span class="t">04:23</span>On a real team, the same slot holds publish to GitHub, or your Git host.</p>
+<p><span class="t">04:36</span>Here&#x27;s the shape of a custom action in TypeScript. An I D, typed input and output, and a handler. Ours refuses to overwrite existing work, then copies the workspace. The type checker passed.</p>
+<p><span class="t">04:49</span>On a real team, the same slot holds publish to GitHub, or your Git host.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:29</span>Lab step 5: Extend the scaffolder with your own action</h2>
+<div class="seg"><h2><span class="t">04:55</span>Lab step 5: Extend the scaffolder with your own action</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">04:29</span>I write the action as a small back end module, and register it.</p>
-<p><span class="t">04:38</span>The dependency lines confirm the packages are there, and line nineteen registers our module with the back end.</p>
+<p><span class="t">04:55</span>I write the action as a small back end module, and register it.</p>
+<p><span class="t">05:04</span>The dependency lines confirm the packages are there, and line nineteen registers our module with the back end.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:45</span>Slide 11: Register the template and the action</h2>
+<div class="seg"><h2><span class="t">05:12</span>Slide 11: Register the template and the action</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">04:45</span>Then we register it all. Allow Template as a catalog kind. Add the template file as a location. One catch. The catalog only registers U R L locations from outside, never file paths. So we serve the generated files over a tiny local H T T P server.</p>
+<p><span class="t">05:12</span>Then we register it all. Allow Template as a catalog kind. Add the template file as a location. One catch. The catalog only registers U R L locations from outside, never file paths. So we serve the generated files over a tiny local H T T P server.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:03</span>Lab step 6: Register the template and restart the portal</h2>
+<div class="seg"><h2><span class="t">05:30</span>Lab step 6: Register the template and restart the portal</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">05:03</span>Let&#x27;s wire it. A config that allows the catalog to read from our local git server on port eighty ninety nine.</p>
-<p><span class="t">05:14</span>Config written. Next, a small helper script that calls the Backstage A P I.</p>
-<p><span class="t">05:24</span>Now start the local server for generated repos, and restart the portal.</p>
-<p><span class="t">05:33</span>Ready after about twelve seconds. And now ask: is our template registered, and is our action there?</p>
+<p><span class="t">05:30</span>Let&#x27;s wire it. A config that allows the catalog to read from our local git server on port eighty ninety nine.</p>
+<p><span class="t">05:41</span>Config written. Next, a small helper script that calls the Backstage A P I.</p>
+<p><span class="t">05:52</span>Now start the local server for generated repos, and restart the portal.</p>
+<p><span class="t">06:01</span>Ready after about twelve seconds. And now ask: is our template registered, and is our action there?</p>
+<p><span class="t">06:13</span>Template fastbite service, owned by the platform team. And forty one actions registered, ours among them.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:45</span>Slide 12: Bad requests never reach a step</h2>
+<div class="seg"><h2><span class="t">06:20</span>Slide 12: Bad requests never reach a step</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">05:45</span>Guardrails at the front door. Let&#x27;s try to break the form. A bad name gets rejected. A missing required property gets rejected. Both exit with code two.</p>
-<p><span class="t">05:54</span>And a script, a pipeline or an A I assistant gets the same checks as the web form, because the checks are on the server.</p>
+<p><span class="t">06:20</span>Guardrails at the front door. Let&#x27;s try to break the form. A bad name gets rejected. A missing required property gets rejected. Both exit with code two.</p>
+<p><span class="t">06:29</span>And a script, a pipeline or an A I assistant gets the same checks as the web form, because the checks are on the server.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:02</span>Lab step 7: Try to break the form</h2>
+<div class="seg"><h2><span class="t">06:37</span>Lab step 7: Try to break the form</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">06:02</span>Let&#x27;s try. First a name with a space and an exclamation mark. Then a request missing the name entirely.</p>
-<p><span class="t">06:14</span>Rejected both times. The name doesn&#x27;t match the pattern. And the form requires the property name. Exit code two both times, before any step ran.</p>
+<p><span class="t">06:37</span>Let&#x27;s try. First a name with a space and an exclamation mark. Then a request missing the name entirely.</p>
+<p><span class="t">06:49</span>Rejected both times. The name doesn&#x27;t match the pattern. And the form requires the property name. Exit code two both times, before any step ran.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:23</span>Lab step 8: Create the service from the template</h2>
+<div class="seg"><h2><span class="t">06:58</span>Lab step 8: Create the service from the template</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">06:23</span>Now a good request. Order status A P I, for the checkout team. No database, no new team.</p>
-<p><span class="t">06:36</span>Look at the steps. Create the service files, two files written. Add the database request, skipped, because its condition was false. Add the team, skipped. Then publish.</p>
-<p><span class="t">06:52</span>Two files in the new folder. And the generated catalog entry has the name filled in, and the owner is the checkout team.</p>
+<p><span class="t">06:58</span>Now a good request. Order status A P I, for the checkout team. No database, no new team.</p>
+<p><span class="t">07:11</span>Look at the steps. Create the service files, two files written. Add the database request, skipped, because its condition was false. Add the team, skipped. Then publish.</p>
+<p><span class="t">07:28</span>Two files in the new folder. And the generated catalog entry has the name filled in, and the owner is the checkout team.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:00</span>Slide 13: A complete service in under a second</h2>
+<div class="seg"><h2><span class="t">07:36</span>Slide 13: A complete service in under a second</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">07:00</span>And look at the timing. A complete service in under a second. Name and team filled in everywhere, owner is team checkout. Compare that with the days that Module two&#x27;s survey reported for new services.</p>
-<p><span class="t">07:11</span>The timing is from the portal&#x27;s request to finished, on this machine.</p>
+<p><span class="t">07:36</span>And look at the timing. A complete service in under a second. Name and team filled in everywhere, owner is team checkout. Compare that with the days that Module two&#x27;s survey reported for new services.</p>
+<p><span class="t">07:48</span>The timing is from the portal&#x27;s request to finished, on this machine.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:16</span>Lab step 9: Deploy it as Priya, and find a gap</h2>
+<div class="seg"><h2><span class="t">07:52</span>Lab step 9: Deploy it as Priya, and find a gap</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">07:16</span>Now deploy it as Priya, not as an admin. This matters, and you&#x27;ll see why.</p>
-<p><span class="t">07:27</span>It comes up, one of one. But look at that last line, an event. Failed create, service account not found. The deployment tried to start a pod before its service account existed. In this run it retried and recovered, but it points at something real.</p>
-<p><span class="t">07:47</span>The template creates a service account, and Priya&#x27;s role has to allow it. So I give her that permission, only in her own namespace.</p>
-<p><span class="t">08:02</span>Priya can create service accounts in checkout, and not in payments. Apply again, and everything is unchanged, rolled out, ready.</p>
-<p><span class="t">08:17</span>And the service answers. The page, with the name and description from the form.</p>
+<p><span class="t">07:52</span>Now deploy it as Priya, not as an admin. This matters, and you&#x27;ll see why.</p>
+<p><span class="t">08:04</span>It comes up, one of one. But look at that last line, an event. Failed create, service account not found. The deployment tried to start a pod before its service account existed. In this run it retried and recovered, but it points at something real.</p>
+<p><span class="t">08:24</span>The template creates a service account, and Priya&#x27;s role has to allow it. So I give her that permission, only in her own namespace.</p>
+<p><span class="t">08:39</span>Priya can create service accounts in checkout, and not in payments. Apply again, and everything is unchanged, rolled out, ready.</p>
+<p><span class="t">08:54</span>And the service answers. The page, with the name and description from the form.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:22</span>Slide 14: The template and the role disagreed</h2>
+<div class="seg"><h2><span class="t">09:00</span>Slide 14: The template and the role disagreed</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">08:22</span>That&#x27;s the finding. The template and the role disagreed. The template makes a service account, and the role file from Module 3 never granted that. In this captured run the apply still went through, so all we saw was that event, but a cluster built from the file alone would reject it. An admin would never have seen it, because an admin can do everything. Test as the developer.</p>
-<p><span class="t">08:42</span>The fix goes in the role file, in her namespace only. And timings vary from run to run.</p>
+<p><span class="t">09:00</span>That&#x27;s the finding. The template and the role disagreed. The template makes a service account, and the role file from Module 3 never granted that. In this captured run the apply still went through, so all we saw was that event, but a cluster built from the file alone would reject it. An admin would never have seen it, because an admin can do everything. Test as the developer.</p>
+<p><span class="t">09:22</span>The fix goes in the role file, in her namespace only. And timings vary from run to run.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:48</span>Lab step 10: Fix the dangling owner for good</h2>
+<div class="seg"><h2><span class="t">09:28</span>Lab step 10: Fix the dangling owner for good</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">08:48</span>Now closing the gap from Module five. Remember the dangling owner? Let&#x27;s create loyalty A P I, for a new team, so it writes the team file too.</p>
-<p><span class="t">09:04</span>Look at the steps now. The team step runs this time, and writes a team dot yaml. Two files, the service and its team.</p>
-<p><span class="t">09:18</span>I register both. And watch. Before the team entry is registered, the check shows one dangling relation, same as before. Then I register the team file, and after, it&#x27;s clean.</p>
+<p><span class="t">09:28</span>Now closing the gap from Module five. Remember the dangling owner? Let&#x27;s create loyalty A P I, for a new team, so it writes the team file too.</p>
+<p><span class="t">09:44</span>Look at the steps now. The team step runs this time, and writes a team dot yaml. Two files, the service and its team.</p>
+<p><span class="t">09:59</span>I register both. And watch. Before the team entry is registered, the check shows one dangling relation, same as before. Then I register the team file, and after, it&#x27;s clean.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:29</span>Slide 15: Impossible by template</h2>
+<div class="seg"><h2><span class="t">10:10</span>Slide 15: Impossible by template</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">09:29</span>Module five found the gap. This module fixed it at the source. When the form says new team, the template writes the team&#x27;s entry too, so an ownerless service can&#x27;t be created. A mistake possible by hand should be impossible by template.</p>
+<p><span class="t">10:10</span>Module five found the gap. This module fixed it at the source. When the form says new team, the template writes the team&#x27;s entry too, so an ownerless service can&#x27;t be created. A mistake possible by hand should be impossible by template.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:43</span>Lab step 11: Record the result and clean up</h2>
+<div class="seg"><h2><span class="t">10:24</span>Lab step 11: Record the result and clean up</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">09:43</span>Last step. Record the golden path in the architecture, and clean up.</p>
-<p><span class="t">09:54</span>Recorded. Anyone, or any script, can see how services are meant to be created here.</p>
-<p><span class="t">10:07</span>And the portal stops, the demo service is deleted so the checkout quota is free again, and only cart A P I is left.</p>
+<p><span class="t">10:24</span>Last step. Record the golden path in the architecture, and clean up.</p>
+<p><span class="t">10:35</span>Recorded. Anyone, or any script, can see how services are meant to be created here.</p>
+<p><span class="t">10:48</span>And the portal stops, the demo service is deleted so the checkout quota is free again, and only cart A P I is left.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:15</span>Slide 16: Recorded in the cluster</h2>
+<div class="seg"><h2><span class="t">10:57</span>Slide 16: Recorded in the cluster</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:15</span>That&#x27;s recorded in the cluster. The next step is a pipeline for every generated service, in Module seven.</p>
+<p><span class="t">10:57</span>That&#x27;s recorded in the cluster. The next step is a pipeline for every generated service, in Module seven.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:22</span>Slide 17: What this lab did not do</h2>
+<div class="seg"><h2><span class="t">11:04</span>Slide 17: What this lab did not do</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:22</span>Honest limits. The publish step writes to a local folder, not a Git host. Registration is a manual step here, where a real Git provider triggers discovery. And there&#x27;s no pipeline and no image build yet.</p>
+<p><span class="t">11:04</span>Honest limits. The publish step writes to a local folder, not a Git host. Registration is a manual step here, where a real Git provider triggers discovery. And there&#x27;s no pipeline and no image build yet.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:35</span>Slide 18: Quiz</h2>
+<div class="seg"><h2><span class="t">11:17</span>Slide 18: Quiz</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:35</span>Quiz. A developer&#x27;s apply half worked. Deployment created, pods never start. Likely cause? A resource the template makes that the developer&#x27;s role never granted. Answer b. Test as the developer.</p>
+<p><span class="t">11:17</span>Quiz. A developer&#x27;s apply half worked. Deployment created, pods never start. Likely cause? A resource the template makes that the developer&#x27;s role never granted. Answer b. Test as the developer.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:47</span>Slide 19: Module 7: CI/CD</h2>
+<div class="seg"><h2><span class="t">11:30</span>Slide 19: Module 7: CI/CD</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:47</span>That&#x27;s Module six. A template, a custom action, a form that can&#x27;t be bypassed, and a gap fixed at the source.</p>
-<p><span class="t">10:54</span>In Module seven we give every generated service its own pipeline. See you there.</p>
+<p><span class="t">11:30</span>That&#x27;s Module six. A template, a custom action, a form that can&#x27;t be bypassed, and a gap fixed at the source.</p>
+<p><span class="t">11:37</span>In Module seven we give every generated service its own pipeline. See you there.</p>
+<p><span class="t">11:42</span>Let me recap in plain words. In Module one, Marco&#x27;s golden path was a script. Here it became a form in the portal. A developer fills in a name and a team, and gets a complete, safe service, with its catalog entry, in under a second. We tested it as a developer, which showed that the template and the role file had to agree. And we closed the gap Module five found, so an ownerless service can&#x27;t be created. The idea is unchanged from Module one: make the safe way the easy way. Only the front door got better.</p>
 </div></div>
 </div></body></html>

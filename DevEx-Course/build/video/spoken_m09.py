@@ -1,6 +1,6 @@
 SEQ = [
 ("slide", 1, [
- "Welcome to Module nine. Developer environments. Somewhere to try a change before it reaches anyone else.",
+ "Welcome to Module nine. Developer environments. Somewhere to try a change before it reaches anyone else. An environment here just means a private copy of the service where a developer can try something safely, and throw it away afterwards.",
  "We'll build personal environments, and preview environments, and then we'll do the least glamorous and most important part. Making sure they die."]),
 ("slide", 2, [
  "Friday morning. Priya's service ships safely now, with a pipeline and GitOps. But she wants to check one wording change.",
@@ -96,5 +96,9 @@ SEQ = [
  "Quiz. What does the inner loop answer that the outer loop does not? Does my code work, right now? Answer b."]),
 ("slide", 20, [
  "That's Module nine. A personal environment in one command, previews that appear and disappear, and the discipline that keeps them from piling up.",
- "In Module ten we replace the scripts with something developers can discover. A C L I and an A P I. See you there."]),
+ "In Module ten we replace the scripts with something developers can discover. A C L I and an A P I. See you there.",
+ "Let me recap. We measured the slow way to test a change, through Git and staging. Then Priya got a personal environment in about two seconds. Previews appear for a pull request and disappear when it's done. And we added the unglamorous controls, boundaries, expiry and capacity, because environments that never die pile up and cost money. Fast feedback is a platform feature, as long as someone owns cleaning up."]),
 ]
+
+# lab -> list of paragraph indexes (or literal strings) spoken after each command block
+MAP = {4:[[0],[1]], 6:[[0],[1,2],[3]]}

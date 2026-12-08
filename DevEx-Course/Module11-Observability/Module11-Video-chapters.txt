@@ -1,31 +1,31 @@
 00:00  Slide 1: Observability
-00:07  Slide 2: Something is broken. Who knows?
-00:24  Slide 3: What you will do in this module
-00:46  Slide 4: Monitoring tells you it is broken. Observability tells you why.
-01:03  Lab step 1: Check what Modules 3 and 7 left behind
-01:27  Slide 5: The service explains itself
-01:43  Slide 6: One log line, built to be searched
-01:56  Lab step 2: A service that explains itself
-02:40  Slide 7: It asks the service, every few seconds
-02:53  Lab step 3: The platform's monitoring: Prometheus
-03:24  Slide 8: Both pods are found and healthy
-03:37  Slide 9: Three questions for any service
-03:51  Lab step 4: Send traffic and ask the first questions
-04:21  Slide 10: A healthy service, in numbers
-04:34  Slide 11: Say what "good" means, in one sentence
-04:54  Slide 12: How fast is the budget being spent?
-05:21  Slide 13: An alert is worthless if nobody reads it
-05:36  Lab step 5: Say what good means, and who gets told
-05:58  Slide 14: Priya ships a bad release
-06:19  Lab step 6: Ship a bad release and watch the alert
-06:50  Slide 15: A message with the facts
-07:07  Lab step 7: Metrics say what, logs say why
-07:41  Slide 16: From a number to a cause
-07:56  Lab step 8: Roll back, and count the cost
-08:18  Slide 17: Roll back, and the page ends
-08:29  Slide 18: What did the incident cost?
-08:47  Lab step 9: Record the capability, and clean up
-09:16  Slide 19: The inventory moves again
-09:25  Slide 20: What this lab did not do
-09:41  Slide 21: Quiz
-09:47  Slide 22: Module 12: Security and Policy
+00:33  Slide 2: Something is broken. Who knows?
+00:51  Slide 3: What you will do in this module
+01:14  Slide 4: Monitoring tells you it is broken. Observability tells you why.
+01:31  Lab step 1: Check what Modules 3 and 7 left behind
+01:56  Slide 5: The service explains itself
+02:13  Slide 6: One log line, built to be searched
+02:26  Lab step 2: A service that explains itself
+03:23  Slide 7: It asks the service, every few seconds
+03:37  Lab step 3: The platform's monitoring: Prometheus
+04:15  Slide 8: Both pods are found and healthy
+04:28  Slide 9: Three questions for any service
+04:44  Lab step 4: Send traffic and ask the first questions
+05:15  Slide 10: A healthy service, in numbers
+05:28  Slide 11: Say what "good" means, in one sentence
+05:49  Slide 12: How fast is the budget being spent?
+06:17  Slide 13: An alert is worthless if nobody reads it
+06:33  Lab step 5: Say what good means, and who gets told
+06:56  Slide 14: Priya ships a bad release
+07:18  Lab step 6: Ship a bad release and watch the alert
+07:50  Slide 15: A message with the facts
+08:08  Lab step 7: Metrics say what, logs say why
+08:43  Slide 16: From a number to a cause
+08:58  Lab step 8: Roll back, and count the cost
+09:22  Slide 17: Roll back, and the page ends
+09:34  Slide 18: What did the incident cost?
+09:52  Lab step 9: Record the capability, and clean up
+10:21  Slide 19: The inventory moves again
+10:30  Slide 20: What this lab did not do
+10:47  Slide 21: Quiz
+10:53  Slide 22: Module 12: Security and Policy

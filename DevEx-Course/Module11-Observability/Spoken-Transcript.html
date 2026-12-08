@@ -13,175 +13,177 @@ header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32p
 <p class="screen">On screen: the slide.</p>
 <div class="say">
 <p><span class="t">00:00</span>Welcome to Module eleven. Observability. The goal is simple. Find out from a number, not from a customer.</p>
+<p><span class="t">00:06</span>Observability just means being able to tell what is happening inside a system from the data it produces. We&#x27;ll use three ideas. Metrics, which are numbers over time. Logs, which are the detailed story of requests. And an S L O, a service level objective, which is a target like, ninety nine percent of requests should succeed. By the end you&#x27;ll have an alert that fires when a release goes wrong, before a customer notices.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:07</span>Slide 2: Something is broken. Who knows?</h2>
+<div class="seg"><h2><span class="t">00:33</span>Slide 2: Something is broken. Who knows?</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:07</span>Tuesday afternoon, twenty past three. Priya&#x27;s team ships often now, and that&#x27;s good, until a release goes wrong.</p>
-<p><span class="t">00:14</span>Today, the first sign of trouble would be a customer tweeting about it. We can do better. We want the platform to notice, and to tell the right person, before anyone outside does.</p>
+<p><span class="t">00:33</span>Tuesday afternoon, twenty past three. Priya&#x27;s team ships often now, and that&#x27;s good, until a release goes wrong.</p>
+<p><span class="t">00:41</span>Today, the first sign of trouble would be a customer tweeting about it. We can do better. We want the platform to notice, and to tell the right person, before anyone outside does.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:24</span>Slide 3: What you will do in this module</h2>
+<div class="seg"><h2><span class="t">00:51</span>Slide 3: What you will do in this module</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:24</span>The plan. Deploy a service that explains itself, with metrics and structured logs. Install Prometheus and Alertmanager. Ask the three questions you should ask of any service. Write an S L O, and an alert that watches how fast the error budget is being spent. Then ship a bad release on purpose, and watch the alert fire. And be honest about what&#x27;s synthetic.</p>
+<p><span class="t">00:51</span>The plan. Deploy a service that explains itself, with metrics and structured logs. Install Prometheus and Alertmanager. Ask the three questions you should ask of any service. Write an S L O, and an alert that watches how fast the error budget is being spent. Then ship a bad release on purpose, and watch the alert fire. And be honest about what&#x27;s synthetic.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:46</span>Slide 4: Monitoring tells you it is broken. Observability tells you why.</h2>
+<div class="seg"><h2><span class="t">01:14</span>Slide 4: Monitoring tells you it is broken. Observability tells you why.</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:46</span>A distinction worth knowing. Monitoring tells you it&#x27;s broken. Observability tells you why. Metrics are numbers over time. Cheap, fast, good for alerts. Logs are the detailed story of individual requests. Good for causes. You need both, and they answer different questions.</p>
+<p><span class="t">01:14</span>A distinction worth knowing. Monitoring tells you it&#x27;s broken. Observability tells you why. Metrics are numbers over time. Cheap, fast, good for alerts. Logs are the detailed story of individual requests. Good for causes. You need both, and they answer different questions.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:03</span>Lab step 1: Check what Modules 3 and 7 left behind</h2>
+<div class="seg"><h2><span class="t">01:31</span>Lab step 1: Check what Modules 3 and 7 left behind</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">01:03</span>Check the starting point first. The registry, and what&#x27;s running in checkout.</p>
-<p><span class="t">01:13</span>Registry answers. Cart A P I and cart D B are the only things running, and about six hundred and fifty millicores of the quota are used.</p>
-<p><span class="t">01:25</span>New folder.</p>
+<p><span class="t">01:31</span>Check the starting point first. The registry, and what&#x27;s running in checkout.</p>
+<p><span class="t">01:42</span>Registry answers. Cart A P I and cart D B are the only things running, and about six hundred and fifty millicores of the quota are used.</p>
+<p><span class="t">01:54</span>New folder.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:27</span>Slide 5: The service explains itself</h2>
+<div class="seg"><h2><span class="t">01:56</span>Slide 5: The service explains itself</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:27</span>Here&#x27;s what observable by default means. The service explains itself. A slash metrics endpoint with counts by path and status, and how long requests took. And one J S O N log line per request, with a request I D, built to be searched.</p>
+<p><span class="t">01:56</span>Here&#x27;s what observable by default means. The service explains itself. A slash metrics endpoint with counts by path and status, and how long requests took. And one J S O N log line per request, with a request I D, built to be searched.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:43</span>Slide 6: One log line, built to be searched</h2>
+<div class="seg"><h2><span class="t">02:13</span>Slide 6: One log line, built to be searched</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:43</span>One log line, built to be searched. A timestamp, a level, a message, a request I D, the path, the status code. Structured, not a sentence. That&#x27;s the difference between searching and scrolling.</p>
+<p><span class="t">02:13</span>One log line, built to be searched. A timestamp, a level, a message, a request I D, the path, the status code. Structured, not a sentence. That&#x27;s the difference between searching and scrolling.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:56</span>Lab step 2: A service that explains itself</h2>
+<div class="seg"><h2><span class="t">02:26</span>Lab step 2: A service that explains itself</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">01:56</span>I write the service. About sixty lines of Python. It answers a page, an eta endpoint, and the metrics endpoint.</p>
-<p><span class="t">02:07</span>Sixty lines.</p>
-<p><span class="t">02:16</span>Build it, push it to the registry, and record the digest. As before, we deploy a digest.</p>
-<p><span class="t">02:27</span>Now the deployment, with two replicas.</p>
-<p><span class="t">02:35</span>And a peek script, to look at a page through a short lived tunnel.</p>
+<p><span class="t">02:26</span>I write the service. About sixty lines of Python. It answers a page, an eta endpoint, and the metrics endpoint.</p>
+<p><span class="t">02:38</span>Sixty lines. Build it, push it to the registry, and record the digest. As before, we deploy a digest.</p>
+<p><span class="t">02:51</span>Now the deployment, with two replicas.</p>
+<p><span class="t">03:00</span>And a peek script, to look at a page through a short lived tunnel.</p>
+<p><span class="t">03:09</span>There. The eta page says twenty five minutes. And below it, the metrics. Requests by path and code. The eta path, status two hundred, once. And the time requests took. The service already tells us what it&#x27;s doing.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:40</span>Slide 7: It asks the service, every few seconds</h2>
+<div class="seg"><h2><span class="t">03:23</span>Slide 7: It asks the service, every few seconds</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">02:40</span>Now Prometheus. It asks the service, every few seconds. Prometheus scrapes the metrics endpoint, evaluates rules and alerts, and sends the alerts to Alertmanager, which decides who hears about them.</p>
+<p><span class="t">03:23</span>Now Prometheus. It asks the service, every few seconds. Prometheus scrapes the metrics endpoint, evaluates rules and alerts, and sends the alerts to Alertmanager, which decides who hears about them.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:53</span>Lab step 3: The platform&#x27;s monitoring: Prometheus</h2>
+<div class="seg"><h2><span class="t">03:37</span>Lab step 3: The platform&#x27;s monitoring: Prometheus</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">02:53</span>A little tool first. A tiny script named q, to ask Prometheus a question, and list alerts.</p>
-<p><span class="t">03:04</span>Eighteen lines.</p>
-<p><span class="t">03:11</span>Now install Prometheus itself, in its own namespace, with restricted pod security like everything else. It discovers the pods by a label, so any service on the golden path is found automatically.</p>
+<p><span class="t">03:37</span>A little tool first. A tiny script named q, to ask Prometheus a question, and list alerts.</p>
+<p><span class="t">03:48</span>Eighteen lines. Now install Prometheus itself, in its own namespace, with restricted pod security like everything else. It discovers the pods by a label, so any service on the golden path is found automatically.</p>
+<p><span class="t">04:08</span>Both eta A P I pods are found, and a one means the last scrape worked.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:24</span>Slide 8: Both pods are found and healthy</h2>
+<div class="seg"><h2><span class="t">04:15</span>Slide 8: Both pods are found and healthy</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">03:24</span>Both pods found and healthy. A one means the last scrape worked. And notice, the labels came along for free, app, namespace, pod and team. That&#x27;s how we&#x27;ll slice everything later.</p>
+<p><span class="t">04:15</span>Both pods found and healthy. A one means the last scrape worked. And notice, the labels came along for free, app, namespace, pod and team. That&#x27;s how we&#x27;ll slice everything later.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:37</span>Slide 9: Three questions for any service</h2>
+<div class="seg"><h2><span class="t">04:28</span>Slide 9: Three questions for any service</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">03:37</span>Three questions for any service. Rate. How many requests per second? Errors. What share of them fail? Duration. How long do they take? Rate, errors, duration. It&#x27;s called the R E D method, and it works for almost anything with requests.</p>
+<p><span class="t">04:28</span>Three questions for any service. Rate. How many requests per second? Errors. What share of them fail? Duration. How long do they take? Rate, errors, duration. It&#x27;s called the R E D method, and it works for almost anything with requests.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:51</span>Lab step 4: Send traffic and ask the first questions</h2>
+<div class="seg"><h2><span class="t">04:44</span>Lab step 4: Send traffic and ask the first questions</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">03:51</span>I need traffic. So I add a small load generator, and wait a minute for numbers to build up. Then ask the three questions. Important, this traffic is synthetic. It&#x27;s a script, not real customers.</p>
-<p><span class="t">04:08</span>About seven requests per second, all two hundreds, none returning five hundreds. The share failing is zero. And the ninety fifth percentile latency is about forty seven milliseconds. A healthy service, in numbers.</p>
+<p><span class="t">04:44</span>I need traffic. So I add a small load generator, and wait a minute for numbers to build up. Then ask the three questions. Important, this traffic is synthetic. It&#x27;s a script, not real customers.</p>
+<p><span class="t">05:01</span>About seven requests per second, all two hundreds, none returning five hundreds. The share failing is zero. And the ninety fifth percentile latency is about forty seven milliseconds. A healthy service, in numbers.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:21</span>Slide 10: A healthy service, in numbers</h2>
+<div class="seg"><h2><span class="t">05:15</span>Slide 10: A healthy service, in numbers</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">04:21</span>That&#x27;s a healthy service in numbers. About seven requests per second, none failing. Ninety five percent of requests finish within about forty seven milliseconds. Remember those. We&#x27;ll compare them in a moment.</p>
+<p><span class="t">05:15</span>That&#x27;s a healthy service in numbers. About seven requests per second, none failing. Ninety five percent of requests finish within about forty seven milliseconds. Remember those. We&#x27;ll compare them in a moment.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:34</span>Slide 11: Say what &quot;good&quot; means, in one sentence</h2>
+<div class="seg"><h2><span class="t">05:28</span>Slide 11: Say what &quot;good&quot; means, in one sentence</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">04:34</span>Now say what good means, in one sentence. The S L I is the measurement. The share of eta requests that succeed. The S L O is the target. Ninety nine percent of them. And the error budget is the one percent that may fail.</p>
-<p><span class="t">04:47</span>It&#x27;s a nice reframing. Failure isn&#x27;t a sin. A little is allowed. What matters is how fast you&#x27;re spending it.</p>
+<p><span class="t">05:28</span>Now say what good means, in one sentence. The S L I is the measurement. The share of eta requests that succeed. The S L O is the target. Ninety nine percent of them. And the error budget is the one percent that may fail.</p>
+<p><span class="t">05:42</span>It&#x27;s a nice reframing. Failure isn&#x27;t a sin. A little is allowed. What matters is how fast you&#x27;re spending it.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:54</span>Slide 12: How fast is the budget being spent?</h2>
+<div class="seg"><h2><span class="t">05:49</span>Slide 12: How fast is the budget being spent?</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">04:54</span>Burn rate is how fast the budget is being spent. The failure ratio divided by the allowed ratio. We alert when the burn rate is above fourteen point four, over a short window and a longer one.</p>
-<p><span class="t">05:05</span>Fourteen point four means a whole month&#x27;s budget would be gone in about two days. Two windows, because the long one says it&#x27;s real, and the short one says it&#x27;s still happening. In the lab the windows are thirty seconds and two minutes. Real ones are five minutes and an hour.</p>
+<p><span class="t">05:49</span>Burn rate is how fast the budget is being spent. The failure ratio divided by the allowed ratio. We alert when the burn rate is above fourteen point four, over a short window and a longer one.</p>
+<p><span class="t">06:00</span>Fourteen point four means a whole month&#x27;s budget would be gone in about two days. Two windows, because the long one says it&#x27;s real, and the short one says it&#x27;s still happening. In the lab the windows are thirty seconds and two minutes. Real ones are five minutes and an hour.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:21</span>Slide 13: An alert is worthless if nobody reads it</h2>
+<div class="seg"><h2><span class="t">06:17</span>Slide 13: An alert is worthless if nobody reads it</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">05:21</span>And an alert is worthless if nobody reads it. Alertmanager receives alerts and decides who hears. Here, a route, a pager receiver, and a webhook to a small receiver that prints what it gets. In real life that&#x27;s a paging service or a chat channel.</p>
+<p><span class="t">06:17</span>And an alert is worthless if nobody reads it. Alertmanager receives alerts and decides who hears. Here, a route, a pager receiver, and a webhook to a small receiver that prints what it gets. In real life that&#x27;s a paging service or a chat channel.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:36</span>Lab step 5: Say what good means, and who gets told</h2>
+<div class="seg"><h2><span class="t">06:33</span>Lab step 5: Say what good means, and who gets told</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">05:36</span>I write the S L O rule, the alert, and the routing. Then redeploy Prometheus, with Alertmanager and the receiver beside it.</p>
-<p><span class="t">05:48</span>Everything&#x27;s rolled out. Prometheus, Alertmanager, and the receiver. And no alerts right now, which is what we want. The recorded failure ratio is zero.</p>
+<p><span class="t">06:33</span>I write the S L O rule, the alert, and the routing. Then redeploy Prometheus, with Alertmanager and the receiver beside it.</p>
+<p><span class="t">06:45</span>Everything&#x27;s rolled out. Prometheus, Alertmanager, and the receiver. And no alerts right now, which is what we want. The recorded failure ratio is zero.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:58</span>Slide 14: Priya ships a bad release</h2>
+<div class="seg"><h2><span class="t">06:56</span>Slide 14: Priya ships a bad release</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">05:58</span>Now the incident. Priya ships a bad release. At time zero, it starts failing thirty percent of eta requests. At a hundred and four seconds, the alert is firing in Prometheus. At a hundred and eight, the pager receives it. Nobody looked at a graph. The platform told us.</p>
-<p><span class="t">06:14</span>Time to detect, about a hundred and eight seconds, with scaled windows.</p>
+<p><span class="t">06:56</span>Now the incident. Priya ships a bad release. At time zero, it starts failing thirty percent of eta requests. At a hundred and four seconds, the alert is firing in Prometheus. At a hundred and eight, the pager receives it. Nobody looked at a graph. The platform told us.</p>
+<p><span class="t">07:13</span>Time to detect, about a hundred and eight seconds, with scaled windows.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:19</span>Lab step 6: Ship a bad release and watch the alert</h2>
+<div class="seg"><h2><span class="t">07:18</span>Lab step 6: Ship a bad release and watch the alert</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">06:19</span>Let&#x27;s do it. Priya releases a change with a bug that fails thirty percent of eta requests, using only her normal permissions. And I count seconds.</p>
-<p><span class="t">06:34</span>Time zero, the release. And then we wait. A hundred and four seconds in, the alert is firing in Prometheus. Four seconds after that, the pager received it. And here&#x27;s what it said, and the failure ratio at that moment. That&#x27;s detection, with nobody watching a graph.</p>
+<p><span class="t">07:18</span>Let&#x27;s do it. Priya releases a change with a bug that fails thirty percent of eta requests, using only her normal permissions. And I count seconds.</p>
+<p><span class="t">07:33</span>Time zero, the release. And then we wait. A hundred and four seconds in, the alert is firing in Prometheus. Four seconds after that, the pager received it. And here&#x27;s what it said, and the failure ratio at that moment. That&#x27;s detection, with nobody watching a graph.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:50</span>Slide 15: A message with the facts</h2>
+<div class="seg"><h2><span class="t">07:50</span>Slide 15: A message with the facts</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">06:50</span>What the pager said. A message with the facts. Which alert, how serious, and what it means in plain words. Error budget fast burn, severity page, eta A P I is using its error budget fourteen times too fast. A page should say what it means, not just that something is wrong.</p>
+<p><span class="t">07:50</span>What the pager said. A message with the facts. Which alert, how serious, and what it means in plain words. Error budget fast burn, severity page, eta A P I is using its error budget fourteen times too fast. A page should say what it means, not just that something is wrong.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:07</span>Lab step 7: Metrics say what, logs say why</h2>
+<div class="seg"><h2><span class="t">08:08</span>Lab step 7: Metrics say what, logs say why</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">07:07</span>Now find the cause. Metrics said what, logs say why. First, which paths fail?</p>
-<p><span class="t">07:18</span>The metric points at slash eta. Now the logs, summarised by path and status. The home page, all two hundreds. Eta, a few hundred two hundreds, and a hundred and thirty three five hundreds. The failures are only on eta. And one failing request, with its request I D, shows the full log line, so you can follow that one request through everything the service logged.</p>
+<p><span class="t">08:08</span>Now find the cause. Metrics said what, logs say why. First, which paths fail?</p>
+<p><span class="t">08:19</span>The metric points at slash eta. Now the logs, summarised by path and status. The home page, all two hundreds. Eta, a few hundred two hundreds, and a hundred and thirty three five hundreds. The failures are only on eta. And one failing request, with its request I D, shows the full log line, so you can follow that one request through everything the service logged.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:41</span>Slide 16: From a number to a cause</h2>
+<div class="seg"><h2><span class="t">08:43</span>Slide 16: From a number to a cause</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">07:41</span>That&#x27;s metrics saying what, and logs saying why. The metric pointed at slash eta. The logs, summarised by path and status, show five hundreds only on slash eta. And one request I D gives you the whole story of one request.</p>
+<p><span class="t">08:43</span>That&#x27;s metrics saying what, and logs saying why. The metric pointed at slash eta. The logs, summarised by path and status, show five hundreds only on slash eta. And one request I D gives you the whole story of one request.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:56</span>Lab step 8: Roll back, and count the cost</h2>
+<div class="seg"><h2><span class="t">08:58</span>Lab step 8: Roll back, and count the cost</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">07:56</span>Recovery. Priya rolls the release back, again with her normal permissions. Rollback is her tool.</p>
-<p><span class="t">08:07</span>Rolled back. And the alert cleared about thirty four seconds later, and the pager was told it&#x27;s resolved. The pager&#x27;s messages, in order. Firing, then resolved. The page ended on its own.</p>
+<p><span class="t">08:58</span>Recovery. Priya rolls the release back, again with her normal permissions. Rollback is her tool.</p>
+<p><span class="t">09:10</span>Rolled back. And the alert cleared about thirty four seconds later, and the pager was told it&#x27;s resolved. The pager&#x27;s messages, in order. Firing, then resolved. The page ended on its own.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:18</span>Slide 17: Roll back, and the page ends</h2>
+<div class="seg"><h2><span class="t">09:22</span>Slide 17: Roll back, and the page ends</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">08:18</span>Roll back, and the page ends. About thirty four seconds until the alert cleared, then the pager is told it&#x27;s resolved. And time to detect, plus time to recover, is the incident.</p>
+<p><span class="t">09:22</span>Roll back, and the page ends. About thirty four seconds until the alert cleared, then the pager is told it&#x27;s resolved. And time to detect, plus time to recover, is the incident.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:29</span>Slide 18: What did the incident cost?</h2>
+<div class="seg"><h2><span class="t">09:34</span>Slide 18: What did the incident cost?</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">08:29</span>What did the incident cost? Thirteen point seven one. That&#x27;s failures, divided by the failures the target allowed. A value of one means the budget is spent. This is far past one. Which is exactly the kind of number that should change what you do next. Slow down releases, or invest in testing.</p>
+<p><span class="t">09:34</span>What did the incident cost? Thirteen point seven one. That&#x27;s failures, divided by the failures the target allowed. A value of one means the budget is spent. This is far past one. Which is exactly the kind of number that should change what you do next. Slow down releases, or invest in testing.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:47</span>Lab step 9: Record the capability, and clean up</h2>
+<div class="seg"><h2><span class="t">09:52</span>Lab step 9: Record the capability, and clean up</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">08:47</span>Finally, record the capability, and clean up.</p>
-<p><span class="t">08:56</span>Monitoring and logging goes to one of one. And the record names Prometheus, Alertmanager, the S L O burn rate alert, and J S O N logs.</p>
-<p><span class="t">09:12</span>Then remove the load generator and the demo service.</p>
+<p><span class="t">09:52</span>Finally, record the capability, and clean up.</p>
+<p><span class="t">10:00</span>Monitoring and logging goes to one of one. And the record names Prometheus, Alertmanager, the S L O burn rate alert, and J S O N logs.</p>
+<p><span class="t">10:17</span>Then remove the load generator and the demo service.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:16</span>Slide 19: The inventory moves again</h2>
+<div class="seg"><h2><span class="t">10:21</span>Slide 19: The inventory moves again</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">09:16</span>The inventory moves again. Monitoring and logging reaches one of one. The platform now sees what&#x27;s happening inside it. The next gap is security.</p>
+<p><span class="t">10:21</span>The inventory moves again. Monitoring and logging reaches one of one. The platform now sees what&#x27;s happening inside it. The next gap is security.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:25</span>Slide 20: What this lab did not do</h2>
+<div class="seg"><h2><span class="t">10:30</span>Slide 20: What this lab did not do</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">09:25</span>Honest limits. Synthetic traffic. Real traffic is noisier and needs tuned thresholds. Scaled windows. Thirty seconds and two minutes, not five minutes and an hour. And just metrics and logs here. No traces, no dashboards, and no long term storage.</p>
+<p><span class="t">10:30</span>Honest limits. Synthetic traffic. Real traffic is noisier and needs tuned thresholds. Scaled windows. Thirty seconds and two minutes, not five minutes and an hour. And just metrics and logs here. No traces, no dashboards, and no long term storage.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:41</span>Slide 21: Quiz</h2>
+<div class="seg"><h2><span class="t">10:47</span>Slide 21: Quiz</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">09:41</span>Quiz. Which signal tells you why requests are failing? A log line. Answer b.</p>
+<p><span class="t">10:47</span>Quiz. Which signal tells you why requests are failing? A log line. Answer b.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:47</span>Slide 22: Module 12: Security and Policy</h2>
+<div class="seg"><h2><span class="t">10:53</span>Slide 22: Module 12: Security and Policy</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">09:47</span>That&#x27;s Module eleven. A service that explains itself, an S L O, an alert that fired in about a hundred and four seconds, and a page that ended itself.</p>
-<p><span class="t">09:56</span>In Module twelve we close the gaps that the labs kept finding. Network policy, scanning, secrets, and policy as code. See you there.</p>
+<p><span class="t">10:53</span>That&#x27;s Module eleven. A service that explains itself, an S L O, an alert that fired in about a hundred and four seconds, and a page that ended itself.</p>
+<p><span class="t">11:03</span>In Module twelve we close the gaps that the labs kept finding. Network policy, scanning, secrets, and policy as code. See you there.</p>
+<p><span class="t">11:12</span>Let me recap. We made a service explain itself with metrics and logs. We installed Prometheus to collect them. We wrote an S L O and an alert that watches how fast the error budget is being used. Then we shipped a bad release on purpose, and the alert fired in about a hundred and four seconds. Remember that the traffic was synthetic, so the timing is for learning, not a benchmark. The point is that the platform noticed before a customer did.</p>
 </div></div>
 </div></body></html>

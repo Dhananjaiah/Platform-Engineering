@@ -1,227 +1,231 @@
 1
-00:00:00,000 --> 00:00:14,048
-Welcome to Module ten. We now have a database A P I, a preview script, a pipeline, GitOps. Lots of ways to ask the platform for things. Today we give them o\1\n
+00:00:00,000 --> 00:00:21,072
+Welcome to Module ten. We now have a database A P I, a preview script, a pipeline, GitOps. Lots of ways to ask the platform for things. Today we give them one discoverable front door. An A P I, and a command line on top of it. A C L I is jus\1\n
 
 2
-00:00:15,098 --> 00:00:24,874
+00:00:22,122 --> 00:00:32,734
 Monday morning. Priya can get a database with seven lines of YAML, and an environment with a script. Two different th\1\n
 
 3
-00:00:25,424 --> 00:00:31,786
+00:00:33,284 --> 00:00:39,959
 Marco's question is, what would it take for a develop\1\n
 
 4
-00:00:32,836 --> 00:00:51,296
+00:00:41,009 --> 00:01:00,061
 The plan. Discover the platform's existing A P I with the cluster's own documentation. Design a second A P I, for personal environments. Find a security gap in it, the kind a role can't see, and close it with a rule. Write a small command \1\n
 
 5
-00:00:52,346 --> 00:01:08,646
+00:01:01,111 --> 00:01:18,399
 The idea. One A P I, several doors. A portal, a C L I, kubectl, and other tools, all talking to the same platform A P I. The A P I holds the rules, the schema, the permissions, the policy. \1\n
 
 6
-00:01:09,696 --> 00:01:17,974
+00:01:19,449 --> 00:01:28,295
 Start by asking the cluster what it can do. The functions from Module four are h\1\n
 
 7
-00:01:25,274 --> 00:01:34,783
+00:01:35,595 --> 00:01:44,686
 Both functions healthy. The platform dot fastbite dot I O group lists the Database kind. And kubectl explain documents it. A\1\n
 
 8
-00:01:38,777 --> 00:01:39,439
+00:01:48,680 --> 00:01:49,539
 \1\n
 
 9
-00:01:40,639 --> 00:01:51,332
+00:01:50,739 --> 00:02:02,164
 That's discoverability. The Database A P I from Module four is a real Kubernetes resource, so the cluster can list and d\1\n
 
 10
-00:01:52,382 --> 00:02:05,930
+00:02:03,214 --> 00:02:18,051
 Now we design a second A P I. Environments. Two fields. An owner, required, which looks like a username. And a size, small or medium, with a default. The lim\1\n
 
 11
-00:02:06,980 --> 00:02:10,498
+00:02:19,101 --> 00:02:22,805
 \1\n
 
 12
-00:02:15,378 --> 00:02:18,559
+00:02:27,685 --> 00:02:30,843
 \1\n
 
 13
-00:02:19,759 --> 00:02:30,870
+00:02:32,043 --> 00:02:44,013
 And what an environment contains. A namespace, with restricted pod security. A quota sized by the size field. And a ro\1\n
 
 14
-00:02:31,920 --> 00:02:37,168
+00:02:45,063 --> 00:02:50,403
 The composition, what an e\1\n
 
 15
-00:02:42,208 --> 00:02:45,981
+00:02:55,443 --> 00:02:59,402
 \1\n
 
 16
-00:02:47,181 --> 00:02:52,313
+00:03:00,602 --> 00:03:05,769
 Install the A \1\n
 
 17
-00:02:59,173 --> 00:03:04,827
-Installed. And lo\1\n
+00:03:12,629 --> 00:03:23,229
+Installed. And look, the platform group now lists two kinds, Database, and Environment. Now Mar\1\n
 
 18
-00:03:11,287 --> 00:03:15,745
-Now Mar\1\n
+00:03:29,689 --> 00:03:43,922
+Created, and ready after three seconds. Synced, ready, responsive. And a namespace exists with the owner label. One object, three results\1\n
 
 19
-00:03:16,945 --> 00:03:25,769
+00:03:45,122 --> 00:03:54,387
 That's one object, three results. Ready about three seconds after the request. And Cross\1\n
 
 20
-00:03:26,819 --> 00:03:35,027
+00:03:55,437 --> 00:04:04,168
 Now we open it to developers. A role that lets people in the checkout team crea\1\n
 
 21
-00:03:40,067 --> 00:03:41,355
+00:04:09,208 --> 00:04:10,543
 \1\n
 
 22
-00:03:47,575 --> 00:03:55,726
+00:04:16,763 --> 00:04:25,366
 Priya creates her own. Accepted. Priya creates one for Sam. Accepted. Priya \1\n
 
 23
-00:03:56,926 --> 00:04:01,930
+00:04:26,566 --> 00:04:32,185
 This is the lesso\1\n
 
 24
-00:04:02,480 --> 00:04:13,149
+00:04:32,735 --> 00:04:43,614
 Every request was a valid object, from someone allowed to create and delete environments. The role can't sa\1\n
 
 25
-00:04:14,199 --> 00:04:26,355
+00:04:44,664 --> 00:04:57,644
 The fix is a rule about identity. A validating admission policy. A rule the A P I server runs on every request. It says, the spec dot owner must e\1\n
 
 26
-00:04:26,905 --> 00:04:32,303
+00:04:58,194 --> 00:05:03,964
 It's checked for developers o\1\n
 
 27
-00:04:33,353 --> 00:04:37,684
+00:05:05,014 --> 00:05:09,472
 I \1\n
 
 28
-00:04:42,724 --> 00:04:44,407
+00:05:14,512 --> 00:05:16,230
 \1\n
 
 29
-00:04:50,867 --> 00:05:08,979
+00:05:22,690 --> 00:05:41,905
 Same requests, different result. Priya creating one for Sam, denied. You can only manage your own environment, owner must be your own username. Priya deleting Marco's, denied, same message. Priya re applying her own, unchanged, fine. And the \1\n
 
 30
-00:05:10,179 --> 00:05:18,770
+00:05:43,105 --> 00:05:52,381
 The same requests, now refused. And with a reason. Her own environment\1\n
 
 31
-00:05:19,820 --> 00:05:27,506
+00:05:53,431 --> 00:06:01,314
 Schema checks next. Three bad requests. A size that \1\n
 
 32
-00:05:32,786 --> 00:05:45,534
+00:06:06,594 --> 00:06:19,865
 All three refused, before any policy or controller runs. Unsupported value. Doesn't match the pattern. Required value. The messages are accurate, but they're wri\1\n
 
 33
-00:05:46,734 --> 00:05:54,362
+00:06:21,065 --> 00:06:29,505
 Bad requests never get in. The schema refuses all three. The messages ar\1\n
 
 34
-00:05:55,412 --> 00:06:12,049
+00:06:30,555 --> 00:06:47,599
 So, a command line. A friendlier door, with no power of its own. Use nouns and verbs, the A P I's own words. Help on every level. Errors that say what went wrong and what to do next. And it just call\1\n
 
 35
-00:06:13,099 --> 00:06:17,615
+00:06:48,649 --> 00:06:53,246
 \1\n
 
 36
-00:06:22,495 --> 00:06:24,248
+00:06:58,126 --> 00:06:59,937
 \1\n
 
 37
-00:06:29,508 --> 00:06:36,370
+00:07:05,197 --> 00:07:11,989
 Help. Usage, f b, with commands. A comman\1\n
 
 38
-00:06:37,570 --> 00:06:42,040
+00:07:13,189 --> 00:07:18,112
 Use it\1\n
 
 39
-00:06:49,460 --> 00:07:02,834
-Priya, in the checkout team's group. Create, ready, namespace dev priya, small, try kubectl get pods. Took zero seconds, the lab clock co\1\n
+00:07:25,532 --> 00:07:42,401
+Priya, in the checkout team's group. Create, ready, namespace dev priya, small, try kubectl get pods. Took zero seconds, the lab clock counts whole seconds. And list, a clean tab\1\n
 
 40
-00:07:10,794 --> 00:07:13,325
-\1\n
+00:07:50,361 --> 00:08:10,435
+Look at those messages. For a bad size, usage, and an error that lists the valid choices. For somebody else's environment, error, that environment belongs to someone else, and a hint, see yours with f b env list. For one that doesn't exist, error, not fou\1\n
 
 41
-00:07:14,525 --> 00:07:22,292
+00:08:11,635 --> 00:08:19,855
 Priya's day with one command. Who am I, create, list. Envi\1\n
 
 42
-00:07:23,342 --> 00:07:32,224
+00:08:20,905 --> 00:08:30,390
 And failures that say what to do. Error says what went wrong. Hint says what to do ne\1\n
 
 43
-00:07:33,274 --> 00:07:40,275
+00:08:31,440 --> 00:08:38,801
 Now make it scriptable. A table for people\1\n
 
 44
-00:07:46,895 --> 00:07:53,141
+00:08:45,421 --> 00:08:52,166
 A table of two environments. A count, two \1\n
 
 45
-00:07:57,935 --> 00:08:02,753
+00:08:56,960 --> 00:09:01,941
 And the same A\1\n
 
 46
-00:08:03,953 --> 00:08:15,134
+00:09:03,141 --> 00:09:15,088
 Tables for people, J S O N for programs. The dash o json flag gives a script data instead of text to parse. An\1\n
 
 47
-00:08:16,184 --> 00:08:31,288
+00:09:16,138 --> 00:09:31,858
 How do you change the A P I without breaking anyone? Safe changes. Add an optional field with a default. Add a new value to an enum. Breaking changes. Rename or remove a field, or make an optional field re\1\n
 
 48
-00:08:32,338 --> 00:08:38,317
+00:09:32,908 --> 00:09:39,003
 Let's do a safe change. Add an opti\1\n
 
 49
-00:08:44,157 --> 00:08:55,918
+00:09:44,843 --> 00:09:57,451
 Before, the field doesn't exist on Priya's existing environment. After the change, existing environments keep working, nobody \1\n
 
 50
-00:08:57,118 --> 00:09:00,032
+00:09:58,651 --> 00:10:01,565
 \1\n
 
 51
-00:09:05,392 --> 00:09:11,325
+00:10:06,925 --> 00:10:13,044
 Developer control reach\1\n
 
 52
-00:09:18,645 --> 00:09:20,874
+00:10:20,364 --> 00:10:22,709
 \1\n
 
 53
-00:09:22,074 --> 00:09:33,475
+00:10:23,909 --> 00:10:36,111
 The inventory moves again. Developer control is four of four. Golden paths, portal, C L I and A P I, and develope\1\n
 
 54
-00:09:34,525 --> 00:09:48,225
+00:10:37,161 --> 00:10:51,151
 Honest limits. The identity is simulated. F B user stands in for logging in, and a real C L I reads it from a login. No versioned A P I yet. And the poli\1\n
 
 55
-00:09:49,275 --> 00:09:58,075
+00:10:52,201 --> 00:10:59,306
 Quiz. Priya may create environments. Why\1\n
 
 56
-00:09:59,125 --> 00:10:07,647
+00:11:00,356 --> 00:11:09,029
 That's Module ten. A discoverable A P I, a policy that closes a gap a role\1\n
 
 57
-00:10:08,197 --> 00:10:13,422
+00:11:09,579 --> 00:11:15,036
 In Module eleven, we let the \1\n
+
+58
+00:11:15,586 --> 00:11:42,532
+Let me recap. The platform now has one front door, an A P I, and anything friendlier sits on top of it, whether that's kubectl, a portal or our f b tool. A developer can discover what's possible without reading a wiki. We found a gap a role couldn't see, that Priya could delete Marco's environment, and closed it with a policy. And we changed the A P I without breaking anyone who already used \1\n

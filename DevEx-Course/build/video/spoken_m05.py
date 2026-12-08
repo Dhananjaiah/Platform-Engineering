@@ -1,6 +1,6 @@
 SEQ = [
 ("slide", 1, [
- "Welcome to Module five. Today we build the front door. A developer portal, with Backstage.",
+ "Welcome to Module five. Today we build the front door. A developer portal, with Backstage. A developer portal is a website where developers can find every service the company runs, who owns it, how it connects to other things, and where its docs are. Backstage is an open source project that started at Spotify, and it's the most widely used way to build one.",
  "And we'll start where every portal should start, with a question somebody asked in Slack."]),
 ("slide", 2, [
  "Monday morning. Three weeks into the job, Priya asks in Slack, who owns payments A P I, and what does cart A P I talk to?",
@@ -29,7 +29,7 @@ SEQ = [
  ["Version one point fifty seven. The project layout, and the plugin list.",
   "And here's where the catalog is configured, locations. Right now it points at example data. We'll replace that with Fastbite's own."]),
 ("slide", 7, [
- "Now the catalog. Everything in it is an entity, a small YAML file with a shared shape.",
+ "Now the catalog. The catalog is the list of everything the company runs. Everything in it is an entity, a small YAML file with a shared shape.",
  "A component is a service or library, like cart A P I. A resource is infrastructure it uses, like cart D B. A system is things that work together. Groups and users are teams and people. Once everything has the same shape, you can ask questions across all of it."]),
 ("slide", 8, [
  "But here's the real problem. Who keeps this up to date? Nobody. Hand written catalogs go stale.",
@@ -83,5 +83,6 @@ SEQ = [
  "A component's owner names a team that doesn't exist. What happens? The catalog accepts it, and the relation dangles. That's what we saw."]),
 ("slide", 18, [
  "That's Module five. A real portal, a catalog generated from the cluster, and an honest look at its blind spot.",
- "In Module six we create a service, its team entity and its pipeline from one form, and that fixes the dangling owner for good."]),
+ "In Module six we create a service, its team entity and its pipeline from one form, and that fixes the dangling owner for good.",
+ "Let's recap in plain words. A portal is the front door. It answers the questions developers keep asking in Slack, who owns this and what does it depend on. We generated the catalog from the cluster, because a hand written one goes stale. And we found its blind spot, an owner that doesn't exist, which the catalog accepts without complaint. A portal is only as good as the data behind it, and keeping that data true is part of the platform team's job."]),
 ]

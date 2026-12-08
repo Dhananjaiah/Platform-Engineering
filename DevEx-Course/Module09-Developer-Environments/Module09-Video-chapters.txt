@@ -1,33 +1,33 @@
 00:00  Slide 1: Developer Environments
-00:15  Slide 2: Where does a change live before it is ready?
-00:33  Slide 3: What you will do in this module
-00:50  Slide 4: Two loops
-01:13  Lab step 1: Check what Module 8 left behind
-01:52  Lab step 2: Build three versions of the service
-02:18  Lab step 3: The shared staging environment, from Git
-02:36  Lab step 4: The slow loop, measured
-03:00  Slide 5: The only place to try it is staging
-03:15  Lab step 5: A personal environment, in one command
-03:52  Slide 6: A namespace with rules attached
-04:07  Lab step 6: The inner loop: edit, run, look
-04:52  Slide 7: Edit, run, look, in seconds
-05:02  Lab step 7: Compare the two loops
-05:26  Slide 8: The two loops, side by side
-05:37  Slide 9: One environment per pull request
-05:51  Slide 10: A folder in Git is an environment
-06:17  Slide 11: The recipe and the rule
-06:36  Lab step 8: The platform side: a recipe and a rule for previews
-06:54  Lab step 9: Priya opens a preview
-07:26  Slide 12: A preview, from one push
-07:33  Lab step 10: A second preview shows a fault the first one cannot
-08:02  Slide 13: A second preview finds what a diff would not
-08:15  Lab step 11: A preview cannot reach outside its boundary
-08:39  Slide 14: A preview cannot write into payments
-08:49  Lab step 12: Previews must not live forever
-09:43  Slide 15: Previews must die
-09:54  Slide 16: Environments are not free
-10:15  Lab step 13: Record the capability, and clean up
-10:48  Slide 17: The inventory moves again
-10:56  Slide 18: What this lab did not do
-11:09  Slide 19: Quiz
-11:16  Slide 20: Module 10: Platform APIs and CLIs
+00:23  Slide 2: Where does a change live before it is ready?
+00:42  Slide 3: What you will do in this module
+01:00  Slide 4: Two loops
+01:24  Lab step 1: Check what Module 8 left behind
+02:03  Lab step 2: Build three versions of the service
+02:31  Lab step 3: The shared staging environment, from Git
+02:50  Lab step 4: The slow loop, measured
+03:27  Slide 5: The only place to try it is staging
+03:43  Lab step 5: A personal environment, in one command
+04:21  Slide 6: A namespace with rules attached
+04:36  Lab step 6: The inner loop: edit, run, look
+05:36  Slide 7: Edit, run, look, in seconds
+05:45  Lab step 7: Compare the two loops
+06:10  Slide 8: The two loops, side by side
+06:22  Slide 9: One environment per pull request
+06:37  Slide 10: A folder in Git is an environment
+07:05  Slide 11: The recipe and the rule
+07:24  Lab step 8: The platform side: a recipe and a rule for previews
+07:43  Lab step 9: Priya opens a preview
+08:17  Slide 12: A preview, from one push
+08:24  Lab step 10: A second preview shows a fault the first one cannot
+08:53  Slide 13: A second preview finds what a diff would not
+09:07  Lab step 11: A preview cannot reach outside its boundary
+09:32  Slide 14: A preview cannot write into payments
+09:43  Lab step 12: Previews must not live forever
+10:38  Slide 15: Previews must die
+10:50  Slide 16: Environments are not free
+11:11  Lab step 13: Record the capability, and clean up
+11:45  Slide 17: The inventory moves again
+11:54  Slide 18: What this lab did not do
+12:07  Slide 19: Quiz
+12:14  Slide 20: Module 10: Platform APIs and CLIs

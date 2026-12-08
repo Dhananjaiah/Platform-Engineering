@@ -1,6 +1,6 @@
 SEQ = [
 ("slide", 1, [
- "Welcome to Module seven. Last time Priya got a service made from a template. But that service is just files. Today we put a pipeline in every golden path. Lint, build, test, inventory, publish. And then we deploy the exact bytes we tested."]),
+ "Welcome to Module seven. Last time Priya got a service made from a template. But that service is just files. Today we put a pipeline in every golden path. A pipeline is a series of automatic steps that runs every time someone changes the code. Ours does lint, build, test, inventory, publish. And then we deploy the exact bytes we tested."]),
 ("slide", 2, [
  "Wednesday morning. Priya's service from last week is only files. Nothing builds it, nothing tests it, nothing puts it in front of the cluster.",
  "She wants her change live without asking anyone, and Marco wants every change tested the same way. So the pipeline goes in the template, once, and every service gets it."]),
@@ -92,5 +92,9 @@ SEQ = [
  "Quiz. Why deploy an image digest instead of a tag? Because a tag can move to different bytes, and a digest can't. Answer b."]),
 ("slide", 19, [
  "That's Module seven. A pipeline in every golden path, two deliberate failures, and a tested image deployed by digest.",
- "In Module eight we replace the person who runs the deploy script, with GitOps. See you there."]),
+ "In Module eight we replace the person who runs the deploy script, with GitOps. See you there.",
+ "Let me recap. Every service made from the template now carries its own pipeline, so nobody has to build one. The pipeline lints, builds, tests, lists what's inside the image, and pushes. We broke it twice on purpose, and each failure stopped early, before anything reached the cluster. And we deployed the exact tested bytes by digest, not by a tag that can move. The pipeline got the change safely into a registry. Getting it from there into the cluster without a person running a script is the next problem."]),
 ]
+
+# lab -> list of paragraph indexes (or literal strings) spoken after each command block
+MAP = {2:[[0,1],[2]], 3:[[0,1],[2]], 5:[[0,1],[2,3],[4]]}

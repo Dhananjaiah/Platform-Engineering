@@ -1,7 +1,7 @@
 SEQ = [
 ("slide", 1, [
  "Welcome to Module six. The goal is simple to say and hard to do. Make the safe way the easy way.",
- "Today we build a software template, and we write the one step that makes it actually work."]),
+ "Today we build a software template, and we write the one step that makes it actually work. A software template is a form in the developer portal that creates a new service with everything already set up. It's the plain script from Module one, grown up. Instead of running a script, a developer answers four questions, and the safe settings come along automatically."]),
 ("slide", 2, [
  "Tuesday morning. Priya's team needs a new service. Last time, a developer copied cart A P I's YAML and left out the security settings.",
  "Marco doesn't want a rule that says please copy carefully. Rules like that fail. He wants it to be impossible to get wrong. So he'll build the form."]),
@@ -91,5 +91,9 @@ SEQ = [
  "Quiz. A developer's apply half worked. Deployment created, pods never start. Likely cause? A resource the template makes that the developer's role never granted. Answer b. Test as the developer."]),
 ("slide", 19, [
  "That's Module six. A template, a custom action, a form that can't be bypassed, and a gap fixed at the source.",
- "In Module seven we give every generated service its own pipeline. See you there."]),
+ "In Module seven we give every generated service its own pipeline. See you there.",
+ "Let me recap in plain words. In Module one, Marco's golden path was a script. Here it became a form in the portal. A developer fills in a name and a team, and gets a complete, safe service, with its catalog entry, in under a second. We tested it as a developer, which showed that the template and the role file had to agree. And we closed the gap Module five found, so an ownerless service can't be created. The idea is unchanged from Module one: make the safe way the easy way. Only the front door got better."]),
 ]
+
+# lab -> list of paragraph indexes (or literal strings) spoken after each command block
+MAP = {6:[[0],[1],[2],[3]]}

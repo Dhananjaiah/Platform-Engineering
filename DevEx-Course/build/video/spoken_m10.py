@@ -1,6 +1,6 @@
 SEQ = [
 ("slide", 1, [
- "Welcome to Module ten. We now have a database A P I, a preview script, a pipeline, GitOps. Lots of ways to ask the platform for things. Today we give them one discoverable front door. An A P I, and a command line on top of it."]),
+ "Welcome to Module ten. We now have a database A P I, a preview script, a pipeline, GitOps. Lots of ways to ask the platform for things. Today we give them one discoverable front door. An A P I, and a command line on top of it. A C L I is just a command line tool, like kubectl. Ours is called f b, for Fastbite."]),
 ("slide", 2, [
  "Monday morning. Priya can get a database with seven lines of YAML, and an environment with a script. Two different things, with two different ways of asking, and she has to remember both.",
  "Marco's question is, what would it take for a developer to discover everything the platform offers, without reading a wiki?"]),
@@ -90,5 +90,9 @@ SEQ = [
  "Quiz. Priya may create environments. Why could she also delete Marco's? A role says what, not whose. Answer b."]),
 ("slide", 21, [
  "That's Module ten. A discoverable A P I, a policy that closes a gap a role couldn't see, and a command line that makes the whole thing friendly.",
- "In Module eleven, we let the platform see what's happening inside it. Observability. See you there."]),
+ "In Module eleven, we let the platform see what's happening inside it. Observability. See you there.",
+ "Let me recap. The platform now has one front door, an A P I, and anything friendlier sits on top of it, whether that's kubectl, a portal or our f b tool. A developer can discover what's possible without reading a wiki. We found a gap a role couldn't see, that Priya could delete Marco's environment, and closed it with a policy. And we changed the A P I without breaking anyone who already used it. Design the A P I carefully, because everything else depends on it."]),
 ]
+
+# lab -> list of paragraph indexes (or literal strings) spoken after each command block
+MAP = {4:[[0,1],[2]], 9:[[0,1],[2]]}

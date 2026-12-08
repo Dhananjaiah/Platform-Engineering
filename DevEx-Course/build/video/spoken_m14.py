@@ -1,6 +1,6 @@
 SEQ = [
 ("slide", 1, [
- "Welcome to Module fourteen. A I in platform engineering. And the title of this module isn't use A I. It's make the platform ready for an assistant."]),
+ "Welcome to Module fourteen. A I in platform engineering. And the title of this module isn't use A I. It's make the platform ready for an assistant. An assistant here means an A I tool that helps developers, for example by answering questions about your platform. We'll use M C P, the model context protocol, which is a standard way for an assistant to ask a system for information and to call tools."]),
 ("slide", 2, [
  "Monday morning. Developers are pasting errors into a chatbot that knows nothing about Fastbite. Sometimes it's right, sometimes it's confidently wrong, and nobody can tell which.",
  "Marco's question isn't whether to use an assistant. People already are. It's how to give one the right information, and the least power, so that when it's wrong, nothing bad happens."]),
@@ -97,5 +97,9 @@ SEQ = [
  "Quiz. Why does the assistant get its own read only identity? Because a model can be fooled, and the identity limits what a fooled model can do. Answer b."]),
 ("slide", 22, [
  "That's Module fourteen. A read only identity, five narrow tools, an attack that failed at the platform, an honest evaluation, and a gate.",
- "In Module fifteen, the capstone. We onboard a brand new team onto the whole platform, end to end. See you there."]),
+ "In Module fifteen, the capstone. We onboard a brand new team onto the whole platform, end to end. See you there.",
+ "Let me recap. The safety lives in the platform, not in the model. The assistant got its own read only identity. It got five narrow tools. We attacked it with text that tried to give orders, and the attack failed at the platform. We measured its answers honestly with an evaluation set. And anything it proposes goes through a gate for a person to review. Models make mistakes. Your job is to make those mistakes harmless."]),
 ]
+
+# lab -> list of paragraph indexes (or literal strings) spoken after each command block
+MAP = {4:[[0,1],[2,3],[4],["And last, the final two log lines from the cart A P I. They are just the cluster's own health checks calling the service. Everything this assistant did here was a read."]]}

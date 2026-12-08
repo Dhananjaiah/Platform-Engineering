@@ -12,168 +12,171 @@ header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32p
 <div class="seg"><h2><span class="t">00:00</span>Slide 1: Security and Policy</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:00</span>Welcome to Module twelve. Security and policy. And the theme is one sentence. Test every answer from the side of the person it&#x27;s meant to stop.</p>
+<p><span class="t">00:00</span>Welcome to Module twelve. Security and policy. And the theme is one sentence. Test every answer from the side of the person it&#x27;s meant to stop. In plain terms, don&#x27;t just read a security setting and trust it. Log in as the developer and try to get around it.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:08</span>Slide 2: The questionnaire</h2>
+<div class="seg"><h2><span class="t">00:16</span>Slide 2: The questionnaire</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:08</span>Wednesday morning. A customer&#x27;s security team sends Fastbite ten questions. Can a developer escalate their own access? Can one team see another&#x27;s data? Can an unapproved image run?</p>
-<p><span class="t">00:19</span>Marco could answer yes, we have that. But in this module we don&#x27;t answer from memory. We answer by trying, as Priya, to break it.</p>
+<p><span class="t">00:16</span>Wednesday morning. A customer&#x27;s security team sends Fastbite ten questions. Can a developer escalate their own access? Can one team see another&#x27;s data? Can an unapproved image run?</p>
+<p><span class="t">00:27</span>Marco could answer yes, we have that. But in this module we don&#x27;t answer from memory. We answer by trying, as Priya, to break it.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:27</span>Slide 3: What you will do in this module</h2>
+<div class="seg"><h2><span class="t">00:35</span>Slide 3: What you will do in this module</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:27</span>The plan. Attack the platform as a developer, five ways. Find a secret that can be guessed. Fix it. Scan an image for known vulnerabilities, and turn the report into a decision. Write a policy that only approved images may run. And test network isolation inside a namespace, and be honest about what the test shows.</p>
+<p><span class="t">00:35</span>The plan. Attack the platform as a developer, five ways. Find a secret that can be guessed. Fix it. Scan an image for known vulnerabilities, and turn the report into a decision. Write a policy that only approved images may run. And test network isolation inside a namespace, and be honest about what the test shows.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:46</span>Slide 4: Security is layers, and each layer catches something different</h2>
+<div class="seg"><h2><span class="t">00:55</span>Slide 4: Security is layers, and each layer catches something different</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:46</span>Security is layers, and each layer catches something different. Identity and roles. Tenancy. Pod security. Admission policy. Network. Supply chain. No single layer is enough, and each layer&#x27;s job is to catch what the one before it can&#x27;t.</p>
+<p><span class="t">00:55</span>Security is layers, and each layer catches something different. Identity and roles. Tenancy. Pod security. Admission policy. Network. Supply chain. No single layer is enough, and each layer&#x27;s job is to catch what the one before it can&#x27;t.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:02</span>Lab step 1: Check what Module 4 left behind</h2>
+<div class="seg"><h2><span class="t">01:10</span>Lab step 1: Check what Module 4 left behind</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">01:02</span>Check what Module four left behind. The cart database, the namespaces and their pod security level, and any network policies.</p>
-<p><span class="t">01:16</span>The database is ready, and so are the services. Checkout and payments both enforce restricted pod security.</p>
-<p><span class="t">01:26</span>New folder.</p>
+<p><span class="t">01:10</span>Check what Module four left behind. The cart database, the namespaces and their pod security level, and any network policies.</p>
+<p><span class="t">01:25</span>The database is ready, and so are the services. Checkout and payments both enforce restricted pod security.</p>
+<p><span class="t">01:36</span>New folder.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:29</span>Slide 5: Five things Priya should not be able to do</h2>
+<div class="seg"><h2><span class="t">01:38</span>Slide 5: Five things Priya should not be able to do</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:29</span>Five things Priya should not be able to do. Read secrets in her own namespace. Look at another team&#x27;s pods. Make herself an administrator. Run a privileged container. And open a shell in the cluster&#x27;s system namespace.</p>
+<p><span class="t">01:38</span>Five things Priya should not be able to do. Read secrets in her own namespace. Look at another team&#x27;s pods. Make herself an administrator. Run a privileged container. And open a shell in the cluster&#x27;s system namespace.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:42</span>Lab step 2: Try to break out, as Priya</h2>
+<div class="seg"><h2><span class="t">01:51</span>Lab step 2: Try to break out, as Priya</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">01:42</span>Let&#x27;s try. All five, as Priya.</p>
-<p><span class="t">01:50</span>Five refusals. One, read secrets, forbidden. Two, another team&#x27;s pods, forbidden. Three, make herself an administrator, cluster role bindings, forbidden. Four, a privileged container, refused by pod security, restricted. And five, the system namespace, refused. Three layers did that. Roles, tenancy, and pod security.</p>
+<p><span class="t">01:51</span>Let&#x27;s try. All five, as Priya.</p>
+<p><span class="t">01:59</span>Five refusals. One, read secrets, forbidden. Two, another team&#x27;s pods, forbidden. Three, make herself an administrator, cluster role bindings, forbidden. Four, a privileged container, refused by pod security, restricted. And five, the system namespace, refused. Three layers did that. Roles, tenancy, and pod security.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:13</span>Slide 6: Five refusals, from three layers</h2>
+<div class="seg"><h2><span class="t">02:24</span>Slide 6: Five refusals, from three layers</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">02:13</span>Five refusals, from three layers. That feels good, and that&#x27;s the danger. Now let&#x27;s look for what we haven&#x27;t tested.</p>
+<p><span class="t">02:24</span>Five refusals, from three layers. That feels good, and that&#x27;s the danger. Now let&#x27;s look for what we haven&#x27;t tested.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:20</span>Lab step 3: Find the weak spot: the database password</h2>
+<div class="seg"><h2><span class="t">02:31</span>Lab step 3: Find the weak spot: the database password</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">02:20</span>The weak spot. Priya can&#x27;t read the database secret. Let me confirm. Can she get secrets? No. And she&#x27;s refused the secret itself.</p>
-<p><span class="t">02:33</span>No, and forbidden.</p>
-<p><span class="t">02:40</span>But she can read her own Database object. That&#x27;s the thing she&#x27;s allowed to create. And it has a unique I D.</p>
-<p><span class="t">02:53</span>Now remember from Module four. The composition made the password from that unique I D. Priya can compute it. And now compare with the real secret.</p>
+<p><span class="t">02:31</span>The weak spot. Priya can&#x27;t read the database secret. Let me confirm. Can she get secrets? No. And she&#x27;s refused the secret itself.</p>
+<p><span class="t">02:45</span>No, and forbidden.</p>
+<p><span class="t">02:51</span>But she can read her own Database object. That&#x27;s the thing she&#x27;s allowed to create. And it has a unique I D. Now remember from Module four. The composition made the password from that unique I D. Priya can compute it. And now compare with the real secret.</p>
+<p><span class="t">03:13</span>Worked out by Priya, and the real secret. Identical. Role based access said no, and it did not matter. The password was derived from public data. This was Module four&#x27;s own flaw, and I flagged it back then. A secret computed from public data is not secret.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:02</span>Slide 7: She cannot read the secret. Can she still get the password?</h2>
+<div class="seg"><h2><span class="t">03:29</span>Slide 7: She cannot read the secret. Can she still get the password?</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">03:02</span>That&#x27;s the weak spot. She can&#x27;t read the secret. But she can read her own database object and its unique I D, and Module four made the password from that I D. The recipe is readable by anyone who can read the composition.</p>
+<p><span class="t">03:29</span>That&#x27;s the weak spot. She can&#x27;t read the secret. But she can read her own database object and its unique I D, and Module four made the password from that I D. The recipe is readable by anyone who can read the composition.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:15</span>Slide 8: A secret computed from public data is not secret</h2>
+<div class="seg"><h2><span class="t">03:43</span>Slide 8: A secret computed from public data is not secret</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">03:15</span>Worked out by Priya, and the real secret, identical. A secret computed from public data is not secret. Test from the attacker&#x27;s side.</p>
+<p><span class="t">03:43</span>Worked out by Priya, and the real secret, identical. A secret computed from public data is not secret. Test from the attacker&#x27;s side.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:24</span>Slide 9: Random, and kept once chosen</h2>
+<div class="seg"><h2><span class="t">03:52</span>Slide 9: Random, and kept once chosen</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">03:24</span>The fix. Random, and kept once chosen. If the database already has a stored password, keep it. If not, make twenty four random characters.</p>
-<p><span class="t">03:34</span>And a subtle trap. The database sets its password at first start, so a new random value on each run would lock everyone out. So it&#x27;s random once, and then stable.</p>
+<p><span class="t">03:52</span>The fix. Random, and kept once chosen. If the database already has a stored password, keep it. If not, make twenty four random characters.</p>
+<p><span class="t">04:02</span>And a subtle trap. The database sets its password at first start, so a new random value on each run would lock everyone out. So it&#x27;s random once, and then stable.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:45</span>Lab step 4: Fix it: a random password that stays put</h2>
+<div class="seg"><h2><span class="t">04:13</span>Lab step 4: Fix it: a random password that stays put</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">03:45</span>I change the composition. A small patch to the template. The old line that derives the password, and the new lines that keep an existing one, or make a random one.</p>
-<p><span class="t">03:59</span>That&#x27;s the difference. The derived password line is gone, and the new logic keeps what exists, or generates a random value.</p>
-<p><span class="t">04:14</span>Apply it, and recreate the database, so it gets a random password.</p>
-<p><span class="t">04:24</span>And now repeat Priya&#x27;s computation against the new one. What she works out doesn&#x27;t match the real password. The existing databases keep their old derived passwords, though. That&#x27;s a limit I&#x27;ll list at the end.</p>
+<p><span class="t">04:13</span>I change the composition. A small patch to the template. The old line that derives the password, and the new lines that keep an existing one, or make a random one.</p>
+<p><span class="t">04:27</span>That&#x27;s the difference. The derived password line is gone, and the new logic keeps what exists, or generates a random value. Apply it, and recreate the database, so it gets a random password.</p>
+<p><span class="t">04:47</span>Applied. The composition is updated, and a brand new database, ledger D B, is created and ready.</p>
+<p><span class="t">04:59</span>And now repeat Priya&#x27;s computation against the new one. What she works out doesn&#x27;t match the real password. The existing databases keep their old derived passwords, though. That&#x27;s a limit I&#x27;ll list at the end. And the database accepts the real password.</p>
+<p><span class="t">05:20</span>Now I wait seventy seconds, long enough for Crossplane to reconcile, to check that the password stays put. It does. It is the same value as before, so a reconcile does not change it. And the first database, cart D B, was not touched.</p>
+<p><span class="t">05:42</span>And I clean up. Ledger D B is deleted, and cart D B is still there.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:50</span>Slide 10: Images age</h2>
+<div class="seg"><h2><span class="t">05:47</span>Slide 10: Images age</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">04:50</span>Next, the supply chain. Images age. A scanner compares what&#x27;s inside an image with known vulnerabilities. New ones appear in old software. The golden path base image shows one critical, thirteen high, and two medium findings with a fix. The database image, twenty eight high. Only findings that have a fix are counted.</p>
+<p><span class="t">05:47</span>Next, the supply chain. Images age. A scanner compares what&#x27;s inside an image with known vulnerabilities. New ones appear in old software. The golden path base image shows one critical, thirteen high, and two medium findings with a fix. The database image, twenty eight high. Only findings that have a fix are counted.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:09</span>Lab step 5: Scan the images for known vulnerabilities</h2>
+<div class="seg"><h2><span class="t">06:08</span>Lab step 5: Scan the images for known vulnerabilities</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">05:09</span>Let&#x27;s scan the golden path base image. I save it to a file, and run a scanner called grype.</p>
-<p><span class="t">05:19</span>One critical, thirteen high, two medium, with a fix available.</p>
-<p><span class="t">05:29</span>Now turn the report into a decision. The packages with a critical or high fix. Zlib, busybox, libcrypto. Eight packages, each with the version that fixes it.</p>
-<p><span class="t">05:46</span>And a gate. Fail on high, exit code two. A gate turns findings into a pipeline that stops.</p>
+<p><span class="t">06:08</span>Let&#x27;s scan the golden path base image. I save it to a file, and run a scanner called grype.</p>
+<p><span class="t">06:18</span>One critical, thirteen high, two medium, with a fix available.</p>
+<p><span class="t">06:29</span>Now turn the report into a decision. The packages with a critical or high fix. Zlib, busybox, libcrypto. Eight packages, each with the version that fixes it.</p>
+<p><span class="t">06:46</span>And a gate. Fail on high, exit code two. A gate turns findings into a pipeline that stops.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:53</span>Slide 11: A report becomes a decision</h2>
+<div class="seg"><h2><span class="t">06:54</span>Slide 11: A report becomes a decision</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">05:53</span>A report becomes a decision. Eight packages with a critical or high fix. And a gate, with fail on high, exits with two. But, careful. Too strict and every build fails, so people bypass it. Too loose and it means nothing. Choose a threshold you&#x27;ll actually enforce, and tighten over time.</p>
+<p><span class="t">06:54</span>A report becomes a decision. Eight packages with a critical or high fix. And a gate, with fail on high, exits with two. But, careful. Too strict and every build fails, so people bypass it. Too loose and it means nothing. Choose a threshold you&#x27;ll actually enforce, and tighten over time.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:11</span>Slide 12: Only approved images, with a pinned version</h2>
+<div class="seg"><h2><span class="t">07:12</span>Slide 12: Only approved images, with a pinned version</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">06:11</span>Now policy as code. Only approved images, with a pinned version. Rule one, from our registry, or from the nginx repository, or postgres. Rule two, a version tag or digest, never latest. It applies to deployments and pods, in every namespace with a team label.</p>
-<p><span class="t">06:29</span>A source says who built it. A pinned version says which build.</p>
+<p><span class="t">07:12</span>Now policy as code. Only approved images, with a pinned version. Rule one, from our registry, or from the nginx repository, or postgres. Rule two, a version tag or digest, never latest. It applies to deployments and pods, in every namespace with a team label.</p>
+<p><span class="t">07:32</span>A source says who built it. A pinned version says which build.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:33</span>Lab step 6: Policy as code: only approved images</h2>
+<div class="seg"><h2><span class="t">07:37</span>Lab step 6: Policy as code: only approved images</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">06:33</span>I write the policy, a validating admission policy, and its binding.</p>
-<p><span class="t">06:42</span>Created.</p>
-<p><span class="t">06:50</span>Now four images, as Priya. Nginx latest, refused, not from an approved source. An image from some stranger called evil slash miner, refused. The right nginx image but with no version, refused, needs a version tag or digest. And the right image, pinned, accepted. Refused with a reason she can read, and the approved, pinned image is accepted.</p>
-<p><span class="t">07:20</span>Then I restart the database, to prove the policy doesn&#x27;t break the platform&#x27;s own images.</p>
+<p><span class="t">07:37</span>I write the policy, a validating admission policy, and its binding.</p>
+<p><span class="t">07:46</span>Created.</p>
+<p><span class="t">07:53</span>Now four images, as Priya. Nginx latest, refused, not from an approved source. An image from some stranger called evil slash miner, refused. The right nginx image but with no version, refused, needs a version tag or digest. And the right image, pinned, accepted. Refused with a reason she can read, and the approved, pinned image is accepted.</p>
+<p><span class="t">08:24</span>Then I restart the database, to prove the policy doesn&#x27;t break the platform&#x27;s own images.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:26</span>Slide 13: Four images, as Priya</h2>
+<div class="seg"><h2><span class="t">08:31</span>Slide 13: Four images, as Priya</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">07:26</span>Four images, as Priya. Refused, refused, refused, accepted. With clear reasons. Test it from her side, not from the policy file.</p>
+<p><span class="t">08:31</span>Four images, as Priya. Refused, refused, refused, accepted. With clear reasons. Test it from her side, not from the policy file.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:35</span>Slide 14: Inside a namespace, every pod can reach every pod</h2>
+<div class="seg"><h2><span class="t">08:40</span>Slide 14: Inside a namespace, every pod can reach every pod</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">07:35</span>Now network. Inside a namespace, every pod can reach every pod. Module three&#x27;s default deny keeps other teams out. But a compromised workload in the same team could reach the database.</p>
-<p><span class="t">07:46</span>So we write a network policy on cart D B. Allow only pods labelled cart A P I, on port five four three two.</p>
+<p><span class="t">08:40</span>Now network. Inside a namespace, every pod can reach every pod. Module three&#x27;s default deny keeps other teams out. But a compromised workload in the same team could reach the database.</p>
+<p><span class="t">08:52</span>So we write a network policy on cart D B. Allow only pods labelled cart A P I, on port five four three two.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:55</span>Lab step 7: Limit who can talk to the database, and test it</h2>
+<div class="seg"><h2><span class="t">09:00</span>Lab step 7: Limit who can talk to the database, and test it</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">07:55</span>I start a probe pod, which isn&#x27;t cart A P I, and try to reach the database.</p>
-<p><span class="t">08:04</span>Probe created.</p>
-<p><span class="t">08:12</span>Reached. As expected, before any policy.</p>
-<p><span class="t">08:22</span>Now apply the policy, allow only cart A P I on five four three two.</p>
-<p><span class="t">08:33</span>And test again. Reached. The probe still got through. The policy was accepted, and the traffic still flowed.</p>
-<p><span class="t">08:46</span>That&#x27;s the same lesson as Module three. In this build environment, the network plugin doesn&#x27;t enforce policy. So I delete the policy, rather than leave a rule that looks like protection and isn&#x27;t.</p>
+<p><span class="t">09:00</span>I start a probe pod, which isn&#x27;t cart A P I, and try to reach the database.</p>
+<p><span class="t">09:10</span>Probe created.</p>
+<p><span class="t">09:18</span>Reached. As expected, before any policy.</p>
+<p><span class="t">09:28</span>Now apply the policy, allow only cart A P I on five four three two.</p>
+<p><span class="t">09:39</span>And test again. Reached. The probe still got through. The policy was accepted, and the traffic still flowed.</p>
+<p><span class="t">09:52</span>That&#x27;s the same lesson as Module three. In this build environment, the network plugin doesn&#x27;t enforce policy. So I delete the policy, rather than leave a rule that looks like protection and isn&#x27;t.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:57</span>Slide 15: Accepted is not enforced</h2>
+<div class="seg"><h2><span class="t">10:04</span>Slide 15: Accepted is not enforced</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">08:57</span>Accepted is not enforced. Before the policy, the probe reached the database. After, it still did. In this environment the network plugin can&#x27;t enforce it. On a cluster with an enforcing plugin, this test is how you&#x27;d prove it works. And a test that can&#x27;t fail is the real risk.</p>
+<p><span class="t">10:04</span>Accepted is not enforced. Before the policy, the probe reached the database. After, it still did. In this environment the network plugin can&#x27;t enforce it. On a cluster with an enforcing plugin, this test is how you&#x27;d prove it works. And a test that can&#x27;t fail is the real risk.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:14</span>Slide 16: What each layer stopped</h2>
+<div class="seg"><h2><span class="t">10:22</span>Slide 16: What each layer stopped</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">09:14</span>So here&#x27;s what each layer stopped. Secrets, escalation, shells, roles. Other teams, tenancy. Privileged pods, pod security. Unapproved images, admission policy. The derived password, fixed in the recipe. And the network isolation inside the team, not proven here.</p>
+<p><span class="t">10:22</span>So here&#x27;s what each layer stopped. Secrets, escalation, shells, roles. Other teams, tenancy. Privileged pods, pod security. Unapproved images, admission policy. The derived password, fixed in the recipe. And the network isolation inside the team, not proven here.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:32</span>Lab step 8: Record the capability, and clean up</h2>
+<div class="seg"><h2><span class="t">10:40</span>Lab step 8: Record the capability, and clean up</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">09:32</span>Finally, record the capability, and clean up the scan files.</p>
-<p><span class="t">09:41</span>Security reaches two of two. The new recipe and the image policy stay installed, and later modules use them.</p>
-<p><span class="t">09:53</span>And the scan files removed.</p>
+<p><span class="t">10:40</span>Finally, record the capability, and clean up the scan files.</p>
+<p><span class="t">10:50</span>Security reaches two of two. The new recipe and the image policy stay installed, and later modules use them.</p>
+<p><span class="t">11:02</span>And the scan files removed.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:56</span>Slide 17: The inventory moves again</h2>
+<div class="seg"><h2><span class="t">11:05</span>Slide 17: The inventory moves again</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">09:56</span>The inventory moves again. Security reaches two of two. The new recipe and the image policy stay installed. The next step is for the platform to be treated as a product.</p>
+<p><span class="t">11:05</span>The inventory moves again. Security reaches two of two. The new recipe and the image policy stay installed. The next step is for the platform to be treated as a product.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:06</span>Slide 18: What this lab did not do</h2>
+<div class="seg"><h2><span class="t">11:17</span>Slide 18: What this lab did not do</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:06</span>Honest limits. This is not a secret manager. Passwords still live in Kubernetes secrets, with no rotation. Existing databases keep their old derived passwords. The network policy isn&#x27;t enforced here. And there are no image signature checks yet.</p>
+<p><span class="t">11:17</span>Honest limits. This is not a secret manager. Passwords still live in Kubernetes secrets, with no rotation. Existing databases keep their old derived passwords. The network policy isn&#x27;t enforced here. And there are no image signature checks yet.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:22</span>Slide 19: Quiz</h2>
+<div class="seg"><h2><span class="t">11:33</span>Slide 19: Quiz</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:22</span>Quiz. Priya can&#x27;t read the database secret, yet she can work out its password. Why? Because the password was derived from public data. Answer c, not a bug in role based access.</p>
+<p><span class="t">11:33</span>Quiz. Priya can&#x27;t read the database secret, yet she can work out its password. Why? Because the password was derived from public data. Answer c, not a bug in role based access.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:33</span>Slide 20: Module 13: Operating the Platform as a Product</h2>
+<div class="seg"><h2><span class="t">11:45</span>Slide 20: Module 13: Operating the Platform as a Product</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:33</span>That&#x27;s Module twelve. Five attacks, a real weakness found and fixed, an image policy, and an honest gap on network enforcement.</p>
-<p><span class="t">10:41</span>In Module thirteen we run the platform as a product. Users, feedback, roadmap, and the numbers that tell you it works. See you there.</p>
+<p><span class="t">11:45</span>That&#x27;s Module twelve. Five attacks, a real weakness found and fixed, an image policy, and an honest gap on network enforcement.</p>
+<p><span class="t">11:53</span>In Module thirteen we run the platform as a product. Users, feedback, roadmap, and the numbers that tell you it works. See you there.</p>
+<p><span class="t">12:02</span>Let me recap. We attacked the platform as a developer, five ways, instead of reading settings and hoping. We found a real weakness, a database password that could be worked out from public data, and fixed it with a random one. We turned an image scan into a decision, wrote a policy that only approved images may run, and tested network isolation, and we said honestly what that test could not prove. Security work is mostly this loop. Try to break it as the person it&#x27;s meant to stop, then fix what you find.</p>
 </div></div>
 </div></body></html>

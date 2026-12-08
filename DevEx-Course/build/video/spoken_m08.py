@@ -1,6 +1,7 @@
 SEQ = [
 ("slide", 1, [
- "Welcome to Module eight. Last module ended with a person running a deploy script. Today we replace that person. We'll use GitOps, with Argo CD, and then progressive delivery, with Argo Rollouts, so that measurement decides what reaches customers."]),
+ "Welcome to Module eight. Last module ended with a person running a deploy script. Today we replace that person. We'll use GitOps, with Argo CD, and then progressive delivery, with Argo Rollouts, so that measurement decides what reaches customers.",
+ "Two plain definitions first. GitOps means Git is the source of truth for what should be running, and a controller inside the cluster keeps making reality match it. Progressive delivery means a new version reaches a small slice of traffic first, a check decides if it's healthy, and only then does it continue. And remember what I said in Module one. GitOps changes who applies the YAML, not who writes it. Today we build exactly that."]),
 ("slide", 2, [
  "Thursday morning. Priya's team asks Marco three questions. Who deployed this version? What exactly is running right now? And how do we undo it?",
  "With a script on someone's laptop, the honest answer to all three is, it depends who you ask. We want the answer to be, look in Git."]),
@@ -101,5 +102,9 @@ SEQ = [
  "Quiz. Why does Argo CD pull from Git instead of C I pushing to the cluster? Because credentials stay inside the cluster, and drift is corrected continuously. Answer b."]),
 ("slide", 21, [
  "That's Module eight. Git is the source of truth, releases and rollbacks are commits, and a faulty release stops itself.",
- "In Module nine we give Priya a safe place to try a change before it reaches Git. See you there."]),
+ "In Module nine we give Priya a safe place to try a change before it reaches Git. See you there.",
+ "Let me recap. We replaced the person running a script with a controller that pulls from Git. We broke the cluster by hand and watched Git win. A release is now a commit, and a rollback is a revert, with an honest history. And we released gradually, with an automatic check that stopped a faulty version by itself. The big idea is that nobody needs cluster credentials to deploy, and the answer to who deployed this, and what is running, is always in Git."]),
 ]
+
+# lab -> list of paragraph indexes (or literal strings) spoken after each command block
+MAP = {7:[[0,1],[2]], 9:[[0],[1,2],[3]]}

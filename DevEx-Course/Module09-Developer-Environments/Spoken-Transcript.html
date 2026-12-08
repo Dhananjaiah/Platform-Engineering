@@ -12,196 +12,198 @@ header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32p
 <div class="seg"><h2><span class="t">00:00</span>Slide 1: Developer Environments</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:00</span>Welcome to Module nine. Developer environments. Somewhere to try a change before it reaches anyone else.</p>
-<p><span class="t">00:06</span>We&#x27;ll build personal environments, and preview environments, and then we&#x27;ll do the least glamorous and most important part. Making sure they die.</p>
+<p><span class="t">00:00</span>Welcome to Module nine. Developer environments. Somewhere to try a change before it reaches anyone else. An environment here just means a private copy of the service where a developer can try something safely, and throw it away afterwards.</p>
+<p><span class="t">00:14</span>We&#x27;ll build personal environments, and preview environments, and then we&#x27;ll do the least glamorous and most important part. Making sure they die.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:15</span>Slide 2: Where does a change live before it is ready?</h2>
+<div class="seg"><h2><span class="t">00:23</span>Slide 2: Where does a change live before it is ready?</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:15</span>Friday morning. Priya&#x27;s service ships safely now, with a pipeline and GitOps. But she wants to check one wording change.</p>
-<p><span class="t">00:22</span>Her only option is to push it through Git, wait for Argo CD, and look at staging. For one sentence. There has to be a better place for a change to live before it&#x27;s ready.</p>
+<p><span class="t">00:23</span>Friday morning. Priya&#x27;s service ships safely now, with a pipeline and GitOps. But she wants to check one wording change.</p>
+<p><span class="t">00:31</span>Her only option is to push it through Git, wait for Argo CD, and look at staging. For one sentence. There has to be a better place for a change to live before it&#x27;s ready.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:33</span>Slide 3: What you will do in this module</h2>
+<div class="seg"><h2><span class="t">00:42</span>Slide 3: What you will do in this module</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:33</span>The plan. Measure the slow loop, change, Git, Argo CD, staging. Give Priya a personal environment in one command. Measure the fast loop. Build preview environments, one per pull request. And then handle the unglamorous parts. Boundaries, expiry, and capacity.</p>
+<p><span class="t">00:42</span>The plan. Measure the slow loop, change, Git, Argo CD, staging. Give Priya a personal environment in one command. Measure the fast loop. Build preview environments, one per pull request. And then handle the unglamorous parts. Boundaries, expiry, and capacity.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:50</span>Slide 4: Two loops</h2>
+<div class="seg"><h2><span class="t">01:00</span>Slide 4: Two loops</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:50</span>Two loops. The inner loop is edit, run, look. Many times an hour. It answers one question. Does my code work? It&#x27;s private, fast, and disposable.</p>
-<p><span class="t">00:59</span>The outer loop is commit, review, merge, deploy. It answers a different question. Is it safe to ship? It&#x27;s shared, and it&#x27;s slower on purpose.</p>
-<p><span class="t">01:08</span>The trouble starts when the only way to do the inner loop is through the outer loop.</p>
+<p><span class="t">01:00</span>Two loops. The inner loop is edit, run, look. Many times an hour. It answers one question. Does my code work? It&#x27;s private, fast, and disposable.</p>
+<p><span class="t">01:10</span>The outer loop is commit, review, merge, deploy. It answers a different question. Is it safe to ship? It&#x27;s shared, and it&#x27;s slower on purpose.</p>
+<p><span class="t">01:19</span>The trouble starts when the only way to do the inner loop is through the outer loop.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:13</span>Lab step 1: Check what Module 8 left behind</h2>
+<div class="seg"><h2><span class="t">01:24</span>Lab step 1: Check what Module 8 left behind</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">01:13</span>Let&#x27;s check what Module eight left behind. Argo CD, the registry, the quota, and the git server.</p>
-<p><span class="t">01:26</span>Argo CD is running. The registry answers. Checkout&#x27;s C P U limit is mostly spoken for.</p>
-<p><span class="t">01:38</span>I restart the git server, because it dies between sessions, and check that Argo CD&#x27;s repo server can read from it. It can.</p>
-<p><span class="t">01:50</span>New folder.</p>
+<p><span class="t">01:24</span>Let&#x27;s check what Module eight left behind. Argo CD, the registry, the quota, and the git server.</p>
+<p><span class="t">01:37</span>Argo CD is running. The registry answers. Checkout&#x27;s C P U limit is mostly spoken for.</p>
+<p><span class="t">01:50</span>I restart the git server, because it dies between sessions, and check that Argo CD&#x27;s repo server can read from it. It can.</p>
+<p><span class="t">02:02</span>New folder.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:52</span>Lab step 2: Build three versions of the service</h2>
+<div class="seg"><h2><span class="t">02:03</span>Lab step 2: Build three versions of the service</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">01:52</span>Build three versions of the service again, the same way as last module. A build script, and three builds, the third one broken on purpose.</p>
-<p><span class="t">02:04</span>Script written.</p>
-<p><span class="t">02:11</span>Three versions, three digests, three tags in the registry. V one, two and three.</p>
+<p><span class="t">02:03</span>Build three versions of the service again, the same way as last module. A build script, and three builds, the third one broken on purpose.</p>
+<p><span class="t">02:17</span>Script written.</p>
+<p><span class="t">02:23</span>Three versions, three digests, three tags in the registry. V one, two and three.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:18</span>Lab step 3: The shared staging environment, from Git</h2>
+<div class="seg"><h2><span class="t">02:31</span>Lab step 3: The shared staging environment, from Git</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">02:18</span>Now a shared staging environment, defined in Git, and watched by Argo CD, the same pattern as last module.</p>
-<p><span class="t">02:30</span>Staging is synced and healthy, one pod. This is the only place Priya can try things today.</p>
+<p><span class="t">02:31</span>Now a shared staging environment, defined in Git, and watched by Argo CD, the same pattern as last module.</p>
+<p><span class="t">02:43</span>Staging is synced and healthy, one pod. This is the only place Priya can try things today.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:36</span>Lab step 4: The slow loop, measured</h2>
+<div class="seg"><h2><span class="t">02:50</span>Lab step 4: The slow loop, measured</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">02:36</span>Now let&#x27;s measure the slow loop. A small script that releases a version to staging the slow way. Build, commit, push, wait for Argo CD, wait for the pod.</p>
-<p><span class="t">02:50</span>Script done. Now run it, version two, then version one.</p>
+<p><span class="t">02:50</span>Now let&#x27;s measure the slow loop. A small script that releases a version to staging the slow way. Build, commit, push, wait for Argo CD, wait for the pod.</p>
+<p><span class="t">03:05</span>Script done. Now run it, version two, then version one.</p>
+<p><span class="t">03:14</span>Twenty five seconds, and sixteen seconds. Both include building the image. That&#x27;s about twenty seconds, on this machine, to see one change. And it&#x27;s a shared environment, so everyone&#x27;s changes collide.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:00</span>Slide 5: The only place to try it is staging</h2>
+<div class="seg"><h2><span class="t">03:27</span>Slide 5: The only place to try it is staging</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">03:00</span>On the slide, today&#x27;s answer. The only place to try it is staging. Twenty five seconds, and sixteen. Build, commit, wait for Argo CD, wait for the pod. About twenty seconds on this machine. And the real cost is that staging is shared.</p>
+<p><span class="t">03:27</span>On the slide, today&#x27;s answer. The only place to try it is staging. Twenty five seconds, and sixteen. Build, commit, wait for Argo CD, wait for the pod. About twenty seconds on this machine. And the real cost is that staging is shared.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:15</span>Lab step 5: A personal environment, in one command</h2>
+<div class="seg"><h2><span class="t">03:43</span>Lab step 5: A personal environment, in one command</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">03:15</span>Now Priya&#x27;s own environment. A small script, the platform&#x27;s self service. Up, down, and list. It creates a namespace with the rules attached.</p>
-<p><span class="t">03:29</span>Script written.</p>
-<p><span class="t">03:35</span>Now Priya runs it. One command. A namespace, dev priya, with restricted pod security, a two hundred millicore C P U quota, and at most six pods. There&#x27;s an owner label, so the platform can list and clean up. And the quota is empty, ready to use.</p>
+<p><span class="t">03:43</span>Now Priya&#x27;s own environment. A small script, the platform&#x27;s self service. Up, down, and list. It creates a namespace with the rules attached.</p>
+<p><span class="t">03:57</span>Script written.</p>
+<p><span class="t">04:04</span>Now Priya runs it. One command. A namespace, dev priya, with restricted pod security, a two hundred millicore C P U quota, and at most six pods. There&#x27;s an owner label, so the platform can list and clean up. And the quota is empty, ready to use.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:52</span>Slide 6: A namespace with rules attached</h2>
+<div class="seg"><h2><span class="t">04:21</span>Slide 6: A namespace with rules attached</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">03:52</span>That&#x27;s a namespace with rules attached. Restricted pod security, a two hundred millicore quota, at most six pods, and an owner label that records who it belongs to. It&#x27;s the guardrails from Module three, packaged as one command.</p>
+<p><span class="t">04:21</span>That&#x27;s a namespace with rules attached. Restricted pod security, a two hundred millicore quota, at most six pods, and an owner label that records who it belongs to. It&#x27;s the guardrails from Module three, packaged as one command.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:07</span>Lab step 6: The inner loop: edit, run, look</h2>
+<div class="seg"><h2><span class="t">04:36</span>Lab step 6: The inner loop: edit, run, look</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">04:07</span>Now the inner loop. A manifest for the dev environment, a tiny script that builds, pushes and applies, and a peek script that looks at the result.</p>
-<p><span class="t">04:20</span>Files written.</p>
-<p><span class="t">04:26</span>Three iterations. Dev one is running after two seconds. Dev two, three seconds. Dev three, three seconds. And the page says version dev three, and the eta endpoint answers two hundred. No commit, no Argo CD, no shared environment to wait for.</p>
-<p><span class="t">04:48</span>Now what happens if Priya goes too far? Scale to six replicas.</p>
+<p><span class="t">04:36</span>Now the inner loop. A manifest for the dev environment, a tiny script that builds, pushes and applies, and a peek script that looks at the result.</p>
+<p><span class="t">04:49</span>Files written.</p>
+<p><span class="t">04:56</span>Three iterations. Dev one is running after two seconds. Dev two, three seconds. Dev three, three seconds. And the page says version dev three, and the eta endpoint answers two hundred. No commit, no Argo CD, no shared environment to wait for. Now what happens if Priya goes too far? Scale to six replicas.</p>
+<p><span class="t">05:22</span>Only four of six start. And the reason is exact. Exceeded quota, personal quota, asked for fifty millicores more, two hundred of two hundred used. The quota protects the team. I scale it back down.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:52</span>Slide 7: Edit, run, look, in seconds</h2>
+<div class="seg"><h2><span class="t">05:36</span>Slide 7: Edit, run, look, in seconds</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">04:52</span>That&#x27;s the fast loop. About three seconds, and it includes building the image. No commit, no Argo CD, no shared environment to wait for.</p>
+<p><span class="t">05:36</span>That&#x27;s the fast loop. About three seconds, and it includes building the image. No commit, no Argo CD, no shared environment to wait for.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:02</span>Lab step 7: Compare the two loops</h2>
+<div class="seg"><h2><span class="t">05:45</span>Lab step 7: Compare the two loops</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">05:02</span>Let&#x27;s compare the two loops, from the numbers we recorded.</p>
-<p><span class="t">05:12</span>Inner loop, three runs, three seconds on average. Staging, two runs, twenty seconds on average. Both include building the image. The difference is where the change goes. A private namespace, or through Git and a shared one.</p>
+<p><span class="t">05:45</span>Let&#x27;s compare the two loops, from the numbers we recorded.</p>
+<p><span class="t">05:55</span>Inner loop, three runs, three seconds on average. Staging, two runs, twenty seconds on average. Both include building the image. The difference is where the change goes. A private namespace, or through Git and a shared one.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:26</span>Slide 8: The two loops, side by side</h2>
+<div class="seg"><h2><span class="t">06:10</span>Slide 8: The two loops, side by side</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">05:26</span>Side by side. Twenty seconds through Git and staging. Three seconds in a personal namespace. And the honest caveat. These are laptop numbers, and the gap is bigger on real pipelines.</p>
+<p><span class="t">06:10</span>Side by side. Twenty seconds through Git and staging. Three seconds in a personal namespace. And the honest caveat. These are laptop numbers, and the gap is bigger on real pipelines.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:37</span>Slide 9: One environment per pull request</h2>
+<div class="seg"><h2><span class="t">06:22</span>Slide 9: One environment per pull request</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">05:37</span>Now preview environments. One per pull request. Open a pull request, an environment appears. A reviewer clicks it. Merge or close, and it&#x27;s gone.</p>
-<p><span class="t">05:46</span>That&#x27;s a very different review. Reviewers look at the running thing, not a diff.</p>
+<p><span class="t">06:22</span>Now preview environments. One per pull request. Open a pull request, an environment appears. A reviewer clicks it. Merge or close, and it&#x27;s gone.</p>
+<p><span class="t">06:32</span>That&#x27;s a very different review. Reviewers look at the running thing, not a diff.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:51</span>Slide 10: A folder in Git is an environment</h2>
+<div class="seg"><h2><span class="t">06:37</span>Slide 10: A folder in Git is an environment</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">05:51</span>How it works. A folder in Git is an environment. A previews directory, with one folder per preview, each with a kustomization and an expiry. An application set, which is a factory for Argo CD applications, creates one application per folder, in its own namespace.</p>
-<p><span class="t">06:08</span>Add a folder, an environment appears. Delete it, the environment goes. The course has no Git host, so we model a pull request as a folder.</p>
+<p><span class="t">06:37</span>How it works. A folder in Git is an environment. A previews directory, with one folder per preview, each with a kustomization and an expiry. An application set, which is a factory for Argo CD applications, creates one application per folder, in its own namespace.</p>
+<p><span class="t">06:55</span>Add a folder, an environment appears. Delete it, the environment goes. The course has no Git host, so we model a pull request as a folder.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:17</span>Slide 11: The recipe and the rule</h2>
+<div class="seg"><h2><span class="t">07:05</span>Slide 11: The recipe and the rule</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">06:17</span>And it&#x27;s safe by default. The recipe is a template, written once by the platform. A namespace with restricted pod security, a quota of a hundred millicores and three pods, and the app. And a rule. A project that can deploy only into preview namespaces. Every preview starts with the guardrails on.</p>
+<p><span class="t">07:05</span>And it&#x27;s safe by default. The recipe is a template, written once by the platform. A namespace with restricted pod security, a quota of a hundred millicores and three pods, and the app. And a rule. A project that can deploy only into preview namespaces. Every preview starts with the guardrails on.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:36</span>Lab step 8: The platform side: a recipe and a rule for previews</h2>
+<div class="seg"><h2><span class="t">07:24</span>Lab step 8: The platform side: a recipe and a rule for previews</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">06:36</span>So the platform side. A recipe, a project with the rule, and the application set.</p>
-<p><span class="t">06:46</span>Created. The project, the application set, and so far zero applications, because there are no folders yet.</p>
+<p><span class="t">07:24</span>So the platform side. A recipe, a project with the rule, and the application set.</p>
+<p><span class="t">07:35</span>Created. The project, the application set, and so far zero applications, because there are no folders yet.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:54</span>Lab step 9: Priya opens a preview</h2>
+<div class="seg"><h2><span class="t">07:43</span>Lab step 9: Priya opens a preview</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">06:54</span>Now Priya opens a preview. A small script, and then one command.</p>
-<p><span class="t">07:03</span>Script written.</p>
-<p><span class="t">07:09</span>Opened preview P R one oh one, version two, expiring in eight hours. Ready thirteen seconds after the push. The namespace, a pod, synced and healthy. Priya ran one command, and the folder, the application, the namespace, the quota and the pod followed.</p>
+<p><span class="t">07:43</span>Now Priya opens a preview. A small script, and then one command.</p>
+<p><span class="t">07:52</span>Script written.</p>
+<p><span class="t">07:59</span>Opened preview P R one oh one, version two, expiring in eight hours. Ready thirteen seconds after the push. The namespace, a pod, synced and healthy. Priya ran one command, and the folder, the application, the namespace, the quota and the pod followed.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:26</span>Slide 12: A preview, from one push</h2>
+<div class="seg"><h2><span class="t">08:17</span>Slide 12: A preview, from one push</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">07:26</span>That&#x27;s a preview, from one push. Ready about thirteen seconds later, with the version and the eta endpoint answering.</p>
+<p><span class="t">08:17</span>That&#x27;s a preview, from one push. Ready about thirteen seconds later, with the version and the eta endpoint answering.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:33</span>Lab step 10: A second preview shows a fault the first one cannot</h2>
+<div class="seg"><h2><span class="t">08:24</span>Lab step 10: A second preview shows a fault the first one cannot</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">07:33</span>Now a second preview, with the broken version three. And then we look at all three environments side by side.</p>
-<p><span class="t">07:45</span>Opened P R one oh two, version three. And now compare. P R one oh one, version two, eta answers two hundred. P R one oh two, version three, the home page looks fine, but eta returns five oh three. And staging, untouched, still version one.</p>
+<p><span class="t">08:24</span>Now a second preview, with the broken version three. And then we look at all three environments side by side.</p>
+<p><span class="t">08:37</span>Opened P R one oh two, version three. And now compare. P R one oh one, version two, eta answers two hundred. P R one oh two, version three, the home page looks fine, but eta returns five oh three. And staging, untouched, still version one.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:02</span>Slide 13: A second preview finds what a diff would not</h2>
+<div class="seg"><h2><span class="t">08:53</span>Slide 13: A second preview finds what a diff would not</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">08:02</span>A second preview finds what a diff would not. The home page of P R one oh two looks fine. The eta endpoint is broken. A reviewer with a live environment finds that before the merge. And staging was not touched.</p>
+<p><span class="t">08:53</span>A second preview finds what a diff would not. The home page of P R one oh two looks fine. The eta endpoint is broken. A reviewer with a live environment finds that before the merge. And staging was not touched.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:15</span>Lab step 11: A preview cannot reach outside its boundary</h2>
+<div class="seg"><h2><span class="t">09:07</span>Lab step 11: A preview cannot reach outside its boundary</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">08:15</span>Now the boundary. A malicious or careless folder that tries to create something in the payments namespace.</p>
-<p><span class="t">08:26</span>Refused. Namespace payments is not permitted in project previews. And nothing was created in payments. Then I close the evil preview, and its application lingers, out of sync, so I clean it up. The boundary held.</p>
+<p><span class="t">09:07</span>Now the boundary. A malicious or careless folder that tries to create something in the payments namespace.</p>
+<p><span class="t">09:18</span>Refused. Namespace payments is not permitted in project previews. And nothing was created in payments. Then I close the evil preview, and its application lingers, out of sync, so I clean it up. The boundary held.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:39</span>Slide 14: A preview cannot write into payments</h2>
+<div class="seg"><h2><span class="t">09:32</span>Slide 14: A preview cannot write into payments</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">08:39</span>A preview cannot write into payments. A folder aimed there still gets an application, but the project refuses to sync it. Same boundary idea as Module eight.</p>
+<p><span class="t">09:32</span>A preview cannot write into payments. A folder aimed there still gets an application, but the project refuses to sync it. Same boundary idea as Module eight.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:49</span>Lab step 12: Previews must not live forever</h2>
+<div class="seg"><h2><span class="t">09:43</span>Lab step 12: Previews must not live forever</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">08:49</span>Now the part nobody likes. Previews must not live forever. Every preview has an expiry. I&#x27;ll list them, then pretend P R one oh one has expired.</p>
-<p><span class="t">09:04</span>Both previews with about four hundred and seventy eight minutes left. Then, after faking the expiry, P R one oh one shows minus one minutes.</p>
-<p><span class="t">09:20</span>Now run the janitor. It removes the folder from Git, and Argo CD removes the namespace. Gone seventeen seconds after the janitor ran. P R one oh two is still there.</p>
-<p><span class="t">09:35</span>And closing one by hand. Closed, and gone twenty nine seconds later. Zero previews, zero applications.</p>
+<p><span class="t">09:43</span>Now the part nobody likes. Previews must not live forever. Every preview has an expiry. I&#x27;ll list them, then pretend P R one oh one has expired.</p>
+<p><span class="t">09:58</span>Both previews with about four hundred and seventy eight minutes left. Then, after faking the expiry, P R one oh one shows minus one minutes.</p>
+<p><span class="t">10:14</span>Now run the janitor. It removes the folder from Git, and Argo CD removes the namespace. Gone seventeen seconds after the janitor ran. P R one oh two is still there.</p>
+<p><span class="t">10:30</span>And closing one by hand. Closed, and gone twenty nine seconds later. Zero previews, zero applications.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:43</span>Slide 15: Previews must die</h2>
+<div class="seg"><h2><span class="t">10:38</span>Slide 15: Previews must die</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">09:43</span>Previews must die. Every preview has an expiry. The janitor removes the folder from Git, and Argo CD removes the namespace. And cleanup is also a Git operation, so it&#x27;s recorded.</p>
+<p><span class="t">10:38</span>Previews must die. Every preview has an expiry. The janitor removes the folder from Git, and Argo CD removes the namespace. And cleanup is also a Git operation, so it&#x27;s recorded.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:54</span>Slide 16: Environments are not free</h2>
+<div class="seg"><h2><span class="t">10:50</span>Slide 16: Environments are not free</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">09:54</span>One more cost. Environments are not free. The checkout team has one C P U quota, and some is already used. A personal environment takes two hundred millicores. Each preview, a hundred. Ten open pull requests are ten previews, and that&#x27;s a whole C P U of limits. So every environment has a quota, and you need to plan for capacity.</p>
+<p><span class="t">10:50</span>One more cost. Environments are not free. The checkout team has one C P U quota, and some is already used. A personal environment takes two hundred millicores. Each preview, a hundred. Ten open pull requests are ten previews, and that&#x27;s a whole C P U of limits. So every environment has a quota, and you need to plan for capacity.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:15</span>Lab step 13: Record the capability, and clean up</h2>
+<div class="seg"><h2><span class="t">11:11</span>Lab step 13: Record the capability, and clean up</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">10:15</span>Finally, record the capability, and clean everything up.</p>
-<p><span class="t">10:24</span>Developer control reaches three of four. And the record notes personal namespaces plus per folder previews.</p>
-<p><span class="t">10:36</span>Then remove the application set, the staging application, and the personal environment. No preview or personal environments left, and the checkout namespace is back to just cart A P I.</p>
+<p><span class="t">11:11</span>Finally, record the capability, and clean everything up.</p>
+<p><span class="t">11:20</span>Developer control reaches three of four. And the record notes personal namespaces plus per folder previews.</p>
+<p><span class="t">11:32</span>Then remove the application set, the staging application, and the personal environment. No preview or personal environments left, and the checkout namespace is back to just cart A P I.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:48</span>Slide 17: The inventory moves again</h2>
+<div class="seg"><h2><span class="t">11:45</span>Slide 17: The inventory moves again</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:48</span>The inventory moves again. Developer control is three of four, and the cluster snapshot records how developers try changes.</p>
+<p><span class="t">11:45</span>The inventory moves again. Developer control is three of four, and the cluster snapshot records how developers try changes.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:56</span>Slide 18: What this lab did not do</h2>
+<div class="seg"><h2><span class="t">11:54</span>Slide 18: What this lab did not do</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:56</span>Honest limits. A folder, not a pull request. The course has no Git host, and real previews react to pull requests. No data. A preview has no database of its own. And the timings are laptop timings.</p>
+<p><span class="t">11:54</span>Honest limits. A folder, not a pull request. The course has no Git host, and real previews react to pull requests. No data. A preview has no database of its own. And the timings are laptop timings.</p>
 </div></div>
-<div class="seg"><h2><span class="t">11:09</span>Slide 19: Quiz</h2>
+<div class="seg"><h2><span class="t">12:07</span>Slide 19: Quiz</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">11:09</span>Quiz. What does the inner loop answer that the outer loop does not? Does my code work, right now? Answer b.</p>
+<p><span class="t">12:07</span>Quiz. What does the inner loop answer that the outer loop does not? Does my code work, right now? Answer b.</p>
 </div></div>
-<div class="seg"><h2><span class="t">11:16</span>Slide 20: Module 10: Platform APIs and CLIs</h2>
+<div class="seg"><h2><span class="t">12:14</span>Slide 20: Module 10: Platform APIs and CLIs</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">11:16</span>That&#x27;s Module nine. A personal environment in one command, previews that appear and disappear, and the discipline that keeps them from piling up.</p>
-<p><span class="t">11:24</span>In Module ten we replace the scripts with something developers can discover. A C L I and an A P I. See you there.</p>
+<p><span class="t">12:14</span>That&#x27;s Module nine. A personal environment in one command, previews that appear and disappear, and the discipline that keeps them from piling up.</p>
+<p><span class="t">12:23</span>In Module ten we replace the scripts with something developers can discover. A C L I and an A P I. See you there.</p>
+<p><span class="t">12:30</span>Let me recap. We measured the slow way to test a change, through Git and staging. Then Priya got a personal environment in about two seconds. Previews appear for a pull request and disappear when it&#x27;s done. And we added the unglamorous controls, boundaries, expiry and capacity, because environments that never die pile up and cost money. Fast feedback is a platform feature, as long as someone owns cleaning up.</p>
 </div></div>
 </div></body></html>

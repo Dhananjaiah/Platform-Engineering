@@ -1,203 +1,211 @@
 1
-00:00:00,000 --> 00:00:06,002
+00:00:00,000 --> 00:00:06,327
 Welcome to Module eleven. Observabi\1\n
 
 2
-00:00:07,052 --> 00:00:13,600
-Tuesday afternoon, twenty past three. Priy\1\n
+00:00:06,877 --> 00:00:32,930
+Observability just means being able to tell what is happening inside a system from the data it produces. We'll use three ideas. Metrics, which are numbers over time. Logs, which are the detailed story of requests. And an S L O, a service level objective, which is a target like, ninety nine percent of requests should succeed. By the end you'll have an \1\n
 
 3
-00:00:14,150 --> 00:00:23,589
-Today, the first sign of trouble would be a customer tweeting about it. We can do better. We want the platfor\1\n
+00:00:33,980 --> 00:00:40,993
+Tuesday afternoon, twenty past three. Priy\1\n
 
 4
-00:00:24,639 --> 00:00:45,502
-The plan. Deploy a service that explains itself, with metrics and structured logs. Install Prometheus and Alertmanager. Ask the three questions you should ask of any service. Write an S L O, and an alert that watches how fast the error budget is being spent. Then ship a bad release on pu\1\n
+00:00:41,543 --> 00:00:50,796
+Today, the first sign of trouble would be a customer tweeting about it. We can do better. We want the platfor\1\n
 
 5
-00:00:46,552 --> 00:01:02,446
-A distinction worth knowing. Monitoring tells you it's broken. Observability tells you why. Metrics are numbers over time. Cheap, fast, good for alerts. Logs are the detailed story of individual requests\1\n
+00:00:51,846 --> 00:01:13,162
+The plan. Deploy a service that explains itself, with metrics and structured logs. Install Prometheus and Alertmanager. Ask the three questions you should ask of any service. Write an S L O, and an alert that watches how fast the error budget is being spent. Then ship a bad release on pu\1\n
 
 6
-00:01:03,496 --> 00:01:07,444
-Check t\1\n
+00:01:14,212 --> 00:01:30,663
+A distinction worth knowing. Monitoring tells you it's broken. Observability tells you why. Metrics are numbers over time. Cheap, fast, good for alerts. Logs are the detailed story of individual requests\1\n
 
 7
-00:01:13,830 --> 00:01:21,840
-Registry answers. Cart A P I and cart D B are the only things runn\1\n
+00:01:31,713 --> 00:01:35,846
+Check t\1\n
 
 8
-00:01:25,835 --> 00:01:26,636
-\1\n
+00:01:42,232 --> 00:01:50,138
+Registry answers. Cart A P I and cart D B are the only things runn\1\n
 
 9
-00:01:27,836 --> 00:01:42,824
-Here's what observable by default means. The service explains itself. A slash metrics endpoint with counts by path and status, and how long requests took. And one J\1\n
-
-10
-00:01:43,874 --> 00:01:55,449
-One log line, built to be searched. A timestamp, a level, a message, a request I D, the path, the status code. Structured, \1\n
-
-11
-00:01:56,499 --> 00:02:03,106
-I write the service. About sixty lines of\1\n
-
-12
-00:02:07,986 --> 00:02:09,054
+00:01:54,133 --> 00:01:54,992
 \1\n
 
+10
+00:01:56,192 --> 00:02:12,318
+Here's what observable by default means. The service explains itself. A slash metrics endpoint with counts by path and status, and how long requests took. And one J\1\n
+
+11
+00:02:13,368 --> 00:02:25,466
+One log line, built to be searched. A timestamp, a level, a message, a request I D, the path, the status code. Structured, \1\n
+
+12
+00:02:26,516 --> 00:02:33,435
+I write the service. About sixty lines of\1\n
+
 13
-00:02:16,134 --> 00:02:21,567
-Build it, push it \1\n
+00:02:38,315 --> 00:02:44,828
+Sixty lines. Build it, push it \1\n
 
 14
-00:02:27,467 --> 00:02:29,650
+00:02:51,908 --> 00:02:54,219
 \1\n
 
 15
-00:02:35,870 --> 00:02:39,155
+00:03:00,119 --> 00:03:03,462
 \1\n
 
 16
-00:02:40,355 --> 00:02:52,674
-Now Prometheus. It asks the service, every few seconds. Prometheus scrapes the metrics endpoint, evaluates rules and alerts, and\1\n
+00:03:09,682 --> 00:03:22,616
+There. The eta page says twenty five minutes. And below it, the metrics. Requests by path and code. The eta path, status two hundred, once. And\1\n
 
 17
-00:02:53,724 --> 00:02:59,958
-A little tool first.\1\n
+00:03:23,816 --> 00:03:36,273
+Now Prometheus. It asks the service, every few seconds. Prometheus scrapes the metrics endpoint, evaluates rules and alerts, and\1\n
 
 18
-00:03:04,838 --> 00:03:05,790
-\1\n
+00:03:37,323 --> 00:03:43,848
+A little tool first.\1\n
 
 19
-00:03:11,610 --> 00:03:23,534
-Now install Prometheus itself, in its own namespace, with restricted pod security like everything else. It discovers the pods\1\n
+00:03:48,728 --> 00:04:02,834
+Eighteen lines. Now install Prometheus itself, in its own namespace, with restricted pod security like everything else. It discovers the pods\1\n
 
 20
-00:03:24,734 --> 00:03:36,274
-Both pods found and healthy. A one means the last scrape worked. And notice, the labels came along for free, \1\n
+00:04:08,654 --> 00:04:13,879
+\1\n
 
 21
-00:03:37,324 --> 00:03:50,594
-Three questions for any service. Rate. How many requests per second? Errors. What share of them fail? Duration. How long do they take? Rate, errors, duration. It's ca\1\n
+00:04:15,079 --> 00:04:27,443
+Both pods found and healthy. A one means the last scrape worked. And notice, the labels came along for free, \1\n
 
 22
-00:03:51,644 --> 00:04:02,616
-I need traffic. So I add a small load generator, and wait a minute for numbers to build up. Then ask the three questions. Im\1\n
+00:04:28,493 --> 00:04:43,029
+Three questions for any service. Rate. How many requests per second? Errors. What share of them fail? Duration. How long do they take? Rate, errors, duration. It's ca\1\n
 
 23
-00:04:08,216 --> 00:04:20,778
-About seven requests per second, all two hundreds, none returning five hundreds. The share failing is zero. And the ninety fifth percentile lat\1\n
+00:04:44,079 --> 00:04:55,945
+I need traffic. So I add a small load generator, and wait a minute for numbers to build up. Then ask the three questions. Im\1\n
 
 24
-00:04:21,978 --> 00:04:33,483
-That's a healthy service in numbers. About seven requests per second, none failing. Ninety five percent of requests finish within about for\1\n
+00:05:01,545 --> 00:05:14,548
+About seven requests per second, all two hundreds, none returning five hundreds. The share failing is zero. And the ninety fifth percentile lat\1\n
 
 25
-00:04:34,533 --> 00:04:47,258
-Now say what good means, in one sentence. The S L I is the measurement. The share of eta requests that succeed. The S L O is the target. Ninety nine p\1\n
+00:05:15,748 --> 00:05:27,439
+That's a healthy service in numbers. About seven requests per second, none failing. Ninety five percent of requests finish within about for\1\n
 
 26
-00:04:47,808 --> 00:04:53,787
-It's a nice reframing. Failure isn't a \1\n
+00:05:28,489 --> 00:05:42,015
+Now say what good means, in one sentence. The S L I is the measurement. The share of eta requests that succeed. The S L O is the target. Ninety nine p\1\n
 
 27
-00:04:54,837 --> 00:05:05,181
-Burn rate is how fast the budget is being spent. The failure ratio divided by the allowed ratio. We alert when the burn ra\1\n
+00:05:42,565 --> 00:05:48,730
+It's a nice reframing. Failure isn't a \1\n
 
 28
-00:05:05,731 --> 00:05:20,255
-Fourteen point four means a whole month's budget would be gone in about two days. Two windows, because the long one says it's real, and the short one says it's still happening. In the lab the windows are t\1\n
+00:05:49,780 --> 00:06:00,437
+Burn rate is how fast the budget is being spent. The failure ratio divided by the allowed ratio. We alert when the burn ra\1\n
 
 29
-00:05:21,305 --> 00:05:35,052
-And an alert is worthless if nobody reads it. Alertmanager receives alerts and decides who hears. Here, a route, a pager receiver, and a webhook to a small receiver that prints\1\n
+00:06:00,987 --> 00:06:16,208
+Fourteen point four means a whole month's budget would be gone in about two days. Two windows, because the long one says it's real, and the short one says it's still happening. In the lab the windows are t\1\n
 
 30
-00:05:36,102 --> 00:05:42,626
-I write the S L O rule, the alert, and the routing. T\1\n
+00:06:17,258 --> 00:06:32,131
+And an alert is worthless if nobody reads it. Alertmanager receives alerts and decides who hears. Here, a route, a pager receiver, and a webhook to a small receiver that prints\1\n
 
 31
-00:05:48,306 --> 00:05:57,734
-Everything's rolled out. Prometheus, Alertmanager, and the receiver. And no alerts\1\n
+00:06:33,181 --> 00:06:40,019
+I write the S L O rule, the alert, and the routing. T\1\n
 
 32
-00:05:58,934 --> 00:06:14,387
-Now the incident. Priya ships a bad release. At time zero, it starts failing thirty percent of eta requests. At a hundred and four seconds, the alert is firing in Prometheus. At a hundred and eight, \1\n
+00:06:45,699 --> 00:06:55,614
+Everything's rolled out. Prometheus, Alertmanager, and the receiver. And no alerts\1\n
 
 33
-00:06:14,937 --> 00:06:18,919
-T\1\n
+00:06:56,814 --> 00:07:13,044
+Now the incident. Priya ships a bad release. At time zero, it starts failing thirty percent of eta requests. At a hundred and four seconds, the alert is firing in Prometheus. At a hundred and eight, \1\n
 
 34
-00:06:19,969 --> 00:06:28,839
-Let's do it. Priya releases a change with a bug that fails thirty percent of\1\n
+00:07:13,594 --> 00:07:17,530
+T\1\n
 
 35
-00:06:34,279 --> 00:06:49,372
-Time zero, the release. And then we wait. A hundred and four seconds in, the alert is firing in Prometheus. Four seconds after that, the pager received it. And here's what it said, and the failure\1\n
+00:07:18,580 --> 00:07:27,706
+Let's do it. Priya releases a change with a bug that fails thirty percent of\1\n
 
 36
-00:06:50,572 --> 00:07:06,652
-What the pager said. A message with the facts. Which alert, how serious, and what it means in plain words. Error budget fast burn, severity page, eta A P I is using its error budget fourteen times too fa\1\n
+00:07:33,146 --> 00:07:49,121
+Time zero, the release. And then we wait. A hundred and four seconds in, the alert is firing in Prometheus. Four seconds after that, the pager received it. And here's what it said, and the failure\1\n
 
 37
-00:07:07,702 --> 00:07:12,636
-Now fin\1\n
+00:07:50,321 --> 00:08:07,736
+What the pager said. A message with the facts. Which alert, how serious, and what it means in plain words. Error budget fast burn, severity page, eta A P I is using its error budget fourteen times too fa\1\n
 
 38
-00:07:18,156 --> 00:07:40,203
-The metric points at slash eta. Now the logs, summarised by path and status. The home page, all two hundreds. Eta, a few hundred two hundreds, and a hundred and thirty three five hundreds. The failures are only on eta. And one failing request, with its request I D, shows the full log line, so \1\n
+00:08:08,786 --> 00:08:14,092
+Now fin\1\n
 
 39
-00:07:41,403 --> 00:07:55,091
-That's metrics saying what, and logs saying why. The metric pointed at slash eta. The logs, summarised by path and status, show five hundreds only on sl\1\n
+00:08:19,612 --> 00:08:42,158
+The metric points at slash eta. Now the logs, summarised by path and status. The home page, all two hundreds. Eta, a few hundred two hundreds, and a hundred and thirty three five hundreds. The failures are only on eta. And one failing request, with its request I D, shows the full log line, so \1\n
 
 40
-00:07:56,141 --> 00:08:01,586
-Recovery. Priya rolls the \1\n
+00:08:43,358 --> 00:08:57,743
+That's metrics saying what, and logs saying why. The metric pointed at slash eta. The logs, summarised by path and status, show five hundreds only on sl\1\n
 
 41
-00:08:07,186 --> 00:08:17,380
-Rolled back. And the alert cleared about thirty four seconds later, and the pager was told it's resolved. The pager's\1\n
+00:08:58,793 --> 00:09:04,517
+Recovery. Priya rolls the \1\n
 
 42
-00:08:18,580 --> 00:08:28,948
-Roll back, and the page ends. About thirty four seconds until the alert cleared, then the pager is told it'\1\n
+00:09:10,117 --> 00:09:20,984
+Rolled back. And the alert cleared about thirty four seconds later, and the pager was told it's resolved. The pager's\1\n
 
 43
-00:08:29,998 --> 00:08:46,681
-What did the incident cost? Thirteen point seven one. That's failures, divided by the failures the target allowed. A value of one means the budget is spent. This is far past one. Which is exactly the kind of number that sho\1\n
+00:09:22,184 --> 00:09:33,190
+Roll back, and the page ends. About thirty four seconds until the alert cleared, then the pager is told it'\1\n
 
 44
-00:08:47,731 --> 00:08:50,889
-\1\n
+00:09:34,240 --> 00:09:51,690
+What did the incident cost? Thirteen point seven one. That's failures, divided by the failures the target allowed. A value of one means the budget is spent. This is far past one. Which is exactly the kind of number that sho\1\n
 
 45
-00:08:56,249 --> 00:09:05,073
-Monitoring and logging goes to one of one. And the record names \1\n
-
-46
-00:09:12,553 --> 00:09:15,269
+00:09:52,740 --> 00:09:55,607
 \1\n
 
+46
+00:10:00,967 --> 00:10:09,779
+Monitoring and logging goes to one of one. And the record names \1\n
+
 47
-00:09:16,469 --> 00:09:24,364
-The inventory moves again. Monitoring and logging reaches one of one. The p\1\n
+00:10:17,259 --> 00:10:19,953
+\1\n
 
 48
-00:09:25,414 --> 00:09:40,902
-Honest limits. Synthetic traffic. Real traffic is noisier and needs tuned thresholds. Scaled windows. Thirty seconds and two minutes, not five minutes and an hour. And just metr\1\n
+00:10:21,153 --> 00:10:29,501
+The inventory moves again. Monitoring and logging reaches one of one. The p\1\n
 
 49
-00:09:41,952 --> 00:09:46,143
-Quiz. \1\n
+00:10:30,551 --> 00:10:46,804
+Honest limits. Synthetic traffic. Real traffic is noisier and needs tuned thresholds. Scaled windows. Thirty seconds and two minutes, not five minutes and an hour. And just metr\1\n
 
 50
-00:09:47,193 --> 00:09:56,435
-That's Module eleven. A service that explains itself, an S L O, an alert that fi\1\n
+00:10:47,854 --> 00:10:52,545
+Quiz. \1\n
 
 51
-00:09:56,985 --> 00:10:04,961
+00:10:53,595 --> 00:11:03,382
+That's Module eleven. A service that explains itself, an S L O, an alert that fi\1\n
+
+52
+00:11:03,932 --> 00:11:12,291
 In Module twelve we close the gaps that the labs kept finding.\1\n
+
+53
+00:11:12,841 --> 00:11:39,393
+Let me recap. We made a service explain itself with metrics and logs. We installed Prometheus to collect them. We wrote an S L O and an alert that watches how fast the error budget is being used. Then we shipped a bad release on purpose, and the alert fired in about a hundred and four seconds. Remember that the traffic was synthetic, so the timing is for learning, not a be\1\n
