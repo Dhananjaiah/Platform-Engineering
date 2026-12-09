@@ -1,6 +1,7 @@
 SEQ = [
 ("slide", 1, [
- "Welcome to the last module. Career and next steps. And I want to do something different from the other fifteen. Instead of teaching you something new, we'll turn everything you've done into evidence you can show."]),
+ "Welcome to the last module. Career and next steps. And I want to do something different from the other fifteen. Instead of teaching you something new, we'll turn everything you've done into evidence you can show.",
+ "In plain words, a portfolio is a small set of real outputs you can point to, and a skills gap is the distance between where you are now and a role you want. We will measure both honestly, from the work you actually did."]),
 ("slide", 2, [
  "Friday, a month later. Priya's manager asks for her goals for the next quarter. A list of tools would be easy to write. Kubernetes, Argo, Prometheus. But a list of tools doesn't say much.",
  "She wants a list of things she's done. And Marco says something that I like. The platform is a product. So is your career. Both need a roadmap."]),

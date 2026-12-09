@@ -1,6 +1,7 @@
 SEQ = [
 ("slide", 1, [
- "Welcome to Module thirteen. Operating the platform as a product. And the question for today is one a lot of platform teams are afraid of. Is it working? We answer with numbers."]),
+ "Welcome to Module thirteen. Operating the platform as a product. And the question for today is one a lot of platform teams are afraid of. Is it working? We answer with numbers.",
+ "A quick plain definition first. Treating the platform as a product just means your developers are your customers. You measure whether they use it, whether they like it, and what it costs, the same way any product team would. Adoption simply means, of the things running, how many follow the recommended defaults."]),
 ("slide", 2, [
  "Monday morning. The C T O asks a question. Is the platform working?",
  "We built a lot answers a question about effort. She wants to know about outcomes. Is it used? Do people like it? What should we do next? And what does it cost?"]),

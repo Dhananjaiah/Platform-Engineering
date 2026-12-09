@@ -1,6 +1,7 @@
 SEQ = [
 ("slide", 1, [
  "Welcome to Module three. So far we've built a cluster, deployed on it, and measured it. Now we step back and ask, what is this thing we're building? What's its architecture?",
+ "First, two plain words. Architecture just means how the pieces fit together and who is responsible for each one. And multi team tenancy means several teams share one cluster without getting in each other's way. Think of an apartment building. Shared plumbing, separate locked doors.",
  "We'll cover the five planes of a platform, the thinnest viable platform, and then the part I love, multi team tenancy that you can actually test. And I'll warn you now, we'll find real flaws in our own work. That's on purpose."]),
 ("slide", 2, [
  "Thursday morning. A new team, checkout, joins Fastbite. Their lead files a ticket. They need a namespace, a quota, access, network rules.",

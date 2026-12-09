@@ -38,7 +38,7 @@ Rebuild any module with `python3 build/m01_lab.py` (needs Docker, kind, kubectl,
 labs were verified.
 
 ## Video
-Every module has a narrated video (about 10–14 min each): a teacher-style explanation over the real slides, and a terminal where each lab command is typed and the real captured output appears. Each comes with captions, chapters and a spoken transcript. Voice is synthetic (Piper TTS).
+Every module has a narrated video (about 12–25 min each: Module 1 is about 25, Module 2 about 19, the rest 12–16): a teacher-style explanation over the real slides, and a terminal where each lab command is typed and the real captured output appears. Each comes with captions, chapters and a spoken transcript. Voice is synthetic (Piper TTS).
 
 | Module | Video | Captions | Chapters | Spoken transcript |
 |---|---|---|---|---|

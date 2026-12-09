@@ -1,175 +1,179 @@
 1
-00:00:00,000 --> 00:00:10,054
+00:00:00,000 --> 00:00:10,321
 Welcome to the last module. Career and next steps. And I want to do something different from the other fifteen. Instead of teaching you someth\1\n
 
 2
-00:00:11,104 --> 00:00:22,203
-Friday, a month later. Priya's manager asks for her goals for the next quarter. A list of tools would be easy to writ\1\n
+00:00:10,871 --> 00:00:23,271
+In plain words, a portfolio is a small set of real outputs you can point to, and a skills gap is the distance between where you are now and a role yo\1\n
 
 3
-00:00:22,753 --> 00:00:30,904
-She wants a list of things she's done. And Marco says something that I li\1\n
+00:00:24,321 --> 00:00:35,582
+Friday, a month later. Priya's manager asks for her goals for the next quarter. A list of tools would be easy to writ\1\n
 
 4
-00:00:31,954 --> 00:00:50,680
-Here's what we'll do. Tie every skill to a file you wrote. Rate yourself, and rank your gaps for three different kinds of role. Turn the gaps into a ninety day plan. Build a portfolio from your own measurements. And prepare interview answers with real evidence. Nothing new \1\n
+00:00:36,132 --> 00:00:44,538
+She wants a list of things she's done. And Marco says something that I li\1\n
 
 5
-00:00:51,730 --> 00:01:01,680
-The idea in one line. Evidence beats adjectives. Experienced with platforms can't be checked. I built a \1\n
+00:00:45,588 --> 00:01:05,151
+Here's what we'll do. Tie every skill to a file you wrote. Rate yourself, and rank your gaps for three different kinds of role. Turn the gaps into a ninety day plan. Build a portfolio from your own measurements. And prepare interview answers with real evidence. Nothing new \1\n
 
 6
-00:01:02,230 --> 00:01:11,750
-And a quiet point. Tools change every couple of years. The habits don't. Make it testable. Let i\1\n
+00:01:06,201 --> 00:01:16,522
+The idea in one line. Evidence beats adjectives. Experienced with platforms can't be checked. I built a \1\n
 
 7
-00:01:12,800 --> 00:01:19,163
-First, look back. The platform's own\1\n
+00:01:17,072 --> 00:01:26,465
+And a quiet point. Tools change every couple of years. The habits don't. Make it testable. Let i\1\n
 
 8
-00:01:26,103 --> 00:01:42,600
-Three records. Platform architecture, platform baseline, platform capstone. And the capstone timeline. Onboarded after two seconds. First service ready after seven. All fourteen checks green after fi\1\n
+00:01:27,515 --> 00:01:34,039
+First, look back. The platform's own\1\n
 
 9
-00:01:46,766 --> 00:01:48,473
-\1\n
+00:01:40,979 --> 00:01:58,301
+Three records. Platform architecture, platform baseline, platform capstone. And the capstone timeline. Onboarded after two seconds. First service ready after seven. All fourteen checks green after fi\1\n
 
 10
-00:01:49,673 --> 00:02:09,781
-Skills. One row per skill, one file per row. Team onboarding as code, Module three, the onboard team script. Infrastructure as code, Module four, the main dot t f file. Pipelines, Module seven, the Dockerfile. Observability,\1\n
+00:02:02,467 --> 00:02:04,174
+\1\n
 
 11
-00:02:10,331 --> 00:02:14,186
-\1\n
+00:02:05,374 --> 00:02:26,353
+Skills. One row per skill, one file per row. Team onboarding as code, Module three, the onboard team script. Infrastructure as code, Module four, the main dot t f file. Pipelines, Module seven, the Dockerfile. Observability,\1\n
 
 12
-00:02:15,236 --> 00:02:23,223
-I write the skills table and a small checker. The table has the skill, the module, and the file \1\n
+00:02:26,903 --> 00:02:30,990
+\1\n
 
 13
-00:02:28,023 --> 00:02:28,952
-\1\n
+00:02:32,040 --> 00:02:40,550
+I write the skills table and a small checker. The table has the skill, the module, and the file \1\n
 
 14
-00:02:33,732 --> 00:02:48,721
-Fourteen rows, each saying found. And the summary. Fourteen of fourteen pieces of evidence are in your course folder. A caveat that matters. The checker only proves that the files exist. It doesn't prove they're\1\n
+00:02:45,350 --> 00:02:46,348
+\1\n
 
 15
-00:02:49,921 --> 00:02:59,069
-Every skill has a file behind it. Fourteen of fourteen. And again, existence is not qual\1\n
+00:02:51,128 --> 00:03:06,755
+Fourteen rows, each saying found. And the summary. Fourteen of fourteen pieces of evidence are in your course folder. A caveat that matters. The checker only proves that the files exist. It doesn't prove they're\1\n
 
 16
-00:03:00,119 --> 00:03:09,489
-Now rate yourself. Four levels, and be harsh. Zero, never done. One, f\1\n
+00:03:07,955 --> 00:03:17,603
+Every skill has a file behind it. Fourteen of fourteen. And again, existence is not qual\1\n
 
 17
-00:03:10,039 --> 00:03:19,211
-And I'll say this plainly. The levels in the lab are sample data. They're my numbers. Replace them with yours. And\1\n
+00:03:18,653 --> 00:03:28,406
+Now rate yourself. Four levels, and be harsh. Zero, never done. One, f\1\n
 
 18
-00:03:20,261 --> 00:03:29,572
-I write the self assessment, and the target level for three kinds of role. A platform engin\1\n
+00:03:28,956 --> 00:03:38,929
+And I'll say this plainly. The levels in the lab are sample data. They're my numbers. Replace them with yours. And\1\n
 
 19
-00:03:34,372 --> 00:03:35,359
-\1\n
+00:03:39,979 --> 00:03:49,882
+I write the self assessment, and the target level for three kinds of role. A platform engin\1\n
 
 20
-00:03:39,259 --> 00:04:06,983
-Three lines. For a platform engineer, a total gap of fourteen, with the biggest gaps in product thinking, platform A P Is, and GitOps. For the S R E leaning role, twelve, with security and policy, readiness reviews, and observability. For the product minded role, ten, with product thinking, safe A I assistants, and readiness reviews. The same person has a different biggest gap for each role. S\1\n
+00:03:54,682 --> 00:03:55,843
+\1\n
 
 21
-00:04:08,183 --> 00:04:16,333
-The same person has a different gap for each role. Fourteen, twelve, ten\1\n
+00:03:59,743 --> 00:04:29,023
+Three lines. For a platform engineer, a total gap of fourteen, with the biggest gaps in product thinking, platform A P Is, and GitOps. For the S R E leaning role, twelve, with security and policy, readiness reviews, and observability. For the product minded role, ten, with product thinking, safe A I assistants, and readiness reviews. The same person has a different biggest gap for each role. S\1\n
 
 22
-00:04:17,383 --> 00:04:22,329
-Now a plan. A tiny \1\n
+00:04:30,223 --> 00:04:38,966
+The same person has a different gap for each role. Fourteen, twelve, ten\1\n
 
 23
-00:04:27,129 --> 00:04:27,327
-\1\n
+00:04:40,016 --> 00:04:45,194
+Now a plan. A tiny \1\n
 
 24
-00:04:31,947 --> 00:04:58,034
-Days one to thirty, product thinking and metrics. Days thirty one to sixty, platform A P Is. Days sixty one to ninety, GitOps and progressive delivery. And each month has the same three practices. Week one, redo the module's lab from an empty folder, without the page open. Week two, change one thing in it and predict the result before you run it. Week three, write\1\n
-
-25
-00:04:59,234 --> 00:05:16,719
-Ninety days, and deliberately boring. One gap a month, three practices each. Redo it alone, change one thing and predict, explain it to someone. There's no new tool anywhere in the plan. Most plans fail because the ne\1\n
-
-26
-00:05:17,769 --> 00:05:34,360
-Now the portfolio. Numbers read from your own runs. Each figure is extracted from a lab output, not typed. A lab you didn't run says not run yet. Nothing is invented. And put the limit next to the numbe\1\n
-
-27
-00:05:35,410 --> 00:05:38,010
+00:04:49,994 --> 00:04:50,179
 \1\n
 
+25
+00:04:54,799 --> 00:05:21,862
+Days one to thirty, product thinking and metrics. Days thirty one to sixty, platform A P Is. Days sixty one to ninety, GitOps and progressive delivery. And each month has the same three practices. Week one, redo the module's lab from an empty folder, without the page open. Week two, change one thing in it and predict the result before you run it. Week three, write\1\n
+
+26
+00:05:23,062 --> 00:05:41,174
+Ninety days, and deliberately boring. One gap a month, three practices each. Redo it alone, change one thing and predict, explain it to someone. There's no new tool anywhere in the plan. Most plans fail because the ne\1\n
+
+27
+00:05:42,224 --> 00:05:59,859
+Now the portfolio. Numbers read from your own runs. Each figure is extracted from a lab output, not typed. A lab you didn't run says not run yet. Nothing is invented. And put the limit next to the numbe\1\n
+
 28
-00:05:42,810 --> 00:05:43,054
+00:06:00,909 --> 00:06:03,707
 \1\n
 
 29
-00:05:47,354 --> 00:06:18,271
-Six lines. Median lead time measured before the platform, seven seconds. Alert fired after a bad release, a hundred and four seconds. Paved road adoption, ninety five percent. Retrieval score on unseen questions, ten of fourteen. Readiness checks passing for a new team, fourteen of fourteen. And seconds from nothing to all checks green, fifteen. Every number came out of a real lab output. And every number has a caveat. Seven seconds is la\1\n
-
-30
-00:06:19,471 --> 00:06:25,276
-One page, six measured\1\n
-
-31
-00:06:26,326 --> 00:06:43,230
-Interviews. Pair every question with something you can point at. How do you know a platform is working? Module thirteen. How do you detect a bad release? Module eleven. How do you protect secrets? Module twelve. How do you evaluate an A I assistant? Modul\1\n
-
-32
-00:06:44,280 --> 00:06:50,399
-I write nine questions, with the pattern to look for in a\1\n
-
-33
-00:06:55,199 --> 00:06:55,454
+00:06:08,507 --> 00:06:08,705
 \1\n
 
+30
+00:06:13,005 --> 00:06:45,315
+Six lines. Median lead time measured before the platform, seven seconds. Alert fired after a bad release, a hundred and four seconds. Paved road adoption, ninety five percent. Retrieval score on unseen questions, ten of fourteen. Readiness checks passing for a new team, fourteen of fourteen. And seconds from nothing to all checks green, fifteen. Every number came out of a real lab output. And every number has a caveat. Seven seconds is la\1\n
+
+31
+00:06:46,515 --> 00:06:52,274
+One page, six measured\1\n
+
+32
+00:06:53,324 --> 00:07:11,157
+Interviews. Pair every question with something you can point at. How do you know a platform is working? Module thirteen. How do you detect a bad release? Module eleven. How do you protect secrets? Module twelve. How do you evaluate an A I assistant? Modul\1\n
+
+33
+00:07:12,207 --> 00:07:18,952
+I write nine questions, with the pattern to look for in a\1\n
+
 34
-00:07:00,554 --> 00:07:33,585
-Nine questions, each with evidence. For how do you know a platform is working, paved road adoption ninety five percent. For detecting a bad release, the alert is firing in Prometheus. For protecting secrets, worked out by Priya, which is the derived password finding. For evaluating an assistant, right answer first, ten of fourteen. For onboarding a team safely, all fourteen checks green after fifteen seconds. Nine of nine questions have a real number from your own runs to point at. If one sai\1\n
+00:07:23,752 --> 00:07:23,961
+\1\n
 
 35
-00:07:34,785 --> 00:07:42,262
-Every question has real evidence behind it. Nine of nin\1\n
+00:07:29,061 --> 00:08:02,184
+Nine questions, each with evidence. For how do you know a platform is working, paved road adoption ninety five percent. For detecting a bad release, the alert is firing in Prometheus. For protecting secrets, worked out by Priya, which is the derived password finding. For evaluating an assistant, right answer first, ten of fourteen. For onboarding a team safely, all fourteen checks green after fifteen seconds. Nine of nine questions have a real number from your own runs to point at. If one sai\1\n
 
 36
-00:07:43,312 --> 00:07:48,803
-Last step. What's still o\1\n
+00:08:03,384 --> 00:08:11,361
+Every question has real evidence behind it. Nine of nin\1\n
 
 37
-00:07:54,243 --> 00:08:20,191
-Seven items. A real secret manager. Single sign on. A network plugin that enforces policy, then re run the Module twelve attacker tests. Image signature checks. Real traffic and a real survey, to replace the synthetic data. Messaging, the one capability still marked later. And run the readiness review on a schedule. Every item names the module that showed the limit. Score them\1\n
+00:08:12,411 --> 00:08:18,436
+Last step. What's still o\1\n
 
 38
-00:08:25,851 --> 00:08:35,627
-Now record the finish. Fourteen of fourteen skills, nine of nine questions, status comp\1\n
+00:08:23,876 --> 00:08:50,649
+Seven items. A real secret manager. Single sign on. A network plugin that enforces policy, then re run the Module twelve attacker tests. Image signature checks. Real traffic and a real survey, to replace the synthetic data. Messaging, the one capability still marked later. And run the readiness review on a schedule. Every item names the module that showed the limit. Score them\1\n
 
 39
-00:08:40,087 --> 00:08:48,597
-And the files you made. Skills, assessment, roles, the gap ranking,\1\n
+00:08:56,309 --> 00:09:06,734
+Now record the finish. Fourteen of fourteen skills, nine of nine questions, status comp\1\n
 
 40
-00:08:49,797 --> 00:09:03,613
-What's still open, in seven lines. A secret manager, single sign on, an enforcing network plugin, image signatures, real data, messaging, and a scheduled revie\1\n
+00:09:11,194 --> 00:09:20,123
+And the files you made. Skills, assessment, roles, the gap ranking,\1\n
 
 41
-00:09:04,663 --> 00:09:18,734
-Honest limits. A sample self assessment. The levels and the role targets are mine. Replace them. No market claims. Nothing here says what jobs pay, who's hiring, or what titles are called\1\n
+00:09:21,323 --> 00:09:36,532
+What's still open, in seven lines. A secret manager, single sign on, an enforcing network plugin, image signatures, real data, messaging, and a scheduled revie\1\n
 
 42
-00:09:19,784 --> 00:09:38,418
-Quiz. Why does the portfolio say not run yet instead of a number? Because it never invents a value. Every figure comes from a real output. Why rank gaps for three roles? Because the same person has a different biggest gap for each role. And what does the skills checker prove? \1\n
+00:09:37,582 --> 00:09:52,175
+Honest limits. A sample self assessment. The levels and the role targets are mine. Replace them. No market claims. Nothing here says what jobs pay, who's hiring, or what titles are called\1\n
 
 43
-00:09:39,468 --> 00:09:45,726
-That's the end of the course. You can build a p\1\n
+00:09:53,225 --> 00:10:12,904
+Quiz. Why does the portfolio say not run yet instead of a number? Because it never invents a value. Every figure comes from a real output. Why rank gaps for three roles? Because the same person has a different biggest gap for each role. And what does the skills checker prove? \1\n
 
 44
-00:09:46,276 --> 00:09:53,207
+00:10:13,954 --> 00:10:20,537
+That's the end of the course. You can build a p\1\n
+
+45
+00:10:21,087 --> 00:10:28,134
 Make it testable. Let it fail first. Test from the user's side. \1\n

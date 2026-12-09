@@ -1,231 +1,235 @@
 1
-00:00:00,000 --> 00:00:22,349
+00:00:00,000 --> 00:00:22,036
 Welcome to Module five. Today we build the front door. A developer portal, with Backstage. A developer portal is a website where developers can find every service the company runs, who owns it, how it connects to other things, and where its docs are. Backstage is an open source project th\1\n
 
 2
-00:00:22,899 --> 00:00:27,683
+00:00:22,586 --> 00:00:27,334
 And we'll start whe\1\n
 
 3
-00:00:28,733 --> 00:00:36,732
+00:00:28,384 --> 00:00:36,082
 Monday morning. Three weeks into the job, Priya ask\1\n
 
 4
-00:00:37,282 --> 00:00:48,091
+00:00:36,632 --> 00:00:47,255
 Six people reply with six guesses. The real answer lives in three different places. This is the finding docs fric\1\n
 
 5
-00:00:49,141 --> 00:01:08,878
+00:00:48,305 --> 00:01:07,775
 Here's what we'll do. Understand what a portal is, and what it is not. Create a real Backstage app. Model Fastbite in it, components, resources, systems, teams and people. Generate the catalog from the cluster, so it stays true. Q\1\n
 
 6
-00:01:09,928 --> 00:01:14,038
+00:01:08,825 --> 00:01:13,109
 \1\n
 
 7
-00:01:14,588 --> 00:01:23,260
+00:01:13,659 --> 00:01:22,134
 It shows what exists and who owns it. It links to docs, runbook\1\n
 
 8
-00:01:23,810 --> 00:01:34,306
+00:01:22,684 --> 00:01:33,435
 What it is not. It's not the thing that runs your workloads. It's not useful if its data is stale. And it's never finished. A po\1\n
 
 9
-00:01:35,356 --> 00:01:45,781
+00:01:34,485 --> 00:01:44,992
 Backstage is an open source framework, not a product. You get a software catalog, a scaffolder for \1\n
 
 10
-00:01:46,331 --> 00:01:56,583
+00:01:45,542 --> 00:01:55,422
 You run create app, you get a Node project that you own, you add plugins and your config, and that's your p\1\n
 
 11
-00:01:57,633 --> 00:02:03,090
+00:01:56,472 --> 00:02:02,405
 Let's check the tools an\1\n
 
 12
-00:02:07,687 --> 00:02:18,124
+00:02:07,002 --> 00:02:17,161
 Node twenty four, yarn one. And three team labelled deployments, one per team, plus the cart data\1\n
 
 13
-00:02:22,290 --> 00:02:24,020
+00:02:21,326 --> 00:02:23,056
 \1\n
 
 14
-00:02:25,220 --> 00:02:34,879
+00:02:24,256 --> 00:02:33,823
 Now create the Backstage app. One command, with the version pinned to zero point nine p\1\n
 
 15
-00:02:39,888 --> 00:02:51,173
+00:02:38,831 --> 00:02:50,186
 Successfully created fastbite portal. It even tells you the next steps. Run the app, set up the catalog, add authentication. \1\n
 
 16
-00:02:52,373 --> 00:03:04,679
+00:02:51,386 --> 00:03:03,693
 Let's look at what the scaffolding gives you. A web front end in React. A back end server with plugins. An app config file for se\1\n
 
 17
-00:03:05,229 --> 00:03:21,298
+00:03:04,243 --> 00:03:20,671
 The back end already has the catalog, auth, scaffolder, search and kubernetes plugins. One rule I'll push hard. Your own settings go in app config local, never in the generated file. A\1\n
 
 18
-00:03:22,348 --> 00:03:27,560
+00:03:21,721 --> 00:03:27,201
 Let's look inside. T\1\n
 
 19
-00:03:36,460 --> 00:03:40,803
+00:03:36,101 --> 00:03:40,570
 V\1\n
 
 20
-00:03:45,785 --> 00:03:53,297
+00:03:45,553 --> 00:03:53,146
 And here's where the catalog is configured, locations. Right \1\n
 
 21
-00:03:54,497 --> 00:04:02,821
+00:03:54,346 --> 00:04:02,868
 Now the catalog. The catalog is the list of everything the company runs.\1\n
 
 22
-00:04:03,371 --> 00:04:20,194
+00:04:03,418 --> 00:04:20,647
 A component is a service or library, like cart A P I. A resource is infrastructure it uses, like cart D B. A system is things that work together. Groups and users are teams and people. Once \1\n
 
 23
-00:04:21,244 --> 00:04:26,945
+00:04:21,697 --> 00:04:27,432
 But here's the real probl\1\n
 
 24
-00:04:27,495 --> 00:04:44,689
+00:04:27,982 --> 00:04:45,223
 So we generate it from the cluster. kubectl lists the team labelled deployments, a small Python script turns them into entities, and Backstage reads the result. The team label becomes the owner. The Module four dat\1\n
 
 25
-00:04:45,739 --> 00:04:52,879
+00:04:46,273 --> 00:04:53,820
 Here's the generator. About sixty lines of Python. It ask\1\n
 
 26
-00:04:58,079 --> 00:05:09,213
+00:04:59,020 --> 00:05:10,189
 Three components, three groups, one resource, one system. Three services, one per team labelled de\1\n
 
 27
-00:05:14,873 --> 00:05:31,673
+00:05:15,849 --> 00:05:33,031
 Now the part that can't come from the cluster. The people, and the platform team. I write those by hand, because people change by H R process, not by cluster. And look, I've also added a draft, called lo\1\n
 
 28
-00:05:32,873 --> 00:05:41,035
+00:05:34,231 --> 00:05:42,974
 Real counts from a real cluster. Three components, three groups\1\n
 
 29
-00:05:41,585 --> 00:05:45,973
+00:05:43,524 --> 00:05:48,539
 And t\1\n
 
 30
-00:05:47,023 --> 00:05:57,739
+00:05:49,589 --> 00:06:00,944
 Now point the portal at our catalog. A small local config. Notice the static token, which l\1\n
 
 31
-00:06:02,619 --> 00:06:04,512
+00:06:05,824 --> 00:06:07,612
 \1\n
 
 32
-00:06:10,252 --> 00:06:22,941
+00:06:13,352 --> 00:06:26,320
 And start it. The portal is ready after about twelve seconds, in our run, because the dependencies were already cached. The back end is listening \1\n
 
 33
-00:06:24,141 --> 00:06:31,293
+00:06:27,520 --> 00:06:34,300
 On screen, the config that matters. An \1\n
 
 34
-00:06:31,843 --> 00:06:40,446
+00:06:34,850 --> 00:06:43,662
 The front end is on port three thousand, the back end on seven thousand and se\1\n
 
 35
-00:06:41,496 --> 00:06:45,966
+00:06:44,712 --> 00:06:49,043
 Now \1\n
 
 36
-00:06:51,726 --> 00:07:21,982
+00:06:54,803 --> 00:07:25,418
 Four components, five groups, three locations, one resource, one system, two users. Now the real answer. Every component, with its owner and what it depends on. Cart A P I, owned by team checkout, depends on cart D B. Menu A P I, team catalog. Payments A P I, team payments. And loyalty A P I, team loyalty. One A P I call answers Monday's Slack thread, and the p\1\n
 
 37
-00:07:23,182 --> 00:07:32,922
+00:07:26,618 --> 00:07:36,603
 That's the answer on a slide. One call, four components, each with an owner. A\1\n
 
 38
-00:07:33,972 --> 00:07:40,904
+00:07:37,653 --> 00:07:44,642
 Now let's find the catalog's blind spot. I wrote a\1\n
 
 39
-00:07:45,864 --> 00:07:56,162
+00:07:49,602 --> 00:07:59,888
 There it is. One dangling relation. Loyalty A P I points at team loyalty as its owner, and team\1\n
 
 40
-00:07:57,362 --> 00:08:06,266
+00:08:01,088 --> 00:08:10,028
 Accepted is not the same as correct. This is the same lesson as the network poli\1\n
 
 41
-00:08:06,816 --> 00:08:16,232
+00:08:10,578 --> 00:08:20,075
 An ownerless service is the exact problem the portal exists to remove. So the check exits with one,\1\n
 
 42
-00:08:17,282 --> 00:08:24,805
+00:08:21,125 --> 00:08:28,590
 Next, validate an entity before it reaches the catalog. H\1\n
 
 43
-00:08:29,685 --> 00:08:38,555
+00:08:33,470 --> 00:08:42,387
 Rejected, with a clear message. Metadata name is\1\n
 
 44
-00:08:44,135 --> 00:08:49,755
+00:08:47,967 --> 00:08:53,946
 And a good\1\n
 
 45
-00:08:50,955 --> 00:09:02,983
+00:08:55,146 --> 00:09:07,034
 Notice what each check catches. The validate endpoint checks a file without registering it, so it catches a malformed file. It does not catch \1\n
 
 46
-00:09:04,033 --> 00:09:06,773
+00:09:08,084 --> 00:09:11,010
 \1\n
 
 47
-00:09:13,313 --> 00:09:25,735
+00:09:17,550 --> 00:09:29,613
 H T T P two hundred. Open localhost three thousand, click enter for the guest sign in, and browse to cart A P I. The lab pag\1\n
 
 48
-00:09:26,935 --> 00:09:40,972
+00:09:30,813 --> 00:09:44,954
 In the browser a developer sees the catalog, every component with owner and lifecycle. The entity page shows the owner, the system, what it depends on, and a relat\1\n
 
 49
-00:09:42,022 --> 00:09:46,956
+00:09:46,004 --> 00:09:50,671
 Last\1\n
 
 50
-00:09:52,316 --> 00:10:03,206
-Developer control goes from one of four to two of four. And the config map records sixteen catalog entities,\1\n
+00:09:56,031 --> 00:10:08,465
+Developer control goes from one of four to two of four. And the config map records sixteen catalog entities, from Backstage\1\n
 
 51
-00:10:10,515 --> 00:10:17,957
-The inventory moves again. The portal capability is b\1\n
+00:10:14,974 --> 00:10:19,734
+Then I stop\1\n
 
 52
-00:10:18,507 --> 00:10:24,660
-By the survey data, build automation \1\n
+00:10:20,934 --> 00:10:28,550
+The inventory moves again. The portal capability is b\1\n
 
 53
-00:10:25,710 --> 00:10:44,286
-Honest limits. Guest login and an in memory database. Fine for learning, wrong for production. Entities came from local files. Real teams keep them in Git and register them by U R L. There's no Kubernetes plugin view yet, and no tec\1\n
+00:10:29,100 --> 00:10:35,207
+By the survey data, build automation \1\n
 
 54
-00:10:45,336 --> 00:10:52,372
-Quick quiz. Why generate catalog fil\1\n
+00:10:36,257 --> 00:10:54,903
+Honest limits. Guest login and an in memory database. Fine for learning, wrong for production. Entities came from local files. Real teams keep them in Git and register them by U R L. There's no Kubernetes plugin view yet, and no tec\1\n
 
 55
-00:10:52,922 --> 00:11:00,990
-A component's owner names a team that doesn't exist. What happens?\1\n
+00:10:55,953 --> 00:11:03,174
+Quick quiz. Why generate catalog fil\1\n
 
 56
-00:11:02,040 --> 00:11:08,902
-That's Module five. A real portal, a cat\1\n
+00:11:03,724 --> 00:11:11,839
+A component's owner names a team that doesn't exist. What happens?\1\n
 
 57
-00:11:09,452 --> 00:11:17,219
-In Module six we create a service, its team entity and i\1\n
+00:11:12,889 --> 00:11:19,600
+That's Module five. A real portal, a cat\1\n
 
 58
-00:11:17,769 --> 00:11:44,495
+00:11:20,150 --> 00:11:28,033
+In Module six we create a service, its team entity and i\1\n
+
+59
+00:11:28,583 --> 00:11:54,799
 Let's recap in plain words. A portal is the front door. It answers the questions developers keep asking in Slack, who owns this and what does it depend on. We generated the catalog from the cluster, because a hand written one goes stale. And we found its blind spot, an owner that doesn't exist, which the catalog accepts without complaint. A portal is only as good as the data beh\1\n

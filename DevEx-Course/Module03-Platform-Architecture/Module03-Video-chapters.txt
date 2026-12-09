@@ -1,30 +1,30 @@
 00:00  Slide 1: Platform Architecture and Reference Design
-00:22  Slide 2: A new team, a ticket, three days
-00:52  Slide 3: What you will do in this module
-01:18  Slide 4: What is a platform?
-01:50  Slide 5: The five planes
-02:19  Slide 6: What lives where
-02:55  Slide 7: 13 platform capability domains
-03:25  Lab step 1: Check what Modules 1 and 2 left behind
-03:51  Lab step 2: Write the capability inventory
-04:25  Slide 8: Our inventory: 3 of 14 built on day one
-04:49  Slide 9: The thinnest viable platform (TVP)
-05:16  Lab step 3: Choose the thinnest viable platform from data
-05:47  Slide 10: Let the survey choose the next slice
-06:09  Lab step 4: Record the decision as an ADR
-06:39  Slide 11: Many teams, one cluster: five guardrails
-07:11  Slide 12: One command replaces the ticket
-07:30  Lab step 5: Build team onboarding as code
-08:12  Lab step 6: Deploy the checkout team's first service
-08:44  Lab step 7: Test the guardrails: quota and defaults
-09:34  Slide 13: The quota says no — precisely
-09:55  Lab step 8: Test access control — and find a gap
-10:31  Slide 14: Built-in roles are not a security design
-10:59  Lab step 9: Close the gap with a purpose-built role
-11:26  Lab step 10: Test whether the network policy is actually enforced
-12:03  Slide 15: An accepted policy is not an enforced policy
-12:33  Lab step 11: Map the cluster back onto the five planes and record the architecture
-13:21  Slide 16: Ask the cluster what the platform is
-13:35  Slide 17: CNCF Platform Engineering Maturity Model
-13:57  Slide 18: Quiz
-14:12  Slide 19: Module 4: Infrastructure Foundations
+00:41  Slide 2: A new team, a ticket, three days
+01:12  Slide 3: What you will do in this module
+01:39  Slide 4: What is a platform?
+02:12  Slide 5: The five planes
+02:44  Slide 6: What lives where
+03:22  Slide 7: 13 platform capability domains
+03:52  Lab step 1: Check what Modules 1 and 2 left behind
+04:18  Lab step 2: Write the capability inventory
+04:54  Slide 8: Our inventory: 3 of 14 built on day one
+05:19  Slide 9: The thinnest viable platform (TVP)
+05:47  Lab step 3: Choose the thinnest viable platform from data
+06:20  Slide 10: Let the survey choose the next slice
+06:42  Lab step 4: Record the decision as an ADR
+07:12  Slide 11: Many teams, one cluster: five guardrails
+07:46  Slide 12: One command replaces the ticket
+08:07  Lab step 5: Build team onboarding as code
+08:50  Lab step 6: Deploy the checkout team's first service
+09:24  Lab step 7: Test the guardrails: quota and defaults
+10:15  Slide 13: The quota says no — precisely
+10:37  Lab step 8: Test access control — and find a gap
+11:15  Slide 14: Built-in roles are not a security design
+11:45  Lab step 9: Close the gap with a purpose-built role
+12:13  Lab step 10: Test whether the network policy is actually enforced
+12:51  Slide 15: An accepted policy is not an enforced policy
+13:22  Lab step 11: Map the cluster back onto the five planes and record the architecture
+14:12  Slide 16: Ask the cluster what the platform is
+14:26  Slide 17: CNCF Platform Engineering Maturity Model
+14:49  Slide 18: Quiz
+15:05  Slide 19: Module 4: Infrastructure Foundations

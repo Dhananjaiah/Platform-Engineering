@@ -19,49 +19,49 @@ header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32p
 <p class="screen">On screen: the slide.</p>
 <div class="say">
 <p><span class="t">00:28</span>Monday morning. Three weeks into the job, Priya asks in Slack, who owns payments A P I, and what does cart A P I talk to?</p>
-<p><span class="t">00:37</span>Six people reply with six guesses. The real answer lives in three different places. This is the finding docs friction from Module two&#x27;s survey, showing up as a real, annoying morning.</p>
+<p><span class="t">00:36</span>Six people reply with six guesses. The real answer lives in three different places. This is the finding docs friction from Module two&#x27;s survey, showing up as a real, annoying morning.</p>
 </div></div>
-<div class="seg"><h2><span class="t">00:49</span>Slide 3: What you will do in this module</h2>
+<div class="seg"><h2><span class="t">00:48</span>Slide 3: What you will do in this module</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">00:49</span>Here&#x27;s what we&#x27;ll do. Understand what a portal is, and what it is not. Create a real Backstage app. Model Fastbite in it, components, resources, systems, teams and people. Generate the catalog from the cluster, so it stays true. Query it through its A P I. And then deliberately find its blind spots.</p>
+<p><span class="t">00:48</span>Here&#x27;s what we&#x27;ll do. Understand what a portal is, and what it is not. Create a real Backstage app. Model Fastbite in it, components, resources, systems, teams and people. Generate the catalog from the cluster, so it stays true. Query it through its A P I. And then deliberately find its blind spots.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:09</span>Slide 4: A portal is a front door, not the platform</h2>
+<div class="seg"><h2><span class="t">01:08</span>Slide 4: A portal is a front door, not the platform</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:09</span>First, the concept. A portal is a front door. It is not the platform.</p>
-<p><span class="t">01:14</span>It shows what exists and who owns it. It links to docs, runbooks and dashboards. And it can offer self service, which is next module.</p>
-<p><span class="t">01:23</span>What it is not. It&#x27;s not the thing that runs your workloads. It&#x27;s not useful if its data is stale. And it&#x27;s never finished. A portal with stale data is worse than no portal, because people trust it.</p>
+<p><span class="t">01:08</span>First, the concept. A portal is a front door. It is not the platform.</p>
+<p><span class="t">01:13</span>It shows what exists and who owns it. It links to docs, runbooks and dashboards. And it can offer self service, which is next module.</p>
+<p><span class="t">01:22</span>What it is not. It&#x27;s not the thing that runs your workloads. It&#x27;s not useful if its data is stale. And it&#x27;s never finished. A portal with stale data is worse than no portal, because people trust it.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:35</span>Slide 5: An open-source framework, not a product</h2>
+<div class="seg"><h2><span class="t">01:34</span>Slide 5: An open-source framework, not a product</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">01:35</span>Backstage is an open source framework, not a product. You get a software catalog, a scaffolder for templates, search and tech docs, and you assemble and run it yourself.</p>
-<p><span class="t">01:46</span>You run create app, you get a Node project that you own, you add plugins and your config, and that&#x27;s your portal. It needs Node twenty four, which is why we checked the version.</p>
+<p><span class="t">01:34</span>Backstage is an open source framework, not a product. You get a software catalog, a scaffolder for templates, search and tech docs, and you assemble and run it yourself.</p>
+<p><span class="t">01:45</span>You run create app, you get a Node project that you own, you add plugins and your config, and that&#x27;s your portal. It needs Node twenty four, which is why we checked the version.</p>
 </div></div>
-<div class="seg"><h2><span class="t">01:57</span>Lab step 1: Check the tools and the cluster</h2>
+<div class="seg"><h2><span class="t">01:56</span>Lab step 1: Check the tools and the cluster</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">01:57</span>Let&#x27;s check the tools and the cluster first. Node, yarn, and what&#x27;s running with a team label.</p>
+<p><span class="t">01:56</span>Let&#x27;s check the tools and the cluster first. Node, yarn, and what&#x27;s running with a team label.</p>
 <p><span class="t">02:07</span>Node twenty four, yarn one. And three team labelled deployments, one per team, plus the cart database from Module four. That&#x27;s everything the portal should know about.</p>
-<p><span class="t">02:22</span>Now a folder for this module.</p>
+<p><span class="t">02:21</span>Now a folder for this module.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:25</span>Lab step 2: Create the Backstage app</h2>
+<div class="seg"><h2><span class="t">02:24</span>Lab step 2: Create the Backstage app</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">02:25</span>Now create the Backstage app. One command, with the version pinned to zero point nine point four. It installs dependencies and compiles, so give it a minute.</p>
-<p><span class="t">02:39</span>Successfully created fastbite portal. It even tells you the next steps. Run the app, set up the catalog, add authentication. We&#x27;ll do the first two, and I&#x27;ll be honest about the third at the end.</p>
+<p><span class="t">02:24</span>Now create the Backstage app. One command, with the version pinned to zero point nine point four. It installs dependencies and compiles, so give it a minute.</p>
+<p><span class="t">02:38</span>Successfully created fastbite portal. It even tells you the next steps. Run the app, set up the catalog, add authentication. We&#x27;ll do the first two, and I&#x27;ll be honest about the third at the end.</p>
 </div></div>
-<div class="seg"><h2><span class="t">02:52</span>Slide 6: What the scaffolding gives you</h2>
+<div class="seg"><h2><span class="t">02:51</span>Slide 6: What the scaffolding gives you</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">02:52</span>Let&#x27;s look at what the scaffolding gives you. A web front end in React. A back end server with plugins. An app config file for settings. And Backstage&#x27;s own version, one point fifty seven point zero.</p>
-<p><span class="t">03:05</span>The back end already has the catalog, auth, scaffolder, search and kubernetes plugins. One rule I&#x27;ll push hard. Your own settings go in app config local, never in the generated file. And the local database is in memory. The files are the source of truth.</p>
+<p><span class="t">02:51</span>Let&#x27;s look at what the scaffolding gives you. A web front end in React. A back end server with plugins. An app config file for settings. And Backstage&#x27;s own version, one point fifty seven point zero.</p>
+<p><span class="t">03:04</span>The back end already has the catalog, auth, scaffolder, search and kubernetes plugins. One rule I&#x27;ll push hard. Your own settings go in app config local, never in the generated file. And the local database is in memory. The files are the source of truth.</p>
 </div></div>
-<div class="seg"><h2><span class="t">03:22</span>Lab step 3: Look inside the app</h2>
+<div class="seg"><h2><span class="t">03:21</span>Lab step 3: Look inside the app</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">03:22</span>Let&#x27;s look inside. The version file, the folders, and which back end plugins are wired in.</p>
+<p><span class="t">03:21</span>Let&#x27;s look inside. The version file, the folders, and which back end plugins are wired in.</p>
 <p><span class="t">03:36</span>Version one point fifty seven. The project layout, and the plugin list.</p>
 <p><span class="t">03:45</span>And here&#x27;s where the catalog is configured, locations. Right now it points at example data. We&#x27;ll replace that with Fastbite&#x27;s own.</p>
 </div></div>
@@ -77,106 +77,107 @@ header{background:linear-gradient(135deg,#21295c,#1c7293);color:#fff;padding:32p
 <p><span class="t">04:21</span>But here&#x27;s the real problem. Who keeps this up to date? Nobody. Hand written catalogs go stale.</p>
 <p><span class="t">04:27</span>So we generate it from the cluster. kubectl lists the team labelled deployments, a small Python script turns them into entities, and Backstage reads the result. The team label becomes the owner. The Module four database becomes a resource, and cart A P I is marked as depending on it.</p>
 </div></div>
-<div class="seg"><h2><span class="t">04:45</span>Lab step 4: Build the catalog from what is really running</h2>
+<div class="seg"><h2><span class="t">04:46</span>Lab step 4: Build the catalog from what is really running</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">04:45</span>Here&#x27;s the generator. About sixty lines of Python. It asks the cluster what&#x27;s running and writes catalog entities. I&#x27;ll run it.</p>
-<p><span class="t">04:58</span>Three components, three groups, one resource, one system. Three services, one per team labelled deployment. Three teams, one per namespace we onboarded in Module three.</p>
-<p><span class="t">05:14</span>Now the part that can&#x27;t come from the cluster. The people, and the platform team. I write those by hand, because people change by H R process, not by cluster. And look, I&#x27;ve also added a draft, called loyalty A P I, on purpose. Keep an eye on its owner. Watch what happens.</p>
+<p><span class="t">04:46</span>Here&#x27;s the generator. About sixty lines of Python. It asks the cluster what&#x27;s running and writes catalog entities. I&#x27;ll run it.</p>
+<p><span class="t">04:59</span>Three components, three groups, one resource, one system. Three services, one per team labelled deployment. Three teams, one per namespace we onboarded in Module three.</p>
+<p><span class="t">05:15</span>Now the part that can&#x27;t come from the cluster. The people, and the platform team. I write those by hand, because people change by H R process, not by cluster. And look, I&#x27;ve also added a draft, called loyalty A P I, on purpose. Keep an eye on its owner. Watch what happens.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:32</span>Slide 9: Real counts from the real cluster</h2>
+<div class="seg"><h2><span class="t">05:34</span>Slide 9: Real counts from the real cluster</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">05:32</span>Real counts from a real cluster. Three components, three groups, one resource, one system, generated. The people are written by hand.</p>
-<p><span class="t">05:41</span>And that draft, loyalty A P I, was added on purpose. We&#x27;ll come back to it.</p>
+<p><span class="t">05:34</span>Real counts from a real cluster. Three components, three groups, one resource, one system, generated. The people are written by hand.</p>
+<p><span class="t">05:43</span>And that draft, loyalty A P I, was added on purpose. We&#x27;ll come back to it.</p>
 </div></div>
-<div class="seg"><h2><span class="t">05:47</span>Lab step 5: Point the portal at your catalog, and start it</h2>
+<div class="seg"><h2><span class="t">05:49</span>Lab step 5: Point the portal at your catalog, and start it</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">05:47</span>Now point the portal at our catalog. A small local config. Notice the static token, which lets scripts call the A P I, because the A P I rejects anonymous calls.</p>
-<p><span class="t">06:02</span>Seventeen lines of config.</p>
-<p><span class="t">06:10</span>And start it. The portal is ready after about twelve seconds, in our run, because the dependencies were already cached. The back end is listening on seventh thousand and seven, and the catalog plugin has initialised.</p>
+<p><span class="t">05:49</span>Now point the portal at our catalog. A small local config. Notice the static token, which lets scripts call the A P I, because the A P I rejects anonymous calls.</p>
+<p><span class="t">06:05</span>Seventeen lines of config.</p>
+<p><span class="t">06:13</span>And start it. The portal is ready after about twelve seconds, in our run, because the dependencies were already cached. The back end is listening on seventh thousand and seven, and the catalog plugin has initialised.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:24</span>Slide 10: Start the portal on your machine</h2>
+<div class="seg"><h2><span class="t">06:27</span>Slide 10: Start the portal on your machine</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">06:24</span>On screen, the config that matters. An external access token, and a catalog location that points at our file.</p>
-<p><span class="t">06:31</span>The front end is on port three thousand, the back end on seven thousand and seven. And note the A P I rejects anonymous calls. Scripts need a token.</p>
+<p><span class="t">06:27</span>On screen, the config that matters. An external access token, and a catalog location that points at our file.</p>
+<p><span class="t">06:34</span>The front end is on port three thousand, the back end on seven thousand and seven. And note the A P I rejects anonymous calls. Scripts need a token.</p>
 </div></div>
-<div class="seg"><h2><span class="t">06:41</span>Lab step 6: Ask the catalog the question from Slack</h2>
+<div class="seg"><h2><span class="t">06:44</span>Lab step 6: Ask the catalog the question from Slack</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">06:41</span>Now ask the catalog the question from Slack. First, how many of each kind.</p>
-<p><span class="t">06:51</span>Four components, five groups, three locations, one resource, one system, two users. Now the real answer. Every component, with its owner and what it depends on. Cart A P I, owned by team checkout, depends on cart D B. Menu A P I, team catalog. Payments A P I, team payments. And loyalty A P I, team loyalty. One A P I call answers Monday&#x27;s Slack thread, and the page, scripts, C I and later the A I assistants all use the same A P I.</p>
+<p><span class="t">06:44</span>Now ask the catalog the question from Slack. First, how many of each kind.</p>
+<p><span class="t">06:54</span>Four components, five groups, three locations, one resource, one system, two users. Now the real answer. Every component, with its owner and what it depends on. Cart A P I, owned by team checkout, depends on cart D B. Menu A P I, team catalog. Payments A P I, team payments. And loyalty A P I, team loyalty. One A P I call answers Monday&#x27;s Slack thread, and the page, scripts, C I and later the A I assistants all use the same A P I.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:23</span>Slide 11: One API call answers Monday&#x27;s Slack thread</h2>
+<div class="seg"><h2><span class="t">07:26</span>Slide 11: One API call answers Monday&#x27;s Slack thread</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">07:23</span>That&#x27;s the answer on a slide. One call, four components, each with an owner. And owned by, part of, depends on, they&#x27;re all computed from the files.</p>
+<p><span class="t">07:26</span>That&#x27;s the answer on a slide. One call, four components, each with an owner. And owned by, part of, depends on, they&#x27;re all computed from the files.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:33</span>Lab step 7: Find the catalog&#x27;s blind spot</h2>
+<div class="seg"><h2><span class="t">07:37</span>Lab step 7: Find the catalog&#x27;s blind spot</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">07:33</span>Now let&#x27;s find the catalog&#x27;s blind spot. I wrote a script that lists relations pointing at an entity that doesn&#x27;t exist.</p>
-<p><span class="t">07:45</span>There it is. One dangling relation. Loyalty A P I points at team loyalty as its owner, and team loyalty doesn&#x27;t exist. And the catalog accepted it without complaint.</p>
+<p><span class="t">07:37</span>Now let&#x27;s find the catalog&#x27;s blind spot. I wrote a script that lists relations pointing at an entity that doesn&#x27;t exist.</p>
+<p><span class="t">07:49</span>There it is. One dangling relation. Loyalty A P I points at team loyalty as its owner, and team loyalty doesn&#x27;t exist. And the catalog accepted it without complaint.</p>
 </div></div>
-<div class="seg"><h2><span class="t">07:57</span>Slide 12: Accepted is not the same as correct</h2>
+<div class="seg"><h2><span class="t">08:01</span>Slide 12: Accepted is not the same as correct</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">07:57</span>Accepted is not the same as correct. This is the same lesson as the network policy in Module three. The system took the file, and nothing was checked.</p>
-<p><span class="t">08:06</span>An ownerless service is the exact problem the portal exists to remove. So the check exits with one, which means a pipeline can fail on it. We&#x27;ll do that in Module seven.</p>
+<p><span class="t">08:01</span>Accepted is not the same as correct. This is the same lesson as the network policy in Module three. The system took the file, and nothing was checked.</p>
+<p><span class="t">08:10</span>An ownerless service is the exact problem the portal exists to remove. So the check exits with one, which means a pipeline can fail on it. We&#x27;ll do that in Module seven.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:17</span>Lab step 8: Validate an entity before it reaches the catalog</h2>
+<div class="seg"><h2><span class="t">08:21</span>Lab step 8: Validate an entity before it reaches the catalog</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">08:17</span>Next, validate an entity before it reaches the catalog. Here&#x27;s a bad one, with a name that has a space and an exclamation mark.</p>
-<p><span class="t">08:29</span>Rejected, with a clear message. Metadata name is not valid, expected letters, digits, and dashes, underscores or dots.</p>
-<p><span class="t">08:44</span>And a good one, order A P I, owned by team checkout. Valid, H T T P two hundred.</p>
+<p><span class="t">08:21</span>Next, validate an entity before it reaches the catalog. Here&#x27;s a bad one, with a name that has a space and an exclamation mark.</p>
+<p><span class="t">08:33</span>Rejected, with a clear message. Metadata name is not valid, expected letters, digits, and dashes, underscores or dots.</p>
+<p><span class="t">08:47</span>And a good one, order A P I, owned by team checkout. Valid, H T T P two hundred.</p>
 </div></div>
-<div class="seg"><h2><span class="t">08:50</span>Slide 13: Validate before you merge</h2>
+<div class="seg"><h2><span class="t">08:55</span>Slide 13: Validate before you merge</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">08:50</span>Notice what each check catches. The validate endpoint checks a file without registering it, so it catches a malformed file. It does not catch the dangling owner. Two checks, two different mistakes. You need both.</p>
+<p><span class="t">08:55</span>Notice what each check catches. The validate endpoint checks a file without registering it, so it catches a malformed file. It does not catch the dangling owner. Two checks, two different mistakes. You need both.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:04</span>Lab step 9: See it in the browser</h2>
+<div class="seg"><h2><span class="t">09:08</span>Lab step 9: See it in the browser</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">09:04</span>Let&#x27;s see it in the browser. I&#x27;ll check the front end is up.</p>
-<p><span class="t">09:13</span>H T T P two hundred. Open localhost three thousand, click enter for the guest sign in, and browse to cart A P I. The lab page has two real screenshots from this run, so you can see what I&#x27;d see.</p>
+<p><span class="t">09:08</span>Let&#x27;s see it in the browser. I&#x27;ll check the front end is up.</p>
+<p><span class="t">09:17</span>H T T P two hundred. Open localhost three thousand, click enter for the guest sign in, and browse to cart A P I. The lab page has two real screenshots from this run, so you can see what I&#x27;d see.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:26</span>Slide 14: What a developer sees</h2>
+<div class="seg"><h2><span class="t">09:30</span>Slide 14: What a developer sees</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">09:26</span>In the browser a developer sees the catalog, every component with owner and lifecycle. The entity page shows the owner, the system, what it depends on, and a relations graph. Click team checkout, and you see everything the team owns.</p>
+<p><span class="t">09:30</span>In the browser a developer sees the catalog, every component with owner and lifecycle. The entity page shows the owner, the system, what it depends on, and a relations graph. Click team checkout, and you see everything the team owns.</p>
 </div></div>
-<div class="seg"><h2><span class="t">09:42</span>Lab step 10: Record the capability and stop the portal</h2>
+<div class="seg"><h2><span class="t">09:46</span>Lab step 10: Record the capability and stop the portal</h2>
 <p class="screen">On screen: a terminal. The commands are typed, then the real output from the lab run appears.</p>
 <div class="say lab">
-<p><span class="t">09:42</span>Last step. Record the capability in the architecture, and stop the portal.</p>
-<p><span class="t">09:52</span>Developer control goes from one of four to two of four. And the config map records sixteen catalog entities, from Backstage. Then I stop the portal, and it confirms it&#x27;s stopped.</p>
+<p><span class="t">09:46</span>Last step. Record the capability in the architecture, and stop the portal.</p>
+<p><span class="t">09:56</span>Developer control goes from one of four to two of four. And the config map records sixteen catalog entities, from Backstage. That is how the architecture scorecard learns the portal now exists.</p>
+<p><span class="t">10:14</span>Then I stop the portal, so nothing is left running, and it confirms it&#x27;s stopped.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:10</span>Slide 15: The inventory moves again</h2>
+<div class="seg"><h2><span class="t">10:20</span>Slide 15: The inventory moves again</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:10</span>The inventory moves again. The portal capability is built, and recorded in the cluster. Six of fourteen capabilities built.</p>
-<p><span class="t">10:18</span>By the survey data, build automation is next. But templates come first, because they plug into this portal.</p>
+<p><span class="t">10:20</span>The inventory moves again. The portal capability is built, and recorded in the cluster. Six of fourteen capabilities built.</p>
+<p><span class="t">10:29</span>By the survey data, build automation is next. But templates come first, because they plug into this portal.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:25</span>Slide 16: What this lab did not do</h2>
+<div class="seg"><h2><span class="t">10:36</span>Slide 16: What this lab did not do</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:25</span>Honest limits. Guest login and an in memory database. Fine for learning, wrong for production. Entities came from local files. Real teams keep them in Git and register them by U R L. There&#x27;s no Kubernetes plugin view yet, and no tech docs content. And a portal you don&#x27;t keep alive becomes a graveyard.</p>
+<p><span class="t">10:36</span>Honest limits. Guest login and an in memory database. Fine for learning, wrong for production. Entities came from local files. Real teams keep them in Git and register them by U R L. There&#x27;s no Kubernetes plugin view yet, and no tech docs content. And a portal you don&#x27;t keep alive becomes a graveyard.</p>
 </div></div>
-<div class="seg"><h2><span class="t">10:45</span>Slide 17: Quiz</h2>
+<div class="seg"><h2><span class="t">10:55</span>Slide 17: Quiz</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">10:45</span>Quick quiz. Why generate catalog files from the cluster? Because hand written catalogs go stale. Answer b.</p>
-<p><span class="t">10:52</span>A component&#x27;s owner names a team that doesn&#x27;t exist. What happens? The catalog accepts it, and the relation dangles. That&#x27;s what we saw.</p>
+<p><span class="t">10:55</span>Quick quiz. Why generate catalog files from the cluster? Because hand written catalogs go stale. Answer b.</p>
+<p><span class="t">11:03</span>A component&#x27;s owner names a team that doesn&#x27;t exist. What happens? The catalog accepts it, and the relation dangles. That&#x27;s what we saw.</p>
 </div></div>
-<div class="seg"><h2><span class="t">11:02</span>Slide 18: Module 6: Software Templates and Golden Paths</h2>
+<div class="seg"><h2><span class="t">11:12</span>Slide 18: Module 6: Software Templates and Golden Paths</h2>
 <p class="screen">On screen: the slide.</p>
 <div class="say">
-<p><span class="t">11:02</span>That&#x27;s Module five. A real portal, a catalog generated from the cluster, and an honest look at its blind spot.</p>
-<p><span class="t">11:09</span>In Module six we create a service, its team entity and its pipeline from one form, and that fixes the dangling owner for good.</p>
-<p><span class="t">11:17</span>Let&#x27;s recap in plain words. A portal is the front door. It answers the questions developers keep asking in Slack, who owns this and what does it depend on. We generated the catalog from the cluster, because a hand written one goes stale. And we found its blind spot, an owner that doesn&#x27;t exist, which the catalog accepts without complaint. A portal is only as good as the data behind it, and keeping that data true is part of the platform team&#x27;s job.</p>
+<p><span class="t">11:12</span>That&#x27;s Module five. A real portal, a catalog generated from the cluster, and an honest look at its blind spot.</p>
+<p><span class="t">11:20</span>In Module six we create a service, its team entity and its pipeline from one form, and that fixes the dangling owner for good.</p>
+<p><span class="t">11:28</span>Let&#x27;s recap in plain words. A portal is the front door. It answers the questions developers keep asking in Slack, who owns this and what does it depend on. We generated the catalog from the cluster, because a hand written one goes stale. And we found its blind spot, an owner that doesn&#x27;t exist, which the catalog accepts without complaint. A portal is only as good as the data behind it, and keeping that data true is part of the platform team&#x27;s job.</p>
 </div></div>
 </div></body></html>

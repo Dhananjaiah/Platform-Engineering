@@ -1,6 +1,7 @@
 SEQ = [
 ("slide", 1, [
- "Welcome to Module fifteen. The capstone. We've built fourteen modules of parts. Today we ask the only question that really matters. Do they work together, for someone who wasn't there when we built them?"]),
+ "Welcome to Module fifteen. The capstone. We've built fourteen modules of parts. Today we ask the only question that really matters. Do they work together, for someone who wasn't there when we built them?",
+ "A capstone is just the final project that ties everything together. Here, a brand new team asks for what they need, and we check, with a repeatable review, that it all works and is safe. Nothing new to learn, only to prove."]),
 ("slide", 2, [
  "Monday morning, nine o'clock. A new team starts. Loyalty. Four developers, one goal. Ship the points A P I, with its database.",
  "They haven't read this course. Marco told the C T O, they'll be live by lunch, and I can prove they're safe. And the proof is a review anyone can run."]),

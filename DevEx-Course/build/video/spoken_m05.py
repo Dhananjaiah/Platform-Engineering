@@ -72,7 +72,8 @@ SEQ = [
  "In the browser a developer sees the catalog, every component with owner and lifecycle. The entity page shows the owner, the system, what it depends on, and a relations graph. Click team checkout, and you see everything the team owns."]),
 ("lab", 10, [
  "Last step. Record the capability in the architecture, and stop the portal."],
- ["Developer control goes from one of four to two of four. And the config map records sixteen catalog entities, from Backstage. Then I stop the portal, and it confirms it's stopped."]),
+ ["Developer control goes from one of four to two of four. And the config map records sixteen catalog entities, from Backstage. That is how the architecture scorecard learns the portal now exists.",
+ "Then I stop the portal, so nothing is left running, and it confirms it's stopped."]),
 ("slide", 15, [
  "The inventory moves again. The portal capability is built, and recorded in the cluster. Six of fourteen capabilities built.",
  "By the survey data, build automation is next. But templates come first, because they plug into this portal."]),
