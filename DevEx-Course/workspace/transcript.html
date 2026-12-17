@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Instructor transcripts · Platform Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;600&display=swap">
+<style>
+
+/* Platform Engineering lesson workspace */
+:root{color-scheme:light;--bg:#fff;--ink:#10162b;--mute:#4c5672;--line:#dfe3ec;--panel:#f6f7fb;--soft:#eef1f8;
+  --blue:#0b1f4b;--mag:#0e8f80;--magtext:#0a6d62;--accfill:#d8f2ee;--term:#0a1330;--termink:#dfe6f7;--ok:#0b7a43}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--panel);color:var(--ink);font:15px/1.5 "Red Hat Text",system-ui,sans-serif}
+button,select{font:inherit;color:inherit}
+code,kbd,pre,.mono{font-family:"Red Hat Mono",ui-monospace,monospace}
+a{color:var(--magtext)}
+:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+
+/* top bar */
+.bar{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px "Red Hat Display",sans-serif;text-decoration:none;color:var(--ink)}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;font:700 13px "Red Hat Mono",monospace;font-style:normal}
+.bar nav{display:flex;gap:4px}
+.bar nav a{padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--mute)}
+.bar nav a[aria-current]{background:var(--accfill);color:var(--magtext);font-weight:600}
+.bar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);cursor:pointer;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:var(--mag)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.acc{background:var(--accfill);border-color:#9ed9d0;color:var(--magtext)}
+.btn[disabled]{opacity:.45;cursor:default}
+.timer{font:600 15px "Red Hat Mono",monospace;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;gap:8px;border-radius:9px;background:var(--soft)}
+.timer.over{background:var(--accfill);color:var(--magtext)}
+
+/* day + lesson strip */
+.strip{display:flex;align-items:stretch;gap:10px;padding:8px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.days{display:flex;align-items:center;gap:6px;padding:4px;border-radius:12px;background:var(--soft);flex:none}
+.days select{max-width:330px;min-width:0;border:0;background:var(--blue);color:#fff;border-radius:9px;padding:6px 10px;font-weight:600}
+.lessons{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:thin}
+.lessons button{flex:none;display:flex;gap:8px;align-items:flex-start;text-align:left;border:1px solid transparent;background:none;border-radius:10px;padding:6px 10px;cursor:pointer;max-width:190px}
+.lessons button .n{font:600 12px "Red Hat Mono",monospace;color:var(--mute);padding-top:2px}
+.lessons button b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lessons button small{display:block;font:12px "Red Hat Mono",monospace;color:var(--mute);white-space:nowrap}
+.lessons button[aria-current]{background:var(--accfill);border-color:#9ed9d0}
+.lessons button[aria-current] b{color:var(--magtext)}
+.lessons button.done .n::after{content:" ✓";color:var(--ok)}
+.all{position:relative;flex:none}
+.all > .btn{height:100%}
+.menu{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,90vw);max-height:70vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0b1f4b33;z-index:20;padding:6px}
+.menu[hidden]{display:none}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:8px;cursor:pointer}
+.menu button:hover:not([disabled]),.menu button[aria-current]{background:var(--accfill)}
+.menu button[disabled]{color:var(--mute);cursor:default}
+.menu .ph{font:700 12px "Red Hat Display",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:10px 10px 4px}
+
+/* panels */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 18px 18px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.head{padding:14px 18px 0}
+.kicker{font:600 12px "Red Hat Text",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+h1{font:700 24px/1.2 "Red Hat Display",sans-serif;margin:4px 0 0}
+.star{margin:14px 18px 0;display:grid;grid-template-columns:7em minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.star dt,.star dd{margin:0;padding:9px 12px}
+.star dt{font-weight:700;color:var(--ok)}
+.star dt.t,.star dd.t{background:var(--accfill)}
+.star dt.t{color:var(--magtext)}
+.star dd.t{font-weight:700}
+.tag{display:inline-block;font:12px "Red Hat Mono",monospace;background:var(--soft);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 18px;margin-top:auto}
+.foot .sp{flex:1}
+.check{display:inline-flex;align-items:center;gap:6px}
+.check.on{color:var(--ok);border-color:var(--ok)}
+
+/* tabs */
+.tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;padding:9px 12px;border-bottom:3px solid transparent;cursor:pointer;color:var(--mute);font-weight:600}
+.tabs button[aria-selected=true]{color:var(--magtext);border-bottom-color:var(--mag)}
+.body{padding:14px 18px;overflow:auto;flex:1}
+.body h2{font:700 18px "Red Hat Display",sans-serif;margin:0 0 4px}
+.body p{margin:0 0 12px;color:var(--mute)}
+.cmds{display:flex;flex-direction:column;gap:6px}
+.cmd{display:flex;align-items:center;gap:6px;background:var(--term);color:var(--termink);border-radius:9px;padding:6px 6px 6px 12px}
+.cmd code{flex:1;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.cmd code::before{content:"$ ";color:#5eead4}
+.cmd button{flex:none;border:1px solid #33467c;background:transparent;color:#dfe6f7;border-radius:7px;min-height:30px;padding:0 10px;cursor:pointer;font-size:13px}
+.cmd button:hover{border-color:#fff}
+.cmd.ran code::before{content:"✓ ";color:#4fd18b}
+.row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.notice{margin-top:12px;border-left:4px solid var(--mag);background:var(--accfill);padding:10px 12px;border-radius:0 9px 9px 0}
+.notice[hidden]{display:none}
+.notice b{color:var(--magtext)}
+
+/* terminal */
+.term{background:var(--term);color:var(--termink);border-color:var(--term)}
+.term .tbar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #1f2c50;font-size:13px;color:#a5afc8}
+.term .tbar b{color:#fff;font-weight:600}
+.term .tbar .sp{flex:1}
+.term .tbar button{border:1px solid #33467c;background:none;color:#dfe6f7;border-radius:7px;padding:3px 9px;cursor:pointer;font-size:12px}
+.screen{flex:1;overflow:auto;padding:12px 14px;font:14px/1.5 "Red Hat Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:300px;max-height:460px}
+.screen .p{color:#5eead4}
+.screen .c{color:#fff}
+.screen .o{color:#c9d3ea}
+.screen .hint{color:#7f8db3}
+.caret{display:inline-block;width:8px;background:#dfe6f7;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.status{font-size:12px;color:#7f8db3;padding:6px 14px;border-top:1px solid #1f2c50}
+
+/* walkthrough */
+.flow{padding:14px 18px 6px}
+.flow svg{width:100%;height:auto;display:block;font-family:"Red Hat Text",sans-serif}
+.flow .nd rect{fill:var(--soft);stroke:#b8c1d8;stroke-width:1.5;transition:fill .25s,stroke .25s}
+.flow .nd text{fill:var(--ink);font-size:15px}
+.flow .nd text.s{fill:var(--mute);font-size:12.5px}
+.flow .nd.seen rect{stroke:var(--mag)}
+.flow .nd.on rect{fill:var(--mag);stroke:var(--mag)}
+.flow .nd.on text,.flow .nd.on text.s{fill:#fff}
+.flow .nd{cursor:pointer}
+.flow line{stroke:#8b96b4;stroke-width:1.6}
+.flow line.seen{stroke:var(--mag);stroke-width:2.2}
+.flow .ah{fill:#8b96b4}.flow .ah.seen{fill:var(--mag)}
+.wctl{display:flex;align-items:center;gap:8px;padding:6px 18px}
+.wctl .count{font:600 14px "Red Hat Mono",monospace;color:var(--mute);min-width:3.5em;text-align:center}
+.wtext{padding:4px 18px 16px;font-size:16px}
+.wtext b{color:var(--magtext)}
+figure.dia{margin:0}
+.dnav{display:flex;align-items:center;gap:8px;padding:0 18px 14px;flex-wrap:wrap}
+.dnav .count{font:600 14px "Red Hat Mono",monospace;color:var(--mute)}
+.empty{color:var(--mute);padding:18px}
+
+@media(max-width:1000px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .strip{flex-wrap:wrap}
+  .lessons{order:3;flex-basis:100%}
+  .days{flex:1;min-width:0}.days select{max-width:none;width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.bar,.strip,.term,.wctl,.dnav{display:none}.grid{display:block}.panel{break-inside:avoid;margin-bottom:12px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.term .tbar span{color:#9fb0d6;font-size:12px}
+@media (max-width:600px){.bar nav{display:none}.term .tbar span{display:none}}
+.wctl{flex-wrap:wrap}
+@media (max-width:600px){.tabs{flex-wrap:wrap}.tabs button{padding:8px 9px}}
+
+/* Platform Engineering diagrams: inline SVG figures that follow the page theme.
+   Shapes:  .bx (panel box) .bx.dk (navy) .bx.ac (accent) .bx.hl (white box with accent border)
+   Lines:   .ln (normal) .ln.ac (accent) .ln.da (dashed)
+   Text:    default (ink) .w (white) .m (muted, small) .b (bold) .c (code font) .a (accent) */
+:root{--accfill:light-dark(#d8f2ee,#0b2f2b);--diabox:light-dark(#eef1f8,#12204a);--dialine:light-dark(#b8c1d8,#33467c)}
+:root[data-theme=light]{--accfill:#d8f2ee;--diabox:#eef1f8;--dialine:#b8c1d8}
+:root[data-theme=dark]{--accfill:#0b2f2b;--diabox:#12204a;--dialine:#33467c}
+figure.dia{margin:18px 0;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+figure.dia svg{display:block;width:100%;height:auto;max-width:100%;overflow:visible;font-family:"Red Hat Text",system-ui,sans-serif}
+figure.dia figcaption{font-size:15px;color:var(--mute);max-width:70ch}
+.slide figure.dia{margin:0;flex:1;justify-content:center;min-height:0}
+.slide figure.dia svg{flex:1 1 0;min-height:0;height:100%;width:100%}
+.slide figure.dia figcaption{font-size:21px}
+.dia text{fill:currentColor;font-size:15px}
+.dia text.w{fill:#fff}
+.dia text.m{fill:var(--mute);font-size:13px}
+.dia text.b{font-weight:700}
+.dia text.c{font-family:"Red Hat Mono",ui-monospace,monospace}
+.dia text.a{fill:var(--magtext)}
+.dia text.s{font-size:12px}
+.dia text.l{font-size:19px}
+.dia text.xl{font-size:26px}
+.dia .bx{fill:var(--diabox);stroke:var(--dialine);stroke-width:1.5}
+.dia .bx.dk{fill:#0b1f4b;stroke:#0b1f4b}
+.dia .bx.ac{fill:var(--accfill);stroke:#0e8f80}
+.dia .bx.hl{fill:var(--bg);stroke:#0e8f80;stroke-width:2}
+.dia .bx.pl{fill:var(--bg);stroke:var(--dialine)}
+.dia .bx.tm{fill:#0a1330;stroke:#0a1330}
+.dia .ln{stroke:currentColor;stroke-width:1.6;fill:none}
+.dia .ln.ac{stroke:#0e8f80;stroke-width:2.2}
+.dia .ln.da{stroke-dasharray:6 5}
+.dia .ln.mu{stroke:var(--dialine)}
+.dia .ah{fill:currentColor}
+.dia .ah.ac{fill:#0e8f80}
+.dia .dot{fill:#0e8f80}
+@media print{.dia text.w{fill:#fff}}
+
+body{background:var(--panel)}
+.top{background:var(--blue);color:#fff;padding:22px 24px 18px}
+.top a{color:#fff}
+.top .crumb{margin:0 0 6px;font-size:14px;opacity:.85}
+.top h1{margin:0;font:700 30px/1.2 "Red Hat Display",sans-serif}
+.top .lede{margin:8px 0 0;max-width:62em;opacity:.92}
+.wrapg{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;max-width:1240px;margin:0 auto;padding:20px}
+.daynav{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;gap:4px;max-height:calc(100vh - 24px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+.daynav a,.daynav span{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600}
+.daynav a:hover{background:var(--accfill)}
+.daynav span{color:var(--mute);font-weight:400}
+.daynav small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+.day h2{font:700 26px/1.2 "Red Hat Display",sans-serif;margin:6px 0 2px}
+.day .sub{color:var(--mute);margin:0 0 10px}
+.ltoc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.ltoc a{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;color:var(--ink);font-size:14px}
+.ltoc a b{color:var(--magtext)}
+.lesson{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin:0 0 22px;overflow:hidden;scroll-margin-top:12px}
+.lesson > header{display:flex;gap:16px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+.lesson > header .n{font:700 28px "Red Hat Display",sans-serif;color:var(--magtext);flex:none}
+.lesson > header div{flex:1}
+.lesson .kick{margin:0;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.lesson h3{margin:2px 0;font:700 21px/1.25 "Red Hat Display",sans-serif}
+.lesson .q{margin:0;color:var(--magtext);font-weight:600}
+.lesson .btn{flex:none;text-decoration:none}
+.part{display:grid;grid-template-columns:110px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.part .mark{padding:14px 12px 14px 18px;border-right:3px solid var(--accfill)}
+.part .mark b{display:block;font:600 17px "Red Hat Mono",monospace}
+.part .mark span{font-size:13px;color:var(--mute);font-weight:600}
+.say{padding:12px 18px 14px}
+.say p{margin:0 0 9px;max-width:72ch;font-size:16px;line-height:1.6}
+.say .hint{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.say .do,.say .ask,.say .ans{background:var(--soft);border-radius:8px;padding:8px 12px;font-size:15px}
+.say .do b,.say .ask b,.say .ans b{display:inline-block;min-width:4.2em;color:var(--blue);text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.say .ask{background:var(--accfill)}
+.say .ans{background:#e7f4ec}
+.tcmd{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tcmd code{background:var(--term);color:var(--termink);border-radius:6px;padding:3px 8px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.wc,.todo{margin:0;padding:10px 18px;color:var(--mute);font-size:13.5px}
+.todo{font-size:15px;padding:16px 18px}
+@media (max-width:860px){.wrapg{grid-template-columns:1fr}.daynav{position:static;flex-direction:row;overflow-x:auto;max-height:none}.daynav a,.daynav span{flex:none}
+  .part{grid-template-columns:1fr}.part .mark{border-right:0;border-bottom:2px solid var(--accfill);display:flex;gap:10px;align-items:baseline;padding:10px 14px 6px}
+  .lesson > header{flex-wrap:wrap}}
+@media print{.daynav,.lesson .btn,.ltoc{display:none}.wrapg{display:block;padding:0}.lesson{break-inside:auto;border:0}.part{break-inside:avoid}}
+
+
+.badge{display:inline-block;font:600 11px "Red Hat Mono",monospace;background:var(--accfill);color:var(--magtext);border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:middle}
+.cut{opacity:.97}
+.plan{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 18px}
+.plan b{color:var(--magtext)}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <p class="crumb"><a href="./">Lesson workspace</a> · Instructor only</p>
+  <h1>Instructor transcripts: 15-minute lessons</h1>
+  <p class="lede">What to say in each lesson, minute by minute, in the same order as the workspace screen. Plain text is spoken; Do lines are what you click or run; Ask and Expect are the check questions. 4 of 4 lessons in Module 1 have a talk track so far.</p>
+</header>
+<div class="wrapg">
+<nav class="daynav" aria-label="Modules"><a href="#day-1">Module 1<small>Platform mindset</small></a><span>Module 2<small>DevEx fundamentals · coming</small></span><span>Module 3<small>Platform architecture · coming</small></span><span>Module 4<small>Infrastructure foundations · coming</small></span><span>Module 5<small>Backstage portal · coming</small></span><span>Module 6<small>Templates and golden paths · coming</small></span><span>Module 7<small>CI/CD pipelines · coming</small></span><span>Module 8<small>GitOps and progressive delivery · coming</small></span><span>Module 9<small>Developer environments · coming</small></span><span>Module 10<small>Platform APIs and CLIs · coming</small></span><span>Module 11<small>Observability · coming</small></span><span>Module 12<small>Security and policy · coming</small></span><span>Module 13<small>Platform as a product · coming</small></span><span>Module 14<small>AI in platform engineering · coming</small></span><span>Module 15<small>Capstone · coming</small></span><span>Module 16<small>Career and next steps · coming</small></span></nav>
+<main>
+<section class="day" id="day-1"><h2>Module 1 · Platform mindset</h2><p class="sub">4 lessons · 4 talk tracks written · about 1820 spoken words in all</p>
+<div class="plan"><b>Running short?</b> Set the time box to <b>10 min</b> in the workspace. It keeps only the core steps. In this transcript the parts marked <span class="badge">cut for 10 min</span> are the ones to drop first: the third step and the Diagrams tab. Running long? Pick 20 or 30 and spend the time on the Check questions.</div>
+<nav class="ltoc"><a href="#lesson-1"><b>01</b> What a platform sits on</a><a href="#lesson-2"><b>02</b> Why one service takes eleven days</a><a href="#lesson-3"><b>03</b> The golden path: 73 lines become 4 values</a><a href="#lesson-4"><b>04</b> Guardrails and a baseline</a></nav>
+<article class="lesson" id="lesson-1">
+<header><span class="n">01</span><div><p class="kick">Lesson 1 · 15 minutes</p><h3>What a platform sits on</h3><p class="q">What is a platform built on top of, and what does a fresh cluster already contain?</p></div><a class="btn" href="./#lesson-1">Open on screen</a></header>
+<div class="part"><div class="mark"><b>00:00</b><span>Open</span></div><div class="say"><p class="hint">The question and the STAR card</p><p>Welcome. Before we build a platform, one plain question: what is a platform built on? Because if you do not know what is underneath, you cannot tell where a platform helps and where it just adds noise.</p><p>Here is the situation. You have joined Fastbite, a food-delivery company. Your manager says, we need a platform so our developers can ship faster. Great. But you have not even looked at the cluster yet.</p><p>So today, in fifteen minutes, we do three things. We check four tools. We create a real Kubernetes cluster on your laptop. And we list what is already inside it. That is the ground floor for the whole course.</p></div></div><div class="part"><div class="mark"><b>02:00</b><span>Walkthrough</span></div><div class="say"><p class="hint">Press Play walkthrough</p><p class="do"><b>Do</b>Press Play walkthrough and let it run. Pause on API server and on etcd.</p><p>A cluster is simpler than it looks. You, with kubectl, send a request. It goes to the API server. That is the only front door, and that matters for platforms, because a platform is just another visitor at that door.</p><p>The API server writes your request into etcd. Think of etcd as the notebook where the cluster writes down what should be true. Then the scheduler picks a machine for each new pod, and that machine&#x27;s kubelet starts the container.</p><p>Keep that loop in your head: ask, record, schedule, run. Every platform feature we add later is a smarter way of asking.</p></div></div><div class="part"><div class="mark"><b>04:00</b><span>Step 1</span></div><div class="say"><p class="hint">Your toolbelt</p><p class="do"><b>Do</b>Open step 1 and press Run all. Ask first: which of these four tools talks to the cluster?</p><p>Four tools. Docker runs the machines, because kind makes each Kubernetes node a Docker container. kind builds the cluster. kubectl is how you talk to it. And Helm installs packaged software, which we use from module four on.</p><p>If a version is slightly different on your laptop, do not panic. What you do need is Docker running, otherwise kind will fail on the next step with a confusing error.</p></div></div><div class="part"><div class="mark"><b>07:00</b><span>Step 2</span></div><div class="say"><p class="hint">Create the cluster</p><p class="do"><b>Do</b>Open step 2. Run cat first, then the kind create command. Let the output scroll; it takes about eight seconds.</p><p>This small file says: one control-plane node, one worker, and a label on the worker called pool equals apps. Notice we describe the cluster in a file, not by clicking. That habit, describe it in a file, is the whole idea behind platform engineering.</p><p>Then kind create cluster reads the file. Watch the lines: preparing nodes, starting the control plane, installing networking, joining the worker. And ready after eight seconds. A real cluster, on your laptop, in eight seconds.</p></div></div><div class="part cut"><div class="mark"><b>10:00</b><span>Step 3</span><span class="badge">cut for 10 min</span></div><div class="say"><p class="hint">Look inside</p><p class="do"><b>Do</b>Open step 3 and run both. Point at kube-system.</p><p>Now look inside, before we add a single thing. Two nodes, both Ready. And in kube-system, the parts we just talked about: etcd, the API server, the scheduler, the controller manager. Plus coredns for names and kube-proxy and kindnet for networking.</p><p>All of this was here on day zero. When someone says, the platform team runs Kubernetes, this is the part they mean. Our job in this course is what we build on top.</p></div></div><div class="part cut"><div class="mark"><b>12:30</b><span>Diagrams</span><span class="badge">cut for 10 min</span></div><div class="say"><p class="hint">Diagrams tab</p><p class="do"><b>Do</b>Open the Diagrams tab. Show the four layers first.</p><p>Four layers. Developers on top, then the platform we will build, then Kubernetes, then Docker and the machine. If you only remember one picture from today, remember that Kubernetes is not the platform. Kubernetes is what the platform sits on.</p></div></div><div class="part"><div class="mark"><b>13:30</b><span>Check</span></div><div class="say"><p class="hint">Ask, wait, then answer</p><p class="ask"><b>Ask</b>A developer asks, where do I run my code, and someone answers, on the Kubernetes cluster. Is that a platform?</p><p class="ans"><b>Expect</b>Not by itself. A cluster is the foundation. A platform adds the safe, easy way to use it. That is what the next lessons show.</p></div></div><div class="part"><div class="mark"><b>14:30</b><span>Wrap</span></div><div class="say"><p class="hint">Result and the next lesson</p><p>To recap. Four tools: Docker, kind, kubectl, Helm. One cluster, described in a file and created in eight seconds. And a control plane you did not build and a platform you will.</p><p>Next lesson, the pain. We will see why a developer called Priya needs eleven days to ship one small service, and why that is the real reason platforms exist.</p></div></div>
+<p class="wc">About 536 words to say aloud, roughly 4 minutes at a steady teaching pace. The rest of the 15 minutes is the class predicting, running the commands and answering.</p>
+</article><article class="lesson" id="lesson-2">
+<header><span class="n">02</span><div><p class="kick">Lesson 2 · 15 minutes</p><h3>Why one service takes eleven days</h3><p class="q">What does a new developer have to do before one small service is running?</p></div><a class="btn" href="./#lesson-2">Open on screen</a></header>
+<div class="part"><div class="mark"><b>00:00</b><span>Open</span></div><div class="say"><p class="hint">The question and the STAR card</p><p>Last lesson we built the ground floor. Now the reason any of this exists. Meet Priya. She is a developer at Fastbite. Her code works on her laptop. She has one job this week: get payments-api running in Kubernetes.</p><p>That should take an afternoon. Today we find out why it does not, and we count the cost in tickets and in lines of YAML.</p></div></div><div class="part"><div class="mark"><b>02:00</b><span>Walkthrough</span></div><div class="say"><p class="hint">Press Play walkthrough</p><p class="do"><b>Do</b>Press Play walkthrough. Pause on 7 tickets and on 73 lines.</p><p>Follow the five boxes. Priya has code. She hits a wall of tickets, seven of them, to five different teams. Then she writes seventy-three lines of YAML. Then, finally, she applies it. And look at that last step: the cluster takes about two seconds.</p><p>Hold on to that contrast. Two seconds for the computer. Days for the people. The slow part is not Kubernetes. It is everything around it.</p></div></div><div class="part"><div class="mark"><b>04:00</b><span>Step 1</span></div><div class="say"><p class="hint">Blocked on day one</p><p class="do"><b>Do</b>Open step 1. Ask first: can a brand-new developer create a namespace? Then run all three.</p><p>We pretend to be Priya with dash dash as equals priya. Can she create namespaces? No. Can she create deployments in payments? No. And if she tries anyway, forbidden, in plain words.</p><p>Notice this is correct behaviour. We do not want every new developer to have cluster-wide power. The problem is not the no. The problem is that the no does not tell her what to do next.</p></div></div><div class="part"><div class="mark"><b>07:00</b><span>Step 2</span></div><div class="say"><p class="hint">The ticket trail</p><p class="do"><b>Do</b>Open step 2 and run both. Read the tally line aloud.</p><p>So she asks. A ticket for Git access. A ticket for a namespace. A ticket for deploy rights. One for a pipeline, one for the registry, one for a place to keep the database password, one for a DNS name.</p><p>Seven tickets, five teams, about eleven days. One honest note: these wait times are example numbers I chose to show the pattern, they are not a measurement from a real company. The pattern is real though, and many of you have lived it.</p></div></div><div class="part cut"><div class="mark"><b>10:00</b><span>Step 3</span><span class="badge">cut for 10 min</span></div><div class="say"><p class="hint">73 lines by hand</p><p class="do"><b>Do</b>Open step 3 and run all three.</p><p>Then she writes the YAML. A namespace, a service account, a deployment with probes, limits and security settings, a service, and a disruption budget. Seventy-three lines, five objects.</p><p>And she deploys it. Two seconds. It works. But it only works safely because she remembered every setting. Forget one, and nobody notices until something breaks.</p></div></div><div class="part cut"><div class="mark"><b>12:30</b><span>Diagrams</span><span class="badge">cut for 10 min</span></div><div class="say"><p class="hint">Diagrams tab</p><p class="do"><b>Do</b>Open the Diagrams tab. Show the ticket trail, then the five objects.</p><p>Same story in pictures. On the left, Priya. Then four teams, each with its own queue. And the five objects she has to get right. Nobody here is lazy. The system simply has no single front door.</p></div></div><div class="part"><div class="mark"><b>13:30</b><span>Check</span></div><div class="say"><p class="hint">Ask, wait, then answer</p><p class="ask"><b>Ask</b>The cluster deployed Priya&#x27;s service in two seconds. So where did the eleven days go?</p><p class="ans"><b>Expect</b>Into people and queues: waiting for access, and writing safe configuration by hand. That is the cost a platform removes.</p></div></div><div class="part"><div class="mark"><b>14:30</b><span>Wrap</span></div><div class="say"><p class="hint">Result and the next lesson</p><p>To recap. Priya was blocked on day one. She needed seven tickets across five teams. She wrote seventy-three lines of YAML. Deploying took two seconds. The slow part is people and paperwork.</p><p>Next lesson, Marco, our platform engineer, fixes this once for everyone, and we see seventy-three lines become four values.</p></div></div>
+<p class="wc">About 426 words to say aloud, roughly 3 minutes at a steady teaching pace. The rest of the 15 minutes is the class predicting, running the commands and answering.</p>
+</article><article class="lesson" id="lesson-3">
+<header><span class="n">03</span><div><p class="kick">Lesson 3 · 15 minutes</p><h3>The golden path: 73 lines become 4 values</h3><p class="q">How can a team write the safe way once, so nobody writes it again?</p></div><a class="btn" href="./#lesson-3">Open on screen</a></header>
+<div class="part"><div class="mark"><b>00:00</b><span>Open</span></div><div class="say"><p class="hint">The question and the STAR card</p><p>Last lesson Priya needed seven tickets and seventy-three lines. Meet Marco, a platform engineer at Fastbite. Marco&#x27;s job is not to deploy for people. His job is to make the right way the easy way.</p><p>He has noticed something. Three developers wrote almost the same YAML and made almost the same mistakes. So he asks: what if we write the safe version once, and everybody uses it?</p></div></div><div class="part"><div class="mark"><b>02:00</b><span>Walkthrough</span></div><div class="say"><p class="hint">Press Play walkthrough</p><p class="do"><b>Do</b>Press Play walkthrough. Pause on Template.</p><p>Look at the flow from left to right. A developer gives four values. A tiny script fills them into a template. The template, which Marco wrote once, holds every decision: two replicas, health checks, memory limits, run as non-root. Then the normal kubectl apply.</p><p>This is a golden path. A golden path is simply the supported, easy way to do a common job. It is not a new product. Here it is one template and one script.</p></div></div><div class="part"><div class="mark"><b>04:00</b><span>Step 1</span></div><div class="say"><p class="hint">Write it once</p><p class="do"><b>Do</b>Open step 1 and run both. Ask first: how many lines will the script be?</p><p>The template is forty-eight lines. The script is six. Compare that with the seventy-three lines Priya wrote, every time. Marco writes the forty-eight once.</p><p>I know what you might be thinking: this is just a script, nobody does that in real life. In real life it becomes a portal template, or a GitOps repository, and we build those in later modules. We start with a script because you can read all of it. The idea is the same.</p></div></div><div class="part"><div class="mark"><b>07:00</b><span>Step 2</span></div><div class="say"><p class="hint">Four values</p><p class="do"><b>Do</b>Open step 2 and run both.</p><p>Now a different team, catalog, wants to ship menu-api. One command, four values: the name, the team, the image and the port. Namespace created, service account, deployment, service, disruption budget, two pods running.</p><p>Five objects, the same safe defaults, one line typed. And one more point for those of you who say, we already use GitOps. Good. GitOps changes who applies the YAML, a controller instead of a person. It does not change who writes the YAML. You still need a template that gives teams safe defaults. A golden path works with GitOps.</p></div></div><div class="part cut"><div class="mark"><b>10:00</b><span>Step 3</span><span class="badge">cut for 10 min</span></div><div class="say"><p class="hint">Same behaviour</p><p class="do"><b>Do</b>Open step 3 and run both.</p><p>Does the golden-path service behave like the hand-written one? We call both. HTTP 200 from each. We read their security settings. Both run as non-root, both drop all capabilities.</p><p>Same safety, a fraction of the effort. That is the whole trade a platform offers.</p></div></div><div class="part cut"><div class="mark"><b>12:30</b><span>Diagrams</span><span class="badge">cut for 10 min</span></div><div class="say"><p class="hint">Diagrams tab</p><p class="do"><b>Do</b>Open the Diagrams tab. Show the 73-versus-4 comparison.</p><p>One picture to keep. On the left, seventy-three lines for each team. On the right, four values and a template written once. The result is the same safe service.</p></div></div><div class="part"><div class="mark"><b>13:30</b><span>Check</span></div><div class="say"><p class="hint">Ask, wait, then answer</p><p class="ask"><b>Ask</b>Marco changes the template to add one more safety setting. Who has to change their service?</p><p class="ans"><b>Expect</b>Nobody has to hand-edit anything. Teams pick up the change the next time they deploy with the golden path. That is the leverage of writing it once.</p></div></div><div class="part"><div class="mark"><b>14:30</b><span>Wrap</span></div><div class="say"><p class="hint">Result and the next lesson</p><p>To recap. A golden path is the supported, easy way to do a common job. Marco wrote forty-eight lines once. A developer now types four values. Same safe defaults, no tickets for the YAML.</p><p>Next lesson, the part people forget: what happens when someone tries to do it unsafely, and how do we measure that we actually helped.</p></div></div>
+<p class="wc">About 446 words to say aloud, roughly 3 minutes at a steady teaching pace. The rest of the 15 minutes is the class predicting, running the commands and answering.</p>
+</article><article class="lesson" id="lesson-4">
+<header><span class="n">04</span><div><p class="kick">Lesson 4 · 15 minutes</p><h3>Guardrails and a baseline</h3><p class="q">How does a platform stop unsafe changes automatically, and how do we know it helped?</p></div><a class="btn" href="./#lesson-4">Open on screen</a></header>
+<div class="part"><div class="mark"><b>00:00</b><span>Open</span></div><div class="say"><p class="hint">The question and the STAR card</p><p>So far Marco made the safe way easy. But easy is not enough. Someday a tired developer will try to run something unsafe. And someday your manager will ask, did all of this actually help? Today we answer both.</p><p>The unsafe pod gets stopped by a guardrail, with no human in the loop. And the help gets measured with a baseline you can point at.</p></div></div><div class="part"><div class="mark"><b>02:00</b><span>Walkthrough</span></div><div class="say"><p class="hint">Press Play walkthrough</p><p class="do"><b>Do</b>Press Play walkthrough. Pause on Admission.</p><p>A request comes in. Like every request, it goes to the API server. But before anything is stored, there is a checkpoint called admission. The namespace Marco&#x27;s template created has a label saying restricted. So PodSecurity applies the rule: no running as root, no privilege escalation.</p><p>If the pod breaks the rule, it never exists. That is a guardrail. A guardrail is a rule the platform enforces automatically, so people cannot forget it.</p></div></div><div class="part"><div class="mark"><b>04:00</b><span>Step 1</span></div><div class="say"><p class="hint">Unsafe pod</p><p class="do"><b>Do</b>Open step 1 and run all three. Ask first: will this pod start?</p><p>We try to run a pod without the safe settings. Forbidden. It violates the restricted policy, because privilege escalation is not turned off. Exit code one. And the last line shows zero such pods exist.</p><p>Nobody reviewed it. No ticket. The namespace itself said no. Compare that with a wiki page that says please do not run root containers.</p></div></div><div class="part"><div class="mark"><b>07:00</b><span>Step 2</span></div><div class="say"><p class="hint">Record a baseline</p><p class="do"><b>Do</b>Open step 2 and run both.</p><p>Now, did we help? We need numbers from before. A baseline is just the starting measurement. We make a namespace called platform-system and save four numbers in a ConfigMap: seventy-three lines of manual YAML, five objects, four golden-path inputs, and today&#x27;s date.</p><p>Why in the cluster? Because Module 2 will read these numbers back and measure against them. A claim you cannot check is only an opinion.</p></div></div><div class="part cut"><div class="mark"><b>10:00</b><span>Step 3</span><span class="badge">cut for 10 min</span></div><div class="say"><p class="hint">Read it back</p><p class="do"><b>Do</b>Open step 3 and run both.</p><p>Read it back. Seventy-three lines down to four values, ninety-five percent less to write. And the ticket trail, seven tickets, about eleven days. I repeat the honest note: those ticket days are example data. The line counts are measured.</p><p>That distinction, measured versus illustrative, is something we will keep doing all course.</p></div></div><div class="part cut"><div class="mark"><b>12:30</b><span>Diagrams</span><span class="badge">cut for 10 min</span></div><div class="say"><p class="hint">Diagrams tab</p><p class="do"><b>Do</b>Open the Diagrams tab. Show both.</p><p>First, the rejection path: the request, the API server, admission, rejected. Then the four baseline numbers. If your manager asks what did the platform change, this is the one slide.</p></div></div><div class="part"><div class="mark"><b>13:30</b><span>Check</span></div><div class="say"><p class="hint">Ask, wait, then answer</p><p class="ask"><b>Ask</b>Why save the baseline in the cluster instead of in a slide?</p><p class="ans"><b>Expect</b>So later steps can read it and compare automatically. A number that lives in code can be re-measured. A number on a slide drifts.</p></div></div><div class="part"><div class="mark"><b>14:30</b><span>Wrap</span></div><div class="say"><p class="hint">Result and the next lesson</p><p>To recap the whole module. Priya was slowed by tickets and YAML. Marco, a platform engineer, wrote the safe way once as a golden path. A guardrail stops the unsafe way. And a baseline records what changed.</p><p>That is platform engineering in four lessons: remove the waiting, make the safe way easy, enforce the rest, and measure. Module 2 starts with the measuring part, developer experience.</p></div></div>
+<p class="wc">About 412 words to say aloud, roughly 3 minutes at a steady teaching pace. The rest of the 15 minutes is the class predicting, running the commands and answering.</p>
+</article>
+</section>
+</main>
+</div>
+</body>
+</html>

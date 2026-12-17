@@ -37,6 +37,9 @@ startup — and one growing artifact: the `fastbite-platform` cluster. Every mod
 Rebuild any module with `python3 build/m01_lab.py` (needs Docker, kind, kubectl, helm; set `PE_BIN` to a directory holding them if they are not on `PATH`). Open `Module01-Platform-Mindset/demo.html` in a browser to start. See [SANDBOX-NOTES.md](SANDBOX-NOTES.md) for how the
 labs were verified.
 
+## Lesson workspace (15-minute lessons)
+`workspace/index.html` is a single-page lesson screen: a situation/task/action/result card, step tabs with runnable commands, a terminal that replays the real captured lab output, and a walkthrough with diagrams. A time box (10, 15, 20, 30 minutes) resets the timer; 10 minutes keeps only the core steps. `workspace/transcript.html` is the matching instructor talk track with minute marks. Module 1 is built as four lessons; rebuild with `python3 build/workspace/build.py` (data in `build/workspace/lessons_m01.py`). Other modules are marked "coming".
+
 ## Video
 Every module has a narrated video (about 12–25 min each: Module 1 is about 25, Module 2 about 19, the rest 12–16): a teacher-style explanation over the real slides, and a terminal where each lab command is typed and the real captured output appears. Each comes with captions, chapters and a spoken transcript. Voice is synthetic (Piper TTS).
 

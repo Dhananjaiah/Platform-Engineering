@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1 · Platform Engineering lesson workspace</title>
+<meta name="description" content="Platform Engineering lesson workspace: 15-minute guided lessons with a walkthrough, diagrams and a terminal captured from the real lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;600&display=swap">
+<style>
+
+/* Platform Engineering lesson workspace */
+:root{color-scheme:light;--bg:#fff;--ink:#10162b;--mute:#4c5672;--line:#dfe3ec;--panel:#f6f7fb;--soft:#eef1f8;
+  --blue:#0b1f4b;--mag:#0e8f80;--magtext:#0a6d62;--accfill:#d8f2ee;--term:#0a1330;--termink:#dfe6f7;--ok:#0b7a43}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--panel);color:var(--ink);font:15px/1.5 "Red Hat Text",system-ui,sans-serif}
+button,select{font:inherit;color:inherit}
+code,kbd,pre,.mono{font-family:"Red Hat Mono",ui-monospace,monospace}
+a{color:var(--magtext)}
+:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+
+/* top bar */
+.bar{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px "Red Hat Display",sans-serif;text-decoration:none;color:var(--ink)}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;font:700 13px "Red Hat Mono",monospace;font-style:normal}
+.bar nav{display:flex;gap:4px}
+.bar nav a{padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--mute)}
+.bar nav a[aria-current]{background:var(--accfill);color:var(--magtext);font-weight:600}
+.bar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);cursor:pointer;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:var(--mag)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.acc{background:var(--accfill);border-color:#9ed9d0;color:var(--magtext)}
+.btn[disabled]{opacity:.45;cursor:default}
+.timer{font:600 15px "Red Hat Mono",monospace;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;gap:8px;border-radius:9px;background:var(--soft)}
+.timer.over{background:var(--accfill);color:var(--magtext)}
+
+/* day + lesson strip */
+.strip{display:flex;align-items:stretch;gap:10px;padding:8px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.days{display:flex;align-items:center;gap:6px;padding:4px;border-radius:12px;background:var(--soft);flex:none}
+.days select{max-width:330px;min-width:0;border:0;background:var(--blue);color:#fff;border-radius:9px;padding:6px 10px;font-weight:600}
+.lessons{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:thin}
+.lessons button{flex:none;display:flex;gap:8px;align-items:flex-start;text-align:left;border:1px solid transparent;background:none;border-radius:10px;padding:6px 10px;cursor:pointer;max-width:190px}
+.lessons button .n{font:600 12px "Red Hat Mono",monospace;color:var(--mute);padding-top:2px}
+.lessons button b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lessons button small{display:block;font:12px "Red Hat Mono",monospace;color:var(--mute);white-space:nowrap}
+.lessons button[aria-current]{background:var(--accfill);border-color:#9ed9d0}
+.lessons button[aria-current] b{color:var(--magtext)}
+.lessons button.done .n::after{content:" ✓";color:var(--ok)}
+.all{position:relative;flex:none}
+.all > .btn{height:100%}
+.menu{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,90vw);max-height:70vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0b1f4b33;z-index:20;padding:6px}
+.menu[hidden]{display:none}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:8px;cursor:pointer}
+.menu button:hover:not([disabled]),.menu button[aria-current]{background:var(--accfill)}
+.menu button[disabled]{color:var(--mute);cursor:default}
+.menu .ph{font:700 12px "Red Hat Display",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:10px 10px 4px}
+
+/* panels */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 18px 18px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.head{padding:14px 18px 0}
+.kicker{font:600 12px "Red Hat Text",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+h1{font:700 24px/1.2 "Red Hat Display",sans-serif;margin:4px 0 0}
+.star{margin:14px 18px 0;display:grid;grid-template-columns:7em minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.star dt,.star dd{margin:0;padding:9px 12px}
+.star dt{font-weight:700;color:var(--ok)}
+.star dt.t,.star dd.t{background:var(--accfill)}
+.star dt.t{color:var(--magtext)}
+.star dd.t{font-weight:700}
+.tag{display:inline-block;font:12px "Red Hat Mono",monospace;background:var(--soft);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 18px;margin-top:auto}
+.foot .sp{flex:1}
+.check{display:inline-flex;align-items:center;gap:6px}
+.check.on{color:var(--ok);border-color:var(--ok)}
+
+/* tabs */
+.tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;padding:9px 12px;border-bottom:3px solid transparent;cursor:pointer;color:var(--mute);font-weight:600}
+.tabs button[aria-selected=true]{color:var(--magtext);border-bottom-color:var(--mag)}
+.body{padding:14px 18px;overflow:auto;flex:1}
+.body h2{font:700 18px "Red Hat Display",sans-serif;margin:0 0 4px}
+.body p{margin:0 0 12px;color:var(--mute)}
+.cmds{display:flex;flex-direction:column;gap:6px}
+.cmd{display:flex;align-items:center;gap:6px;background:var(--term);color:var(--termink);border-radius:9px;padding:6px 6px 6px 12px}
+.cmd code{flex:1;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.cmd code::before{content:"$ ";color:#5eead4}
+.cmd button{flex:none;border:1px solid #33467c;background:transparent;color:#dfe6f7;border-radius:7px;min-height:30px;padding:0 10px;cursor:pointer;font-size:13px}
+.cmd button:hover{border-color:#fff}
+.cmd.ran code::before{content:"✓ ";color:#4fd18b}
+.row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.notice{margin-top:12px;border-left:4px solid var(--mag);background:var(--accfill);padding:10px 12px;border-radius:0 9px 9px 0}
+.notice[hidden]{display:none}
+.notice b{color:var(--magtext)}
+
+/* terminal */
+.term{background:var(--term);color:var(--termink);border-color:var(--term)}
+.term .tbar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #1f2c50;font-size:13px;color:#a5afc8}
+.term .tbar b{color:#fff;font-weight:600}
+.term .tbar .sp{flex:1}
+.term .tbar button{border:1px solid #33467c;background:none;color:#dfe6f7;border-radius:7px;padding:3px 9px;cursor:pointer;font-size:12px}
+.screen{flex:1;overflow:auto;padding:12px 14px;font:14px/1.5 "Red Hat Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:300px;max-height:460px}
+.screen .p{color:#5eead4}
+.screen .c{color:#fff}
+.screen .o{color:#c9d3ea}
+.screen .hint{color:#7f8db3}
+.caret{display:inline-block;width:8px;background:#dfe6f7;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.status{font-size:12px;color:#7f8db3;padding:6px 14px;border-top:1px solid #1f2c50}
+
+/* walkthrough */
+.flow{padding:14px 18px 6px}
+.flow svg{width:100%;height:auto;display:block;font-family:"Red Hat Text",sans-serif}
+.flow .nd rect{fill:var(--soft);stroke:#b8c1d8;stroke-width:1.5;transition:fill .25s,stroke .25s}
+.flow .nd text{fill:var(--ink);font-size:15px}
+.flow .nd text.s{fill:var(--mute);font-size:12.5px}
+.flow .nd.seen rect{stroke:var(--mag)}
+.flow .nd.on rect{fill:var(--mag);stroke:var(--mag)}
+.flow .nd.on text,.flow .nd.on text.s{fill:#fff}
+.flow .nd{cursor:pointer}
+.flow line{stroke:#8b96b4;stroke-width:1.6}
+.flow line.seen{stroke:var(--mag);stroke-width:2.2}
+.flow .ah{fill:#8b96b4}.flow .ah.seen{fill:var(--mag)}
+.wctl{display:flex;align-items:center;gap:8px;padding:6px 18px}
+.wctl .count{font:600 14px "Red Hat Mono",monospace;color:var(--mute);min-width:3.5em;text-align:center}
+.wtext{padding:4px 18px 16px;font-size:16px}
+.wtext b{color:var(--magtext)}
+figure.dia{margin:0}
+.dnav{display:flex;align-items:center;gap:8px;padding:0 18px 14px;flex-wrap:wrap}
+.dnav .count{font:600 14px "Red Hat Mono",monospace;color:var(--mute)}
+.empty{color:var(--mute);padding:18px}
+
+@media(max-width:1000px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .strip{flex-wrap:wrap}
+  .lessons{order:3;flex-basis:100%}
+  .days{flex:1;min-width:0}.days select{max-width:none;width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.bar,.strip,.term,.wctl,.dnav{display:none}.grid{display:block}.panel{break-inside:avoid;margin-bottom:12px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.term .tbar span{color:#9fb0d6;font-size:12px}
+@media (max-width:600px){.bar nav{display:none}.term .tbar span{display:none}}
+.wctl{flex-wrap:wrap}
+@media (max-width:600px){.tabs{flex-wrap:wrap}.tabs button{padding:8px 9px}}
+
+/* Platform Engineering diagrams: inline SVG figures that follow the page theme.
+   Shapes:  .bx (panel box) .bx.dk (navy) .bx.ac (accent) .bx.hl (white box with accent border)
+   Lines:   .ln (normal) .ln.ac (accent) .ln.da (dashed)
+   Text:    default (ink) .w (white) .m (muted, small) .b (bold) .c (code font) .a (accent) */
+:root{--accfill:light-dark(#d8f2ee,#0b2f2b);--diabox:light-dark(#eef1f8,#12204a);--dialine:light-dark(#b8c1d8,#33467c)}
+:root[data-theme=light]{--accfill:#d8f2ee;--diabox:#eef1f8;--dialine:#b8c1d8}
+:root[data-theme=dark]{--accfill:#0b2f2b;--diabox:#12204a;--dialine:#33467c}
+figure.dia{margin:18px 0;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+figure.dia svg{display:block;width:100%;height:auto;max-width:100%;overflow:visible;font-family:"Red Hat Text",system-ui,sans-serif}
+figure.dia figcaption{font-size:15px;color:var(--mute);max-width:70ch}
+.slide figure.dia{margin:0;flex:1;justify-content:center;min-height:0}
+.slide figure.dia svg{flex:1 1 0;min-height:0;height:100%;width:100%}
+.slide figure.dia figcaption{font-size:21px}
+.dia text{fill:currentColor;font-size:15px}
+.dia text.w{fill:#fff}
+.dia text.m{fill:var(--mute);font-size:13px}
+.dia text.b{font-weight:700}
+.dia text.c{font-family:"Red Hat Mono",ui-monospace,monospace}
+.dia text.a{fill:var(--magtext)}
+.dia text.s{font-size:12px}
+.dia text.l{font-size:19px}
+.dia text.xl{font-size:26px}
+.dia .bx{fill:var(--diabox);stroke:var(--dialine);stroke-width:1.5}
+.dia .bx.dk{fill:#0b1f4b;stroke:#0b1f4b}
+.dia .bx.ac{fill:var(--accfill);stroke:#0e8f80}
+.dia .bx.hl{fill:var(--bg);stroke:#0e8f80;stroke-width:2}
+.dia .bx.pl{fill:var(--bg);stroke:var(--dialine)}
+.dia .bx.tm{fill:#0a1330;stroke:#0a1330}
+.dia .ln{stroke:currentColor;stroke-width:1.6;fill:none}
+.dia .ln.ac{stroke:#0e8f80;stroke-width:2.2}
+.dia .ln.da{stroke-dasharray:6 5}
+.dia .ln.mu{stroke:var(--dialine)}
+.dia .ah{fill:currentColor}
+.dia .ah.ac{fill:#0e8f80}
+.dia .dot{fill:#0e8f80}
+@media print{.dia text.w{fill:#fff}}
+
+
+/* time box + fast track */
+.tlen{border:1px solid var(--line);background:var(--bg);border-radius:9px;min-height:36px;padding:0 8px;font-weight:600}
+.badge{display:inline-block;font:600 11px "Red Hat Mono",monospace;background:var(--soft);color:var(--mute);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.badge.opt{background:var(--accfill);color:var(--magtext)}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="../Instructor-Guide.html">Platform Eng <i>PE</i></a>
+  <nav aria-label="Course"><a href="../Instructor-Guide.html">Course guide</a><a href="transcript.html">Instructor transcript</a><a href="./" aria-current="page">Lesson workspace</a></nav>
+  <span class="sp"></span>
+  <label class="sr" for="tlen">Time box</label>
+  <select id="tlen" class="tlen" title="Time box: 10 minutes keeps only the core steps">
+    <option value="0">Lesson default</option><option value="10">10 min · core only</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option></select>
+  <div class="timer" id="timer" title="Lesson timer"><span id="tm">15:00</span>
+    <button type="button" class="btn" id="tstart" aria-label="Start the lesson timer">▶</button>
+    <button type="button" class="btn" id="treset" aria-label="Reset the timer">↺</button></div>
+</header>
+<div class="strip">
+  <label class="days"><span class="sr">Module</span><select id="day" aria-label="Module"></select></label>
+  <div class="lessons" id="strip" role="list" aria-label="Lessons in this module"></div>
+  <div class="all"><button type="button" class="btn" id="allbtn" aria-expanded="false" aria-controls="menu">All lessons ▾</button>
+    <div class="menu" id="menu" hidden></div></div>
+</div>
+<main class="grid">
+  <section class="panel" aria-labelledby="q">
+    <div class="head"><p class="kicker" id="kick"></p><h1 id="q"></h1></div>
+    <dl class="star" id="star"></dl>
+    <div class="foot">
+      <span class="tag" id="sesstag"></span>
+      <a id="ls" href="#">Slides</a><a id="ll" href="#">Full lab</a><a id="lt" href="#">Module transcript</a>
+      <span class="sp"></span>
+      <button type="button" class="btn" id="prev">← Prev</button>
+      <button type="button" class="btn" id="next">Next →</button>
+      <button type="button" class="btn check" id="done" aria-pressed="false">Mark complete</button>
+    </div>
+  </section>
+  <section class="panel" aria-label="Lesson steps">
+    <div class="tabs" id="stabs" role="tablist"></div>
+    <div class="body" id="sbody"></div>
+  </section>
+  <section class="panel term" aria-label="Captured terminal">
+    <div class="tbar"><b>dev@kind-fastbite-platform</b><span>captured from a real lab run</span><span class="sp"></span>
+      <button type="button" id="tspeed">Speed: typing</button><button type="button" id="tclear">Clear</button></div>
+    <div class="screen" id="screen" aria-live="polite"></div>
+    <div class="status" id="tstatus">Ready</div>
+  </section>
+  <section class="panel" aria-label="Walkthrough and diagrams">
+    <div class="tabs" id="ftabs" role="tablist"></div>
+    <div class="body" id="fbody"></div>
+  </section>
+</main>
+<script type="application/json" id="ws-data">{"total": 4, "days": [{"num": 1, "title": "Platform mindset", "phase": "Module 1", "lessons": [{"id": "m01-l1-what-we-build-on", "n": 1, "title": "What a platform sits on", "file": "toolbelt, cluster", "q": "What is a platform built on top of, and what does a fresh cluster already contain?", "situation": "You start at Fastbite, a food-delivery company. Your first job is to build a platform, but you have not yet looked at what it will run on.", "task": "Check your tools, create the course cluster, and list what is already inside it.", "action": "Run version checks, create a two-node Kubernetes cluster with kind, then list its nodes and system pods.", "result": "You know the four tools you will use all course, you have a working cluster, and you can name the parts that were there before you added anything.", "sessionLabel": "Lesson 1", "flow": {"nodes": [["You", "type kubectl"], ["API server", "the front door"], ["etcd", "stores the state"], ["Scheduler", "picks a node"], ["Worker node", "runs your pods"]], "steps": [[0, "You talk to Kubernetes with kubectl. It sends your request over HTTPS."], [1, "The API server is the only front door. Every tool, including a platform, goes through it."], [2, "etcd is the database. The API server writes what you asked for, as a record."], [3, "The scheduler sees a pod with no home and chooses a worker node for it."], [4, "The worker node starts the container. Your platform is just more requests to this same loop."]]}, "steps": [{"tab": "Your toolbelt", "h": "Four tools you will use every day", "core": true, "p": "Docker runs the node containers. kind builds a cluster out of them. kubectl talks to it. Helm installs packaged software later in the course.", "cmds": [{"c": "docker --version", "out": "Docker version 29.9.3, build 5457199"}, {"c": "kind version", "out": "kind v0.33.0 go1.26.7 linux/amd64"}, {"c": "kubectl version --client", "out": "Client Version: v1.37.3\nKustomize Version: v5.8.1"}, {"c": "helm version --short", "out": "v4.3.2+g8346aaa"}], "note": "Versions are pinned in VERSIONS.md. If yours differ a little, the lab still works; if kubectl is more than one minor version away from the cluster, upgrade it."}, {"tab": "Create the cluster", "h": "One control-plane node and one worker", "core": true, "p": "A platform needs a place to run. kind starts Kubernetes inside Docker containers, so this is a real cluster on your laptop.", "cmds": [{"c": "cat kind-cluster.yaml", "out": "kind: Cluster\napiVersion: kind.x-k8s.io/v1alpha4\nname: fastbite-platform\nnodes:\n  - role: control-plane\n  - role: worker\n    labels:\n      fastbite.io/pool: apps"}, {"c": "kind create cluster --config kind-cluster.yaml --wait 180s", "out": "Creating cluster \"fastbite-platform\" ...\n • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...\n ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️\n • Preparing nodes 📦 📦   ...\n ✓ Preparing nodes 📦 📦 \n • Writing configuration 📜  ...\n ✓ Writing configuration 📜\n • Starting control-plane 🕹️  ...\n ✓ Starting control-plane 🕹️\n • Installing CNI 🔌  ...\n ✓ Installing CNI 🔌\n • Installing StorageClass 💾  ...\n ✓ Installing StorageClass 💾\n • Joining worker nodes 🚜  ...\n ✓ Joining worker nodes 🚜\n • Waiting ≤ 3m0s for control-plane = Ready ⏳  ...\n ✓ Waiting ≤ 3m0s for control-plane = Ready ⏳\n • Ready after 8s 💚\nSet kubectl context to \"kind-fastbite-platform\"\nYou can now use your cluster with:\n\nkubectl cluster-info --context kind-fastbite-platform\n\nNot sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/"}], "note": "Eight seconds on the capture machine. Notice the label fastbite.io/pool: apps on the worker. Later modules use it to place workloads."}, {"tab": "Look inside", "h": "What was already there?", "core": false, "p": "Before you add anything, see what a fresh cluster ships with. Everything in kube-system was there on day zero.", "cmds": [{"c": "kubectl get nodes -o wide --show-labels | cut -c1-170", "out": "NAME                              STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION             CONTAINER\nfastbite-platform-control-plane   Ready    control-plane   28s   v1.37.0   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.44-fc-v1300 (amd64)   container\nfastbite-platform-worker          Ready    <none>          16s   v1.37.0   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   6.18.44-fc-v1300 (amd64)   container"}, {"c": "kubectl get pods -A", "out": "NAMESPACE            NAME                                                      READY   STATUS    RESTARTS   AGE\nkube-system          coredns-559f6c778d-7prhr                                  1/1     Running   0          19s\nkube-system          coredns-559f6c778d-9dmcp                                  1/1     Running   0          19s\nkube-system          etcd-fastbite-platform-control-plane                      1/1     Running   0          26s\nkube-system          kindnet-b9s8f                                             1/1     Running   0          20s\nkube-system          kindnet-jm4tp                                             1/1     Running   0          16s\nkube-system          kube-apiserver-fastbite-platform-control-plane            1/1     Running   0          27s\nkube-system          kube-controller-manager-fastbite-platform-control-plane   1/1     Running   0          26s\nkube-system          kube-proxy-7fw9z                                          1/1     Running   0          16s\nkube-system          kube-proxy-hjk6l                                          1/1     Running   0          20s\nkube-system          kube-scheduler-fastbite-platform-control-plane            1/1     Running   0          26s\nlocal-path-storage   local-path-provisioner-75f7fc7dc5-qtqrh                   1/1     Running   0          19s"}], "note": "coredns gives names to services. etcd, the API server, the scheduler and the controller manager are the control plane. kube-proxy and kindnet handle networking."}], "diagrams": [{"svg": "<svg viewBox=\"0 0 700 292\" role=\"img\" aria-label=\"Four layers: developers, the platform, Kubernetes, and Docker.\"><rect class=\"bx ac\" x=\"0\" y=\"4\" width=\"700\" height=\"62\" rx=\"10\"/><text x=\"18\" y=\"31\" text-anchor=\"start\" class=\"b \">Developers: Priya, Sam, Lee<\/text><text x=\"18\" y=\"52\" text-anchor=\"start\" class=\"m s\">They want to ship a feature, not learn Kubernetes<\/text><rect class=\"bx hl\" x=\"0\" y=\"78\" width=\"700\" height=\"62\" rx=\"10\"/><text x=\"18\" y=\"105\" text-anchor=\"start\" class=\"b \">The platform: golden paths, guardrails, self-service<\/text><text x=\"18\" y=\"126\" text-anchor=\"start\" class=\"m s\">What this course builds, in modules 2 to 16<\/text><rect class=\"bx \" x=\"0\" y=\"152\" width=\"700\" height=\"62\" rx=\"10\"/><text x=\"18\" y=\"179\" text-anchor=\"start\" class=\"b \">Kubernetes: API server, scheduler, nodes<\/text><text x=\"18\" y=\"200\" text-anchor=\"start\" class=\"m s\">The cluster you create in this lesson<\/text><rect class=\"bx \" x=\"0\" y=\"226\" width=\"700\" height=\"62\" rx=\"10\"/><text x=\"18\" y=\"253\" text-anchor=\"start\" class=\"b \">Docker and a laptop or a cloud<\/text><text x=\"18\" y=\"274\" text-anchor=\"start\" class=\"m s\">Where the nodes physically run<\/text><\/svg>", "caption": "A platform is a layer you build between developers and Kubernetes. Kubernetes alone is not the platform."}, {"svg": "<svg viewBox=\"0 0 700 172\" role=\"img\" aria-label=\"Parts of a fresh cluster: four control-plane pieces and four node or add-on pieces.\"><rect class=\"bx dk\" x=\"0\" y=\"4\" width=\"163\" height=\"74\" rx=\"10\"/><text x=\"82\" y=\"35\" text-anchor=\"middle\" class=\"b w\">API server<\/text><text x=\"82\" y=\"55\" text-anchor=\"middle\" class=\"s w\">front door<\/text><rect class=\"bx dk\" x=\"179\" y=\"4\" width=\"163\" height=\"74\" rx=\"10\"/><text x=\"260\" y=\"35\" text-anchor=\"middle\" class=\"b w\">etcd<\/text><text x=\"260\" y=\"55\" text-anchor=\"middle\" class=\"s w\">state database<\/text><rect class=\"bx dk\" x=\"358\" y=\"4\" width=\"163\" height=\"74\" rx=\"10\"/><text x=\"440\" y=\"35\" text-anchor=\"middle\" class=\"b w\">Scheduler<\/text><text x=\"440\" y=\"55\" text-anchor=\"middle\" class=\"s w\">chooses nodes<\/text><rect class=\"bx dk\" x=\"537\" y=\"4\" width=\"163\" height=\"74\" rx=\"10\"/><text x=\"618\" y=\"35\" text-anchor=\"middle\" class=\"b w\">Controller manager<\/text><text x=\"618\" y=\"55\" text-anchor=\"middle\" class=\"s w\">keeps it true<\/text><rect class=\"bx \" x=\"0\" y=\"94\" width=\"163\" height=\"74\" rx=\"10\"/><text x=\"82\" y=\"125\" text-anchor=\"middle\" class=\"b \">kubelet + containers<\/text><text x=\"82\" y=\"145\" text-anchor=\"middle\" class=\"m s\">runs your pods<\/text><rect class=\"bx \" x=\"179\" y=\"94\" width=\"163\" height=\"74\" rx=\"10\"/><text x=\"260\" y=\"125\" text-anchor=\"middle\" class=\"b \">kube-proxy<\/text><text x=\"260\" y=\"145\" text-anchor=\"middle\" class=\"m s\">service networking<\/text><rect class=\"bx \" x=\"358\" y=\"94\" width=\"163\" height=\"74\" rx=\"10\"/><text x=\"440\" y=\"125\" text-anchor=\"middle\" class=\"b \">kindnet<\/text><text x=\"440\" y=\"145\" text-anchor=\"middle\" class=\"m s\">pod networking<\/text><rect class=\"bx \" x=\"537\" y=\"94\" width=\"163\" height=\"74\" rx=\"10\"/><text x=\"618\" y=\"125\" text-anchor=\"middle\" class=\"b \">CoreDNS<\/text><text x=\"618\" y=\"145\" text-anchor=\"middle\" class=\"m s\">names for services<\/text><\/svg>", "caption": "Everything you see in kube-system, grouped. The top row decides; the bottom row does."}], "minutes": 15, "links": {"slides": "../Module01-Platform-Mindset/Slides.html", "lab": "../Module01-Platform-Mindset/demo.html", "transcript": "../Module01-Platform-Mindset/Transcript.html"}}, {"id": "m01-l2-the-pain", "n": 2, "title": "Why one service takes eleven days", "file": "tickets, YAML", "q": "What does a new developer have to do before one small service is running?", "situation": "Priya is a developer. Her first task is to ship payments-api, one small service. The cluster is ready and the code is written.", "task": "See what stops her, count the tickets, then count the YAML she must write by hand.", "action": "Check what Priya may do, tally seven tickets, write a 73-line manifest and deploy it.", "result": "You can name the two costs a platform removes: waiting on other teams, and writing safe YAML from memory.", "sessionLabel": "Lesson 2", "flow": {"nodes": [["Priya", "has code, wants to ship"], ["7 tickets", "to 5 different teams"], ["73 lines", "of YAML by hand"], ["kubectl apply", "to the cluster"], ["Running", "payments-api, 2 pods"]], "steps": [[0, "Priya has working code. She needs it running in Kubernetes. That should take minutes."], [1, "But she cannot create a namespace or deploy. She files seven tickets to five teams, about eleven days of waiting. The days are illustrative; the pattern is real."], [2, "Then she writes the YAML: a namespace, a service account, a deployment, a service and a disruption budget. 73 lines, five objects."], [3, "She applies it. The cluster takes two seconds. All the slowness was people and paperwork."], [4, "The service runs. It works, but only because Priya remembered every safety setting herself."]]}, "steps": [{"tab": "Blocked on day one", "h": "Priya has no permissions yet", "core": true, "p": "We impersonate Priya with --as=priya. Kubernetes answers the way it would for a brand-new developer.", "cmds": [{"c": "kubectl auth can-i create namespaces --all-namespaces --as=priya", "out": "no"}, {"c": "kubectl auth can-i create deployments --namespace payments --as=priya", "out": "no"}, {"c": "kubectl create namespace payments --as=priya", "out": "Error from server (Forbidden): namespaces is forbidden: User \"priya\" cannot create resource \"namespaces\" in API group \"\" at the cluster scope"}], "note": "Forbidden is not a bug. It is the cluster working as designed. The problem is that nothing tells Priya who to ask next."}, {"tab": "The ticket trail", "h": "Seven tickets, five teams", "core": true, "p": "Each row is a request Priya must raise before she can deploy. The waiting days are illustrative sample data, not a measurement.", "cmds": [{"c": "awk -F, '{printf \"%-7s %-18s %-48s %s\\n\", $1, $2, $3, $4}' tickets.csv", "out": "ticket  asked_of           what_priya_needs                                 example_wait_days\n1       Developer tooling  Access to the payments Git repository            1\n2       Platform           A Kubernetes namespace for payments              2\n3       Platform           Permission to deploy into that namespace         2\n4       DevOps             A CI pipeline for the repository                 2\n5       DevOps             Permission to push to the container registry     1\n6       Security           A safe place to keep the database password       2\n7       Network            A DNS name for the service                       1"}, {"c": "awk -F, 'NR>1{n++; w+=$4; t[$2]=1} END{c=0; for(k in t)c++; printf \"%d tickets to %d different teams, about %d days of waiting (illustrative)\\n\", n, c, w}' tickets.csv", "out": "7 tickets to 5 different teams, about 11 days of waiting (illustrative)"}], "note": "Count the teams. Every handoff is a queue. A platform exists to turn several queues into one self-service step."}, {"tab": "73 lines by hand", "h": "Write it, deploy it, time it", "core": false, "p": "Even with access, Priya must write five Kubernetes objects and remember a dozen safety settings.", "cmds": [{"c": "wc -l manual/payments-api.yaml\ngrep -c '^kind:' manual/payments-api.yaml", "out": "73 manual/payments-api.yaml\n5"}, {"c": "kubectl apply -f manual/payments-api.yaml", "out": "namespace/payments created\nserviceaccount/payments-api created\ndeployment.apps/payments-api created\nservice/payments-api created\npoddisruptionbudget.policy/payments-api created"}, {"c": "kubectl -n payments rollout status deploy/payments-api --timeout=120s", "out": "Waiting for deployment \"payments-api\" rollout to finish: 0 of 2 updated replicas are available...\nWaiting for deployment \"payments-api\" rollout to finish: 1 of 2 updated replicas are available...\ndeployment \"payments-api\" successfully rolled out"}], "note": "The cluster needed about two seconds. The eleven days were all people. That gap is what a platform team shrinks."}], "diagrams": [{"svg": "<svg viewBox=\"0 0 700 98\" role=\"img\" aria-label=\"Priya on the left, and four teams she has to ask in turn: Platform, DevOps, Security, Network.\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"ah\"/><\/marker><\/defs><rect class=\"bx ac\" x=\"0\" y=\"4\" width=\"116\" height=\"90\" rx=\"10\"/><text x=\"58\" y=\"34\" text-anchor=\"middle\" class=\"b \">Priya<\/text><text x=\"58\" y=\"58\" text-anchor=\"middle\" class=\"m s\">needs a<\/text><text x=\"58\" y=\"75\" text-anchor=\"middle\" class=\"m s\">namespace<\/text><line class=\"ln\" x1=\"120\" y1=\"49\" x2=\"141\" y2=\"49\" marker-end=\"url(#ar)\"/><rect class=\"bx \" x=\"146\" y=\"4\" width=\"116\" height=\"90\" rx=\"10\"/><text x=\"204\" y=\"34\" text-anchor=\"middle\" class=\"b \">Platform<\/text><text x=\"204\" y=\"58\" text-anchor=\"middle\" class=\"m s\">namespace,<\/text><text x=\"204\" y=\"75\" text-anchor=\"middle\" class=\"m s\">deploy rights<\/text><line class=\"ln\" x1=\"266\" y1=\"49\" x2=\"287\" y2=\"49\" marker-end=\"url(#ar)\"/><rect class=\"bx \" x=\"292\" y=\"4\" width=\"116\" height=\"90\" rx=\"10\"/><text x=\"350\" y=\"34\" text-anchor=\"middle\" class=\"b \">DevOps<\/text><text x=\"350\" y=\"58\" text-anchor=\"middle\" class=\"m s\">pipeline,<\/text><text x=\"350\" y=\"75\" text-anchor=\"middle\" class=\"m s\">registry<\/text><line class=\"ln\" x1=\"412\" y1=\"49\" x2=\"433\" y2=\"49\" marker-end=\"url(#ar)\"/><rect class=\"bx \" x=\"438\" y=\"4\" width=\"116\" height=\"90\" rx=\"10\"/><text x=\"496\" y=\"34\" text-anchor=\"middle\" class=\"b \">Security<\/text><text x=\"496\" y=\"58\" text-anchor=\"middle\" class=\"m s\">a secret store<\/text><line class=\"ln\" x1=\"558\" y1=\"49\" x2=\"579\" y2=\"49\" marker-end=\"url(#ar)\"/><rect class=\"bx \" x=\"584\" y=\"4\" width=\"116\" height=\"90\" rx=\"10\"/><text x=\"642\" y=\"34\" text-anchor=\"middle\" class=\"b \">Network<\/text><text x=\"642\" y=\"58\" text-anchor=\"middle\" class=\"m s\">a DNS name<\/text><\/svg>", "caption": "Seven tickets across five teams. Each arrow is a wait. Nobody did anything wrong; the system has no single front door."}, {"svg": "<svg viewBox=\"0 0 700 172\" role=\"img\" aria-label=\"Five Kubernetes objects Priya must write: namespace, service account, deployment, service, disruption budget.\"><rect class=\"bx \" x=\"0\" y=\"4\" width=\"223\" height=\"74\" rx=\"10\"/><text x=\"111\" y=\"35\" text-anchor=\"middle\" class=\"b \">Namespace<\/text><text x=\"111\" y=\"55\" text-anchor=\"middle\" class=\"m s\">where it lives<\/text><rect class=\"bx \" x=\"239\" y=\"4\" width=\"223\" height=\"74\" rx=\"10\"/><text x=\"350\" y=\"35\" text-anchor=\"middle\" class=\"b \">ServiceAccount<\/text><text x=\"350\" y=\"55\" text-anchor=\"middle\" class=\"m s\">its identity<\/text><rect class=\"bx ac\" x=\"477\" y=\"4\" width=\"223\" height=\"74\" rx=\"10\"/><text x=\"589\" y=\"35\" text-anchor=\"middle\" class=\"b \">Deployment<\/text><text x=\"589\" y=\"55\" text-anchor=\"middle\" class=\"m s\">2 replicas, probes, limits<\/text><rect class=\"bx \" x=\"0\" y=\"94\" width=\"223\" height=\"74\" rx=\"10\"/><text x=\"111\" y=\"125\" text-anchor=\"middle\" class=\"b \">Service<\/text><text x=\"111\" y=\"145\" text-anchor=\"middle\" class=\"m s\">how others reach it<\/text><rect class=\"bx \" x=\"239\" y=\"94\" width=\"223\" height=\"74\" rx=\"10\"/><text x=\"350\" y=\"125\" text-anchor=\"middle\" class=\"b \">PodDisruptionBudget<\/text><text x=\"350\" y=\"145\" text-anchor=\"middle\" class=\"m s\">stay up during upgrades<\/text><\/svg>", "caption": "Five objects, 73 lines. The Deployment alone carries most of the safety settings."}], "minutes": 15, "links": {"slides": "../Module01-Platform-Mindset/Slides.html", "lab": "../Module01-Platform-Mindset/demo.html", "transcript": "../Module01-Platform-Mindset/Transcript.html"}}, {"id": "m01-l3-golden-path", "n": 3, "title": "The golden path: 73 lines become 4 values", "file": "template, deploy.sh", "q": "How can a team write the safe way once, so nobody writes it again?", "situation": "Marco is a platform engineer. He has watched three developers write nearly the same 73 lines and make nearly the same mistakes.", "task": "Capture the safe settings once, in a template and a small script, so a developer supplies only four values.", "action": "Look at the 48-line template and 6-line script, deploy menu-api with four values, then compare it to payments-api.", "result": "You have a first golden path, and proof that it produces the same safe defaults as the hand-written version.", "sessionLabel": "Lesson 3", "flow": {"nodes": [["4 values", "name, team, image, port"], ["deploy.sh", "6 lines"], ["Template", "48 lines, written once"], ["kubectl apply", "to the cluster"], ["Safe service", "same defaults every time"]], "steps": [[0, "The developer supplies four values: a name, a team, a container image and a port. Nothing else."], [1, "deploy.sh is a six-line script. It puts those values where the template expects them."], [2, "The template holds everything Marco decided once: replicas, probes, limits, non-root, dropped capabilities."], [3, "The filled-in YAML is applied with kubectl. The developer never sees the 73 lines."], [4, "The service starts with the same safe defaults every time. That repeatable path is the golden path."]]}, "steps": [{"tab": "Write it once", "h": "One template, one tiny script", "core": true, "p": "A golden path is the supported, easy way to do a common job. Here it is a plain text template plus a script. No new tool is needed to understand it.", "cmds": [{"c": "wc -l golden/app.tmpl.yaml golden/deploy.sh", "out": "  48 golden/app.tmpl.yaml\n   6 golden/deploy.sh\n  54 total"}, {"c": "cat golden/deploy.sh", "out": "#!/usr/bin/env bash\n# usage: deploy.sh <name> <team> <image> <port>\nset -euo pipefail\nexport NAME=$1 TEAM=$2 IMAGE=$3 PORT=$4\nenvsubst < \"$(dirname \"$0\")/app.tmpl.yaml\" | kubectl apply -f -\nkubectl -n \"$TEAM\" rollout status \"deploy/$NAME\" --timeout=120s"}], "note": "The template is the same five objects as before, with ${NAME}, ${TEAM}, ${IMAGE} and ${PORT} in the gaps. Later modules replace this script with a portal and real templates; the idea stays."}, {"tab": "Four values", "h": "Deploy menu-api", "core": true, "p": "A new service for a different team, in one line.", "cmds": [{"c": "./golden/deploy.sh menu-api catalog quay.io/nginx/nginx-unprivileged:1.31.10-alpine 8080", "out": "namespace/catalog created\nserviceaccount/menu-api created\ndeployment.apps/menu-api created\nservice/menu-api created\npoddisruptionbudget.policy/menu-api created\nWaiting for deployment \"menu-api\" rollout to finish: 0 of 2 updated replicas are available...\nWaiting for deployment \"menu-api\" rollout to finish: 1 of 2 updated replicas are available...\ndeployment \"menu-api\" successfully rolled out"}, {"c": "kubectl -n catalog get deploy,svc,pdb,pods", "out": "NAME                       READY   UP-TO-DATE   AVAILABLE   AGE\ndeployment.apps/menu-api   2/2     2            2           1s\n\nNAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE\nservice/menu-api   ClusterIP   10.96.133.72   <none>        80/TCP    1s\n\nNAME                                  MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE\npoddisruptionbudget.policy/menu-api   1               N/A               1                     1s\n\nNAME                            READY   STATUS    RESTARTS   AGE\npod/menu-api-678f54f7d6-mkl5l   1/1     Running   0          1s\npod/menu-api-678f54f7d6-sxxxd   1/1     Running   0          1s"}], "note": "Same five objects, same two replicas, same budget as Priya's. She wrote 73 lines; this took one command."}, {"tab": "Same behaviour", "h": "Both services answer, both are locked down", "core": false, "p": "Call each service and compare the security settings side by side.", "cmds": [{"c": "for t in payments/payments-api catalog/menu-api; do\n  ns=${t%/*}; svc=${t#*/}\n  kubectl -n $ns port-forward svc/$svc 8081:80 >/dev/null 2>&1 &\n  pf=$!; sleep 3\n  printf '%-22s ' \"$svc\"; curl -s -o /dev/null -w 'HTTP %{http_code}\\n' localhost:8081/\n  kill $pf; wait $pf 2>/dev/null\ndone", "out": "payments-api           HTTP 200\nmenu-api               HTTP 200"}, {"c": "echo '--- security settings, side by side ---'\nfor t in payments/payments-api catalog/menu-api; do\n  ns=${t%/*}; svc=${t#*/}\n  printf '%-14s runAsNonRoot=%s  drop=%s\\n' \"$svc\" \\\n    \"$(kubectl -n $ns get deploy $svc -o jsonpath='{.spec.template.spec.securityContext.runAsNonRoot}')\" \\\n    \"$(kubectl -n $ns get deploy $svc -o jsonpath='{.spec.template.spec.containers[0].securityContext.capabilities.drop}')\"\ndone", "out": "--- security settings, side by side ---\npayments-api   runAsNonRoot=true  drop=[\"ALL\"]\nmenu-api       runAsNonRoot=true  drop=[\"ALL\"]"}], "note": "Both return HTTP 200 and both run as non-root with all capabilities dropped. The difference is that one needed 73 lines and the other needed four values."}], "diagrams": [{"svg": "<svg viewBox=\"0 0 700 115\" role=\"img\" aria-label=\"Compare hand-written YAML at 73 lines with the golden path at four values.\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"ah\"/><\/marker><\/defs><rect class=\"bx ac\" x=\"0\" y=\"4\" width=\"335\" height=\"107\" rx=\"10\"/><text x=\"168\" y=\"34\" text-anchor=\"middle\" class=\"b \">Hand-written<\/text><text x=\"168\" y=\"58\" text-anchor=\"middle\" class=\"m s\">73 lines<\/text><text x=\"168\" y=\"75\" text-anchor=\"middle\" class=\"m s\">5 objects<\/text><text x=\"168\" y=\"92\" text-anchor=\"middle\" class=\"m s\">every team, every time<\/text><line class=\"ln\" x1=\"339\" y1=\"58\" x2=\"360\" y2=\"58\" marker-end=\"url(#ar)\"/><rect class=\"bx hl\" x=\"365\" y=\"4\" width=\"335\" height=\"107\" rx=\"10\"/><text x=\"532\" y=\"34\" text-anchor=\"middle\" class=\"b \">Golden path<\/text><text x=\"532\" y=\"58\" text-anchor=\"middle\" class=\"m s\">4 values<\/text><text x=\"532\" y=\"75\" text-anchor=\"middle\" class=\"m s\">1 template<\/text><text x=\"532\" y=\"92\" text-anchor=\"middle\" class=\"m s\">written once by the platform<\/text><\/svg>", "caption": "The same result, a safe service. The developer-facing surface drops from 73 lines to 4 values."}, {"svg": "<svg viewBox=\"0 0 700 98\" role=\"img\" aria-label=\"Four values flow through deploy.sh and the template into kubectl apply and a running service.\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"ah\"/><\/marker><\/defs><rect class=\"bx ac\" x=\"0\" y=\"4\" width=\"116\" height=\"90\" rx=\"10\"/><text x=\"58\" y=\"34\" text-anchor=\"middle\" class=\"b \">Values<\/text><text x=\"58\" y=\"58\" text-anchor=\"middle\" class=\"m s\">name, team,<\/text><text x=\"58\" y=\"75\" text-anchor=\"middle\" class=\"m s\">image, port<\/text><line class=\"ln\" x1=\"120\" y1=\"49\" x2=\"141\" y2=\"49\" marker-end=\"url(#ar)\"/><rect class=\"bx \" x=\"146\" y=\"4\" width=\"116\" height=\"90\" rx=\"10\"/><text x=\"204\" y=\"34\" text-anchor=\"middle\" class=\"b \">deploy.sh<\/text><text x=\"204\" y=\"58\" text-anchor=\"middle\" class=\"m s\">fills the gaps<\/text><line class=\"ln\" x1=\"266\" y1=\"49\" x2=\"287\" y2=\"49\" marker-end=\"url(#ar)\"/><rect class=\"bx dk\" x=\"292\" y=\"4\" width=\"116\" height=\"90\" rx=\"10\"/><text x=\"350\" y=\"34\" text-anchor=\"middle\" class=\"b w\">Template<\/text><text x=\"350\" y=\"58\" text-anchor=\"middle\" class=\"s w\">48 lines, safe<\/text><text x=\"350\" y=\"75\" text-anchor=\"middle\" class=\"s w\">defaults<\/text><line class=\"ln\" x1=\"412\" y1=\"49\" x2=\"433\" y2=\"49\" marker-end=\"url(#ar)\"/><rect class=\"bx \" x=\"438\" y=\"4\" width=\"116\" height=\"90\" rx=\"10\"/><text x=\"496\" y=\"34\" text-anchor=\"middle\" class=\"b \">kubectl apply<\/text><text x=\"496\" y=\"58\" text-anchor=\"middle\" class=\"m s\">cluster creates<\/text><text x=\"496\" y=\"75\" text-anchor=\"middle\" class=\"m s\">it<\/text><line class=\"ln\" x1=\"558\" y1=\"49\" x2=\"579\" y2=\"49\" marker-end=\"url(#ar)\"/><rect class=\"bx \" x=\"584\" y=\"4\" width=\"116\" height=\"90\" rx=\"10\"/><text x=\"642\" y=\"34\" text-anchor=\"middle\" class=\"b \">Service<\/text><text x=\"642\" y=\"58\" text-anchor=\"middle\" class=\"m s\">2 pods, probes,<\/text><text x=\"642\" y=\"75\" text-anchor=\"middle\" class=\"m s\">limits<\/text><\/svg>", "caption": "Everything in the middle is invisible to the developer. That is the point."}], "minutes": 15, "links": {"slides": "../Module01-Platform-Mindset/Slides.html", "lab": "../Module01-Platform-Mindset/demo.html", "transcript": "../Module01-Platform-Mindset/Transcript.html"}}, {"id": "m01-l4-guardrails-and-baseline", "n": 4, "title": "Guardrails and a baseline", "file": "PodSecurity, ConfigMap", "q": "How does a platform stop unsafe changes automatically, and how do we know it helped?", "situation": "The golden path makes the safe way easy. But someone, one day, will try the unsafe way. And your manager will ask, did the platform help?", "task": "Show the namespace rejecting an unsafe pod, then record the numbers that prove the improvement.", "action": "Try to run a pod that breaks the rules, then save the manual-versus-golden-path numbers in a ConfigMap.", "result": "You have a guardrail that works without a human reviewer, and a baseline that Module 2 will measure against.", "sessionLabel": "Lesson 4", "flow": {"nodes": [["Request", "run an unsafe pod"], ["API server", "receives it"], ["Admission", "PodSecurity checks it"], ["Rejected", "403 Forbidden"], ["Baseline", "numbers saved"]], "steps": [[0, "Someone tries to run a pod that can escalate privileges, which the namespace forbids."], [1, "The request goes to the API server like any other."], [2, "Before storing anything, the API server runs admission checks. The namespace was labelled restricted, so PodSecurity applies."], [3, "The pod fails the check and is rejected. Nothing is created, and no human reviewed it."], [4, "Finally the lesson records the before-and-after numbers in the cluster so the next module can measure change."]]}, "steps": [{"tab": "Unsafe pod", "h": "The platform says no", "core": true, "p": "The namespace the golden path created has the label pod-security.kubernetes.io/enforce: restricted. Try to break it.", "cmds": [{"c": "kubectl -n catalog run root-test --image=quay.io/nginx/nginx-unprivileged:1.31.10-alpine --restart=Never", "out": "Error from server (Forbidden): pods \"root-test\" is forbidden: violates PodSecurity \"restricted:latest\": allowPrivilegeEscalation != false (container \"root-test\" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container \"root-test\" must set securityContext.capabilities.drop=[\"ALL\"]), runAsNonRoot != true (pod or container \"root-test\" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container \"root-test\" must set securityContext.seccompProfile.type to \"RuntimeDefault\" or \"Localhost\")"}, {"c": "echo \"exit code: $?\"", "out": "exit code: 1"}, {"c": "kubectl -n catalog get pods -l run=root-test --no-headers | wc -l | sed 's/^/root-test pods created: /'", "out": "No resources found in catalog namespace.\nroot-test pods created: 0"}], "note": "The pod was rejected before it existed. A guardrail is a rule the platform enforces so nobody has to remember it."}, {"tab": "Record a baseline", "h": "Save the numbers in the cluster", "core": true, "p": "A baseline is the starting measurement. Without it you cannot say the platform improved anything.", "cmds": [{"c": "kubectl create namespace platform-system", "out": "namespace/platform-system created"}, {"c": "manual_lines=$(wc -l < manual/payments-api.yaml)\ngolden_inputs=4\nmanual_objs=$(grep -c '^kind:' manual/payments-api.yaml)\nkubectl -n platform-system create configmap platform-baseline \\\n  --from-literal=manual_yaml_lines=$manual_lines \\\n  --from-literal=manual_k8s_objects=$manual_objs \\\n  --from-literal=golden_path_inputs=$golden_inputs \\\n  --from-literal=measured_on=\"$(date -u +%F)\"", "out": "configmap/platform-baseline created"}], "note": "Four values are stored: lines of manual YAML, number of objects, number of golden-path inputs, and the date."}, {"tab": "Read it back", "h": "73 lines to 4 values", "core": false, "p": "Read the baseline and compute the difference.", "cmds": [{"c": "kubectl -n platform-system get cm platform-baseline -o jsonpath='{.data}' ; echo", "out": "{\"golden_path_inputs\":\"4\",\"manual_k8s_objects\":\"5\",\"manual_yaml_lines\":\"73\",\"measured_on\":\"2026-12-07\"}"}, {"c": "awk -v m=$manual_lines -v g=$golden_inputs 'BEGIN{printf \"Developer-facing surface: %d lines  ->  %d values  (%.0f%% less)\\n\", m, g, (1-g/m)*100}'", "out": "Developer-facing surface: 73 lines  ->  4 values  (95% less)"}, {"c": "echo \"Ticket trail (example data from tickets.csv): $(awk -F, 'NR>1{n++; w+=$4} END{print n\" tickets, about \"w\" days of waiting\"}' tickets.csv)\" ", "out": "Ticket trail (example data from tickets.csv): 7 tickets, about 11 days of waiting"}], "note": "Ninety-five percent less to write. The seven tickets and eleven days are illustrative, so treat them as a story, not a result. Module 2 teaches how to measure real ones."}], "diagrams": [{"svg": "<svg viewBox=\"0 0 700 98\" role=\"img\" aria-label=\"An unsafe pod request passes through the API server and PodSecurity admission, and is rejected.\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"ah\"/><\/marker><\/defs><rect class=\"bx ac\" x=\"0\" y=\"4\" width=\"152\" height=\"90\" rx=\"10\"/><text x=\"76\" y=\"34\" text-anchor=\"middle\" class=\"b \">kubectl run<\/text><text x=\"76\" y=\"58\" text-anchor=\"middle\" class=\"m s\">unsafe pod<\/text><line class=\"ln\" x1=\"156\" y1=\"49\" x2=\"178\" y2=\"49\" marker-end=\"url(#ar)\"/><rect class=\"bx \" x=\"182\" y=\"4\" width=\"152\" height=\"90\" rx=\"10\"/><text x=\"259\" y=\"34\" text-anchor=\"middle\" class=\"b \">API server<\/text><text x=\"259\" y=\"58\" text-anchor=\"middle\" class=\"m s\">receives request<\/text><line class=\"ln\" x1=\"339\" y1=\"49\" x2=\"360\" y2=\"49\" marker-end=\"url(#ar)\"/><rect class=\"bx dk\" x=\"365\" y=\"4\" width=\"152\" height=\"90\" rx=\"10\"/><text x=\"441\" y=\"34\" text-anchor=\"middle\" class=\"b w\">Admission<\/text><text x=\"441\" y=\"58\" text-anchor=\"middle\" class=\"s w\">PodSecurity:<\/text><text x=\"441\" y=\"75\" text-anchor=\"middle\" class=\"s w\">restricted<\/text><line class=\"ln\" x1=\"522\" y1=\"49\" x2=\"542\" y2=\"49\" marker-end=\"url(#ar)\"/><rect class=\"bx hl\" x=\"548\" y=\"4\" width=\"152\" height=\"90\" rx=\"10\"/><text x=\"624\" y=\"34\" text-anchor=\"middle\" class=\"b \">Rejected<\/text><text x=\"624\" y=\"58\" text-anchor=\"middle\" class=\"m s\">403 Forbidden<\/text><text x=\"624\" y=\"75\" text-anchor=\"middle\" class=\"m s\">nothing created<\/text><\/svg>", "caption": "The check happens before anything is stored. No ticket, no reviewer."}, {"svg": "<svg viewBox=\"0 0 700 82\" role=\"img\" aria-label=\"Baseline numbers: 73 manual lines, 4 golden path values, 5 objects, 95 percent less to write.\"><rect class=\"bx ac\" x=\"0\" y=\"4\" width=\"163\" height=\"74\" rx=\"10\"/><text x=\"82\" y=\"35\" text-anchor=\"middle\" class=\"b \">73 lines<\/text><text x=\"82\" y=\"55\" text-anchor=\"middle\" class=\"m s\">manual YAML<\/text><rect class=\"bx hl\" x=\"179\" y=\"4\" width=\"163\" height=\"74\" rx=\"10\"/><text x=\"260\" y=\"35\" text-anchor=\"middle\" class=\"b \">4 values<\/text><text x=\"260\" y=\"55\" text-anchor=\"middle\" class=\"m s\">golden path inputs<\/text><rect class=\"bx \" x=\"358\" y=\"4\" width=\"163\" height=\"74\" rx=\"10\"/><text x=\"440\" y=\"35\" text-anchor=\"middle\" class=\"b \">5 objects<\/text><text x=\"440\" y=\"55\" text-anchor=\"middle\" class=\"m s\">made for you<\/text><rect class=\"bx dk\" x=\"537\" y=\"4\" width=\"163\" height=\"74\" rx=\"10\"/><text x=\"618\" y=\"35\" text-anchor=\"middle\" class=\"b w\">95% less<\/text><text x=\"618\" y=\"55\" text-anchor=\"middle\" class=\"s w\">to write by hand<\/text><\/svg>", "caption": "Module 1's baseline. These four numbers are stored in the cluster and reused in Module 2."}], "minutes": 15, "links": {"slides": "../Module01-Platform-Mindset/Slides.html", "lab": "../Module01-Platform-Mindset/demo.html", "transcript": "../Module01-Platform-Mindset/Transcript.html"}}]}], "all": [{"phase": "Module 1 · Platform mindset", "title": "What a platform sits on", "day": 1, "built": true, "n": 1}, {"phase": "Module 1 · Platform mindset", "title": "Why one service takes eleven days", "day": 1, "built": true, "n": 2}, {"phase": "Module 1 · Platform mindset", "title": "The golden path: 73 lines become 4 values", "day": 1, "built": true, "n": 3}, {"phase": "Module 1 · Platform mindset", "title": "Guardrails and a baseline", "day": 1, "built": true, "n": 4}, {"phase": "Module 2 · DevEx fundamentals", "title": "Module 2: DevEx fundamentals", "day": 2, "built": false, "n": 0}, {"phase": "Module 3 · Platform architecture", "title": "Module 3: Platform architecture", "day": 3, "built": false, "n": 0}, {"phase": "Module 4 · Infrastructure foundations", "title": "Module 4: Infrastructure foundations", "day": 4, "built": false, "n": 0}, {"phase": "Module 5 · Backstage portal", "title": "Module 5: Backstage portal", "day": 5, "built": false, "n": 0}, {"phase": "Module 6 · Templates and golden paths", "title": "Module 6: Templates and golden paths", "day": 6, "built": false, "n": 0}, {"phase": "Module 7 · CI/CD pipelines", "title": "Module 7: CI/CD pipelines", "day": 7, "built": false, "n": 0}, {"phase": "Module 8 · GitOps and progressive delivery", "title": "Module 8: GitOps and progressive delivery", "day": 8, "built": false, "n": 0}, {"phase": "Module 9 · Developer environments", "title": "Module 9: Developer environments", "day": 9, "built": false, "n": 0}, {"phase": "Module 10 · Platform APIs and CLIs", "title": "Module 10: Platform APIs and CLIs", "day": 10, "built": false, "n": 0}, {"phase": "Module 11 · Observability", "title": "Module 11: Observability", "day": 11, "built": false, "n": 0}, {"phase": "Module 12 · Security and policy", "title": "Module 12: Security and policy", "day": 12, "built": false, "n": 0}, {"phase": "Module 13 · Platform as a product", "title": "Module 13: Platform as a product", "day": 13, "built": false, "n": 0}, {"phase": "Module 14 · AI in platform engineering", "title": "Module 14: AI in platform engineering", "day": 14, "built": false, "n": 0}, {"phase": "Module 15 · Capstone", "title": "Module 15: Capstone", "day": 15, "built": false, "n": 0}, {"phase": "Module 16 · Career and next steps", "title": "Module 16: Career and next steps", "day": 16, "built": false, "n": 0}], "dayList": [{"num": 1, "label": "Platform mindset"}, {"num": 2, "label": "DevEx fundamentals"}, {"num": 3, "label": "Platform architecture"}, {"num": 4, "label": "Infrastructure foundations"}, {"num": 5, "label": "Backstage portal"}, {"num": 6, "label": "Templates and golden paths"}, {"num": 7, "label": "CI/CD pipelines"}, {"num": 8, "label": "GitOps and progressive delivery"}, {"num": 9, "label": "Developer environments"}, {"num": 10, "label": "Platform APIs and CLIs"}, {"num": 11, "label": "Observability"}, {"num": 12, "label": "Security and policy"}, {"num": 13, "label": "Platform as a product"}, {"num": 14, "label": "AI in platform engineering"}, {"num": 15, "label": "Capstone"}, {"num": 16, "label": "Career and next steps"}]}</script>
+<script>
+
+(() => {
+  const D = JSON.parse(document.getElementById('ws-data').textContent);
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem('pe.' + k)); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('dv27.' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+  };
+  let day = D.days[0];
+  let L = day.lessons;
+  const where = (n) => { for (const d of D.days) { const i = d.lessons.findIndex((l) => l.n === n); if (i >= 0) return [d, i]; } return null; };
+  const built = new Set(D.days.map((d) => d.num));
+  let li = 0, si = 0, wi = 0, di = 0, ftab = 'walk', player = null;
+  let len = store.get('len', 0);               // chosen time box in minutes; 0 = use the lesson's own length
+  const lenOf = () => len || L[li].minutes || 15;
+  const coreOnly = () => lenOf() <= 10;           // 10-minute mode keeps only the core steps
+  const steps = () => L[li].steps.filter((s) => !coreOnly() || s.core !== false);
+  const done = new Set(store.get('done', []));
+  const ran = new Set();
+
+  /* ---------- day picker and lesson strip ---------- */
+  function renderDays() {
+    $('#day').innerHTML = D.dayList.map((d) => `<option value="${d.num}"${d.num === day.num ? ' selected' : ''}${built.has(d.num) ? '' : ' disabled'}>Module ${d.num} · ${esc(d.label)}${built.has(d.num) ? '' : ' (coming)'}</option>`).join('');
+  }
+  $('#day').addEventListener('change', (e) => { const d = D.days.find((x) => x.num === +e.target.value); if (d) go(d.lessons[0].n); });
+
+  function renderStrip() {
+    $('#strip').innerHTML = L.map((l, i) => `<button type="button" data-i="${i}"${i === li ? ' aria-current="true"' : ''} class="${done.has(l.id) ? 'done' : ''}" title="${esc(l.q)}">
+      <span class="n">${String(l.n).padStart(2, '0')}</span><span><b>${esc(l.title)}</b><small>${esc(l.file)}</small></span></button>`).join('');
+    const cur = $('#strip [aria-current]');
+    if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  $('#strip').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setLesson(+b.dataset.i); });
+
+  /* ---------- all lessons menu ---------- */
+  function renderMenu() {
+    let html = '', ph = '';
+    for (const a of D.all) {
+      if (a.phase !== ph) { ph = a.phase; html += `<div class="ph">${esc(ph)}</div>`; }
+      const cur = a.n === L[li].n;
+      html += `<button type="button" ${a.built ? `data-n="${a.n}"` : 'disabled'}${cur ? ' aria-current="true"' : ''}>${a.built ? `Lesson ${a.n} · ` : ''}${esc(a.title)}${a.built ? '' : ' <small>(coming)</small>'}</button>`;
+    }
+    $('#menu').innerHTML = html;
+  }
+  $('#allbtn').addEventListener('click', () => {
+    const m = $('#menu'); m.hidden = !m.hidden; $('#allbtn').setAttribute('aria-expanded', String(!m.hidden));
+    if (!m.hidden) { renderMenu(); const c = m.querySelector('[aria-current]'); if (c) c.scrollIntoView({ block: 'center' }); }
+  });
+  $('#menu').addEventListener('click', (e) => { const b = e.target.closest('button[data-n]'); if (b) { $('#menu').hidden = true; go(+b.dataset.n); } });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.all')) $('#menu').hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#menu').hidden = true; });
+
+  /* ---------- lesson card ---------- */
+  function renderCard() {
+    const l = L[li];
+    $('#kick').textContent = `Module ${day.num} · ${lenOf()} minutes${coreOnly() ? ' (core steps only)' : ''} · Lesson ${l.n} of ${D.total}`;
+    $('#q').textContent = l.q;
+    $('#star').innerHTML = `<dt>Situation</dt><dd>${esc(l.situation)}</dd><dt class="t">Task</dt><dd class="t">${esc(l.task)}</dd>
+      <dt>Action</dt><dd>${esc(l.action)}</dd><dt>Result</dt><dd>${esc(l.result)}</dd>`;
+    $('#sesstag').textContent = l.sessionLabel;
+    $('#ls').href = l.links.slides; $('#ll').href = l.links.lab; $('#lt').href = l.links.transcript;
+    $('#prev').disabled = !where(l.n - 1); $('#next').disabled = !where(l.n + 1);
+    const d = done.has(l.id);
+    $('#done').classList.toggle('on', d); $('#done').setAttribute('aria-pressed', String(d));
+    $('#done').textContent = d ? '✓ Completed' : 'Mark complete';
+  }
+  $('#prev').addEventListener('click', () => go(L[li].n - 1));
+  $('#next').addEventListener('click', () => go(L[li].n + 1));
+  $('#done').addEventListener('click', () => {
+    const id = L[li].id; done.has(id) ? done.delete(id) : done.add(id);
+    store.set('done', [...done]); renderCard(); renderStrip();
+  });
+
+  /* ---------- steps ---------- */
+  function renderSteps() {
+    const S = steps(); if (si >= S.length) si = 0;
+    $('#stabs').innerHTML = S.map((s, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === si}">${i + 1} · ${esc(s.tab)}${s.core === false ? '<span class="badge opt">extra</span>' : ''}</button>`).join('');
+    const s = S[si];
+    const allRan = s.cmds.every((c, ci) => ran.has(`${li}-${s.tab}-${ci}`));
+    $('#sbody').innerHTML = `<h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>
+      <div class="cmds">${s.cmds.map((c, ci) => `<div class="cmd${ran.has(`${li}-${s.tab}-${ci}`) ? ' ran' : ''}" data-c="${ci}"><code>${esc(c.c)}</code>
+        <button type="button" data-act="copy" aria-label="Copy command">Copy</button><button type="button" data-act="run">Run ▶</button></div>`).join('')}</div>
+      <div class="row"><button type="button" class="btn pri" data-act="all">Run all ▶</button><span class="sp"></span>
+        <span style="color:var(--mute);font-size:13px">Predict the output, then run. Type the same commands on your own machine.</span></div>
+      <div class="notice" id="notice"${allRan ? '' : ' hidden'}><b>What to notice.</b> ${esc(s.note)}</div>`;
+  }
+  $('#stabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { si = +b.dataset.i; renderSteps(); } });
+  $('#sbody').addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const s = steps()[si];
+    if (b.dataset.act === 'copy') {
+      const c = s.cmds[+b.closest('.cmd').dataset.c].c;
+      try { await navigator.clipboard.writeText(c); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Select it'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1400);
+      return;
+    }
+    const list = b.dataset.act === 'all' ? s.cmds.map((_, i) => i) : [+b.closest('.cmd').dataset.c];
+    const key = `${li}-${s.tab}`;
+    for (const ci of list) {
+      run(s.cmds[ci].c, s.cmds[ci].out, () => {
+        ran.add(`${key}-${ci}`);
+        if (`${li}-${steps()[si].tab}` === key) {
+          const row = $(`#sbody .cmd[data-c="${ci}"]`); if (row) row.classList.add('ran');
+          if (s.cmds.every((_, k) => ran.has(`${key}-${k}`))) { const n = $('#notice'); if (n) n.hidden = false; }
+        }
+      });
+    }
+  });
+
+  /* ---------- recorded terminal ---------- */
+  const screen = $('#screen');
+  let token = 0, chain = Promise.resolve(), fast = store.get('fast', false);
+  const hint = () => '<div class="hint">Press Run on a command, or Run all. Every output here was captured from a real run on the course lab: a kind cluster named fastbite-platform, Kubernetes v1.37. Your own machine shows its own names, ages and IP addresses.</div>';
+  function termClear() { token++; chain = Promise.resolve(); screen.innerHTML = hint(); $('#tstatus').textContent = 'Ready'; }
+  function scroll() { screen.scrollTop = screen.scrollHeight; }
+  function run(cmd, out, after) {
+    const tok = token;
+    chain = chain.then(async () => {
+      if (tok !== token) return;
+      const h = screen.querySelector('.hint'); if (h) h.remove();
+      $('#tstatus').textContent = 'Running…';
+      const line = document.createElement('div');
+      line.innerHTML = '<span class="p">$ </span><span class="c"></span><span class="caret">&nbsp;</span>';
+      screen.append(line); scroll();
+      const c = line.querySelector('.c');
+      if (fast || reduce) c.textContent = cmd;
+      else { for (const ch of cmd) { if (tok !== token) return; c.textContent += ch; await sleep(16); } await sleep(200); }
+      if (tok !== token) return;
+      line.querySelector('.caret').remove();
+      if (out) { const o = document.createElement('div'); o.className = 'o'; o.textContent = out; screen.append(o); }
+      scroll();
+      await sleep(fast || reduce ? 50 : 260);
+      $('#tstatus').textContent = 'Captured output · kind-fastbite-platform';
+      if (after) after();
+    });
+    return chain;
+  }
+  $('#tclear').addEventListener('click', termClear);
+  function speedLabel() { $('#tspeed').textContent = fast ? 'Speed: instant' : 'Speed: typing'; }
+  $('#tspeed').addEventListener('click', () => { fast = !fast; store.set('fast', fast); speedLabel(); });
+  speedLabel();
+
+  /* ---------- walkthrough and diagrams ---------- */
+  function wrap(s, max) {
+    const out = []; let cur = '';
+    for (const w of s.split(' ')) { if ((cur + ' ' + w).trim().length > max && cur) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }
+    if (cur) out.push(cur);
+    return out.slice(0, 2);
+  }
+  function flowSvg(f) {
+    // One row for up to 4 steps; otherwise two rows that snake: left to right, down, right to left.
+    // On a phone: two columns, snaking down.
+    const n = f.nodes.length, narrow = isNarrow();
+    const cols = narrow ? Math.min(n, 2) : n <= 4 ? n : Math.ceil(n / 2), rows = Math.ceil(n / cols);
+    const W = narrow ? 360 : 640, gap = 34, vgap = 36, bw = (W - gap * (cols - 1)) / cols, bh = 92, pad = 4;
+    const max = Math.max(10, Math.floor(bw / 7.4));
+    const pos = (i) => { const r = Math.floor(i / cols), c = i % cols; return { x: (r % 2 ? cols - 1 - c : c) * (bw + gap), y: pad + r * (bh + vgap), r }; };
+    const H = pad * 2 + rows * bh + (rows - 1) * vgap;
+    const arrow = (i, x1, y1, x2, y2) => {
+      const dx = Math.sign(x2 - x1), dy = Math.sign(y2 - y1), ex = x2 - dx * 9, ey = y2 - dy * 9;
+      const head = dy ? `M${x2 - 6},${ey} L${x2},${y2} L${x2 + 6},${ey} z` : `M${ex},${y2 - 6} L${x2},${y2} L${ex},${y2 + 6} z`;
+      return `<line data-e="${i}" x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}"/><path data-e="${i}" class="ah" d="${head}"/>`;
+    };
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.nodes.map((x) => x[0]).join(', then '))}">`;
+    f.nodes.forEach((nd, i) => {
+      const { x, y } = pos(i);
+      const sub = wrap(nd[1], max).map((t, k) => `<text class="s" x="${x + bw / 2}" y="${y + 60 + k * 16}" text-anchor="middle">${esc(t)}</text>`).join('');
+      s += `<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="Step ${i + 1}: ${esc(nd[0])}"><rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="12"/>
+        <text x="${x + bw / 2}" y="${y + 34}" text-anchor="middle" font-weight="700">${esc(nd[0])}</text>${sub}</g>`;
+      if (i < n - 1) {
+        const a = pos(i), b = pos(i + 1), cy = a.y + bh / 2;
+        if (a.r !== b.r) s += arrow(i, a.x + bw / 2, a.y + bh + 4, a.x + bw / 2, b.y - 4);
+        else if (b.x > a.x) s += arrow(i, a.x + bw + 4, cy, b.x - 4, cy);
+        else s += arrow(i, a.x - 4, cy, b.x + bw + 4, cy);
+      }
+    });
+    return s + '</svg>';
+  }
+  const isNarrow = () => innerWidth < 600;
+  let wasNarrow = isNarrow();
+  addEventListener('resize', () => { if (isNarrow() !== wasNarrow) { wasNarrow = isNarrow(); if (ftab === 'walk') { stopPlay(); renderFlow(); } } });
+  function walkState() {
+    const f = L[li].flow, st = f.steps[wi];
+    document.querySelectorAll('#fbody .nd').forEach((g) => {
+      const i = +g.dataset.i, reached = f.steps.slice(0, wi + 1).some((x) => x[0] === i);
+      g.classList.toggle('on', i === st[0]); g.classList.toggle('seen', reached && i !== st[0]);
+    });
+    document.querySelectorAll('#fbody [data-e]').forEach((e) => e.classList.toggle('seen', +e.dataset.e < st[0]));
+    $('#wcount').textContent = `${wi + 1} / ${f.steps.length}`;
+    $('#wtext').innerHTML = `<b>${esc(f.nodes[st[0]][0])}.</b> ${esc(st[1])}`;
+    $('#wprev').disabled = wi === 0; $('#wnext').disabled = wi === f.steps.length - 1;
+  }
+  function stopPlay() { if (player) { clearInterval(player); player = null; } const p = $('#wplay'); if (p) p.textContent = 'Play walkthrough ▶'; }
+  function renderFlow() {
+    const l = L[li];
+    const nd = l.diagrams.length;
+    $('#ftabs').innerHTML = `<button type="button" role="tab" data-t="walk" aria-selected="${ftab === 'walk'}">Walkthrough</button>` +
+      (nd ? `<button type="button" role="tab" data-t="dia" aria-selected="${ftab === 'dia'}">Diagrams (${nd})</button>` : '');
+    if (ftab === 'dia' && nd) {
+      const d = l.diagrams[di];
+      $('#fbody').innerHTML = `<div class="flow"><figure class="dia">${d.svg}</figure></div>
+        <div class="dnav"><button type="button" class="btn" id="dprev"${di === 0 ? ' disabled' : ''}>←</button><span class="count">${di + 1} / ${nd}</span>
+        <button type="button" class="btn" id="dnext"${di === nd - 1 ? ' disabled' : ''}>→</button><span style="color:var(--mute)">${esc(d.caption)}</span></div>`;
+      $('#dprev').onclick = () => { di--; renderFlow(); };
+      $('#dnext').onclick = () => { di++; renderFlow(); };
+      return;
+    }
+    $('#fbody').innerHTML = `<div class="flow">${flowSvg(l.flow)}</div>
+      <div class="wctl"><button type="button" class="btn" id="wprev" aria-label="Previous step">←</button><span class="count" id="wcount"></span>
+      <button type="button" class="btn" id="wnext" aria-label="Next step">→</button><span class="sp" style="flex:1"></span>
+      <button type="button" class="btn acc" id="wplay">Play walkthrough ▶</button></div><div class="wtext" id="wtext" aria-live="polite"></div>`;
+    $('#wprev').onclick = () => { stopPlay(); wi--; walkState(); };
+    $('#wnext').onclick = () => { stopPlay(); wi++; walkState(); };
+    $('#wplay').onclick = () => {
+      if (player) { stopPlay(); return; }
+      if (wi === l.flow.steps.length - 1) { wi = 0; walkState(); }
+      $('#wplay').textContent = 'Pause ❚❚';
+      player = setInterval(() => { if (wi >= l.flow.steps.length - 1) { stopPlay(); return; } wi++; walkState(); }, 3800);
+    };
+    document.querySelectorAll('#fbody .nd').forEach((g) => {
+      const go = () => { const k = l.flow.steps.findIndex((x) => x[0] === +g.dataset.i); if (k >= 0) { stopPlay(); wi = k; walkState(); } };
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+    walkState();
+  }
+  $('#ftabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { stopPlay(); ftab = b.dataset.t; renderFlow(); } });
+
+  /* ---------- 20-minute lesson timer ---------- */
+  let left = 15 * 60, tick = null;
+  function showTime() {
+    const a = Math.abs(left), t = `${left < 0 ? '+' : ''}${String(Math.floor(a / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}`;
+    $('#tm').textContent = t; $('#timer').classList.toggle('over', left < 0);
+  }
+  $('#tstart').addEventListener('click', () => {
+    if (tick) { clearInterval(tick); tick = null; $('#tstart').textContent = '▶'; $('#tstart').setAttribute('aria-label', 'Start the lesson timer'); return; }
+    tick = setInterval(() => { left--; showTime(); }, 1000);
+    $('#tstart').textContent = '❚❚'; $('#tstart').setAttribute('aria-label', 'Pause the timer');
+  });
+  function resetTimer() { if (tick) { clearInterval(tick); tick = null; $('#tstart').textContent = '▶'; } left = lenOf() * 60; showTime(); }
+  $('#treset').addEventListener('click', resetTimer);
+  $('#tlen').addEventListener('change', (e) => { len = +e.target.value; store.set('len', len); si = 0; renderCard(); renderSteps(); resetTimer(); });
+  function syncLen() { $('#tlen').value = String(len); }
+
+  /* ---------- navigation ---------- */
+  function setLesson(i, keep) {
+    if (i < 0 || i >= L.length) return;
+    li = i;
+    if (!keep) { si = 0; wi = 0; di = 0; ftab = 'walk'; }
+    stopPlay(); termClear();
+    renderDays(); renderStrip(); renderCard(); renderSteps(); renderFlow(); syncLen(); resetTimer();
+    store.set('n', L[li].n);
+    history.replaceState(null, '', '#lesson-' + L[li].n);
+  }
+  // go to a lesson by its course-wide number, switching day if needed
+  function go(n) {
+    const w = where(n); if (!w) return false;
+    day = w[0]; L = day.lessons; setLesson(w[1]); return true;
+  }
+  const m = location.hash.match(/^#lesson-(\d+)$/);
+  if (!(m && go(+m[1])) && !go(store.get('n', 1))) go(D.days[0].lessons[0].n);
+  addEventListener('hashchange', () => {
+    const k = location.hash.match(/^#lesson-(\d+)$/);
+    if (k && +k[1] !== L[li].n) go(+k[1]);
+  });
+})();
+
+
+</script>
+</body>
+</html>
