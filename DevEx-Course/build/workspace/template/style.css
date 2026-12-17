@@ -177,3 +177,20 @@ figure.dia figcaption{font-size:15px;color:var(--mute);max-width:70ch}
 .tlen{border:1px solid var(--line);background:var(--bg);border-radius:9px;min-height:36px;padding:0 8px;font-weight:600}
 .badge{display:inline-block;font:600 11px "Red Hat Mono",monospace;background:var(--soft);color:var(--mute);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 .badge.opt{background:var(--accfill);color:var(--magtext)}
+
+ul.pts{margin:0 0 12px;padding-left:20px;color:var(--ink)}
+ul.pts li{margin:0 0 6px}
+details.file{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+details.file summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.file .fbar{padding:0 12px 8px}
+details.file pre{margin:0;padding:10px 12px;background:var(--term);color:var(--termink);border-radius:0 0 10px 10px;font-size:13px;line-height:1.45;overflow:auto;max-height:320px;white-space:pre}
+.quiz{margin:0 0 14px}.quiz .qq{color:var(--ink);margin:0 0 6px}
+.opts{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.btn.opt{white-space:normal;text-align:left;font-weight:500}
+.btn.opt.right{border-color:var(--ok);background:#e7f4ec;color:var(--ok)}
+.btn.opt.wrong{border-color:#b3261e;background:#fdecea;color:#b3261e}
+.why{margin:6px 0 0;color:var(--ink)}.why[hidden]{display:none}
+.faq{padding:14px 18px}.faq h3{font:700 15px "Red Hat Display",sans-serif;margin:12px 0 6px}.faq h3:first-child{margin-top:0}
+.faq ul{margin:0 0 6px;padding-left:20px}.faq li{margin:0 0 5px}
+.faq details{border:1px solid var(--line);border-radius:9px;margin:0 0 6px;padding:0 12px}
+.faq summary{cursor:pointer;padding:8px 0;font-weight:600}.faq details p{margin:0 0 10px;color:var(--mute)}

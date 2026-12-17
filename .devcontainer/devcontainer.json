@@ -1,0 +1,15 @@
+{
+  "name": "Platform Engineering lab",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": { "moby": true }
+  },
+  "hostRequirements": { "cpus": 2, "memory": "4gb", "storage": "32gb" },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postAttachCommand": "echo 'Lab ready. Start with: cd DevEx-Course && open workspace/index.html (Lesson 1 has the checks). Stop this codespace when you finish.'",
+  "customizations": {
+    "vscode": {
+      "extensions": ["redhat.vscode-yaml", "ms-kubernetes-tools.vscode-kubernetes-tools"]
+    }
+  }
+}

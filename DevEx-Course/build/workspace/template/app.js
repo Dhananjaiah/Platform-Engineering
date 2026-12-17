@@ -16,7 +16,7 @@
   let li = 0, si = 0, wi = 0, di = 0, ftab = 'walk', player = null;
   let len = store.get('len', 0);               // chosen time box in minutes; 0 = use the lesson's own length
   const lenOf = () => len || L[li].minutes || 15;
-  const coreOnly = () => lenOf() <= 10;           // 10-minute mode keeps only the core steps
+  const coreOnly = () => len > 0 && len <= 10;           // 10-minute mode keeps only the core steps
   const steps = () => L[li].steps.filter((s) => !coreOnly() || s.core !== false);
   const done = new Set(store.get('done', []));
   const ran = new Set();
@@ -79,32 +79,55 @@
     const S = steps(); if (si >= S.length) si = 0;
     $('#stabs').innerHTML = S.map((s, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === si}">${i + 1} · ${esc(s.tab)}${s.core === false ? '<span class="badge opt">extra</span>' : ''}</button>`).join('');
     const s = S[si];
-    const allRan = s.cmds.every((c, ci) => ran.has(`${li}-${s.tab}-${ci}`));
+    if (s.quiz) { renderQuiz(s); return; }
+    const cmds = s.cmds || [];
+    const runnable = (c) => !c.noout;
+    const allRan = cmds.filter(runnable).every((c) => ran.has(`${li}-${s.tab}-${cmds.indexOf(c)}`));
+    const hasRun = cmds.some(runnable);
+    const files = (s.files || []).map((f, fi) => `<details class="file"><summary>Show file · <code>${esc(f.name)}</code> · ${f.text.split('\n').length} lines</summary>
+      <div class="fbar"><button type="button" class="btn" data-act="copyfile" data-f="${fi}">Copy the command that creates it</button></div><pre>${esc(f.text)}</pre></details>`).join('');
     $('#sbody').innerHTML = `<h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>
-      <div class="cmds">${s.cmds.map((c, ci) => `<div class="cmd${ran.has(`${li}-${s.tab}-${ci}`) ? ' ran' : ''}" data-c="${ci}"><code>${esc(c.c)}</code>
-        <button type="button" data-act="copy" aria-label="Copy command">Copy</button><button type="button" data-act="run">Run ▶</button></div>`).join('')}</div>
-      <div class="row"><button type="button" class="btn pri" data-act="all">Run all ▶</button><span class="sp"></span>
-        <span style="color:var(--mute);font-size:13px">Predict the output, then run. Type the same commands on your own machine.</span></div>
-      <div class="notice" id="notice"${allRan ? '' : ' hidden'}><b>What to notice.</b> ${esc(s.note)}</div>`;
+      ${s.body ? `<ul class="pts">${s.body.map((b) => `<li>${b}</li>`).join('')}</ul>` : ''}
+      ${cmds.length ? `<div class="cmds">${cmds.map((c, ci) => `<div class="cmd${ran.has(`${li}-${s.tab}-${ci}`) ? ' ran' : ''}" data-c="${ci}"><code>${esc(c.c)}</code>
+        <button type="button" data-act="copy" aria-label="Copy command">Copy</button>${runnable(c) ? '<button type="button" data-act="run">Run ▶</button>' : ''}</div>`).join('')}</div>` : ''}
+      ${hasRun ? `<div class="row"><button type="button" class="btn pri" data-act="all">Run all ▶</button><span class="sp"></span>
+        <span style="color:var(--mute);font-size:13px">Predict the output, then run. Run is a replay of captured output; to really execute these, use your own lab (Lesson 1).</span></div>` : ''}
+      ${files}
+      ${s.note ? `<div class="notice" id="notice"${allRan || !hasRun ? '' : ' hidden'}><b>${s.noteLabel || 'What to notice.'}</b> ${esc(s.note)}</div>` : ''}`;
+  }
+  const quizState = {};
+  function renderQuiz(s) {
+    const st = quizState[L[li].id] || (quizState[L[li].id] = {});
+    $('#sbody').innerHTML = `<h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>` + s.quiz.map((q, qi) => `<div class="quiz" data-q="${qi}"><p class="qq"><b>${qi + 1}.</b> ${esc(q.q)}</p>
+      <div class="opts">${q.o.map((t, oi) => `<button type="button" class="btn opt${st[qi] === undefined ? '' : oi === q.a ? ' right' : oi === st[qi] ? ' wrong' : ''}" data-qo="${oi}"${st[qi] === undefined ? '' : ' disabled'}>${'abc'[oi]}) ${esc(t)}</button>`).join('')}</div>
+      <p class="why"${st[qi] === undefined ? ' hidden' : ''}>${st[qi] === q.a ? '✓ ' : 'Not quite. '}${esc(q.why)}</p></div>`).join('');
   }
   $('#stabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { si = +b.dataset.i; renderSteps(); } });
   $('#sbody').addEventListener('click', async (e) => {
+    const qb = e.target.closest('button[data-qo]');
+    if (qb) { const s0 = steps()[si]; const qi = +qb.closest('.quiz').dataset.q; (quizState[L[li].id] || (quizState[L[li].id] = {}))[qi] = +qb.dataset.qo; renderQuiz(s0); return; }
     const b = e.target.closest('button[data-act]'); if (!b) return;
     const s = steps()[si];
+    if (b.dataset.act === 'copyfile') {
+      const f = s.files[+b.dataset.f];
+      try { await navigator.clipboard.writeText(`cat > ${f.name} <<'EOF'\n${f.text}\nEOF`); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Select it'; }
+      setTimeout(() => { b.textContent = 'Copy the command that creates it'; }, 1400);
+      return;
+    }
     if (b.dataset.act === 'copy') {
       const c = s.cmds[+b.closest('.cmd').dataset.c].c;
       try { await navigator.clipboard.writeText(c); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Select it'; }
       setTimeout(() => { b.textContent = 'Copy'; }, 1400);
       return;
     }
-    const list = b.dataset.act === 'all' ? s.cmds.map((_, i) => i) : [+b.closest('.cmd').dataset.c];
+    const list = b.dataset.act === 'all' ? s.cmds.map((_, i) => i).filter((i) => !s.cmds[i].noout) : [+b.closest('.cmd').dataset.c];
     const key = `${li}-${s.tab}`;
     for (const ci of list) {
       run(s.cmds[ci].c, s.cmds[ci].out, () => {
         ran.add(`${key}-${ci}`);
         if (`${li}-${steps()[si].tab}` === key) {
           const row = $(`#sbody .cmd[data-c="${ci}"]`); if (row) row.classList.add('ran');
-          if (s.cmds.every((_, k) => ran.has(`${key}-${k}`))) { const n = $('#notice'); if (n) n.hidden = false; }
+          if (s.cmds.every((c, k) => c.noout || ran.has(`${key}-${k}`))) { const n = $('#notice'); if (n) n.hidden = false; }
         }
       });
     }
@@ -198,7 +221,15 @@
     const l = L[li];
     const nd = l.diagrams.length;
     $('#ftabs').innerHTML = `<button type="button" role="tab" data-t="walk" aria-selected="${ftab === 'walk'}">Walkthrough</button>` +
-      (nd ? `<button type="button" role="tab" data-t="dia" aria-selected="${ftab === 'dia'}">Diagrams (${nd})</button>` : '');
+      (nd ? `<button type="button" role="tab" data-t="dia" aria-selected="${ftab === 'dia'}">Diagrams (${nd})</button>` : '') +
+      (l.faq ? `<button type="button" role="tab" data-t="faq" aria-selected="${ftab === 'faq'}">Pitfalls &amp; FAQ</button>` : '');
+    if (ftab === 'faq' && l.faq) {
+      const f = l.faq;
+      $('#fbody').innerHTML = `<div class="faq">${f.pitfalls && f.pitfalls.length ? `<h3>Watch out for</h3><ul>${f.pitfalls.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        ${f.qa && f.qa.length ? `<h3>Questions you will hear</h3>${f.qa.map((x) => `<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}` : ''}
+        ${f.limits && f.limits.length ? `<h3>Honest limits</h3><ul>${f.limits.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
+      return;
+    }
     if (ftab === 'dia' && nd) {
       const d = l.diagrams[di];
       $('#fbody').innerHTML = `<div class="flow"><figure class="dia">${d.svg}</figure></div>

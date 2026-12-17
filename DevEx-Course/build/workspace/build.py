@@ -118,7 +118,13 @@ def build_transcript():
             badge = '<span class="badge">cut for 10 min</span>' if opt else ""
             parts.append(f'<div class="part{" cut" if opt else ""}"><div class="mark"><b>{mm(start)}</b><span>{e(label)}</span>{badge}</div><div class="say">{"".join(body)}</div></div>')
         words_total += words
-        cmds = "".join(f"<code>{e(c['c'].splitlines()[0])}</code>" for s in l["steps"] for c in s["cmds"][:1])
+        f = l.get("faq")
+        if f:
+            q = []
+            if f.get("pitfalls"): q.append("<p class=\"hint\">Watch out for</p>" + "".join(f"<p>{e(x)}</p>" for x in f["pitfalls"]))
+            if f.get("qa"): q.append("<p class=\"hint\">If someone asks</p>" + "".join(f"<p class=\"ask\"><b>Q</b>{e(x[0])}</p><p class=\"ans\"><b>A</b>{e(x[1])}</p>" for x in f["qa"]))
+            if f.get("limits"): q.append("<p class=\"hint\">Say these honest limits out loud</p>" + "".join(f"<p>{e(x)}</p>" for x in f["limits"]))
+            parts.append(f'<div class="part"><div class="mark"><b>Q&amp;A</b><span>Reference</span></div><div class="say">{"".join(q)}</div></div>')
         arts.append(f'''<article class="lesson" id="lesson-{l["n"]}">
 <header><span class="n">{l["n"]:02d}</span><div><p class="kick">{e(l["sessionLabel"])} · {l["minutes"]} minutes</p><h3>{e(l["title"])}</h3><p class="q">{e(l["q"])}</p></div><a class="btn" href="./#lesson-{l["n"]}">Open on screen</a></header>
 {"".join(parts)}
@@ -148,7 +154,7 @@ def build_transcript():
 <nav class="daynav" aria-label="Modules">{nav}</nav>
 <main>
 <section class="day" id="day-1"><h2>Module 1 · Platform mindset</h2><p class="sub">{len(M.LESSONS)} lessons · {len(M.LESSONS)} talk tracks written · about {words_total} spoken words in all</p>
-<div class="plan"><b>Running short?</b> Set the time box to <b>10 min</b> in the workspace. It keeps only the core steps. In this transcript the parts marked <span class="badge">cut for 10 min</span> are the ones to drop first: the third step and the Diagrams tab. Running long? Pick 20 or 30 and spend the time on the Check questions.</div>
+<div class="plan"><b>Running short?</b> Set the time box to <b>10 min</b> in the workspace. It keeps only the core steps. In this transcript the parts marked <span class="badge">cut for 10 min</span> are the ones to drop first: the steps tagged extra, and the Diagrams tab. Running long? Pick 20 or 30 and spend the time on the Check questions.</div>
 <nav class="ltoc">{toc}</nav>
 {"".join(arts)}
 </section>

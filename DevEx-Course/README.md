@@ -38,7 +38,9 @@ Rebuild any module with `python3 build/m01_lab.py` (needs Docker, kind, kubectl,
 labs were verified.
 
 ## Lesson workspace (15-minute lessons)
-`workspace/index.html` is a single-page lesson screen: a situation/task/action/result card, step tabs with runnable commands, a terminal that replays the real captured lab output, and a walkthrough with diagrams. A time box (10, 15, 20, 30 minutes) resets the timer; 10 minutes keeps only the core steps. `workspace/transcript.html` is the matching instructor talk track with minute marks. Module 1 is built as four lessons; rebuild with `python3 build/workspace/build.py` (data in `build/workspace/lessons_m01.py`). Other modules are marked "coming".
+`workspace/index.html` is a single-page lesson screen: a situation/task/action/result card, step tabs with commands, a terminal that **replays** real captured lab output (it does not execute anything), a walkthrough with diagrams, a Pitfalls & FAQ tab, full file views, and a quiz. A time box (10, 15, 20, 30 minutes) resets the timer; 10 minutes keeps only the core steps. `workspace/transcript.html` is the matching instructor talk track with minute marks. Module 1 is built as six lessons (set up, concepts, cluster, the pain, the golden path, guardrails and baseline); rebuild with `python3 build/workspace/build.py` (data in `build/workspace/lessons_m01.py`). Other modules are marked "coming".
+
+To run the labs for real, use GitHub Codespaces (`.devcontainer/` at the repository root installs Docker, kind, kubectl and Helm at the pinned versions) or install the same tools on your own machine. Lesson 1 walks through both.
 
 ## Video
 Every module has a narrated video (about 12–25 min each: Module 1 is about 25, Module 2 about 19, the rest 12–16): a teacher-style explanation over the real slides, and a terminal where each lab command is typed and the real captured output appears. Each comes with captions, chapters and a spoken transcript. Voice is synthetic (Piper TTS).
