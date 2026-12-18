@@ -3,9 +3,9 @@
 import json, os, re
 from html import escape as e
 import lessons_m01 as M
-import lessons_m02
+import lessons_m02, autolessons
 
-MODS = [dict(num=1, lessons=M.LESSONS), dict(num=2, lessons=lessons_m02.LESSONS)]
+MODS = [dict(num=1, lessons=M.LESSONS), dict(num=2, lessons=lessons_m02.LESSONS)] + [dict(num=k, lessons=v) for k, v in autolessons.all_modules().items()]
 TITLE = {n: t for n, t, _ in M.MODULES}
 ALL = [l for m in MODS for l in m['lessons']]
 BUILT = {m['num'] for m in MODS}

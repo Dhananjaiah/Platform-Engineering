@@ -194,3 +194,10 @@ details.file pre{margin:0;padding:10px 12px;background:var(--term);color:var(--t
 .faq ul{margin:0 0 6px;padding-left:20px}.faq li{margin:0 0 5px}
 .faq details{border:1px solid var(--line);border-radius:9px;margin:0 0 6px;padding:0 12px}
 .faq summary{cursor:pointer;padding:8px 0;font-weight:600}.faq details p{margin:0 0 10px;color:var(--mute)}
+
+.slidehtml{font-size:14.5px;line-height:1.55}.slidehtml h3{margin:14px 0 6px;font-size:15px}.slidehtml h3:first-child{margin-top:0}
+.slidehtml .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.slidehtml .flow .b{border:1px solid var(--line,#2a3b3b);border-radius:8px;padding:4px 9px}
+.slidehtml .flow .a{color:var(--mute,#8aa)}.slidehtml .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.slidehtml table{border-collapse:collapse;width:100%;font-size:13px}.slidehtml th,.slidehtml td{border:1px solid var(--line,#2a3b3b);padding:4px 7px;text-align:left}
+.slidehtml code{font-family:'Red Hat Mono',monospace;font-size:.92em}.slidehtml ul,.slidehtml ol{padding-left:20px}
+.story{color:var(--mute,#8aa);font-style:italic}.notice.chk{margin-top:10px}
