@@ -47,4 +47,13 @@ D = {
 "m6_gap": lambda: row([("Priya applies", ["as developer"], ""), ("ServiceAccount", ["not allowed"], "ac"), ("Role fixed", ["can create: yes in checkout"], "dk"), ("payments", ["still no"], "hl")], "The template and the role disagreed."),
 "m6_owner": lambda: row([("Module 5", ["detect the dangling owner"], "ac"), ("newTeam: true", ["two files written"], "dk"), ("Register both", ["service and team"], ""), ("0 dangling", ["check passes"], "hl")], "Impossible by template."),
 "m6_record": lambda: row([("Snapshot", ["golden_path_template"], "dk"), ("Cleanup", ["demo service deleted"], ""), ("Quota", ["checkout free again"], "hl")], "Recorded in the cluster."),
+"m7_flow": lambda: row([("Commit", [""], ""), ("CI", ["lint, build, test"], "dk"), ("Registry", ["the artifact"], "hl"), ("CD", ["deploy"], "")], "CI, CD and what sits between."),
+"m7_registry": lambda: row([("Pipeline", ["pushes to localhost:5001"], ""), ("Registry", ["Distribution 3"], "dk"), ("Node mapping", ["kind-registry:5000"], "ac"), ("Cluster pulls", [""], "hl")], "A registry beside the cluster."),
+"m7_grows": lambda: grid([("Dockerfile", "2 lines, pinned non-root base", ""), ("site/", "the page, baked in", ""), ("smoke.sh", "start the image, check the page", "hl"), ("ci.yaml", "the pipeline", "dk"), ("deploy.sh", "apply the recorded digest", "ac")], 5, "The golden path grows.", bh=92),
+"m7_pipeline": lambda: row([("Lint", ["hadolint"], ""), ("Build", ["tag = commit"], ""), ("Smoke test", ["what a customer sees"], "hl"), ("SBOM", ["1282 components"], ""), ("Push", ["record digest"], "dk")], "Five steps, each must pass."),
+"m7_digest": lambda: row([("Tag", ["eta-api:88d43fe"], "ac"), ("A label", ["can move"], ""), ("Digest", ["eta-api@sha256:b875"], "dk"), ("Exact bytes", ["cannot move"], "hl")], "Tag or digest?"),
+"m7_left": lambda: row([("image.txt", ["digest to deploy"], "dk"), ("Registry", ["one tag: the commit"], ""), ("SBOM", ["CycloneDX 1.7"], "hl")], "What the pipeline left behind."),
+"m7_fail": lambda: row([("Failing test", ["owner missing"], "ac"), ("Smoke test stops", ["nothing pushed"], "dk"), ("Root Dockerfile", ["DL3002"], "ac"), ("Lint stops", ["nothing built"], "hl")], "Two bad changes, two refusals."),
+"m7_deploy": lambda: row([("Clean commit", [""], ""), ("Pipeline", ["5 s"], "dk"), ("image.txt", ["digest"], "hl"), ("deploy.sh as Priya", ["2 s"], ""), ("Running", ["7 s total"], "ac")], "Deploy the tested image."),
+"m7_inv": lambda: row([("developer-control", ["2/4"], ""), ("integration-delivery", ["2/3"], "hl"), ("resource", ["3/4"], ""), ("Total", ["8 of 14 built"], "dk")], "The inventory moves again."),
 }
