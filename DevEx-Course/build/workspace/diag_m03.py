@@ -1,0 +1,20 @@
+from svgkit import row, stack, grid
+D = {
+"planes": lambda: grid([("Developer control", "portal, CLI and API, templates, dev environments", "hl"), ("Integration & delivery", "CI, registry, GitOps delivery", "hl"),
+        ("Resource", "clusters, tenancy, databases, networking", "dk"), ("Monitoring & logging", "observability", ""), ("Security", "identity, secrets, policy", "ac")], 5,
+        "The five planes of a platform.", bh=96),
+"tvp": lambda: row([("Inventory", ["14 capabilities", "3 built"], ""), ("Survey", ["Module 2 friction"], "ac"), ("Join", ["pain meets capability"], "hl"), ("Thinnest slice", ["build only this"], "dk"), ("ADR", ["chosen + rejected"], "")],
+        "From inventory and survey to a recorded decision."),
+"guardrails": lambda: grid([("Pod Security", "restricted profile", "hl"), ("NetworkPolicy", "default-deny", "hl"), ("RBAC", "own namespace only", "hl"),
+        ("ResourceQuota", "hard team ceiling", "ac"), ("LimitRange", "defaults for careless manifests", "ac")], 5, "Five guardrails: three prevent harm, two prevent waste.", bh=92),
+"onboard": lambda: row([("Ticket", ["3 days", "4 people"], "ac"), ("Template", ["one file"], "dk"), ("fb-onboard", ["one command"], "hl"), ("Team namespace", ["quota, defaults", "access, network"], ""), ("First service", ["counts against quota"], "")],
+        "One command replaces the ticket."),
+"quota": lambda: row([("Ask for 8", ["replicas"], ""), ("Quota checks", ["CPU limits"], "ac"), ("5 created", ["3 refused"], "dk"), ("No limits set?", ["LimitRange adds defaults"], "hl")],
+        "The quota says no, precisely."),
+"role": lambda: row([("edit role", ["can delete its own NetworkPolicy"], "ac"), ("Gap found", ["via can-i"], ""), ("Purpose-built role", ["exactly what devs need"], "dk"), ("Re-run onboarding", ["every team"], "hl")],
+        "Closing the access gap."),
+"netpol": lambda: row([("Apply policy", ["deny-all"], ""), ("API accepts", ["always"], "hl"), ("Plugin enforces?", ["maybe, test it"], "ac"), ("Test traffic", ["measured result"], "dk")],
+        "Accepted is not enforced."),
+"queryable": lambda: row([("Plane label", ["on every object"], "hl"), ("Query", ["kubectl by label"], ""), ("Tenancy built", ["resource plane 2/4"], "dk"), ("Snapshot", ["platform-architecture"], "")],
+        "A queryable architecture."),
+}

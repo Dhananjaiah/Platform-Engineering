@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.join(ROOT, "build"))
 import transcript_notes
 sys.path.insert(0, os.path.join(ROOT, "build", "video"))
 from meta_m03_16 import META
+import diag_m03
 
 def dephon(t):
     t = re.sub(r"\b(?:[A-Z] )+[A-Z]s?\b", lambda m: m.group(0).replace(" ", ""), t)
@@ -113,9 +114,10 @@ def build(num, first_n):
     links = {"slides": f"../{folder}/Slides.html", "lab": f"../{folder}/demo.html", "transcript": f"../{folder}/Transcript.html"}
     quiz = next((s for s in slides if s["quiz"]), None)
     limits = next((s for s in slides if s["kicker"].lower().startswith("honest limits")), None)
-    skip = {0, 1, len(slides) - 1}  # title, story and "Next" slides are covered by the card and the wrap
+    skip = {0, len(slides) - 1} if m.get('full') else {0, 1, len(slides) - 1}  # title, story and "Next" slides are covered by the card and the wrap
     if quiz: skip.add(slides.index(quiz))
     if limits: skip.add(slides.index(limits))
+    FULL = bool(m.get('full'))
     chunks = m["chunks"]; K = len(chunks)
     # assign SEQ items to lessons: each lesson ends after its last lab step
     groups, cur, ci = [[] for _ in chunks], 0, 0
@@ -132,7 +134,9 @@ def build(num, first_n):
             if pend: st = concept(pend); st["core"] = firstc; firstc = False; steps.append(st); pend = []
         for it in groups[k]:
             if it[0] == "slide":
-                if it[1] - 1 not in skip: pend.append(slides[it[1] - 1])
+                if it[1] - 1 not in skip:
+                    pend.append(slides[it[1] - 1])
+                    if FULL: flush()
             else:
                 flush(); steps.append(lab_step(lab[it[1]], it[1]))
         flush()
@@ -141,20 +145,22 @@ def build(num, first_n):
         L = [lab[s] for s in chunk]
         flow = dict(nodes=[[l["title"] if len(l["title"]) <= 20 else l["title"][:19].rstrip() + "…", f"step {s}"] for l, s in zip(L, chunk)],
                     steps=[[i, (l["goal"] or l["title"])] for i, l in enumerate(L)])
-        fq = dict(pitfalls=pos(pit, k), qa=[list(x) for x in pos(faq, k)])
-        if k == K - 1 and limits: fq["limits"] = limits["items"]
+        fq = dict(pitfalls=meta.get('pitfalls') or pos(pit, k), qa=[list(x) for x in (meta.get('qa') or pos(faq, k))])
+        if meta.get("limits"): fq["limits"] = meta["limits"]
+        elif k == K - 1 and limits: fq["limits"] = limits["items"]
         lab_steps = [s for s in steps if "cmds" in s]
-        talk = make_talk(meta, groups[k], slides, skip, lab, N if k == K - 1 else None)
+        talk = make_talk(meta, groups[k], slides, skip, lab, N if k == K - 1 else None, FULL)
         les = _lesson(links, id=f"m{num:02d}-l{k+1}-{slug(meta['title'])}", n=first_n + k, title=meta["title"], file=meta["file"], q=meta["q"],
                       situation=meta["situation"], task=meta["task"], action=meta["action"], result=meta["result"],
-                      sessionLabel=f"Lesson {first_n + k}", flow=flow, steps=steps, diagrams=[], faq=(fq if any(fq.values()) else None), talk=talk)
+                      sessionLabel=f"Lesson {first_n + k}", flow=flow, steps=steps, diagrams=[dict(svg=diag_m03.D[d['kind']](), caption=d['caption']) for d in meta.get('diagrams', [])], faq=(fq if any(fq.values()) else None), talk=talk)
         lessons.append(les)
     return lessons
 
 def clip(paras, n):
+    if n is None: n = len(paras)
     return [dephon(re.sub(r"\s+", " ", p)) for p in paras[:n]]
 
-def make_talk(meta, items, slides, skip, lab, notes):
+def make_talk(meta, items, slides, skip, lab, notes, full=False):
     parts = []
     parts.append(["Open", "Set the scene · 1 minute", [("say", meta["situation"]), ("say", meta["task"]), ("ask", meta["ask"]), ("ans", meta["ans"])]])
     seen_slide = 0
@@ -163,10 +169,11 @@ def make_talk(meta, items, slides, skip, lab, notes):
             if it[1] - 1 in skip: continue
             sl = slides[it[1] - 1]; seen_slide += 1
             hint = "Slide talk" + (" · optional, cut for a 10-minute lesson" if seen_slide > 1 else "")
-            parts.append([sl["title"], hint, [("say", t) for t in clip(it[2], 2)]])
+            parts.append([sl["title"], hint, [("say", t) for t in clip(it[2], None if full else 2)]])
         else:
             d = lab[it[1]]
-            body = [("say", t) for t in clip(it[2], 2)] + [("do", f"Open the “{d['title']}” tab. Ask the room to predict the output, then press Run all.")]
+            body = [("say", t) for t in clip(it[2], None if full else 2)] + [("do", f"Open the “{d['title']}” tab. Ask the room to predict the output, then press Run all.")]
+            if full and len(it) > 3: body += [("say", t) for t in clip(it[3], None)]
             if d["check"]: body.append(("ask", d["check"]))
             parts.append([d["title"], "Lab step", body])
     wrap = [("say", f"What you now have: {meta['result']}")]
