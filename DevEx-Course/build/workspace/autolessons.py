@@ -9,6 +9,8 @@ sys.path.insert(0, os.path.join(ROOT, "build", "video"))
 from meta_m03_16 import META
 import diag_m03
 
+ANSI = re.compile(r"\x1b?\[[0-9;]*m")
+
 def dephon(t):
     t = re.sub(r"\b(?:[A-Z] )+[A-Z]s?\b", lambda m: m.group(0).replace(" ", ""), t)
     return t.replace("A I", "AI")
@@ -46,6 +48,8 @@ def parse_demo(folder):
             if "code" in cl: blocks.append([ch.find("pre").get_text().rstrip("\n"), None])
             elif "output" in cl and blocks and blocks[-1][1] is None: blocks[-1][1] = ch.find("pre").get_text().rstrip("\n")
         tx = lambda sel: (lambda x: re.sub(r"^(Goal|Checkpoint|What just happened)[:.]?\s*", "", x.get_text(" ", strip=True)) if x else "")(st.select_one(sel))
+        for bl in blocks:
+            if bl[1]: bl[1] = ANSI.sub('', bl[1])
         steps[n] = dict(title=st.select_one("h2").get_text(" ", strip=True), goal=tx("p.goal"), story=tx(".story"),
                         why=tx(".why"), check=tx(".check"), blocks=blocks)
     return steps
@@ -121,9 +125,13 @@ def build(num, first_n):
     chunks = m["chunks"]; K = len(chunks)
     # assign SEQ items to lessons: each lesson ends after its last lab step
     groups, cur, ci = [[] for _ in chunks], 0, 0
+    adv = False
     for it in spoken:
+        if adv and m.get("full") and it[0] == "slide" and slides[it[1] - 1]["kicker"].startswith("Lab"):
+            groups[ci - 1].append(it); continue
+        adv = False
         groups[min(ci, K - 1)].append(it)
-        if it[0] == "lab" and it[1] == chunks[ci][-1] and ci < K - 1: ci += 1
+        if it[0] == "lab" and it[1] == chunks[ci][-1] and ci < K - 1: ci += 1; adv = True
     pit, faq = N.get("pitfalls", []), N.get("faq", [])
     pos = lambda lst, k: lst[k * len(lst) // K:(k + 1) * len(lst) // K] if lst else []
     lessons = []
