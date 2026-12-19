@@ -127,7 +127,7 @@ def build(num, first_n):
     groups, cur, ci = [[] for _ in chunks], 0, 0
     adv = False
     for it in spoken:
-        if adv and m.get("full") and it[0] == "slide" and slides[it[1] - 1]["kicker"].startswith("Lab"):
+        if adv and m.get("full") and it[0] == "slide" and slides[it[1] - 1]["kicker"].startswith(("Lab", "Run it")):
             groups[ci - 1].append(it); continue
         adv = False
         groups[min(ci, K - 1)].append(it)
