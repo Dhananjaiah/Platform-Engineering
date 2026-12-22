@@ -11,9 +11,19 @@ import diag_m03
 
 ANSI = re.compile(r"\x1b?\[[0-9;]*m")
 
+KNOWN = {"API", "DORA", "DB", "CI", "CD", "ID", "AI", "SLO", "SBOM", "PR", "MCP", "CPU", "HTTP", "CNCF", "SRE", "RICE", "JSON", "CLI", "XRD", "URL",
+         "IO", "CTO", "SLI", "RED", "OCI", "IT", "HR", "FB", "DNS", "DL", "CSV", "ADR", "YAML", "RBAC", "QR", "TLS", "UID", "IP", "OK", "US", "UI", "VM", "GB", "MB", "SSO", "SQL"}
+
 def dephon(t):
-    t = re.sub(r"\b(?:[A-Z] )+[A-Z]s?\b", lambda m: m.group(0).replace(" ", ""), t)
-    return t.replace("A I", "AI")
+    """Narration was written for a synthetic voice ("A P I"). Write it the way a person reads it ("API")."""
+    def fix(m):
+        w = m.group(1).replace(" ", ""); plural = m.group(2)
+        if w == "CICD": return "CI/CD"
+        if w not in KNOWN and w[0] == "A" and w[1:] in KNOWN:
+            start = m.start() == 0 or t[:m.start()].rstrip()[-1:] in ".?!:"
+            return ("A " if start else "a ") + w[1:] + plural
+        return w + plural
+    return re.sub(r"\b((?:[A-Z] )+[A-Z])(s?)\b", fix, t)
 
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40]
@@ -31,12 +41,16 @@ def split_heredocs(cmd):
             term = m.group(1); j = i + 1; body = []
             while j < len(lines) and lines[j].strip() != term: body.append(lines[j]); j += 1
             nm = NAME.search(ln); name = nm.group(1) if nm else "manifest (applied from stdin)"
-            files.append(dict(name=name, text="\n".join(body)))
+            files.append(dict(name=name, text="\n".join(body), src="\n".join([ln] + body + [term])))
             out.append(ln); out.append(f"# … {len(body)} lines: open “Show file” below …"); out.append(term)
             i = j + 1
         else:
             out.append(ln); i += 1
     return "\n".join(out), files
+
+def unspace(t):
+    """get_text(" ") leaves a space before punctuation that follows an inline tag."""
+    return re.sub(r" +([.,;:!?)])(?=\s|$)", r"\1", t)
 
 def parse_demo(folder):
     s = BeautifulSoup(open(os.path.join(ROOT, folder, "demo.html"), encoding="utf-8").read(), "html.parser")
@@ -47,17 +61,21 @@ def parse_demo(folder):
             cl = ch.get("class") or []
             if "code" in cl: blocks.append([ch.find("pre").get_text().rstrip("\n"), None])
             elif "output" in cl and blocks and blocks[-1][1] is None: blocks[-1][1] = ch.find("pre").get_text().rstrip("\n")
-        tx = lambda sel: (lambda x: re.sub(r"^(Goal|Checkpoint|What just happened)[:.]?\s*", "", x.get_text(" ", strip=True)) if x else "")(st.select_one(sel))
+        tx = lambda sel: (lambda x: re.sub(r"^(Goal|Checkpoint|What just happened)[:.]?\s*", "", unspace(x.get_text(" ", strip=True))) if x else "")(st.select_one(sel))
         for bl in blocks:
             if bl[1]: bl[1] = ANSI.sub('', bl[1])
         steps[n] = dict(title=st.select_one("h2").get_text(" ", strip=True), goal=tx("p.goal"), story=tx(".story"),
-                        why=tx(".why"), check=tx(".check"), blocks=blocks)
+                        why=tx(".why"), check=tx(".check"), blocks=blocks, n=n,
+                        folder=re.sub(r"^Run from:\s*", "", tx(".folder")),
+                        shots=[dict(src=f"../{folder}/{im['src']}", alt=im.get("alt", ""), cap=(im.find_parent("figure").find("figcaption").get_text(" ", strip=True) if im.find_parent("figure").find("figcaption") else ""))
+                               for im in st.select("figure.shot img")])
     return steps
 
 def lab_step(d, n):
-    cmds, files = [], []
+    cmds, files, blocks = [], [], []
     for cmd, out in d["blocks"]:
         short, fs = split_heredocs(cmd); files += fs
+        blocks.append(dict(c=short, full=cmd, out=out, files=fs))
         rest = [l for l in short.split("\n") if l.strip() and not l.startswith("# … ") and l.strip() not in {m.group(1) for m in map(HD.search, cmd.split("\n")) if m}
                 and not (HD.search(l) and re.match(r"\s*(cat\s*>>?|tee)\s", l))]
         only_heredoc = bool(fs) and not rest
@@ -66,7 +84,8 @@ def lab_step(d, n):
         if short != cmd: c["full"] = cmd
         if not out: c["noout"] = True
         cmds.append(c)
-    st = dict(tab=d["title"][:26] + ("…" if len(d["title"]) > 26 else ""), h=d["title"], p=d["goal"], core=True, cmds=cmds)
+    st = dict(tab=d["title"][:26] + ("…" if len(d["title"]) > 26 else ""), h=d["title"], p=d["goal"], core=True, cmds=cmds, blocks=blocks, labn=d["n"], folder=d["folder"])
+    if d["shots"]: st["shots"] = d["shots"]
     if files: st["files"] = files
     if d["story"]: st["story"] = d["story"]
     if d["why"]: st["note"] = d["why"]
@@ -114,7 +133,7 @@ def concept(group):
 def build(num, first_n):
     m = META[num]; N = transcript_notes.NOTES[num]; folder = N["folder"]
     lab = parse_demo(folder); slides = parse_slides(folder)
-    spoken = importlib.import_module(f"spoken_m{num:02d}").SEQ
+    sm = importlib.import_module(f"spoken_m{num:02d}"); spoken, cmap = sm.SEQ, getattr(sm, "MAP", {})
     links = {"slides": f"../{folder}/Slides.html", "lab": f"../{folder}/demo.html", "transcript": f"../{folder}/Transcript.html"}
     quiz = next((s for s in slides if s["quiz"]), None)
     limits = next((s for s in slides if s["kicker"].lower().startswith("honest limits")), None)
@@ -156,43 +175,51 @@ def build(num, first_n):
         fq = dict(pitfalls=meta.get('pitfalls') or pos(pit, k), qa=[list(x) for x in (meta.get('qa') or pos(faq, k))])
         if meta.get("limits"): fq["limits"] = meta["limits"]
         elif k == K - 1 and limits: fq["limits"] = limits["items"]
-        lab_steps = [s for s in steps if "cmds" in s]
-        talk = make_talk(meta, groups[k], slides, skip, lab, N if k == K - 1 else None, FULL)
+        script = make_script(meta, groups[k], slides, lab, k == 0, N if k == K - 1 else None, m['lessons'][k + 1]['title'] if k < K - 1 else None, cmap)
         les = _lesson(links, id=f"m{num:02d}-l{k+1}-{slug(meta['title'])}", n=first_n + k, title=meta["title"], file=meta["file"], q=meta["q"],
                       situation=meta["situation"], task=meta["task"], action=meta["action"], result=meta["result"],
-                      sessionLabel=f"Lesson {first_n + k}", flow=flow, steps=steps, diagrams=[dict(svg=diag_m03.D[d['kind']](), caption=d['caption']) for d in meta.get('diagrams', [])], faq=(fq if any(fq.values()) else None), talk=talk)
+                      sessionLabel=f"Lesson {first_n + k}", flow=flow, steps=steps, diagrams=[dict(svg=diag_m03.D[d['kind']](), caption=d['caption']) for d in meta.get('diagrams', [])], faq=(fq if any(fq.values()) else None), script=script, ask=meta['ask'], ans=meta['ans'])
         lessons.append(les)
     return lessons
 
-def clip(paras, n):
-    if n is None: n = len(paras)
-    return [dephon(re.sub(r"\s+", " ", p)) for p in paras[:n]]
+def tidy(t): return dephon(re.sub(r"\s+", " ", t)).strip()
 
-def make_talk(meta, items, slides, skip, lab, notes, full=False):
-    parts = []
-    parts.append(["Open", "Set the scene · 1 minute", [("say", meta["situation"]), ("say", meta["task"]), ("ask", meta["ask"]), ("ans", meta["ans"])]])
-    seen_slide = 0
-    for it in items:
+def lead(t):
+    """'Write the ADR, ...' -> lower-case first word unless it is a name or acronym."""
+    w = t.split()[0]
+    return t if (len(w) > 1 and w[1].isupper()) or w in ("Argo", "Crossplane", "Backstage", "DevOps", "Git", "Priya", "Marco", "Module") else t[0].lower() + t[1:]
+
+def make_script(meta, items, slides, lab, first, notes, nxt, cmap):
+    """The spoken script: every narration paragraph of every slide and lab step, plus what to do on screen, in recording order."""
+    out = []
+    say = lambda t: out.append(("say", tidy(t)))
+    if not first:
+        say(meta["situation"]); say("So the question for this lesson is: " + lead(meta["q"]) if meta["q"].endswith("?") else meta["q"])
+        say("Here is the plan. " + meta["task"])
+    def check():
+        say("Quick check before we go on. " + meta["ask"]); out.append(("wait", 5, "Pause for about five seconds so people can answer.")); say(meta["ans"])
+    lastlab = max((i for i, it in enumerate(items) if it[0] == "lab"), default=-1)
+    for idx, it in enumerate(items):
+        if notes and idx == lastlab + 1: check()   # last lesson: ask before the quiz, limits and "next module" slides
         if it[0] == "slide":
-            if it[1] - 1 in skip: continue
-            sl = slides[it[1] - 1]; seen_slide += 1
-            hint = "Slide talk" + (" · optional, cut for a 10-minute lesson" if seen_slide > 1 else "")
-            parts.append([sl["title"], hint, [("say", t) for t in clip(it[2], None if full else 2)]])
+            sl = slides[it[1] - 1]
+            out.append(("do", f"On screen: slide {it[1]}" + (f", “{sl['title']}”." if sl["title"] else ".")))
+            for t in it[2]: say(t)
         else:
             d = lab[it[1]]
-            body = [("say", t) for t in clip(it[2], None if full else 2)] + [("do", f"Open the “{d['title']}” tab. Ask the room to predict the output, then press Run all.")]
-            if full and len(it) > 3: body += [("say", t) for t in clip(it[3], None)]
-            if d["check"]: body.append(("ask", d["check"]))
-            parts.append([d["title"], "Lab step", body])
-    wrap = [("say", f"What you now have: {meta['result']}")]
-    if notes and notes.get("closing"): wrap.append(("say", re.sub(r"<[^>]+>", "", notes["closing"])))
-    if notes and notes.get("homework"): wrap.append(("do", "Homework: " + re.sub(r"<[^>]+>", "", notes["homework"])))
-    parts.append(["Wrap", "Close · 1 minute", wrap])
-    w = [max(8, sum(len(x[1].split()) for x in p[2])) + (40 if p[1] == "Lab step" else 0) for p in parts[1:-1]]
-    total, t, out = 12.0, 1.0, [(0.0, parts[0][0], parts[0][1], parts[0][2])]
-    for p, x in zip(parts[1:-1], w):
-        out.append((round(t, 2), p[0], p[1], p[2])); t += total * x / (sum(w) or 1)
-    out.append((13.5, parts[-1][0], parts[-1][1], parts[-1][2]))
+            out.append(("do", f"On screen: the terminal, folder {d['folder']}. Lab step {it[1]}: {d['title']}." if d["folder"] else f"On screen: the terminal. Lab step {it[1]}: {d['title']}."))
+            for t in it[2]: say(t)
+            notes_ = [c for lst in it[3:] for c in lst]
+            if it[1] in cmap: notes_ = [" ".join(notes_[i] if isinstance(i, int) else i for i in idxs) for idxs in cmap[it[1]]]
+            for i, (cmd, _) in enumerate(d["blocks"]):
+                out.append(("run", split_heredocs(cmd)[0], cmd))
+                if i < len(notes_): say(notes_[i])
+            for t in notes_[len(d["blocks"]):]: say(t)
+            if d["check"]: out.append(("chk", d["check"]))
+    if not notes or lastlab == len(items) - 1: check()
+    if notes: out.append(("do", "To close: " + re.sub(r"<[^>]+>", "", notes["closing"])))
+    if notes and notes.get("homework"): out.append(("do", "Homework to give: " + re.sub(r"<[^>]+>", "", notes["homework"])))
+    if nxt: say("That is it for this lesson. In the next one: " + lead(nxt) + ".")
     return out
 
 def all_modules():

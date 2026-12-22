@@ -201,3 +201,4 @@ details.file pre{margin:0;padding:10px 12px;background:var(--term);color:var(--t
 .slidehtml table{border-collapse:collapse;width:100%;font-size:13px}.slidehtml th,.slidehtml td{border:1px solid var(--line,#2a3b3b);padding:4px 7px;text-align:left}
 .slidehtml code{font-family:'Red Hat Mono',monospace;font-size:.92em}.slidehtml ul,.slidehtml ol{padding-left:20px}
 .story{color:var(--mute,#8aa);font-style:italic}.notice.chk{margin-top:10px}
+.runfrom{font-size:13px;color:var(--mute);margin:4px 0}figure.shot{margin:12px 0}figure.shot img{max-width:100%;border:1px solid var(--line);border-radius:8px}figure.shot figcaption{font-size:13px;color:var(--mute)}

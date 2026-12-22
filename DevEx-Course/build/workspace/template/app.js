@@ -86,13 +86,13 @@
     const hasRun = cmds.some(runnable);
     const files = (s.files || []).map((f, fi) => `<details class="file"><summary>Show file · <code>${esc(f.name)}</code> · ${f.text.split('\n').length} lines</summary>
       <div class="fbar"><button type="button" class="btn" data-act="copyfile" data-f="${fi}">Copy the command that creates it</button></div><pre>${esc(f.text)}</pre></details>`).join('');
-    $('#sbody').innerHTML = `<h2>${esc(s.h)}</h2>${s.p ? `<p>${esc(s.p)}</p>` : ''}${s.story ? `<p class="story">${esc(s.story)}</p>` : ''}${s.html ? `<div class="slidehtml">${s.html}</div>` : ''}
+    $('#sbody').innerHTML = `<h2>${esc(s.h)}</h2>${s.p ? `<p>${esc(s.p)}</p>` : ''}${s.folder ? `<p class="runfrom">Run from: <code>${esc(s.folder)}</code></p>` : ''}${s.story ? `<p class="story">${esc(s.story)}</p>` : ''}${s.html ? `<div class="slidehtml">${s.html}</div>` : ''}
       ${s.body ? `<ul class="pts">${s.body.map((b) => `<li>${b}</li>`).join('')}</ul>` : ''}
       ${cmds.length ? `<div class="cmds">${cmds.map((c, ci) => `<div class="cmd${ran.has(`${li}-${s.tab}-${ci}`) ? ' ran' : ''}" data-c="${ci}"><code>${esc(c.c)}</code>
         <button type="button" data-act="copy" aria-label="Copy command">Copy</button>${runnable(c) ? '<button type="button" data-act="run">Run ▶</button>' : ''}</div>`).join('')}</div>` : ''}
       ${hasRun ? `<div class="row"><button type="button" class="btn pri" data-act="all">Run all ▶</button><span class="sp"></span>
         <span style="color:var(--mute);font-size:13px">Predict the output, then run. Run is a replay of captured output; to really execute these, use your own lab (Lesson 1).</span></div>` : ''}
-      ${files}
+      ${files}${(s.shots || []).map((x) => `<figure class="shot"><img src="${esc(x.src)}" alt="${esc(x.alt)}"><figcaption>${esc(x.cap || x.alt)}</figcaption></figure>`).join('')}
       ${s.note ? `<div class="notice" id="notice"${allRan || !hasRun ? '' : ' hidden'}><b>${s.noteLabel || 'What to notice.'}</b> ${esc(s.note)}</div>` : ''}${s.check ? `<div class="notice chk"><b>Checkpoint.</b> ${esc(s.check)}</div>` : ''}`;
   }
   const quizState = {};
@@ -110,7 +110,7 @@
     const s = steps()[si];
     if (b.dataset.act === 'copyfile') {
       const f = s.files[+b.dataset.f];
-      try { await navigator.clipboard.writeText(`cat > ${f.name} <<'EOF'\n${f.text}\nEOF`); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Select it'; }
+      try { await navigator.clipboard.writeText(f.src || `${f.name.includes('/') ? `mkdir -p ${f.name.replace(/\/[^/]*$/, '')} && ` : ''}cat > ${f.name} <<'EOF'\n${f.text}\nEOF`); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Select it'; }
       setTimeout(() => { b.textContent = 'Copy the command that creates it'; }, 1400);
       return;
     }
