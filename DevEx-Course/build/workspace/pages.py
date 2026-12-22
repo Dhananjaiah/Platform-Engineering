@@ -228,7 +228,8 @@ def build_student(MODS, TITLE, T, OUT):
             if l["diagrams"] or cards:
                 H.append("<h3>How it fits together</h3>")
                 H.append('<div class="fl">' + '<i aria-hidden="true">→</i>'.join(f"<div>{e(a)}<small>{e(b)}</small></div>" for a, b in cards) + "</div>")
-                H += [f'<figure class="dia">{d["svg"]}<figcaption>{e(d["caption"])}</figcaption></figure>' for d in l["diagrams"]]
+                # one marker id per diagram: a shared id resolves to a copy inside a hidden lesson, and the arrowheads disappear
+                H += [f'<figure class="dia">{d["svg"].replace(chr(34) + "ar" + chr(34), chr(34) + f"ar{n}-{i}" + chr(34)).replace("url(#ar)", f"url(#ar{n}-{i})")}<figcaption>{e(d["caption"])}</figcaption></figure>' for i, d in enumerate(l["diagrams"])]
                 if m["num"] < 3: H.append('<ol class="how">' + "".join(f"<li>{e(x)}</li>" for _, x in fl["steps"]) + "</ol>")
             H.append("<h3>Notes and lab, in order</h3>")
             for i, s in enumerate([x for x in l["steps"] if not x.get("quiz")], 1):

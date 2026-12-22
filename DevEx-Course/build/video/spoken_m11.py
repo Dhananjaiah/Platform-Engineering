@@ -29,7 +29,7 @@ SEQ = [
 ("lab", 3, [
  "A little tool first. A tiny script named q, to ask Prometheus a question, and list alerts."],
  ["Eighteen lines.",
-  "Now install Prometheus itself, in its own namespace, with restricted pod security like everything else. It discovers the pods by a label, so any service on the golden path is found automatically."],
+  "Now install Prometheus itself, in its own namespace, with restricted pod security like everything else. It discovers the pods by an annotation, so any service on the golden path is found automatically."],
  ["Both eta A P I pods are found, and a one means the last scrape worked."]),
 ("slide", 8, [
  "Both pods found and healthy. A one means the last scrape worked. And notice, the labels came along for free, app, namespace, pod and team. That's how we'll slice everything later."]),
@@ -41,7 +41,7 @@ SEQ = [
 ("slide", 10, [
  "That's a healthy service in numbers. About seven requests per second, none failing. Ninety five percent of requests finish within about forty seven milliseconds. Remember those. We'll compare them in a moment."]),
 ("slide", 11, [
- "Now say what good means, in one sentence. The S L I is the measurement. The share of eta requests that succeed. The S L O is the target. Ninety nine percent of them. And the error budget is the one percent that may fail.",
+ "Now say what good means, in one sentence. The S L I is the measurement. The share of eta A P I requests that succeed. The S L O is the target. Ninety nine percent of them. And the error budget is the one percent that may fail.",
  "It's a nice reframing. Failure isn't a sin. A little is allowed. What matters is how fast you're spending it."]),
 ("slide", 12, [
  "Burn rate is how fast the budget is being spent. The failure ratio divided by the allowed ratio. We alert when the burn rate is above fourteen point four, over a short window and a longer one.",
@@ -67,7 +67,7 @@ SEQ = [
  "That's metrics saying what, and logs saying why. The metric pointed at slash eta. The logs, summarised by path and status, show five hundreds only on slash eta. And one request I D gives you the whole story of one request."]),
 ("lab", 8, [
  "Recovery. Priya rolls the release back, again with her normal permissions. Rollback is her tool."],
- ["Rolled back. And the alert cleared about thirty four seconds later, and the pager was told it's resolved. The pager's messages, in order. Firing, then resolved. The page ended on its own."]),
+ ["Rolled back. And the alert cleared about thirty four seconds later, and seven seconds after that the pager was told it's resolved. The pager's messages, in order. Firing, then resolved. The page ended on its own."]),
 ("slide", 17, [
  "Roll back, and the page ends. About thirty four seconds until the alert cleared, then the pager is told it's resolved. And time to detect, plus time to recover, is the incident."]),
 ("slide", 18, [

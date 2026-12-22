@@ -300,7 +300,7 @@ L.step("Send traffic and ask the first questions",
        "Run a steady stream of requests against the service, then ask Prometheus the three questions every service owner needs answered.",
        ["Slides 9–10", "~7 min"],
        [("Start the synthetic traffic and ask", LOAD % dict(loadgen=ind("loadgen.py"), receiver=ind("receiver.py"), py=PY), {"max_lines": 14, "timeout": 300})],
-       why=["Nobody is using the service at 10:45, so a small <b>synthetic load generator</b> sends about 8 requests a second. In production this is real traffic. It is a lab stand-in, and it is the only thing here that is not.",
+       why=["Nobody is using the service in this lab, so a small <b>synthetic load generator</b> sends about 8 requests a second. In production this is real traffic. It is a lab stand-in, and it is the only thing here that is not.",
             "Three questions, three numbers: <b>how much traffic</b> (requests per second, split by status code), <b>how many fail</b> (the share of 5xx), and <b>how slow</b> (the 95th percentile: 95 of every 100 requests are faster than this). With the traffic <b>rate</b>, <b>errors</b> and <b>duration</b>, this set is known as <b>RED</b>.",
             "<code>rate(...[30s])</code> turns a counter that only goes up into a speed. <code>histogram_quantile</code> reads the latency histogram the service publishes. These are the building blocks of nearly every alert you will write.",
             "The failure share is <code>0</code>: a healthy baseline to compare against. You cannot tell what is abnormal until you know what normal looks like."],
@@ -454,7 +454,7 @@ kubectl -n observability logs deploy/receiver | grep firing | tail -1
 echo "--- the failure ratio now"
 ./q 'sli:errors:ratio_rate30s' ''' % dict(who=WHO)
 L.step("Ship a bad release and watch the alert",
-       "Release a version that fails about a third of the requests to <code>/eta</code>, and time how long it takes for a person to be told.",
+       "Release a version that fails 30% of the requests to <code>/eta</code>, and time how long it takes for a person to be told.",
        ["Slide 14", "~7 min"],
        [("Release it", BREAK, {"max_lines": 12, "timeout": 400})],
        why=["The \"bug\" is a setting, <code>FAULT_RATE=0.3</code>, that makes 30% of <code>/eta</code> requests return HTTP 500. The pods still start. The readiness probe passes. <b>Nothing in a normal deploy would notice</b>, which is exactly the Module 8 lesson, now seen from the other side.",
@@ -462,7 +462,7 @@ L.step("Ship a bad release and watch the alert",
             "That interval, from the bad release to a person being told, is <b>time to detect</b>. Module 2 taught you to measure how long recovery takes. Here you can also measure how long <b>noticing</b> takes. Before this module the answer was: until a customer tweets.",
             "The pager message says <b>what</b> is wrong in plain words, from the annotation you wrote. Writing a good summary is part of writing the alert."],
        check="The timeline shows the alert firing and the pager receiving it, with times in seconds, and the failure ratio is well above <code>0.144</code>.",
-       story="<b>Tuesday 15:00.</b> Priya ships a change. It passes every check she has. Seventy seconds later Marco's phone buzzes, before any customer notices.")
+       story="<b>Tuesday 15:00.</b> Priya ships a change. It passes every check she has. Less than two minutes later Marco's phone buzzes, before any customer notices.")
 
 # ------------------------------------------------------------------ 7
 FIND = r'''echo "--- which paths fail?"
