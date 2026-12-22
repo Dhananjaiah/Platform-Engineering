@@ -51,7 +51,7 @@ def slide_script(sec, n):
             cues.append("Compare the two columns. Read the left, pause, then the right. Let the contrast do the talking.")
             for d in el.find_all("div", recursive=False):
                 h = d.find("h3"); body = " ".join(txt(x) for x in d.find_all(["p", "pre", "li"]))
-                say.append(f"<b>{esc(txt(h)) if h else ''}</b> — {esc(body)}")
+                say.append((f"<b>{esc(txt(h))}</b> — " if h else "") + esc(body))
         elif "stats" in cl:
             cues.append("Let the numbers land. Say them once, slowly, then stop talking for a beat.")
             for d in el.find_all("div", recursive=False): say.append(esc(txt(d)))
