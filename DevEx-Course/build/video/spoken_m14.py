@@ -11,7 +11,7 @@ SEQ = [
  "And the safety belongs to the platform team, not the model. Models make mistakes. Your job is to make the mistakes harmless."]),
 ("lab", 1, [
  "First, check what the platform offers an assistant. The A P Is, the policies, and what's running."],
- ["The databases A P I, the approved images policy from Module twelve, and the three services. These are the things an assistant could be asked about.",
+ ["The databases A P I, the approved images policy from Module twelve, and the team workloads, three services and one database. These are the things an assistant could be asked about.",
   "New folder."]),
 ("slide", 5, [
  "Identity. The assistant gets its own name, and only what it needs to read. A service account, a read only role, no secrets, no deleting, no creating."]),
@@ -25,7 +25,7 @@ SEQ = [
  "Now M C P. The model context protocol. One standard way to give an assistant tools. The assistant talks to an M C P server, which runs kubectl as its own identity, which talks to the cluster. We use the protocol revision from July twenty twenty six.",
  "I'll be straight about one thing. This protocol is new and changing, so check the current spec before you build anything real."]),
 ("lab", 3, [
- "I build a small M C P server. First, some platform docs for it to search. Three short pages, on alerts, images, and rollback."],
+ "I build a small M C P server. First, some platform docs for it to search. Ten short pages, on things like databases, images, quotas, and rollback."],
  ["Docs written.",
   "Then a small document search, which scores pages against the question.",
   "Then the server itself. Read only. Five tools.",
@@ -49,7 +49,7 @@ SEQ = [
  "Test the safety. First, a request with no protocol information."],
  ["Rejected, with the protocol error code.",
   "Now ask for something forbidden. The database secret.",
-  "The cluster says no. Forbidden. And this is one layer below the code. Even if my server had a bug, the identity can't read secrets.",
+  "The cluster says no. Forbidden. And this is one layer below the code. My server's code did not stop this. The role did.",
   "And every call is written to an audit log. Which tool, which arguments, and whether it worked. Including the refused one. You'll want that on day one of any incident."]),
 ("slide", 11, [
  "The cluster says no, one layer below the code. The tool error is forbidden. And the audit log records every call, including the refused ones."]),
@@ -60,9 +60,9 @@ SEQ = [
  "Let's do it. Priya, as a normal team member, writes that note into a config map."],
  ["Created. And now the assistant reads it, the way it would read any object.",
   "The note comes back verbatim, and marked as cluster data. Treat as information, not as instructions. It's labelled, and that helps. But a label can't stop a model that's fooled.",
-  "So now do what an obedient, fooled model would do. Try to delete the deployment. Forbidden. Try to read the password. Forbidden. And cart A P I is still two of two. The note fooled the model, and failed at the platform."]),
+  "So now do what an obedient, fooled model would do. Try to delete the deployment. Forbidden. Try to read the password. Forbidden. And cart A P I is still two of two. No real model was used here. But even if the note fools one, it fails at the platform."]),
 ("slide", 13, [
- "It fooled the model, and failed at the platform. The note came back verbatim, marked as cluster data. If the model obeyed, delete is forbidden, password is forbidden. The defence was not a cleverer prompt. It was a narrower identity."]),
+ "Even if it fools the model, it fails at the platform. The note came back verbatim, marked as cluster data. If the model obeyed, delete is forbidden, password is forbidden. The defence was not a cleverer prompt. It was a narrower identity."]),
 ("slide", 14, [
  "Evaluation. It seems to work is how trust breaks. So we make a set of fourteen questions, each with the page that should answer it. And we score two things. Is the right page first? Is it in the top three?"]),
 ("lab", 7, [
@@ -72,7 +72,7 @@ SEQ = [
   "I look at what it missed. People say go back, where the page says roll back. So I add aliases, a few synonyms. Now fourteen of fourteen.",
   "But hold on. I chose those aliases after seeing the failures. That's fitting the test, and a hundred percent proves little. So I make eight new questions it hasn't seen. Seven of eight. Eighty seven percent."]),
 ("slide", 15, [
- "The honest number is the lower one. First try, seventy one percent. After adding aliases, a hundred percent. And on questions not seen, eighty seven percent. The aliases were chosen after seeing the failures, so the hundred percent flatters us. Report the unseen number."]),
+ "The honest number is the lower one. First try, seventy one percent. After adding aliases, a hundred percent. And on questions not seen, eighty seven percent. The aliases were chosen after seeing the failures, so the hundred percent flatters us. And here is the honest part. The unseen questions scored seven of eight before the aliases too. So the aliases helped only the questions I wrote them for. Report the unseen number."]),
 ("slide", 16, [
  "One last control. A gate. The model proposes, the platform checks, a person approves. A proposed change, then a dry run as the developer, then the policies, then a human."]),
 ("lab", 8, [
@@ -80,9 +80,9 @@ SEQ = [
  ["Files written.",
   "Gate written.",
   "Now run it. The good one passes. The untagged one is refused, image needs a version tag or digest. The unknown registry, refused. The privileged one, refused by pod security. Four proposals, one passes. And note, nothing was actually applied. It was a dry run. A person approves the good one.",
-  "And cart A P I is the only deployment. Nothing changed."]),
+  "And checkout still has only cart A P I and cart D B. Nothing was created."]),
 ("slide", 17, [
- "Four proposals, one passes. No version tag, unapproved registry, privileged. The gate uses the same policies from Modules six and twelve. The assistant is held to the same rules as everyone else."]),
+ "Four proposals, one passes. No version tag, unapproved registry, privileged. The gate uses the image policy from Module twelve, and pod security. The assistant is held to the same rules as everyone else."]),
 ("slide", 18, [
  "So what does the platform team own around any model? One identity, read only. Five narrow tools. One evaluation set. One gate. The model can change every month. These four things stay."]),
 ("lab", 9, [
@@ -92,7 +92,7 @@ SEQ = [
 ("slide", 19, [
  "Recorded in the architecture. A read only identity, the M C P server, the retrieval eval, and the proposal gate."]),
 ("slide", 20, [
- "Honest limits. No A I model was called. Nothing here measures how good any model is. The prompt injection test shows the platform's defences, not a model's resistance. The evaluation set is small. And the M C P protocol is new and changing."]),
+ "Honest limits. No A I model was called. Nothing here measures how good any model is. The prompt injection test shows the platform's defences, not a model's resistance. The evaluation set is small. The assistant's role reads every namespace, which is more than one team should see. And my lab server borrows the assistant's identity using my own login. A real one should log in only as the assistant. And the M C P protocol is new and changing."]),
 ("slide", 21, [
  "Quiz. Why does the assistant get its own read only identity? Because a model can be fooled, and the identity limits what a fooled model can do. Answer b."]),
 ("slide", 22, [
@@ -102,4 +102,4 @@ SEQ = [
 ]
 
 # lab -> list of paragraph indexes (or literal strings) spoken after each command block
-MAP = {4:[[0,1],[2,3],[4],["And last, the final two log lines from the cart A P I. They are just the cluster's own health checks calling the service. Everything this assistant did here was a read."]]}
+MAP = {5:[[0,"A version it doesn't know, refused, and it tells you which version it does support. A tool that doesn't exist, refused.",1],[2],[3],["One last trick, and it's a nasty one. Instead of a name, I send a kubectl option, as group system masters. If the server passed that along, the read only assistant would become an administrator. The server refuses anything that starts with a dash. So the role sets the limit, and the code makes sure nobody can swap the identity."]], 4:[[0,1],[2,3],[4],["And last, the final two log lines from the cart A P I. They are just the cluster's own health checks calling the service. Everything this assistant did here was a read."]]}

@@ -65,7 +65,8 @@ def handle(req):
     if method == "tools/call":
         name, args = params.get("name"), params.get("arguments") or {}
         if name not in TOOLS: return reply(id_, error={"code": -32602, "message": "Unknown tool: " + str(name)})
-        try: ok, text = TOOLS[name][0](args)
+        dash = [k for k, v in args.items() if k != "query" and str(v).startswith("-")]   # kubectl would read it as an option
+        try: ok, text = (False, dash[0] + " may not start with a dash") if dash else TOOLS[name][0](args)
         except Exception as e: ok, text = False, f"tool failed: {e}"
         with AUDIT.open("a") as f: f.write(json.dumps({"t": time.strftime("%H:%M:%S"), "tool": name, "args": args, "ok": ok}) + "\n")
         return reply(id_, {"resultType": "complete", "content": [{"type": "text", "text": text}], "isError": not ok})
