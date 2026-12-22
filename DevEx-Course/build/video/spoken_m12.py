@@ -13,10 +13,10 @@ SEQ = [
  ["The database is ready, and so are the services. Checkout and payments both enforce restricted pod security.",
   "New folder."]),
 ("slide", 5, [
- "Five things Priya should not be able to do. Read secrets in her own namespace. Look at another team's pods. Make herself an administrator. Run a privileged container. And open a shell in the cluster's system namespace."]),
+ "Five things Priya should not be able to do. Read secrets in her own namespace. Look at another team's pods. Make herself an administrator. Run a privileged container. And open a shell in a running pod."]),
 ("lab", 2, [
  "Let's try. All five, as Priya."],
- ["Five refusals. One, read secrets, forbidden. Two, another team's pods, forbidden. Three, make herself an administrator, cluster role bindings, forbidden. Four, a privileged container, refused by pod security, restricted. And five, the system namespace, refused. Three layers did that. Roles, tenancy, and pod security."]),
+ ["Five refusals. One, read secrets, forbidden. Two, another team's pods, forbidden. Three, make herself an administrator, cluster role bindings, forbidden. Four, a privileged container, refused by pod security, restricted. And five, a shell in a running pod, refused. Three layers did that. Roles, tenancy, and pod security."]),
 ("slide", 6, [
  "Five refusals, from three layers. That feels good, and that's the danger. Now let's look for what we haven't tested."]),
 ("lab", 3, [
@@ -35,17 +35,18 @@ SEQ = [
 ("lab", 4, [
  "I change the composition. A small patch to the template. The old line that derives the password, and the new lines that keep an existing one, or make a random one."],
  ["That's the difference. The derived password line is gone, and the new logic keeps what exists, or generates a random value.",
-  "Apply it, and recreate the database, so it gets a random password.",
+  "Apply it, and create a new database, so it gets a random password.",
   "And now repeat Priya's computation against the new one. What she works out doesn't match the real password. The existing databases keep their old derived passwords, though. That's a limit I'll list at the end."]),
 ("slide", 10, [
  "Next, the supply chain. Images age. A scanner compares what's inside an image with known vulnerabilities. New ones appear in old software. The golden path base image shows one critical, thirteen high, and two medium findings with a fix. The database image, twenty eight high. Only findings that have a fix are counted."]),
 ("lab", 5, [
  "Let's scan the golden path base image. I save it to a file, and run a scanner called grype."],
- ["One critical, thirteen high, two medium, with a fix available.",
-  "Now turn the report into a decision. The packages with a critical or high fix. Zlib, busybox, libcrypto. Eight packages, each with the version that fixes it.",
+ ["First, get the scanner. It runs as a container, so there is nothing to install. I pull the two images, and make a short command called grype.",
+  "One critical, thirteen high, two medium, with a fix available.",
+  "Now turn the report into a decision. The packages with a critical or high fix. Zlib, busybox, libcrypto. Eight fixes across six packages, each with the version that fixes it.",
   "And a gate. Fail on high, exit code two. A gate turns findings into a pipeline that stops."]),
 ("slide", 11, [
- "A report becomes a decision. Eight packages with a critical or high fix. And a gate, with fail on high, exits with two. But, careful. Too strict and every build fails, so people bypass it. Too loose and it means nothing. Choose a threshold you'll actually enforce, and tighten over time."]),
+ "A report becomes a decision. Eight critical or high fixes, in six packages. And a gate, with fail on high, exits with two. But, careful. Too strict and every build fails, so people bypass it. Too loose and it means nothing. Choose a threshold you'll actually enforce, and tighten over time."]),
 ("slide", 12, [
  "Now policy as code. Only approved images, with a pinned version. Rule one, from our registry, or from the nginx repository, or postgres. Rule two, a version tag or digest, never latest. It applies to deployments and pods, in every namespace with a team label.",
  "A source says who built it. A pinned version says which build."]),
@@ -57,7 +58,7 @@ SEQ = [
 ("slide", 13, [
  "Four images, as Priya. Refused, refused, refused, accepted. With clear reasons. Test it from her side, not from the policy file."]),
 ("slide", 14, [
- "Now network. Inside a namespace, every pod can reach every pod. Module three's default deny keeps other teams out. But a compromised workload in the same team could reach the database.",
+ "Now network. Inside a namespace, every pod can reach every pod. Module three's default deny is meant to keep other teams out, if the network plugin enforces it. But a compromised workload in the same team could reach the database.",
  "So we write a network policy on cart D B. Allow only pods labelled cart A P I, on port five four three two."]),
 ("lab", 7, [
  "I start a probe pod, which isn't cart A P I, and try to reach the database."],
@@ -79,7 +80,7 @@ SEQ = [
 ("slide", 18, [
  "Honest limits. This is not a secret manager. Passwords still live in Kubernetes secrets, with no rotation. Existing databases keep their old derived passwords. The network policy isn't enforced here. And there are no image signature checks yet."]),
 ("slide", 19, [
- "Quiz. Priya can't read the database secret, yet she can work out its password. Why? Because the password was derived from public data. Answer c, not a bug in role based access."]),
+ "Quiz. Priya can't read the database secret, yet she can work out its password. Why? Because the password was computed from information she may read. That's answer b, not a bug in role based access."]),
 ("slide", 20, [
  "That's Module twelve. Five attacks, a real weakness found and fixed, an image policy, and an honest gap on network enforcement.",
  "In Module thirteen we run the platform as a product. Users, feedback, roadmap, and the numbers that tell you it works. See you there.",

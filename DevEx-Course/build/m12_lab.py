@@ -138,6 +138,12 @@ kubectl -n checkout get database""", {"max_lines": 6, "timeout": 200})],
        story="<b>Wednesday 11:30.</b> Marco changes the recipe, creates a new database, and tries Priya's trick again. It fails. He writes in the questionnaire: \"New databases: yes. Existing: scheduled migration.\"")
 
 # ------------------------------------------------------------------ 5
+SETUP = r'''docker pull -q quay.io/nginx/nginx-unprivileged:1.31.10-alpine
+docker pull -q postgres:18-alpine
+grype() {
+  docker run --rm -v "$PWD:/scan" -w /scan -v grype-cache:/cache -e GRYPE_DB_CACHE_DIR=/cache ghcr.io/anchore/grype:v0.122.1 "$@"
+}
+grype version | grep -E '^(Application|Version)' '''
 SCAN = r'''docker save quay.io/nginx/nginx-unprivileged:1.31.10-alpine -o app.tar
 docker save postgres:18-alpine -o db.tar
 grype docker-archive:app.tar --only-fixed -o json -q > app.json
@@ -152,7 +158,7 @@ PY'''
 L.step("Scan the images for known vulnerabilities",
        "Scan the golden path's base image and the database image, and count what has a fix.",
        ["Slides 10–11", "~6 min"],
-       [("Scan both", SCAN, {"max_lines": 12, "timeout": 420}),
+       [("Get the scanner", SETUP), ("Scan both", SCAN, {"max_lines": 12, "timeout": 420}),
         ("The serious ones in the base image", """python3 - <<'PY'
 import json
 seen = {}
@@ -168,7 +174,7 @@ PY""", {"max_lines": 12}),
 echo "exit code with --fail-on high: $?"
 grype docker-archive:app.tar --only-fixed --fail-on critical -q > /dev/null
 echo "exit code with --fail-on critical: $?" """, {"max_lines": 4})],
-       why=["<code>grype</code> compares what is <b>inside</b> an image with a database of known vulnerabilities. <code>--only-fixed</code> hides findings with no fix yet, because a team cannot act on those. What is left is <b>work someone can do today</b>: update the package.",
+       why=["<code>grype</code> compares what is <b>inside</b> an image with a database of known vulnerabilities. <code>--only-fixed</code> hides findings with no fix yet, because a team cannot act on those. What is left is <b>work someone can do today</b>: update the package. The last line of the table counts package and fix pairs: <b>8 fixes in 6 different packages</b>, because <code>libcrypto3</code> and <code>libssl3</code> each appear twice.",
             "The golden path's own base image has findings. That is normal: <b>images age</b>, and new vulnerabilities appear in old software every week. A one-time clean scan means little. The scan must run <b>every build</b>, and again on what is <b>already deployed</b>.",
             "The gate turns a report into a <b>decision</b>. The same image <b>fails</b> at both <code>high</code> and <code>critical</code> today. Which level to enforce is a choice the platform team has to make: too strict and every build fails and people bypass it, too loose and it is decoration. Starting at <code>critical</code> and tightening later is a common path.",
             "Where it belongs: in the <b>pipeline from Module 7</b>, next to the SBOM step. The platform owns the <b>base image</b>, so one update fixes every service built from it. That is the strongest reason for a golden path to <b>own its base image</b>."],
@@ -231,7 +237,7 @@ kubectl -n checkout get database""", {"max_lines": 6, "timeout": 150})],
             "Two checks, on purpose. A <b>trusted source</b> says who built it. A <b>pinned version</b> says <i>which</i> build: <code>:latest</code> means the same Deployment can run different software tomorrow, and a scan done today says nothing about it.",
             "The binding applies it to every namespace <b>with a <code>team</code> label</b>, so system namespaces are not touched. It applies to <b>everyone</b>, platform tools included: the last block restarts <code>cart-db</code>, whose image is <code>postgres:18-alpine</code>, and it still starts.",
             "Why check Deployments <i>and</i> Pods? Refusing only the Pod would let <code>kubectl apply</code> succeed and the problem appear <b>later, in a ReplicaSet's events</b>, which developers rarely read. Refusing the Deployment gives the error <b>at the moment of the mistake</b>.",
-            "<b>Honest note:</b> an allow-list of prefixes is simple, not complete. <code>quay.io/nginx/</code> is trusted because the platform decided so. A real setup also verifies <b>signatures</b>, which is a separate tool."],
+            "<b>Honest note:</b> an allow-list of prefixes is simple, not complete. This rule reads the normal containers only; it does not check <b>init containers</b>. <code>quay.io/nginx/</code> is trusted because the platform decided so. A real setup also verifies <b>signatures</b>, which is a separate tool."],
        check="The two untrusted images and the untagged one are <b>refused with a reason</b>, the pinned approved image is accepted, and <code>cart-db</code> restarts normally.",
        story="<b>Wednesday 16:00.</b> Question 8: \"What stops someone running an unapproved image?\" Until today, nothing did. Marco writes a rule and tests it with the person it is meant to stop.")
 
@@ -259,7 +265,7 @@ L.step("Limit who can talk to the database, and test it",
         ("Write and apply the policy", NETPOL + "\nkubectl apply -f cart-db-network.yaml\nsleep 8", {"max_lines": 6}),
         ("After the policy", PROBE, {"max_lines": 4}),
         ("Take the policy and the probe out again", "kubectl delete -f cart-db-network.yaml | sed 's/ \"/ /; s/\" deleted.*/ deleted/'\nkubectl -n checkout delete pod probe --wait=false | sed 's/ \"/ /; s/\" deleted.*/ deleted/'", {"max_lines": 4})],
-       why=["Module 3's default-deny keeps <b>other teams</b> out of <code>checkout</code>. Inside the namespace, <b>every pod can still reach every other pod</b>: any workload the team runs, including a compromised one, can open a connection to the database. A <b>NetworkPolicy</b> on <code>cart-db</code> says: <b>only</b> pods labelled <code>app: cart-api</code>, and only on the database port.",
+       why=["Module 3's default-deny is meant to keep <b>other teams</b> out of <code>checkout</code>, on clusters whose network plugin enforces it. Inside the namespace, <b>every pod can still reach every other pod</b>: any workload the team runs, including a compromised one, can open a connection to the database. A <b>NetworkPolicy</b> on <code>cart-db</code> says: <b>only</b> pods labelled <code>app: cart-api</code>, and only on the database port.",
             "A policy is <b>only a request</b>: it is carried out by the cluster's <b>network plugin</b>, not by the API server. If the plugin does not enforce policies, the API server accepts the object and <b>nothing changes</b>.",
             "<b>This is why the lab tests it.</b> The same probe runs before and after, from a pod that is <b>not</b> the cart service. On a cluster whose network plugin enforces policies, the second probe prints <code>BLOCKED</code> while <code>cart-api</code> still prints <code>REACHED</code>.",
             "<b>Accepted is not enforced</b>, the same lesson as Modules 3 and 10, now for networking. A policy that was never tested is a document, not a control.",
