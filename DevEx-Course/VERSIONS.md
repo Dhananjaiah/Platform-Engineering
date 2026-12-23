@@ -129,7 +129,8 @@ Every lab installs exactly these. The build aborts if the tools on the machine d
 - **Not claimed:** nothing about how long real onboarding takes. The platform is a teaching platform (see the open items in the last lab step).
 
 ## Sources read for Module 16 (checked 2026-12-06)
-- **Versions:** no new packages. Python 3 with BeautifulSoup (already used by the slide builders) and `kubectl`.
+- **Versions:** no new packages. Python 3 standard library only, and `kubectl`.
 - **Read vs measured:** no documentation was read. The evidence checks, the numbers pulled from the lab pages and the cluster record were all **measured** on the live run.
+- **Corrected 2026-12-23:** the portfolio quoted the tuned 10 of 14 score as the unseen one (it is 7 of 8), and it presented the course's recorded numbers as the student's own. Each line now says `course example` or `my own run`. The Python steps were re-run; the cluster steps were not.
 - **Sample data:** the self-assessment levels are the author's and the role targets are a teaching framework, not an industry standard.
 - **Not claimed:** nothing about salaries, hiring demand, job titles or certifications. Those change and differ by market.

@@ -14,7 +14,7 @@ SEQ = [
  ["Every plane built, except messaging, which I marked later. The approved images policy. The databases A P I. And three teams exist.",
   "I make the lab folder, and start a clock. Everything from here is timed."]),
 ("slide", 5, [
- "Ready has to be testable. Fourteen yes or no checks. About the team's space. Namespace, pod security, quota, limits, network rule, role binding. About what it can't do. Read secrets, reach neighbours, weaken its own guardrails. And about what it built. A workload, defaults, an image rule, a database, a random password.",
+ "Ready has to be testable. Fourteen yes or no checks. About the team's space. Namespace, pod security, quota, limits, network rule, role binding. About what it can't do. Read secrets, reach neighbours, weaken its own guardrails. About what the platform refuses. An unapproved image. And about what the team built. A workload, defaults, a database, a random password.",
  "One sentence each. A person or a pipeline can run it. And developer questions are asked as a developer."]),
 ("lab", 2, [
  "Write the review. A shell script, using only kubectl and a little Python. I'll let it type, and then run it on a team that doesn't exist yet."],
@@ -41,7 +41,7 @@ SEQ = [
   "Welcome to nginx. A real answer from a real service. Now the review.",
   "Twelve of fourteen. The two that fail are about the database. And the first service was ready after seven seconds."]),
 ("slide", 10, [
- "The golden path version, and a real answer. Non root, limits, probe, pinned image, two replicas. Twelve of fourteen now pass. Ready is a moving target, and the review tracks it."]),
+ "The golden path version, and a real answer. Non root, limits, probe, pinned image, two replicas. Twelve of fourteen now pass. And ready is not the same as answering. So we asked it for a page, and got one."]),
 ("slide", 11, [
  "Data. Seven lines of YAML. The platform makes the database, the service and the credentials. And the password is random. That's the last check. This is the Module twelve fix, in use."]),
 ("lab", 5, [
@@ -50,7 +50,7 @@ SEQ = [
   "Now the review. Every check, one by one. Namespace, pod security, quota, limits, network, role binding, and on down to the database and the random password.",
   "And the final number. All fourteen checks green after fifteen seconds."]),
 ("slide", 12, [
- "Fourteen of fourteen, with nobody's help. Onboarded after two seconds. First service ready after seven. All fourteen checks green after fifteen. Machine time only. A person writing the YAML takes longer. But nobody on the platform team did anything for this team."]),
+ "Fourteen of fourteen, after one onboarding command. Onboarded after two seconds. First service ready after seven. All fourteen checks green after fifteen. Machine time only. A person writing the YAML takes longer. But after that one command, the team asked nobody for anything."]),
 ("slide", 13, [
  "But does the review notice when something breaks? An administrator deletes the wrong quota. A developer tries to delete the network rule. And the repair is the same onboarding command."]),
 ("lab", 6, [
@@ -64,7 +64,7 @@ SEQ = [
  "Last, write up the journey. First, the timeline."],
  ["Three milestones, in seconds.",
   "Now record it in the cluster, next to the architecture record, and print the coverage.",
-  "And the open list, what is still open. The network policy accepted but not enforced. Old databases keep derived passwords. No secret manager, single sign on, or image signature checks. Synthetic monitoring and survey data. And messaging, still marked later.",
+  "And the open list, what is still open. The network policy accepted but not enforced. Old databases keep derived passwords. No secret manager, single sign on, or image signature checks. Synthetic traffic and survey data. And messaging, still marked later.",
   "Finally, remove the demo team."]),
 ("slide", 15, [
  "A good capstone lists its gaps. Network policy accepted but not enforced. Old databases with derived passwords. No secret manager, no single sign on, no image signature checks. Synthetic data. Messaging later. These are what earlier modules said they could not do. A platform that hides its gaps can't plan to close them."]),
@@ -75,6 +75,6 @@ SEQ = [
 ("slide", 18, [
  "Quiz. Why must a readiness review fail before it passes? Because a test never seen to fail has not been shown to test anything. Answer b."]),
 ("slide", 19, [
- "That's the capstone. A new team, onboarded and reviewed, in fifteen seconds of machine time, with nobody's help.",
+ "That's the capstone. A new team, onboarded and reviewed, in fifteen seconds of machine time, after one command from the platform team.",
  "In Module sixteen, the last one, we turn all of this into evidence you can show. Career and next steps. See you there."]),
 ]

@@ -137,7 +137,7 @@ kubectl -n loyalty wait database/points-db --for=condition=Ready --timeout=180s"
         ("Note the time", 'echo "all 14 checks green after $(( $(date +%s) - $(cat .t0) )) s" | tee -a timeline.txt', {"max_lines": 2})],
        why=["Seven lines of YAML, as in Module 4. The platform makes the database, the service and the credentials, and <b>the password is random</b> because Module 12 changed the recipe. The last check proves it: it recomputes what the old method would have produced and confirms it does <b>not</b> match.",
             "<b>All fourteen checks pass.</b> Loyalty has gone from nothing to a reviewed, running service with a database, using only <b>four commands</b> and the platform's own APIs.",
-            "Nobody on the platform team did anything for Loyalty after writing the review. That is what <b>self-service</b> means: not that it is easy, but that <b>nobody has to be asked</b>."],
+            "The platform team ran one onboarding command. After that, nobody on it did anything for Loyalty. That is what <b>self-service</b> means: not that it is easy, but that <b>nobody has to be asked</b>."],
        check="The database becomes Ready and the review ends with <code>14 of 14 checks pass</code>.",
        story="<b>Monday 11:30.</b> Sam asks for a database. Seconds later it is ready, and the review that failed at 09:20 now passes in full.")
 
@@ -169,7 +169,7 @@ Open items found across the course
 - Network policy was accepted but not enforced in the build cluster (Modules 3, 12)
 - Existing databases keep their old derived passwords (Module 12)
 - No secret manager, no single sign-on, no image signature checks (Modules 5, 12)
-- Monitoring, traffic and survey data were synthetic (Modules 11, 13)
+- Traffic and survey data were synthetic (Modules 11, 13)
 - Messaging is marked later in the inventory (Module 3)
 EOF
 cat open-items.md""", {"max_lines": 8}),
