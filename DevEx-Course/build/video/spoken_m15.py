@@ -78,3 +78,4 @@ SEQ = [
  "That's the capstone. A new team, onboarded and reviewed, in fifteen seconds of machine time, after one command from the platform team.",
  "In Module sixteen, the last one, we turn all of this into evidence you can show. Career and next steps. See you there."]),
 ]
+MAP = {4:[[0,1],[2],[3],[4]]}

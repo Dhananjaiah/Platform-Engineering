@@ -6,6 +6,7 @@ MODN = int(sys.argv[1]); MODDIR = sys.argv[2]; LABDIR = sys.argv[3]; WORKDIR = p
 _SM = importlib.import_module(f"spoken_m{MODN:02d}")
 SEQ = _SM.SEQ
 MAP = getattr(_SM, "MAP", {})   # optional: {lab: [[paragraph indexes for block 1], [for block 2], ...]}
+from captions import srt as captions_srt
 from piper import PiperVoice, SynthesisConfig
 M = pathlib.Path("/home/user/platform-engineering/DevEx-Course") / MODDIR
 O = WORKDIR / "v"; O.mkdir(parents=True, exist_ok=True)
@@ -51,7 +52,7 @@ CSS = """<style>body{margin:0;background:#0b0f14;font-family:'DejaVu Sans Mono',
 .bar{height:46px;background:#161b22;display:flex;align-items:center;padding:0 18px;gap:10px;color:#8b949e;font-size:20px;flex:none}
 .dot{width:14px;height:14px;border-radius:50%}
 .body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 30px;overflow:hidden}
-pre{margin:0;font-size:24px;line-height:1.38;color:#c9d1d9;white-space:pre;overflow:hidden}
+pre{margin:0;font-size:24px;line-height:1.38;color:#c9d1d9;white-space:pre-wrap;overflow-wrap:anywhere;flex:none}
 .p{color:#7ee787}.d{color:#58a6ff}.c{color:#ffa657}</style>"""
 PROMPT = "<span class='p'>priya@fastbite</span>:<span class='d'>~/" + LABDIR + "</span>$ "
 def term_html(buffer_lines, title=None):
@@ -173,7 +174,7 @@ for pl in plans:
 def ts(x, vtt=False):
     h, r = divmod(x, 3600); m, s = divmod(r, 60)
     return f"{int(h):02d}:{int(m):02d}:{s:06.3f}".replace(".", "." if vtt else ",")
-(O / "captions.srt").write_text("\n".join(f"{i}\n{ts(a)} --> {ts(b)}\n{re.sub(r'(.{1,70})(\\s+|$)', r'\\1\\n', c).strip()}\n" for i, (a, b, c) in enumerate(captions, 1)))
+(O / "captions.srt").write_text(captions_srt(captions))
 (O / "chapters.txt").write_text("\n".join(f"{int(a//60):02d}:{int(a%60):02d}  {n}" for a, n in chapters))
 json.dump(script_rows, open(O / "script_rows.json", "w"))
 sh("ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(O / "list.txt"), "-c", "copy", str(O / "joined.mp4"))

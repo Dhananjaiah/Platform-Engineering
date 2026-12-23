@@ -1,303 +1,1054 @@
 1
-00:00:00,000 --> 00:00:10,240
-Welcome to Module three. So far we've built a cluster, deployed on it, and measured it. Now we step bac\1\n
+00:00:00,000 --> 00:00:01,446
+Welcome to Module three.
 
 2
-00:00:10,790 --> 00:00:27,148
-First, two plain words. Architecture just means how the pieces fit together and who is responsible for each one. And multi team tenancy means several teams share one cluster without getting in each other's way. T\1\n
+00:00:01,446 --> 00:00:05,180
+So far we've built a cluster, deployed on
+it, and measured it.
 
 3
-00:00:27,698 --> 00:00:40,516
-We'll cover the five planes of a platform, the thinnest viable platform, and then the part I love, multi team tenancy that you can actually test. And I'll w\1\n
+00:00:05,180 --> 00:00:08,794
+Now we step back and ask, what is this
+thing we're building?
 
 4
-00:00:41,566 --> 00:00:50,819
-Thursday morning. A new team, checkout, joins Fastbite. Their lead \1\n
+00:00:08,794 --> 00:00:10,240
+What's its architecture?
 
 5
-00:00:51,369 --> 00:01:05,568
-The old process takes three days and four people. Marco opens a terminal instead. By lunch, checkout has a safe environment, and so do the two teams that already existed. And\1\n
+00:00:10,790 --> 00:00:12,148
+First, two plain words.
 
 6
-00:01:06,118 --> 00:01:11,493
-Hold on to that. The \1\n
+00:00:12,148 --> 00:00:14,629
+Architecture just means how the pieces fit
 
 7
-00:01:12,543 --> 00:01:30,492
-Here's the plan. We'll define a platform and map its capabilities onto five planes. We'll choose the thinnest viable platform, using the evidence from Module two. We'll build team onboarding as code, wit\1\n
+00:00:14,629 --> 00:00:17,286
+together and who is responsible for each
+one.
 
 8
-00:01:31,042 --> 00:01:38,810
-Then we test every guardrail, and fix what fails. An\1\n
+00:00:17,286 --> 00:00:20,121
+And multi team tenancy means several teams
+share
 
 9
-00:01:39,860 --> 00:01:50,192
-What is a platform? I like the C N C F definition. An integrated collection of capabilities,\1\n
+00:00:20,121 --> 00:00:22,955
+one cluster without getting in each
+other's way.
 
 10
-00:01:50,742 --> 00:02:01,946
-Notice the words. Capabilities, and needs of the users. It's a cross cutting layer that gives a consistent way to get \1\n
+00:00:22,955 --> 00:00:27,148
+Think of an apartment building. Shared
+plumbing, separate locked doors.
 
 11
-00:02:02,496 --> 00:02:11,865
-And it's not always built by you. The guidance says the thinnest reasonable layer that provides consistency. R\1\n
+00:00:27,698 --> 00:00:31,818
+We'll cover the five planes of a platform,
+the thinnest viable platform,
 
 12
-00:02:12,915 --> 00:02:21,437
-To draw the map, people use five planes. Developer control. Int\1\n
+00:00:31,818 --> 00:00:35,938
+and then the part I love, multi team
+tenancy that you can actually test.
 
 13
-00:02:21,987 --> 00:02:28,245
-A plane is a way of drawing the m\1\n
+00:00:35,938 --> 00:00:40,516
+And I'll warn you now, we'll find real
+flaws in our own work. That's on purpose.
 
 14
-00:02:28,795 --> 00:02:43,180
-One honest note. This five plane model comes from platform vendors and community groups, like Humanitec and platformengineering dot org. It's widely used, but it's a convention, not\1\n
+00:00:41,566 --> 00:00:47,145
+Thursday morning. A new team, checkout,
+joins Fastbite. Their lead files a ticket.
 
 15
-00:02:44,230 --> 00:02:55,619
-Here's what lives where. Developer control has the portal, the C L I and A P I, templa\1\n
+00:00:47,145 --> 00:00:50,819
+They need a namespace, a quota, access,
+network rules.
 
 16
-00:02:56,169 --> 00:03:17,485
-Integration and delivery has C I, the registry, and C D or GitOps. Modules seven and eight. Resource has clusters, tenancy, databases and networking. Modules one, three and four. Monitoring is module eleven. An\1\n
+00:00:51,369 --> 00:00:56,141
+The old process takes three days and four
+people. Marco opens a terminal instead.
 
 17
-00:03:18,035 --> 00:03:20,984
-\1\n
+00:00:56,141 --> 00:00:58,616
+By lunch, checkout has a safe environment,
 
 18
-00:03:22,034 --> 00:03:46,484
-If you want a more detailed list, the C N C F platforms white paper names thirteen capability domains. Web portals, A P Is and C L Is, golden path templates, build and test automation, delivery automation, development environments, observability, infrastructure services, data services,\1\n
+00:00:58,616 --> 00:01:01,267
+and so do the two teams that already
+existed.
 
 19
-00:03:47,034 --> 00:03:51,423
-And a note to check th\1\n
+00:01:01,267 --> 00:01:05,568
+And by three in the afternoon, Marco has
+found two flaws in his own work.
 
 20
-00:03:52,473 --> 00:03:58,081
-Let's start. First I check what\1\n
+00:01:06,118 --> 00:01:10,359
+Hold on to that. The interesting part of
+this module isn't the success.
 
 21
-00:04:03,569 --> 00:04:12,300
-Good. The baseline from Module one is there, and the scorecard from Module\1\n
+00:01:10,359 --> 00:01:11,493
+It's the two flaws.
 
 22
-00:04:16,351 --> 00:04:17,396
-\1\n
+00:01:12,543 --> 00:01:18,061
+Here's the plan. We'll define a platform
+and map its capabilities onto five planes.
 
 23
-00:04:18,596 --> 00:04:31,448
-Now I write the capability inventory. A simple CSV. Every capability a platform might offer, which C N C F doma\1\n
+00:01:18,061 --> 00:01:23,246
+We'll choose the thinnest viable platform,
+using the evidence from Module two.
 
 24
-00:04:36,328 --> 00:04:42,377
-Fifteen lines, one h\1\n
+00:01:23,246 --> 00:01:26,903
+We'll build team onboarding as code, with
+pod security,
 
 25
-00:04:49,777 --> 00:04:52,970
-\1\n
+00:01:26,903 --> 00:01:30,492
+quota, defaults, role based access and
+network policy.
 
 26
-00:04:54,170 --> 00:04:59,812
-That's the inventory. Loo\1\n
+00:01:31,042 --> 00:01:34,268
+Then we test every guardrail, and fix what
+fails.
 
 27
-00:05:00,362 --> 00:05:11,287
-Developer control, one of four. Resource, one of four. Security, one of two. Everything else \1\n
+00:01:34,268 --> 00:01:38,810
+And we finish with a self assessment
+against the CNCF maturity model.
 
 28
-00:05:11,837 --> 00:05:18,908
-And look at messaging. I marked it later, deliber\1\n
+00:01:39,860 --> 00:01:42,953
+What is a platform? I like the CNCF
+definition.
 
 29
-00:05:19,958 --> 00:05:32,880
-This is the principle that matters most in this module. The thinnest viable platform. The phrase is from Team Topologies, by Skelton and\1\n
+00:01:42,953 --> 00:01:46,441
+An integrated collection of capabilities,
+defined and
 
 30
-00:05:33,430 --> 00:05:42,323
-You're still on a platform. You just don't make it thicker than necessary. And the authors say a thinn\1\n
+00:01:46,441 --> 00:01:50,192
+presented according to the needs of the
+platform's users.
 
 31
-00:05:42,873 --> 00:05:46,879
-\1\n
+00:01:50,742 --> 00:01:54,091
+Notice the words. Capabilities, and needs
+of the users.
 
 32
-00:05:47,929 --> 00:05:53,745
-Remember the survey from Module two? I'\1\n
+00:01:54,091 --> 00:01:57,806
+It's a cross cutting layer that gives a
+consistent way to get
 
 33
-00:06:00,285 --> 00:06:07,855
-A simple lookup. Deploy YAML maps to golden pa\1\n
+00:01:57,806 --> 00:02:01,946
+typical capabilities, through portals,
+templates, self service APIs.
 
 34
-00:06:14,235 --> 00:06:19,157
-Now a script j\1\n
+00:02:02,496 --> 00:02:04,233
+And it's not always built by you.
 
 35
-00:06:20,357 --> 00:06:31,584
-And there's the answer. Deploy YAML, the top pain, is already built. That's the golden path from Module one. The nex\1\n
+00:02:04,233 --> 00:02:08,128
+The guidance says the thinnest reasonable
+layer that provides consistency.
 
 36
-00:06:32,134 --> 00:06:41,678
-Now the course order is portal first. Why? Because later modules attach to the portal. A real team makes\1\n
+00:02:08,128 --> 00:02:11,865
+Remember that phrase, thinnest reasonable
+layer. We'll come back to it.
 
 37
-00:06:42,728 --> 00:06:50,797
-We record the decision as an A D R. An architecture d\1\n
+00:02:12,915 --> 00:02:16,724
+To draw the map, people use five planes.
+Developer control.
 
 38
-00:06:56,957 --> 00:07:11,492
-I've pulled the top friction straight from the cluster, so the record cites the evidence. Status accepted, today's date, and the reasoning. Six months from now, when someone asks why w\1\n
+00:02:16,724 --> 00:02:21,437
+Integration and delivery. Resource.
+Monitoring and logging. And security.
 
 39
-00:07:12,692 --> 00:07:17,673
-\1\n
+00:02:21,987 --> 00:02:24,196
+A plane is a way of drawing the map.
 
 40
-00:07:18,223 --> 00:07:35,011
-Preventing harm. Pod security at restricted. Network policy with default deny. And role based access, each team gets its own namespace only. Preventing waste. A resource quota, a hard ceiling pe\1\n
+00:02:24,196 --> 00:02:28,245
+Where does each capability live, and what
+has to be wired to what?
 
 41
-00:07:35,561 --> 00:07:45,430
-And here's the definition I want you to keep. A guardrail is automatic and preventive. It acts at a\1\n
+00:02:28,795 --> 00:02:29,727
+One honest note.
 
 42
-00:07:46,480 --> 00:07:55,164
-And we make it one command. Onboard team, checkout. One templa\1\n
+00:02:29,727 --> 00:02:33,396
+This five plane model comes from platform
+vendors and community
 
 43
-00:07:55,714 --> 00:08:06,198
-The same command retrofits teams that already exist. Platforms improve what exists, not only\1\n
+00:02:33,396 --> 00:02:36,599
+groups, like Humanitec and
+platformengineering dot org.
 
 44
-00:08:07,248 --> 00:08:19,519
-Let's build it. The template is about fifty lines, with the team name as a variable. I won't read it, but watch the five kinds o\1\n
+00:02:36,599 --> 00:02:39,860
+It's widely used, but it's a convention,
+not a standard.
 
 45
-00:08:24,559 --> 00:08:28,112
-\1\n
+00:02:39,860 --> 00:02:43,180
+Don't let anyone tell you it's an official
+specification.
 
 46
-00:08:33,809 --> 00:08:49,459
-Now I run it for three teams, checkout, payments, catalog. Look at each. The namespace, the quota, the defaults, the network policy, and the role binding. Five objects eac\1\n
+00:02:44,230 --> 00:02:46,052
+Here's what lives where.
 
 47
-00:08:50,659 --> 00:08:55,628
-Now the checkout \1\n
+00:02:46,052 --> 00:02:52,278
+Developer control has the portal, the CLI
+and API, templates and dev environments.
 
 48
-00:09:03,848 --> 00:09:23,075
-It works. The golden path script landed inside the new namespace, and the quota shows what the team has used so far. There's a warning about a missing annotation, because the namespace was created earlier with a different tool, and the server side apply adopted it. I\1\n
+00:02:52,278 --> 00:02:55,619
+That's modules one, five, six, nine and
+ten.
 
 49
-00:09:24,275 --> 00:09:34,747
-Now we test the guardrails, because a guardrail you haven't tested is a hope. First, the quota. I'll ask for eig\1\n
+00:02:56,169 --> 00:03:01,148
+Integration and delivery has CI, the
+registry, and CD or GitOps.
 
 50
-00:09:40,187 --> 00:09:52,935
-Five of eight ready. And the events tell us exactly why. Exceeded quota, checkout quota, requested limits C P U two hundred\1\n
+00:03:01,148 --> 00:03:03,015
+Modules seven and eight.
 
 51
-00:09:58,595 --> 00:10:14,779
-Second test. A sloppy pod, with no resource settings at all. And look, it was created, and the limit range gave it defaults. Fifty millicores and sixty four megabytes requested, two h\1\n
+00:03:03,015 --> 00:03:07,449
+Resource has clusters, tenancy, databases
+and networking.
 
 52
-00:10:15,979 --> 00:10:24,628
-So on the slide, the quota says no, precisely. Eight rep\1\n
+00:03:07,449 --> 00:03:11,884
+Modules one, three and four. Monitoring is
+module eleven.
 
 53
-00:10:25,178 --> 00:10:36,568
-And a surprise that caught me. Terminating pods still count against the quota until they're gone. So if you scale down and immediately s\1\n
+00:03:11,884 --> 00:03:17,485
+And security, identity, secrets and
+policy, is modules three and twelve.
 
 54
-00:10:37,618 --> 00:10:44,549
-Now access control. I act as Priya, i\1\n
+00:03:18,035 --> 00:03:20,984
+So this table is also a map of the course.
 
 55
-00:10:49,989 --> 00:11:14,416
-Read it top to bottom. Create deployments in checkout, yes. In payments, no. List nodes, no. Create role bindings, no. All good so far. Delete resource quotas, no. Good. But look at the line above it. Delete network policies in checkout. Yes. Priya can delete her own team's network policy. That's the thing that bothered Marco at thre\1\n
+00:03:22,034 --> 00:03:25,730
+If you want a more detailed list, the CNCF
+platforms
 
 56
-00:11:15,616 --> 00:11:19,703
-\1\n
+00:03:25,730 --> 00:03:28,999
+white paper names thirteen capability
+domains.
 
 57
-00:11:20,253 --> 00:11:33,709
-I gave developers the built in edit role. It lets them create deployments in their own namespace, good. Not in others, good. Can't create role bindings, good. \1\n
+00:03:28,999 --> 00:03:33,619
+Web portals, APIs and CLIs, golden path
+templates, build and test
 
 58
-00:11:34,259 --> 00:11:44,499
-The team could remove its own guardrail. Role based access says what you may do, not what you should be able to undo. The fi\1\n
+00:03:33,619 --> 00:03:37,742
+automation, delivery automation,
+development environments,
 
 59
-00:11:45,549 --> 00:11:52,666
-So I write a purpose built cluster role,\1\n
+00:03:37,742 --> 00:03:42,362
+observability, infrastructure services,
+data services, messaging,
 
 60
-00:11:57,786 --> 00:12:12,054
-And the test again. Create deployments in checkout, yes. Delete network policies, now no. Create deployments in payments, no. The gap is closed. Notice how I tested it.\1\n
+00:03:42,362 --> 00:03:46,484
+identity and secrets, security services,
+artifact storage.
 
 61
-00:12:13,254 --> 00:12:25,410
-Second flaw. Is the network policy actually enforced? I applied default deny. So traffic from another namespace into checkout should \1\n
+00:03:47,034 --> 00:03:50,073
+And a note to check the date on that paper
+before you quote it.
 
 62
-00:12:30,210 --> 00:12:33,240
-\1\n
+00:03:50,073 --> 00:03:51,423
+These documents get revised.
 
 63
-00:12:40,640 --> 00:12:49,882
-Same namespace, allowed, as expected. Now the other namespace. Allowed. T\1\n
+00:03:52,473 --> 00:03:58,081
+Let's start. First I check what the
+earlier modules left behind, and I make a
+folder for this module.
 
 64
-00:12:51,082 --> 00:12:58,129
-That's the second flaw, and it's the most importa\1\n
+00:04:03,569 --> 00:04:08,392
+Good. The baseline from Module one is
+there, and the scorecard from Module two.
 
 65
-00:12:58,679 --> 00:13:13,447
-The A P I server accepts a network policy whatever network plugin you run. Enforcement is the plugin's job. On the cluster where this was captured, the request went straight through. \1\n
+00:04:08,392 --> 00:04:12,300
+Two lab folders. And now I'm in the new
+architecture lab folder.
 
 66
-00:13:13,997 --> 00:13:21,741
-Your result may differ, and that's fine. Not checking is the un\1\n
+00:04:16,351 --> 00:04:17,396
+That's the new folder.
 
 67
-00:13:22,791 --> 00:13:32,624
-Last step. Ask the cluster what the platform is. Because every object we created carries a p\1\n
+00:04:18,596 --> 00:04:22,320
+Now I write the capability inventory. A
+simple CSV.
 
 68
-00:13:40,284 --> 00:13:50,072
-Resource plane objects, and security plane objects, found by lab\1\n
+00:04:22,320 --> 00:04:26,775
+Every capability a platform might offer,
+which CNCF domain it
 
 69
-00:13:56,132 --> 00:14:11,573
-Then I flip tenancy to built, run the coverage again, and the resource plane goes from one of four to two of four. And I record all of it in a config map, including the measured fact that netwo\1\n
+00:04:26,775 --> 00:04:31,448
+belongs to, which plane, which module
+builds it, and its status.
 
 70
-00:14:12,773 --> 00:14:25,207
-So that's queryable architecture. Tenancy flips to built. Capabilities built goes from three to four of fourteen. And net pol enforced f\1\n
+00:04:36,328 --> 00:04:39,863
+Fifteen lines, one header and fourteen
+capabilities.
 
 71
-00:14:26,257 --> 00:14:42,511
-One more tool. The C N C F platform engineering maturity model. Four levels, provisional, operational, scalable, optimizing. And five aspects, investment, adopti\1\n
+00:04:39,863 --> 00:04:42,377
+Each one is built, planned, or later.
 
 72
-00:14:43,061 --> 00:14:48,413
-Use it to be honest about where \1\n
+00:04:49,777 --> 00:04:52,970
+And a tiny script that counts coverage per
+plane. Let's see it.
 
 73
-00:14:49,463 --> 00:14:55,257
-Quiz. The five plane mod\1\n
+00:04:54,170 --> 00:04:56,691
+That's the inventory. Look at it honestly.
 
 74
-00:14:55,807 --> 00:15:04,270
-A deny all network policy was applied, yet traffic still flowed. Most\1\n
+00:04:56,691 --> 00:04:59,812
+Three of fourteen capabilities are built
+on day one.
 
 75
-00:15:05,320 --> 00:15:13,529
-That's Module three. We designed the architecture, built team onboarding as \1\n
+00:05:00,362 --> 00:05:05,520
+Developer control, one of four. Resource,
+one of four. Security, one of two.
 
 76
-00:15:14,079 --> 00:15:22,589
-In Module four we add the data capability. Databases and cloud re\1\n
+00:05:05,520 --> 00:05:07,148
+Everything else is zero.
+
+77
+00:05:07,148 --> 00:05:11,287
+Only golden paths, compute and policy
+exist, from Module one.
+
+78
+00:05:11,837 --> 00:05:15,133
+And look at messaging. I marked it later,
+deliberately.
+
+79
+00:05:15,133 --> 00:05:18,908
+A platform that offers everything is a
+platform nobody can run.
+
+80
+00:05:19,958 --> 00:05:25,342
+This is the principle that matters most in
+this module. The thinnest viable platform.
+
+81
+00:05:25,342 --> 00:05:28,889
+The phrase is from Team Topologies, by
+Skelton and Pais.
+
+82
+00:05:28,889 --> 00:05:32,880
+Provide just enough capability, without
+unnecessary complexity.
+
+83
+00:05:33,430 --> 00:05:37,301
+You're still on a platform. You just don't
+make it thicker than necessary.
+
+84
+00:05:37,301 --> 00:05:39,707
+And the authors say a thinnest viable
+platform
+
+85
+00:05:39,707 --> 00:05:42,323
+could be just a wiki page, if that's all
+you need.
+
+86
+00:05:42,873 --> 00:05:46,879
+So how do you decide what to build next?
+You let the evidence choose.
+
+87
+00:05:47,929 --> 00:05:49,867
+Remember the survey from Module two?
+
+88
+00:05:49,867 --> 00:05:53,745
+I'm going to map each friction area to the
+capability that would fix it.
+
+89
+00:06:00,285 --> 00:06:03,605
+A simple lookup. Deploy YAML maps to
+golden paths.
+
+90
+00:06:03,605 --> 00:06:07,855
+Finding docs maps to the portal. CI wait
+maps to build and test.
+
+91
+00:06:14,235 --> 00:06:15,836
+Now a script joins the two.
+
+92
+00:06:15,836 --> 00:06:19,157
+Highest pain first, and whether the
+capability is built.
+
+93
+00:06:20,357 --> 00:06:24,506
+And there's the answer. Deploy YAML, the
+top pain, is already built.
+
+94
+00:06:24,506 --> 00:06:26,886
+That's the golden path from Module one.
+
+95
+00:06:26,886 --> 00:06:31,584
+The next by data is build automation, then
+dev environments, then the portal.
+
+96
+00:06:32,134 --> 00:06:34,478
+Now the course order is portal first. Why?
+
+97
+00:06:34,478 --> 00:06:36,878
+Because later modules attach to the
+portal.
+
+98
+00:06:36,878 --> 00:06:39,836
+A real team makes that trade off, and
+writes it down.
+
+99
+00:06:39,836 --> 00:06:41,678
+Which is exactly what we do next.
+
+100
+00:06:42,728 --> 00:06:47,166
+We record the decision as an ADR. An
+architecture decision record.
+
+101
+00:06:47,166 --> 00:06:50,797
+Short, dated, with context, decision and
+consequences.
+
+102
+00:06:56,957 --> 00:06:59,631
+I've pulled the top friction straight from
+the
+
+103
+00:06:59,631 --> 00:07:02,073
+cluster, so the record cites the evidence.
+
+104
+00:07:02,073 --> 00:07:04,922
+Status accepted, today's date, and the
+reasoning.
+
+105
+00:07:04,922 --> 00:07:08,120
+Six months from now, when someone asks why
+we built the
+
+106
+00:07:08,120 --> 00:07:11,492
+portal before build automation, the answer
+is in the repo.
+
+107
+00:07:12,692 --> 00:07:17,673
+Now tenancy. Many teams, one cluster. Five
+guardrails, in two groups.
+
+108
+00:07:18,223 --> 00:07:21,064
+Preventing harm. Pod security at
+restricted.
+
+109
+00:07:21,064 --> 00:07:23,195
+Network policy with default deny.
+
+110
+00:07:23,195 --> 00:07:28,296
+And role based access, each team gets its
+own namespace only. Preventing waste.
+
+111
+00:07:28,296 --> 00:07:31,008
+A resource quota, a hard ceiling per team.
+
+112
+00:07:31,008 --> 00:07:35,011
+And a limit range, which gives defaults to
+careless manifests.
+
+113
+00:07:35,561 --> 00:07:38,236
+And here's the definition I want you to
+keep.
+
+114
+00:07:38,236 --> 00:07:40,614
+A guardrail is automatic and preventive.
+
+115
+00:07:40,614 --> 00:07:43,170
+It acts at admission, before anything
+runs.
+
+116
+00:07:43,170 --> 00:07:45,430
+An incident report is not a guardrail.
+
+117
+00:07:46,480 --> 00:07:49,860
+And we make it one command. Onboard team,
+checkout.
+
+118
+00:07:49,860 --> 00:07:55,164
+One template, five objects, labelled by
+plane, and the team is ready in seconds.
+
+119
+00:07:55,714 --> 00:07:59,121
+The same command retrofits teams that
+already exist.
+
+120
+00:07:59,121 --> 00:08:02,463
+Platforms improve what exists, not only
+greenfield.
+
+121
+00:08:02,463 --> 00:08:06,198
+And it uses server side apply with a named
+field manager.
+
+122
+00:08:07,248 --> 00:08:12,507
+Let's build it. The template is about
+fifty lines, with the team name as a
+variable.
+
+123
+00:08:12,507 --> 00:08:15,763
+I won't read it, but watch the five kinds
+of object.
+
+124
+00:08:15,763 --> 00:08:19,519
+Namespace, quota, limit range, network
+policy, role binding.
+
+125
+00:08:24,559 --> 00:08:28,112
+Fifty three lines for the template, and a
+six line script around it.
+
+126
+00:08:33,809 --> 00:08:38,544
+Now I run it for three teams, checkout,
+payments, catalog. Look at each.
+
+127
+00:08:38,544 --> 00:08:43,870
+The namespace, the quota, the defaults,
+the network policy, and the role binding.
+
+128
+00:08:43,870 --> 00:08:46,369
+Five objects each, applied in seconds.
+
+129
+00:08:46,369 --> 00:08:49,459
+That's the ticket that used to take three
+days.
+
+130
+00:08:50,659 --> 00:08:52,913
+Now the checkout team deploys its first
+
+131
+00:08:52,913 --> 00:08:55,628
+service, using the golden path from Module
+one.
+
+132
+00:09:03,848 --> 00:09:10,526
+It works. The golden path script landed
+inside the new namespace, and the quota
+shows what the team has used so far.
+
+133
+00:09:10,526 --> 00:09:14,613
+There's a warning about a missing
+annotation, because the namespace was
+
+134
+00:09:14,613 --> 00:09:18,988
+created earlier with a different tool, and
+the server side apply adopted it.
+
+135
+00:09:18,988 --> 00:09:23,075
+It's harmless, but I left it in so you see
+what real output looks like.
+
+136
+00:09:24,275 --> 00:09:28,830
+Now we test the guardrails, because a
+guardrail you haven't tested is a hope.
+
+137
+00:09:28,830 --> 00:09:29,836
+First, the quota.
+
+138
+00:09:29,836 --> 00:09:32,380
+I'll ask for eight replicas, and the
+team's
+
+139
+00:09:32,380 --> 00:09:34,747
+CPU limit is only enough for about five.
+
+140
+00:09:40,187 --> 00:09:43,984
+Five of eight ready. And the events tell
+us exactly why.
+
+141
+00:09:43,984 --> 00:09:46,764
+Exceeded quota, checkout quota, requested
+
+142
+00:09:46,764 --> 00:09:49,951
+limits CPU two hundred m, used the whole
+limit.
+
+143
+00:09:49,951 --> 00:09:52,935
+The quota says no, and it says it
+precisely.
+
+144
+00:09:58,595 --> 00:10:02,494
+Second test. A sloppy pod, with no
+resource settings at all.
+
+145
+00:10:02,494 --> 00:10:06,589
+And look, it was created, and the limit
+range gave it defaults.
+
+146
+00:10:06,589 --> 00:10:09,254
+Fifty millicores and sixty four megabytes
+
+147
+00:10:09,254 --> 00:10:12,569
+requested, two hundred and one twenty
+eight limits.
+
+148
+00:10:12,569 --> 00:10:14,779
+A careless manifest still behaves.
+
+149
+00:10:15,979 --> 00:10:19,214
+So on the slide, the quota says no,
+precisely.
+
+150
+00:10:19,214 --> 00:10:24,628
+Eight replicas asked, five created, and
+the CPU limit quota is the tight one.
+
+151
+00:10:25,178 --> 00:10:26,861
+And a surprise that caught me.
+
+152
+00:10:26,861 --> 00:10:30,564
+Terminating pods still count against the
+quota until they're gone.
+
+153
+00:10:30,564 --> 00:10:33,594
+So if you scale down and immediately scale
+up, you may
+
+154
+00:10:33,594 --> 00:10:36,568
+hit the ceiling while the old ones are
+shutting down.
+
+155
+00:10:37,618 --> 00:10:38,896
+Now access control.
+
+156
+00:10:38,896 --> 00:10:41,924
+I act as Priya, in the checkout team's
+group,
+
+157
+00:10:41,924 --> 00:10:44,549
+and ask the API server what she may do.
+
+158
+00:10:49,989 --> 00:10:55,607
+Read it top to bottom. Create deployments
+in checkout, yes. In payments, no. List
+nodes, no.
+
+159
+00:10:55,607 --> 00:11:00,248
+Create role bindings, no. All good so far.
+Delete resource quotas, no. Good.
+
+160
+00:11:00,248 --> 00:11:04,645
+But look at the line above it. Delete
+network policies in checkout. Yes.
+
+161
+00:11:04,645 --> 00:11:07,515
+Priya can delete her own team's network
+policy.
+
+162
+00:11:07,515 --> 00:11:10,691
+That's the thing that bothered Marco at
+three in the
+
+163
+00:11:10,691 --> 00:11:14,416
+afternoon, and I'll explain why it matters
+on the next slide.
+
+164
+00:11:15,616 --> 00:11:19,703
+Here's the first flaw. Built in roles are
+not a security design.
+
+165
+00:11:20,253 --> 00:11:22,694
+I gave developers the built in edit role.
+
+166
+00:11:22,694 --> 00:11:27,576
+It lets them create deployments in their
+own namespace, good. Not in others, good.
+
+167
+00:11:27,576 --> 00:11:31,149
+Can't create role bindings, good. But look
+at the last line.
+
+168
+00:11:31,149 --> 00:11:33,709
+Delete network policies, yes. That's a
+gap.
+
+169
+00:11:34,259 --> 00:11:36,392
+The team could remove its own guardrail.
+
+170
+00:11:36,392 --> 00:11:40,446
+Role based access says what you may do,
+not what you should be able to undo.
+
+171
+00:11:40,446 --> 00:11:44,499
+The fix is a role that lists exactly what
+developers need, and nothing else.
+
+172
+00:11:45,549 --> 00:11:49,205
+So I write a purpose built cluster role,
+called fastbite
+
+173
+00:11:49,205 --> 00:11:52,666
+developer, listing exactly the verbs
+developers need.
+
+174
+00:11:57,786 --> 00:12:01,215
+And the test again. Create deployments in
+checkout, yes.
+
+175
+00:12:01,215 --> 00:12:05,379
+Delete network policies, now no. Create
+deployments in payments, no.
+
+176
+00:12:05,379 --> 00:12:07,951
+The gap is closed. Notice how I tested it.
+
+177
+00:12:07,951 --> 00:12:12,054
+Not by reading the role, by asking the API
+with can I, as the user.
+
+178
+00:12:13,254 --> 00:12:17,911
+Second flaw. Is the network policy
+actually enforced? I applied default deny.
+
+179
+00:12:17,911 --> 00:12:21,902
+So traffic from another namespace into
+checkout should be blocked.
+
+180
+00:12:21,902 --> 00:12:25,410
+Let me test it, with a probe pod in the
+default namespace.
+
+181
+00:12:30,210 --> 00:12:33,240
+First, a script that tries it and returns
+a verdict.
+
+182
+00:12:40,640 --> 00:12:45,261
+Same namespace, allowed, as expected. Now
+the other namespace. Allowed.
+
+183
+00:12:45,261 --> 00:12:49,882
+The policy exists, but this cluster does
+not enforce it. Exit code one.
+
+184
+00:12:51,082 --> 00:12:55,442
+That's the second flaw, and it's the most
+important lesson in the module.
+
+185
+00:12:55,442 --> 00:12:58,129
+An accepted policy is not an enforced
+policy.
+
+186
+00:12:58,679 --> 00:13:02,967
+The API server accepts a network policy
+whatever network plugin you run.
+
+187
+00:13:02,967 --> 00:13:04,872
+Enforcement is the plugin's job.
+
+188
+00:13:04,872 --> 00:13:09,279
+On the cluster where this was captured,
+the request went straight through.
+
+189
+00:13:09,279 --> 00:13:13,447
+Sources disagree on kind's default plugin,
+so we test, we don't trust.
+
+190
+00:13:13,997 --> 00:13:18,456
+Your result may differ, and that's fine.
+Not checking is the unsafe outcome.
+
+191
+00:13:18,456 --> 00:13:21,741
+We'll come back and test this properly in
+Module twelve.
+
+192
+00:13:22,791 --> 00:13:25,741
+Last step. Ask the cluster what the
+platform is.
+
+193
+00:13:25,741 --> 00:13:29,306
+Because every object we created carries a
+plane label, the
+
+194
+00:13:29,306 --> 00:13:32,624
+architecture diagram is queryable, not
+just a picture.
+
+195
+00:13:40,284 --> 00:13:45,215
+Resource plane objects, and security plane
+objects, found by label.
+
+196
+00:13:45,215 --> 00:13:50,072
+Namespaces, quotas, limit ranges, network
+policies, role bindings.
+
+197
+00:13:56,132 --> 00:13:59,530
+Then I flip tenancy to built, run the
+coverage again, and
+
+198
+00:13:59,530 --> 00:14:02,869
+the resource plane goes from one of four
+to two of four.
+
+199
+00:14:02,869 --> 00:14:06,028
+And I record all of it in a config map,
+including the
+
+200
+00:14:06,028 --> 00:14:09,307
+measured fact that network policy is not
+enforced here.
+
+201
+00:14:09,307 --> 00:14:11,573
+The architecture lives in the cluster.
+
+202
+00:14:12,773 --> 00:14:16,264
+So that's queryable architecture. Tenancy
+flips to built.
+
+203
+00:14:16,264 --> 00:14:19,633
+Capabilities built goes from three to four
+of fourteen.
+
+204
+00:14:19,633 --> 00:14:22,145
+And net pol enforced false is recorded as
+
+205
+00:14:22,145 --> 00:14:25,207
+measured, in the platform architecture
+config map.
+
+206
+00:14:26,257 --> 00:14:30,592
+One more tool. The CNCF platform
+engineering maturity model.
+
+207
+00:14:30,592 --> 00:14:34,926
+Four levels, provisional, operational,
+scalable, optimizing.
+
+208
+00:14:34,926 --> 00:14:38,610
+And five aspects, investment, adoption,
+interfaces,
+
+209
+00:14:38,610 --> 00:14:42,511
+operations and measurement, each scored
+independently.
+
+210
+00:14:43,061 --> 00:14:45,181
+Use it to be honest about where you are.
+
+211
+00:14:45,181 --> 00:14:48,413
+An honest level one is worth more than a
+made up level three.
+
+212
+00:14:49,463 --> 00:14:55,257
+Quiz. The five plane model is a community
+and vendor convention for drawing the map.
+Answer b.
+
+213
+00:14:55,807 --> 00:15:00,959
+A deny all network policy was applied, yet
+traffic still flowed. Most likely reason?
+
+214
+00:15:00,959 --> 00:15:04,270
+The network plugin doesn't enforce
+policies. Answer b.
+
+215
+00:15:05,320 --> 00:15:06,461
+That's Module three.
+
+216
+00:15:06,461 --> 00:15:10,109
+We designed the architecture, built team
+onboarding as code, and
+
+217
+00:15:10,109 --> 00:15:13,529
+found two real flaws in our own work, and
+fixed one of them.
+
+218
+00:15:14,079 --> 00:15:16,746
+In Module four we add the data capability.
+
+219
+00:15:16,746 --> 00:15:22,589
+Databases and cloud resources as self
+service, with Terraform and Crossplane.
+See you there.

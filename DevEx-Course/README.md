@@ -53,7 +53,7 @@ Rebuild all four pages with `python3 build/workspace/build.py`.
 To run the labs for real, use GitHub Codespaces (`.devcontainer/` at the repository root installs Docker, kind, kubectl and Helm at the pinned versions) or install the same tools on your own machine. Lesson 1 walks through both.
 
 ## Video
-Every module has a narrated video (about 12–25 min each: Module 1 is about 25, Module 2 about 19, the rest 12–16): a teacher-style explanation over the real slides, and a terminal where each lab command is typed and the real captured output appears. Each comes with captions, chapters and a spoken transcript. Voice is synthetic (Piper TTS).
+Every module has a narrated video (about 10–25 min each: Module 1 is about 25, Module 2 about 19, the rest 10–16): a teacher-style explanation over the real slides, and a terminal where each lab command is typed and the real captured output appears. Each comes with captions, chapters and a spoken transcript. Voice is synthetic (Piper TTS).
 
 | Module | Video | Captions | Chapters | Spoken transcript |
 |---|---|---|---|---|

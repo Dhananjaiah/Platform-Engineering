@@ -235,36 +235,36 @@ EOF
 printf 'name      = "pg-tofu"\nnamespace = "checkout"\nsize      = "small"\n' &gt; terraform.tfvars
 wc -l main.tf terraform.tfvars</pre><div class="lbl">Expect</div><pre>177 main.tf
    3 terraform.tfvars
- 180 total</pre><div class="lbl">Type · Initialise</div><pre>tofu init</pre><div class="lbl">Expect</div><pre>[0m[1mInitializing the backend...[0m
+ 180 total</pre><div class="lbl">Type · Initialise</div><pre>tofu init</pre><div class="lbl">Expect</div><pre>Initializing the backend...
 
-[0m[1mInitializing provider plugins...[0m
+Initializing provider plugins...
 - Finding hashicorp/random versions matching "3.9.1"...
 - Finding hashicorp/kubernetes versions matching "3.6.0"...
 - Installing hashicorp/random v3.9.1...
 - Installing hashicorp/kubernetes v3.6.0...
-- Installed hashicorp/random v3.9.1 (signed, key ID [0m[1m0C0AF313E5FD9F80[0m[0m)
-- Installed hashicorp/kubernetes v3.6.0 (signed, key ID [0m[1m0C0AF313E5FD9F80[0m[0m)
+- Installed hashicorp/random v3.9.1 (signed, key ID 0C0AF313E5FD9F80)
+- Installed hashicorp/kubernetes v3.6.0 (signed, key ID 0C0AF313E5FD9F80)
 
-… (14 more lines)</pre></div><div class="lbl">Explain</div><ul><li><code>main.tf</code> is the <b>whole definition</b>: a generated password, a Secret, a Deployment (non-root, dropped capabilities, resource limits, a readiness probe) and a Service. It follows the same restricted-profile rules as Module 1's golden path, so the cluster accepts it.</li><li><code>terraform.tfvars</code> holds the three <b>inputs</b>. The platform engineer copies this file per database; the 160-odd lines of definition never change.</li><li><code>tofu init</code> downloads the <b>providers</b> — plug-ins that talk to an API. Here: <code>kubernetes</code> 3.6.0 and <code>random</code> 3.9.1, pinned exactly. A pre-release 4.0.0 beta exists; we do not use it. Pinning is what makes yesterday's plan equal today's.</li><li><code>init</code> also writes <code>.terraform.lock.hcl</code>, which records the provider checksums. Commit it to Git.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The output ends with <b>OpenTofu has been successfully initialized!</b> and shows both providers installed.</p></section><section class="step" id="l4"><div class="meta"><b>Step 4</b> · Slide 7, ~5 min · run from infra-lab/</div><h3>Plan, apply, and use the database</h3><div class="say"><div class="lbl">Say</div><p>See exactly what will change before anything changes, then apply it and connect to the result.</p></div><div class="do"><div class="lbl">Type · Preview the change</div><pre>tofu plan -out=tfplan 2&gt;&amp;1 | tail -30</pre><div class="lbl">Expect</div><pre>[1m  # random_password.db[0m will be created
-[0m  [32m+[0m[0m resource "random_password" "db" {
-      [32m+[0m[0m bcrypt_hash = (sensitive value)
-      [32m+[0m[0m id          = (known after apply)
-      [32m+[0m[0m length      = 24
-      [32m+[0m[0m lower       = true
-      [32m+[0m[0m min_lower   = 0
-      [32m+[0m[0m min_numeric = 0
-      [32m+[0m[0m min_special = 0
-      [32m+[0m[0m min_upper   = 0
-… (19 more lines)</pre><div class="lbl">Type · Apply the saved plan</div><pre>tofu apply tfplan</pre><div class="lbl">Expect</div><pre>[0m[1mkubernetes_service_v1.db: Creating...[0m[0m
-[0m[1mrandom_password.db: Creating...[0m[0m
-[0m[1mkubernetes_service_v1.db: Creation complete after 0s [id=checkout/pg-tofu][0m
-[0m[1mrandom_password.db: Creation complete after 0s [id=none][0m
-[0m[1mkubernetes_secret_v1.db: Creating...[0m[0m
-[0m[1mkubernetes_secret_v1.db: Creation complete after 0s [id=checkout/pg-tofu-credentials][0m
-[0m[1mkubernetes_deployment_v1.db: Creating...[0m[0m
-[0m[1mkubernetes_deployment_v1.db: Still creating... [10s elapsed][0m[0m
-[0m[1mkubernetes_deployment_v1.db: Creation complete after 16s [id=checkout/pg-tofu][0m
-[0m[1m[32m
+… (14 more lines)</pre></div><div class="lbl">Explain</div><ul><li><code>main.tf</code> is the <b>whole definition</b>: a generated password, a Secret, a Deployment (non-root, dropped capabilities, resource limits, a readiness probe) and a Service. It follows the same restricted-profile rules as Module 1's golden path, so the cluster accepts it.</li><li><code>terraform.tfvars</code> holds the three <b>inputs</b>. The platform engineer copies this file per database; the 160-odd lines of definition never change.</li><li><code>tofu init</code> downloads the <b>providers</b> — plug-ins that talk to an API. Here: <code>kubernetes</code> 3.6.0 and <code>random</code> 3.9.1, pinned exactly. A pre-release 4.0.0 beta exists; we do not use it. Pinning is what makes yesterday's plan equal today's.</li><li><code>init</code> also writes <code>.terraform.lock.hcl</code>, which records the provider checksums. Commit it to Git.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The output ends with <b>OpenTofu has been successfully initialized!</b> and shows both providers installed.</p></section><section class="step" id="l4"><div class="meta"><b>Step 4</b> · Slide 7, ~5 min · run from infra-lab/</div><h3>Plan, apply, and use the database</h3><div class="say"><div class="lbl">Say</div><p>See exactly what will change before anything changes, then apply it and connect to the result.</p></div><div class="do"><div class="lbl">Type · Preview the change</div><pre>tofu plan -out=tfplan 2&gt;&amp;1 | tail -30</pre><div class="lbl">Expect</div><pre># random_password.db will be created
+  + resource "random_password" "db" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 24
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+… (19 more lines)</pre><div class="lbl">Type · Apply the saved plan</div><pre>tofu apply tfplan</pre><div class="lbl">Expect</div><pre>kubernetes_service_v1.db: Creating...
+random_password.db: Creating...
+kubernetes_service_v1.db: Creation complete after 0s [id=checkout/pg-tofu]
+random_password.db: Creation complete after 0s [id=none]
+kubernetes_secret_v1.db: Creating...
+kubernetes_secret_v1.db: Creation complete after 0s [id=checkout/pg-tofu-credentials]
+kubernetes_deployment_v1.db: Creating...
+kubernetes_deployment_v1.db: Still creating... [10s elapsed]
+kubernetes_deployment_v1.db: Creation complete after 16s [id=checkout/pg-tofu]
+
 … (6 more lines)</pre><div class="lbl">Type · Use the database</div><pre>kubectl -n checkout get deploy,svc,secret -l app=pg-tofu
 kubectl -n checkout exec deploy/pg-tofu -- psql -U app -d app -tAc "select version()" | cut -c1-70</pre><div class="lbl">Expect</div><pre>NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
 deployment.apps/pg-tofu   1/1     1            1           15s
@@ -279,19 +279,19 @@ sleep 20
 echo "--- 20 seconds later: is the Service back?"
 kubectl -n checkout get svc pg-tofu 2&gt;&amp;1 | tail -1</pre><div class="lbl">Expect</div><pre>service "pg-tofu" deleted from checkout namespace
 --- 20 seconds later: is the Service back?
-Error from server (NotFound): services "pg-tofu" not found</pre><div class="lbl">Type · Ask OpenTofu what it sees</div><pre>tofu plan -detailed-exitcode 2&gt;&amp;1 | tail -14; echo "exit code: ${PIPESTATUS[0]}"</pre><div class="lbl">Expect</div><pre>[32m+[0m[0m protocol    = "TCP"
-              [32m+[0m[0m target_port = "5432"
+Error from server (NotFound): services "pg-tofu" not found</pre><div class="lbl">Type · Ask OpenTofu what it sees</div><pre>tofu plan -detailed-exitcode 2&gt;&amp;1 | tail -14; echo "exit code: ${PIPESTATUS[0]}"</pre><div class="lbl">Expect</div><pre>+ protocol    = "TCP"
+              + target_port = "5432"
             }
 
-          [32m+[0m[0m session_affinity_config (known after apply)
+          + session_affinity_config (known after apply)
         }
     }
 
-[1mPlan:[0m 1 to add, 0 to change, 0 to destroy.
-[0m[90m
+Plan: 1 to add, 0 to change, 0 to destroy.
+
 … (5 more lines)</pre><div class="lbl">Type · Repair</div><pre>tofu apply -auto-approve 2&gt;&amp;1 | tail -4</pre><div class="lbl">Expect</div><pre>Outputs:
 
-[0mcredentials_secret = "pg-tofu-credentials"
+credentials_secret = "pg-tofu-credentials"
 endpoint = "pg-tofu.checkout.svc:5432"</pre></div><div class="lbl">Explain</div><ul><li>Twenty seconds later the Service is <b>still gone</b>. OpenTofu runs only when someone runs it. Between runs nothing watches, nothing repairs — that is the defining property of the <b>plan/apply workflow</b>.</li><li><code>plan</code> compares the state file and the real world, sees the missing Service, and proposes to create it. <code>-detailed-exitcode</code> returns <b>2</b> when changes are pending — handy for a scheduled 'is anything drifting?' job.</li><li>This is not a flaw; it is a <b>trade-off</b>. Human-reviewed, explicit changes suit shared foundations like networks and clusters. The cost is that drift lives until the next run. Keep this result in mind for Crossplane (step 10).</li><li><b>Note:</b> if the Service reappears on its own in your cluster, something else is reconciling it — which is exactly what the next half of the module builds, on purpose.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p>The Service is <b>NotFound</b> after 20 s, <code>plan</code> shows <b>1 to add</b> with exit code <b>2</b>, and <code>apply</code> restores it.</p></section><section class="step" id="l6"><div class="meta"><b>Step 6</b> · Slide 8, ~2 min · run from infra-lab/</div><h3>Destroy the IaC database</h3><div class="say"><div class="lbl">Say</div><p>Remove everything OpenTofu created, in the right order, and free the team's quota for the next half.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>tofu state list
 tofu destroy -auto-approve 2&gt;&amp;1 | tail -4
 echo "--- what is left in checkout?"
@@ -299,10 +299,10 @@ kubectl -n checkout get deploy</pre><div class="lbl">Expect</div><pre>kubernetes
 kubernetes_secret_v1.db
 kubernetes_service_v1.db
 random_password.db
-[0m[1mrandom_password.db: Destruction complete after 0s[0m
-[0m[1m[32m
+random_password.db: Destruction complete after 0s
+
 Destroy complete! Resources: 4 destroyed.
-[0m--- what is left in checkout?
+--- what is left in checkout?
 NAME       READY   UP-TO-DATE   AVAILABLE   AGE
 cart-api   2/2     2            2           103s</pre></div><div class="lbl">Explain</div><ul><li><code>state list</code> shows the four things OpenTofu owns. <code>destroy</code> removes them in reverse dependency order and nothing else — it never touches <code>cart-api</code>, which it did not create.</li><li>Cleanup being <b>one command that knows exactly what it owns</b> is a major IaC strength. Hand-made resources are the ones that get forgotten and keep costing money.</li></ul><div class="lbl">Checkpoint: before moving on, ask everyone to confirm</div><p><b>Destroy complete! Resources: 4 destroyed.</b> and only <code>cart-api</code> remains.</p></section><section class="step" id="l7"><div class="meta"><b>Step 7</b> · Slide 10, ~4 min · run from infra-lab/</div><h3>Way 2 — a platform API: install Crossplane with Helm 4</h3><div class="cue"><b>Open with Priya:</b> Friday 13:00. Way 2. Marco installs Crossplane. The idea: instead of a platform engineer running a tool for the developer, the developer asks the cluster for a database and the cluster delivers it, and keeps delivering it.</div><div class="say"><div class="lbl">Say</div><p>Install a controller that turns infrastructure into Kubernetes APIs developers can call, using Helm 4 as the docs describe.</p></div><div class="do"><div class="lbl">Type · Terminal</div><pre>helm repo add crossplane-stable https://charts.crossplane.io/stable
 helm repo update

@@ -47,7 +47,7 @@ CSS = """<style>body{margin:0;background:#0b0f14;font-family:'DejaVu Sans Mono',
 .bar{height:46px;background:#161b22;display:flex;align-items:center;padding:0 18px;gap:10px;color:#8b949e;font-size:20px;flex:none}
 .dot{width:14px;height:14px;border-radius:50%}
 .body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 30px;overflow:hidden}
-pre{margin:0;font-size:24px;line-height:1.38;color:#c9d1d9;white-space:pre;overflow:hidden}
+pre{margin:0;font-size:24px;line-height:1.38;color:#c9d1d9;white-space:pre-wrap;overflow-wrap:anywhere;flex:none}
 .p{color:#7ee787}.d{color:#58a6ff}.c{color:#ffa657}</style>"""
 PROMPT = "<span class='p'>priya@fastbite</span>:<span class='d'>~/pe-lab</span>$ "
 def term_html(buffer_lines, title="priya@fastbite: ~/pe-lab"):

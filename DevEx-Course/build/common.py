@@ -29,7 +29,7 @@ def run(cmd, cwd, max_lines=40, allow_fail=False, timeout=420):
     for a, b in rw: run_cmd = run_cmd.replace(a, b)
     p = subprocess.run(["bash", "-lc", "set -o pipefail\n" + run_cmd], cwd=cwd, env=ENV,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=timeout)
-    out = p.stdout.replace(str(cwd), ".")
+    out = re.sub(r"\x1b\[[0-9;]*m", "", p.stdout).replace(str(cwd), ".")   # no terminal colour codes on the pages
     for a, b in rw: out = out.replace(b, a)
     # Sandbox normalisation (see SANDBOX-NOTES.md): hide the shimmed node image name and the cgroup-v1 notice
     out = out.replace("idp-node:local", "kindest/node:v1.37.0")

@@ -1,195 +1,704 @@
 1
-00:00:00,000 --> 00:00:09,868
-Welcome to Module thirteen. Operating the platform as a product. And the question for today is one a lot o\1\n
+00:00:00,000 --> 00:00:03,553
+Welcome to Module thirteen. Operating the
+platform as a product.
 
 2
-00:00:10,418 --> 00:00:28,588
-A quick plain definition first. Treating the platform as a product just means your developers are your customers. You measure whether they use it, whether they like it, and what it costs, the same way any product team would. Adoption simply m\1\n
+00:00:03,553 --> 00:00:08,383
+And the question for today is one a lot of
+platform teams are afraid of. Is it
+working?
 
 3
-00:00:29,638 --> 00:00:33,864
-\1\n
+00:00:08,383 --> 00:00:09,660
+We answer with numbers.
 
 4
-00:00:34,414 --> 00:00:42,553
-We built a lot answers a question about effort. She wants to know about outcomes. Is it u\1\n
+00:00:10,210 --> 00:00:11,875
+A quick plain definition first.
 
 5
-00:00:43,603 --> 00:00:59,915
-The plan. Measure adoption from the cluster. Run a satisfaction survey and read the worst score first. Choose what to build next with a scoring model. Retire something without breaking anyone. Show what t\1\n
+00:00:11,875 --> 00:00:16,228
+Treating the platform as a product just
+means your developers are your customers.
 
 6
-00:01:00,965 --> 00:01:14,688
-A project ends. A product has customers. Project thinking says, built when planned, done when delivered, judged on whether we did what we said. Product thinkin\1\n
+00:00:16,228 --> 00:00:19,130
+You measure whether they use it, whether
+they like it,
 
 7
-00:01:15,238 --> 00:01:18,117
-\1\n
+00:00:19,130 --> 00:00:22,086
+and what it costs, the same way any
+product team would.
 
 8
-00:01:19,167 --> 00:01:25,285
-Start by looking at what the platform \1\n
+00:00:22,086 --> 00:00:24,504
+Adoption simply means, of the things
+running,
 
 9
-00:01:31,420 --> 00:01:38,421
-Every plane built, except messaging, which I ma\1\n
+00:00:24,504 --> 00:00:26,707
+how many follow the recommended defaults.
 
 10
-00:01:42,643 --> 00:01:43,526
-\1\n
+00:00:27,757 --> 00:00:31,728
+Monday morning. The CTO asks a question.
+Is the platform working?
 
 11
-00:01:44,726 --> 00:02:01,026
-Adoption. And here's what I mean, because it's easy to get wrong. Not sign ups. What's true of what runs. For every deployment in a team namespace, ask. Does it run as non root? Does it have resource limits? A r\1\n
+00:00:32,278 --> 00:00:36,973
+We built a lot answers a question about
+effort. She wants to know about outcomes.
+Is it used?
 
 12
-00:02:01,576 --> 00:02:09,297
-The platform recommends defaults. Are they followed? And we read it\1\n
+00:00:36,973 --> 00:00:40,254
+Do people like it? What should we do next?
+And what does it cost?
 
 13
-00:02:10,347 --> 00:02:17,208
-The scorecard. A short Python script t\1\n
+00:00:41,304 --> 00:00:43,834
+The plan. Measure adoption from the
+cluster.
 
 14
-00:02:22,008 --> 00:02:22,984
-\1\n
+00:00:43,834 --> 00:00:47,111
+Run a satisfaction survey and read the
+worst score first.
 
 15
-00:02:27,524 --> 00:02:51,939
-A table. Each workload, and yes or no for each of the five. Menu A P I, all yes. Cart A P I, all yes. Payments A P I, all yes. Cart D B, yes to four, and no on replicas, because a single replica database isn't running two or more. And the summary rows, with each check as a \1\n
+00:00:47,111 --> 00:00:49,813
+Choose what to build next with a scoring
+model.
 
 16
-00:02:53,139 --> 00:03:07,942
-Adoption, ninety five percent of checks pass. And look at the one no. The cart database runs one replica. That's not a failure of the platform, it's a design choice for a database, a\1\n
+00:00:49,813 --> 00:00:53,894
+Retire something without breaking anyone.
+Show what the platform costs.
 
 17
-00:03:08,992 --> 00:03:20,149
-Numbers say what is. A survey says how it feels. A perfect scorecard with unhappy users means the p\1\n
+00:00:53,894 --> 00:00:56,826
+And put it all on one page a non engineer
+can read.
 
 18
-00:03:21,199 --> 00:03:31,497
-The survey. I'm generating thirty fictional responses, seeded so everyone gets the same file. And I'll say \1\n
+00:00:57,876 --> 00:01:00,221
+A project ends. A product has customers.
 
 19
-00:03:36,377 --> 00:03:37,550
-\1\n
+00:01:00,221 --> 00:01:03,269
+Project thinking says, built when planned,
+done when
 
 20
-00:03:44,410 --> 00:04:13,098
-And a report. Average score by area, and how many people rated it low, one or two. Docs, two point five three, with fifteen people rating it low. Support speed, three point one seven. Reliability, three point seven three. Environments, the portal, golden paths, all above three point seven. And the would recommend question. Five promoters, sixteen passives, nine detra\1\n
+00:01:03,269 --> 00:01:06,142
+delivered, judged on whether we did what
+we said.
 
 21
-00:04:14,298 --> 00:04:31,969
-Read the worst score first. Docs is the weakest area, with fifteen people rating it low. And a net promoter score of minus thirteen means more critics than fans. These numbers are sample data, so don't treat them as findings about re\1\n
+00:01:06,142 --> 00:01:08,545
+Product thinking says, never done, judged
 
 22
-00:04:33,019 --> 00:04:49,714
-Now, what to build next. A scoring model called R I C E. Reach times impact times confidence, divided by effort. Reach is how many people, out of forty. Impact, one to t\1\n
+00:01:08,545 --> 00:01:11,065
+on whether people use it and it helps
+them.
 
 23
-00:04:50,264 --> 00:04:57,682
-R I C E doesn't give you the right answer. It lets people disag\1\n
+00:01:11,615 --> 00:01:14,309
+That one change of mind is most of this
+module.
 
 24
-00:04:58,732 --> 00:05:06,116
-I write a small roadmap, with candidate items, and the r\1\n
+00:01:15,359 --> 00:01:18,253
+Start by looking at what the platform
+looks like today.
 
 25
-00:05:10,916 --> 00:05:11,834
-\1\n
+00:01:18,253 --> 00:01:20,990
+The coverage, and what's running in team
+namespaces.
 
 26
-00:05:18,054 --> 00:05:34,888
-Now score them. Rank one, better docs and search, sixteen. Rank two, faster support replies, twelve. Then a network plugin that enforces policy, seven. Moving old databases to ra\1\n
+00:01:27,124 --> 00:01:30,514
+Every plane built, except messaging, which
+I marked later.
 
 27
-00:05:36,088 --> 00:05:51,994
-Cheap and wide beats big and impressive. Better docs and search comes first. Everyone's affected, and the effort is small. The secret manager scores lower, because it's a lot of effort, even though it's important. That\1\n
+00:01:30,514 --> 00:01:33,904
+And the services running across the three
+team namespaces.
 
 28
-00:05:53,044 --> 00:06:05,536
-How do you take something away? In two stages. Announce. Then stage one, warn. Time passes. Then stage two, refuse. Never go s\1\n
+00:01:38,127 --> 00:01:38,859
+New folder.
 
 29
-00:06:06,586 --> 00:06:13,448
-Let's retire an old image. I write a\1\n
+00:01:40,059 --> 00:01:44,546
+Adoption. And here's what I mean, because
+it's easy to get wrong. Not sign ups.
 
 30
-00:06:18,408 --> 00:06:20,939
-\1\n
+00:01:44,546 --> 00:01:48,635
+What's true of what runs. For every
+deployment in a team namespace, ask.
 
 31
-00:06:28,099 --> 00:06:42,414
-Stage one. Priya creates a deployment with the old image, using a dry run. Warning, nginx unprivileged one point thirty is deprecated, use \1\n
+00:01:48,635 --> 00:01:52,781
+Does it run as non root? Does it have
+resource limits? A readiness probe?
 
 32
-00:06:46,894 --> 00:06:51,294
-\1\n
+00:01:52,781 --> 00:01:55,848
+Is the image pinned? Does it run two or
+more replicas?
 
 33
-00:06:57,088 --> 00:07:00,142
-\1\n
+00:01:56,398 --> 00:01:59,233
+The platform recommends defaults. Are they
+followed?
 
 34
-00:07:07,222 --> 00:07:13,177
-The same request is now re\1\n
+00:01:59,233 --> 00:02:01,632
+And we read it from the cluster with a
+short
 
 35
-00:07:14,377 --> 00:07:27,404
-The same request, before and after. Stage one, the request succeeds and prints a warning. Stage two, refused, with the same message. People\1\n
+00:02:01,632 --> 00:02:03,759
+script, so the answer isn't an opinion.
 
 36
-00:07:28,454 --> 00:07:41,747
-Cost. Showback makes the cost visible. It shows each team what it uses. Chargeback bills for it. Teams that can't see what they use can't improve it. We start with showb\1\n
+00:02:04,809 --> 00:02:11,392
+The scorecard. A short Python script that
+asks the cluster for every deployment, and
+checks the five things.
 
 37
-00:07:42,797 --> 00:07:48,289
-A short script that \1\n
+00:02:16,192 --> 00:02:17,144
+Script written.
 
 38
-00:07:53,729 --> 00:08:17,494
-A table. Catalog, checkout, payments, and crossplane system, which is platform overhead. Teams, about twelve dollars and five cents a month. Platform, about seven dollars and sixty seven cents. Thirty nine percent of the total is platform overhead. And remember, the prices are assumed, no\1\n
+00:02:21,684 --> 00:02:26,959
+A table. Each workload, and yes or no for
+each of the five. Menu API, all yes.
 
 39
-00:08:18,694 --> 00:08:31,953
-Team spend and platform overhead. Teams, about twelve dollars a month at the assumed prices. The platform, about seven sixty seven. Thirty nine pe\1\n
+00:02:26,959 --> 00:02:29,732
+Cart API, all yes. Payments API, all yes.
 
 40
-00:08:33,003 --> 00:08:44,845
-And the report. Four numbers a non engineer can read. Adoption, ninety five percent. Satisfaction, a net promoter score o\1\n
+00:02:29,732 --> 00:02:33,181
+Cart DB, yes to four, and no on replicas,
+because a
 
 41
-00:08:45,895 --> 00:08:49,250
-\1\n
+00:02:33,181 --> 00:02:36,563
+single replica database isn't running two
+or more.
 
 42
-00:08:54,450 --> 00:09:07,976
-The platform report. Adoption, ninety five percent of checks pass across four workloads. Satisfaction, minus thirteen, labelled \1\n
+00:02:36,563 --> 00:02:40,215
+And the summary rows, with each check as a
+percentage.
 
 43
-00:09:13,716 --> 00:09:16,804
-\1\n
+00:02:40,215 --> 00:02:44,137
+Ninety five percent of checks pass, across
+four workloads.
 
 44
-00:09:23,021 --> 00:09:27,271
-And I rem\1\n
+00:02:45,337 --> 00:02:49,192
+Adoption, ninety five percent of checks
+pass. And look at the one no.
 
 45
-00:09:28,471 --> 00:09:36,238
-One page, stored in the cluster. It sits next to the archi\1\n
+00:02:49,192 --> 00:02:51,147
+The cart database runs one replica.
 
 46
-00:09:37,288 --> 00:09:54,087
-Honest limits. The survey is sample data. The scores aren't findings about real developers. The roadmap numbers are my estimates, and the dollar prices are assumptions. Three teams look alike, so there's not much to compare. And ado\1\n
+00:02:51,147 --> 00:02:55,280
+That's not a failure of the platform, it's
+a design choice for a database,
 
 47
-00:09:55,137 --> 00:10:01,860
-Quiz. What does platform adoption mean in this module? Whet\1\n
+00:02:55,280 --> 00:02:59,246
+and it's a good example of why you read
+the table, not just the number.
 
 48
-00:10:02,910 --> 00:10:12,430
-That's Module thirteen. Adoption from the cluster, a survey you read from the wo\1\n
+00:03:00,296 --> 00:03:03,256
+Numbers say what is. A survey says how it
+feels.
 
 49
-00:10:12,980 --> 00:10:19,389
-In Module fourteen we look at where an A I as\1\n
+00:03:03,256 --> 00:03:06,216
+A perfect scorecard with unhappy users
+means the
+
+50
+00:03:06,216 --> 00:03:10,594
+platform is following its own rules, not
+helping anyone. You need both.
+
+51
+00:03:11,644 --> 00:03:16,753
+The survey. I'm generating thirty
+fictional responses, seeded so everyone
+gets the same file.
+
+52
+00:03:16,753 --> 00:03:19,554
+And I'll say it plainly again. This is
+sample data.
+
+53
+00:03:19,554 --> 00:03:21,257
+Real surveys replace this file.
+
+54
+00:03:26,137 --> 00:03:27,287
+Thirty responses.
+
+55
+00:03:34,147 --> 00:03:39,360
+And a report. Average score by area, and
+how many people rated it low, one or two.
+
+56
+00:03:39,360 --> 00:03:43,301
+Docs, two point five three, with fifteen
+people rating it low.
+
+57
+00:03:43,301 --> 00:03:48,069
+Support speed, three point one seven.
+Reliability, three point seven three.
+
+58
+00:03:48,069 --> 00:03:52,392
+Environments, the portal, golden paths,
+all above three point seven.
+
+59
+00:03:52,392 --> 00:03:54,490
+And the would recommend question.
+
+60
+00:03:54,490 --> 00:03:57,669
+Five promoters, sixteen passives, nine
+detractors.
+
+61
+00:03:57,669 --> 00:04:01,674
+A net promoter score of minus thirteen.
+More critics than fans.
+
+62
+00:04:02,874 --> 00:04:04,371
+Read the worst score first.
+
+63
+00:04:04,371 --> 00:04:07,697
+Docs is the weakest area, with fifteen
+people rating it low.
+
+64
+00:04:07,697 --> 00:04:11,689
+And a net promoter score of minus thirteen
+means more critics than fans.
+
+65
+00:04:11,689 --> 00:04:14,184
+These numbers are sample data, so don't
+treat
+
+66
+00:04:14,184 --> 00:04:16,346
+them as findings about real developers.
+
+67
+00:04:16,346 --> 00:04:19,395
+But the habit of reading the worst score
+first is real.
+
+68
+00:04:20,445 --> 00:04:24,050
+Now, what to build next. A scoring model
+called RICE.
+
+69
+00:04:24,050 --> 00:04:27,791
+Reach times impact times confidence,
+divided by effort.
+
+70
+00:04:27,791 --> 00:04:31,940
+Reach is how many people, out of forty.
+Impact, one to three.
+
+71
+00:04:31,940 --> 00:04:36,293
+Confidence, zero to one, how sure you are.
+Effort, person weeks.
+
+72
+00:04:36,843 --> 00:04:39,071
+RICE doesn't give you the right answer.
+
+73
+00:04:39,071 --> 00:04:42,100
+It lets people disagree about a number,
+not a person.
+
+74
+00:04:42,100 --> 00:04:44,157
+And that makes the argument visible.
+
+75
+00:04:45,207 --> 00:04:48,718
+I write a small roadmap, with candidate
+items, and the reasons,
+
+76
+00:04:48,718 --> 00:04:52,173
+taken from the survey and from the gaps
+earlier modules found.
+
+77
+00:04:56,973 --> 00:04:57,855
+Items written.
+
+78
+00:05:04,075 --> 00:05:07,867
+Now score them. Rank one, better docs and
+search, sixteen.
+
+79
+00:05:07,867 --> 00:05:10,548
+Rank two, faster support replies, twelve.
+
+80
+00:05:10,548 --> 00:05:13,816
+Then a network plugin that enforces
+policy, seven.
+
+81
+00:05:13,816 --> 00:05:17,543
+Moving old databases to random passwords,
+six point five.
+
+82
+00:05:17,543 --> 00:05:20,027
+And a secret manager, five point five.
+
+83
+00:05:21,227 --> 00:05:25,276
+Cheap and wide beats big and impressive.
+Better docs and search comes first.
+
+84
+00:05:25,276 --> 00:05:27,673
+Everyone's affected, and the effort is
+small.
+
+85
+00:05:27,673 --> 00:05:30,070
+The secret manager scores lower, because
+it's
+
+86
+00:05:30,070 --> 00:05:32,413
+a lot of effort, even though it's
+important.
+
+87
+00:05:32,413 --> 00:05:36,355
+That doesn't mean you never do it. It
+means you can explain why not first.
+
+88
+00:05:37,405 --> 00:05:42,878
+How do you take something away? In two
+stages. Announce. Then stage one, warn.
+Time passes.
+
+89
+00:05:42,878 --> 00:05:44,262
+Then stage two, refuse.
+
+90
+00:05:44,262 --> 00:05:49,073
+Never go straight to refusing, because
+that breaks people at two in the morning.
+
+91
+00:05:50,123 --> 00:05:51,676
+Let's retire an old image.
+
+92
+00:05:51,676 --> 00:05:56,393
+I write a policy that deprecates nginx one
+point thirty, starting in warn mode.
+
+93
+00:06:01,353 --> 00:06:03,570
+The policy is created, in warn mode.
+
+94
+00:06:10,730 --> 00:06:15,466
+Stage one. Priya creates a deployment with
+the old image, using a dry run.
+
+95
+00:06:15,466 --> 00:06:19,241
+Warning, nginx unprivileged one point
+thirty is deprecated,
+
+96
+00:06:19,241 --> 00:06:23,977
+use one point thirty one, see the release
+notes. And the request succeeds.
+
+97
+00:06:28,457 --> 00:06:32,544
+Meanwhile, cart API is untouched, still
+two of two ready.
+
+98
+00:06:38,338 --> 00:06:41,229
+Now stage two. I switch the policy to
+deny.
+
+99
+00:06:48,309 --> 00:06:51,515
+The same request is now refused, with the
+same message.
+
+100
+00:06:51,515 --> 00:06:53,847
+Refused, with a reason, and the way out.
+
+101
+00:06:55,047 --> 00:06:57,100
+The same request, before and after.
+
+102
+00:06:57,100 --> 00:07:00,210
+Stage one, the request succeeds and prints
+a warning.
+
+103
+00:07:00,210 --> 00:07:02,674
+Stage two, refused, with the same message.
+
+104
+00:07:02,674 --> 00:07:07,133
+People saw the warning for a while, and
+the refusal doesn't surprise anyone.
+
+105
+00:07:08,183 --> 00:07:12,126
+Cost. Showback makes the cost visible. It
+shows each team what it uses.
+
+106
+00:07:12,126 --> 00:07:16,403
+Chargeback bills for it. Teams that can't
+see what they use can't improve it.
+
+107
+00:07:16,403 --> 00:07:18,791
+We start with showback, because it's
+easier
+
+108
+00:07:18,791 --> 00:07:21,290
+and starts a conversation instead of a
+fight.
+
+109
+00:07:22,340 --> 00:07:25,277
+A short script that adds up what each
+namespace
+
+110
+00:07:25,277 --> 00:07:27,902
+requests, and prices it at assumed prices.
+
+111
+00:07:33,342 --> 00:07:38,828
+A table. Catalog, checkout, payments, and
+crossplane system, which is platform
+overhead.
+
+112
+00:07:38,828 --> 00:07:42,008
+Teams, about twelve dollars and five cents
+a month.
+
+113
+00:07:42,008 --> 00:07:45,250
+Platform, about seven dollars and sixty
+seven cents.
+
+114
+00:07:45,250 --> 00:07:48,617
+Thirty nine percent of the total is
+platform overhead.
+
+115
+00:07:48,617 --> 00:07:53,604
+And remember, the prices are assumed, not
+real cloud prices. The method is real.
+
+116
+00:07:53,604 --> 00:07:55,412
+The dollars are illustrative.
+
+117
+00:07:56,612 --> 00:07:58,575
+Team spend and platform overhead.
+
+118
+00:07:58,575 --> 00:08:02,024
+Teams, about twelve dollars a month at the
+assumed prices.
+
+119
+00:08:02,024 --> 00:08:04,284
+The platform, about seven sixty seven.
+
+120
+00:08:04,284 --> 00:08:07,496
+Thirty nine percent of the total is
+platform overhead.
+
+121
+00:08:07,496 --> 00:08:09,221
+Those prices are assumptions.
+
+122
+00:08:10,271 --> 00:08:13,537
+And the report. Four numbers a non
+engineer can read.
+
+123
+00:08:13,537 --> 00:08:15,386
+Adoption, ninety five percent.
+
+124
+00:08:15,386 --> 00:08:19,146
+Satisfaction, a net promoter score of
+minus thirteen, sample.
+
+125
+00:08:19,146 --> 00:08:21,857
+The next thing on the roadmap. And the
+cost.
+
+126
+00:08:22,907 --> 00:08:26,274
+Last step. Put it on one page, and store
+it in the cluster.
+
+127
+00:08:31,474 --> 00:08:32,785
+The platform report.
+
+128
+00:08:32,785 --> 00:08:37,177
+Adoption, ninety five percent of checks
+pass across four workloads.
+
+129
+00:08:37,177 --> 00:08:40,717
+Satisfaction, minus thirteen, labelled as
+sample data.
+
+130
+00:08:40,717 --> 00:08:44,257
+Next on the roadmap, better docs and
+search. And cost.
+
+131
+00:08:49,997 --> 00:08:52,934
+Stored in the cluster, next to the
+architecture record.
+
+132
+00:08:59,151 --> 00:09:03,110
+And I remove the deprecation policy,
+because it was only for the demonstration.
+
+133
+00:09:04,310 --> 00:09:06,197
+One page, stored in the cluster.
+
+134
+00:09:06,197 --> 00:09:08,792
+It sits next to the architecture record
+from
+
+135
+00:09:08,792 --> 00:09:11,741
+Module three, so anyone, or any tool, can
+read it.
+
+136
+00:09:12,791 --> 00:09:14,982
+Honest limits. The survey is sample data.
+
+137
+00:09:14,982 --> 00:09:17,602
+The scores aren't findings about real
+developers.
+
+138
+00:09:17,602 --> 00:09:21,664
+The roadmap numbers are my estimates, and
+the dollar prices are assumptions.
+
+139
+00:09:21,664 --> 00:09:24,604
+Three teams look alike, so there's not
+much to compare.
+
+140
+00:09:24,604 --> 00:09:28,720
+And adoption measures defaults, not
+whether the platform makes people faster.
+
+141
+00:09:29,770 --> 00:09:32,552
+Quiz. What does platform adoption mean in
+this module?
+
+142
+00:09:32,552 --> 00:09:36,364
+Whether the recommended defaults are
+followed by what's running. Answer b.
+
+143
+00:09:37,414 --> 00:09:38,921
+That's Module thirteen.
+
+144
+00:09:38,921 --> 00:09:43,244
+Adoption from the cluster, a survey you
+read from the worst score,
+
+145
+00:09:43,244 --> 00:09:47,108
+a scored roadmap, a two stage deprecation,
+and a cost view.
+
+146
+00:09:47,658 --> 00:09:50,357
+In Module fourteen we look at where an AI
+assistant
+
+147
+00:09:50,357 --> 00:09:53,638
+helps a platform, and where it must not
+decide. See you there.

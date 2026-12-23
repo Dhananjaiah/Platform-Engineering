@@ -1,231 +1,811 @@
 1
-00:00:00,000 --> 00:00:15,093
-Welcome to Module twelve. Security and policy. And the theme is one sentence. Test every answer from the side of the person it's meant to stop. In plain terms, don't just read a security s\1\n
+00:00:00,000 --> 00:00:04,319
+Welcome to Module twelve. Security and
+policy. And the theme is one sentence.
 
 2
-00:00:16,143 --> 00:00:26,685
-Wednesday morning. A customer's security team sends Fastbite ten questions. Can a developer escalate their own\1\n
+00:00:04,319 --> 00:00:07,965
+Test every answer from the side of the
+person it's meant to stop.
 
 3
-00:00:27,235 --> 00:00:33,992
-Marco could answer yes, we have that. But in this module we\1\n
+00:00:07,965 --> 00:00:11,555
+In plain terms, don't just read a security
+setting and trust it.
 
 4
-00:00:35,042 --> 00:00:54,117
-The plan. Attack the platform as a developer, five ways. Find a secret that can be guessed. Fix it. Scan an image for known vulnerabilities, and turn the report into a decision. Write a policy that only approved images may run. And test network \1\n
+00:00:11,555 --> 00:00:14,303
+Log in as the developer and try to get
+around it.
 
 5
-00:00:55,167 --> 00:01:09,656
-Security is layers, and each layer catches something different. Identity and roles. Tenancy. Pod security. Admission policy. Network. Supply chain. No single layer is \1\n
+00:00:15,353 --> 00:00:19,673
+Wednesday morning. A customer's security
+team sends Fastbite ten questions.
 
 6
-00:01:10,706 --> 00:01:18,578
-Check what Module four left behind. The cart database, \1\n
+00:00:19,673 --> 00:00:23,992
+Can a developer escalate their own access?
+Can one team see another's data?
 
 7
-00:01:25,638 --> 00:01:32,267
-The database is ready, and so are the\1\n
+00:00:23,992 --> 00:00:25,605
+Can an unapproved image run?
 
 8
-00:01:36,261 --> 00:01:37,063
-\1\n
+00:00:26,155 --> 00:00:28,066
+Marco could answer yes, we have that.
 
 9
-00:01:38,263 --> 00:01:50,929
-Five things Priya should not be able to do. Read secrets in her own namespace. Look at another team's pods. Make herself an administrator. Run a pri\1\n
+00:00:28,066 --> 00:00:30,494
+But in this module we don't answer from
+memory.
 
 10
-00:01:51,979 --> 00:01:54,115
-\1\n
+00:00:30,494 --> 00:00:32,715
+We answer by trying, as Priya, to break
+it.
 
 11
-00:01:59,715 --> 00:02:22,935
-Five refusals. One, read secrets, forbidden. Two, another team's pods, forbidden. Three, make herself an administrator, cluster role bindings, forbidden. Four, a privileged container, refused by pod security, restricted. And five, the system namesp\1\n
+00:00:33,765 --> 00:00:37,047
+The plan. Attack the platform as a
+developer, five ways.
 
 12
-00:02:24,135 --> 00:02:30,265
-Five refusals, from three layers. That feels g\1\n
+00:00:37,047 --> 00:00:39,509
+Find a secret that can be guessed. Fix it.
 
 13
-00:02:31,315 --> 00:02:38,722
-The weak spot. Priya can't read the database secret. Let me \1\n
+00:00:39,509 --> 00:00:44,022
+Scan an image for known vulnerabilities,
+and turn the report into a decision.
 
 14
-00:02:45,182 --> 00:02:46,692
-\1\n
+00:00:44,022 --> 00:00:46,894
+Write a policy that only approved images
+may run.
 
 15
-00:02:51,972 --> 00:03:06,113
-But she can read her own Database object. That's the thing she's allowed to create. And it has a unique I D. Now remember from Module four. The composition made the password from that u\1\n
+00:00:46,894 --> 00:00:49,590
+And test network isolation inside a
+namespace,
 
 16
-00:03:13,273 --> 00:03:27,994
-Worked out by Priya, and the real secret. Identical. Role based access said no, and it did not matter. The password was derived from public data. This was Module four's own flaw, and I f\1\n
+00:00:49,590 --> 00:00:51,934
+and be honest about what the test shows.
 
 17
-00:03:29,194 --> 00:03:42,128
-That's the weak spot. She can't read the secret. But she can read her own database object and its unique I D, and Module four made the password from th\1\n
+00:00:52,984 --> 00:00:59,522
+Security is layers, and each layer catches
+something different. Identity and roles.
+Tenancy. Pod security.
 
 18
-00:03:43,178 --> 00:03:51,339
-Worked out by Priya, and the real secret, identical. A secret c\1\n
+00:00:59,522 --> 00:01:01,988
+Admission policy. Network. Supply chain.
 
 19
-00:03:52,389 --> 00:04:01,747
-The fix. Random, and kept once chosen. If the database already has a\1\n
+00:01:01,988 --> 00:01:04,640
+No single layer is enough, and each
+layer's
 
 20
-00:04:02,297 --> 00:04:12,200
-And a subtle trap. The database sets its password at first start, so a new random value on e\1\n
+00:01:04,640 --> 00:01:07,416
+job is to catch what the one before it
+can't.
 
 21
-00:04:13,250 --> 00:04:22,573
-I change the composition. A small patch to the template. The old line that derives the passwo\1\n
+00:01:08,466 --> 00:01:10,633
+Check what Module four left behind.
 
 22
-00:04:27,853 --> 00:04:40,009
-That's the difference. The derived password line is gone, and the new logic keeps what exists, or generates a random val\1\n
+00:01:10,633 --> 00:01:13,295
+The cart database, the namespaces and
+their
 
 23
-00:04:47,249 --> 00:04:53,948
-Applied. The composition i\1\n
+00:01:13,295 --> 00:01:16,082
+pod security level, and any network
+policies.
 
 24
-00:04:59,768 --> 00:05:13,317
-And now repeat Priya's computation against the new one. What she works out doesn't match the real password. The existing databases keep their old derived passwords, though. That's a l\1\n
+00:01:23,142 --> 00:01:25,783
+The database is ready, and so are the
+services.
 
 25
-00:05:20,717 --> 00:05:34,927
-Now I wait seventy seconds, long enough for Crossplane to reconcile, to check that the password stays put. It does. It is the same value as before, so a reconcile \1\n
+00:01:25,783 --> 00:01:29,098
+Checkout and payments both enforce
+restricted pod security.
 
 26
-00:05:42,167 --> 00:05:46,765
-\1\n
+00:01:33,092 --> 00:01:33,881
+New folder.
 
 27
-00:05:47,965 --> 00:06:07,412
-Next, the supply chain. Images age. A scanner compares what's inside an image with known vulnerabilities. New ones appear in old software. The golden path base image shows one critical, thirteen high, and two medium findings with a fix. The databas\1\n
+00:01:35,081 --> 00:01:39,609
+Five things Priya should not be able to
+do. Read secrets in her own namespace.
 
 28
-00:06:08,462 --> 00:06:13,849
-Let's scan the golden\1\n
+00:01:39,609 --> 00:01:43,034
+Look at another team's pods. Make herself
+an administrator.
 
 29
-00:06:18,809 --> 00:06:23,104
-\1\n
+00:01:43,034 --> 00:01:46,633
+Run a privileged container. And open a
+shell in a running pod.
 
 30
-00:06:29,324 --> 00:06:39,297
-Now turn the report into a decision. The packages with a critical or high fix. Zlib, bu\1\n
+00:01:47,683 --> 00:01:49,854
+Let's try. All five, as Priya.
 
 31
-00:06:46,457 --> 00:06:52,959
-And a gate. Fail on \1\n
+00:01:55,454 --> 00:01:58,503
+Five refusals. One, read secrets,
+forbidden.
 
 32
-00:06:54,159 --> 00:07:11,876
-A report becomes a decision. Eight packages with a critical or high fix. And a gate, with fail on high, exits with two. But, careful. Too strict and every build fails, so people bypass it. Too loose and it means nothi\1\n
+00:01:58,503 --> 00:02:00,998
+Two, another team's pods, forbidden.
 
 33
-00:07:12,926 --> 00:07:31,571
-Now policy as code. Only approved images, with a pinned version. Rule one, from our registry, or from the nginx repository, or postgres. Rule two, a version tag or digest, never latest. It \1\n
+00:02:00,998 --> 00:02:05,918
+Three, make herself an administrator,
+cluster role bindings, forbidden.
 
 34
-00:07:32,121 --> 00:07:36,057
-\1\n
+00:02:05,918 --> 00:02:10,491
+Four, a privileged container, refused by
+pod security, restricted.
 
 35
-00:07:37,107 --> 00:07:41,078
-\1\n
+00:02:10,491 --> 00:02:15,134
+And five, a shell in a running pod,
+refused. Three layers did that.
 
 36
-00:07:46,038 --> 00:07:46,665
-\1\n
+00:02:15,134 --> 00:02:17,420
+Roles, tenancy, and pod security.
 
 37
-00:07:53,985 --> 00:08:17,576
-Now four images, as Priya. Nginx latest, refused, not from an approved source. An image from some stranger called evil slash miner, refused. The right nginx image but with no version, refused, needs a version tag or digest. And the right image, pinned, accepted. Refused w\1\n
+00:02:18,620 --> 00:02:22,666
+Five refusals, from three layers. That
+feels good, and that's the danger.
 
 38
-00:08:24,976 --> 00:08:29,817
-Then I restart the \1\n
+00:02:22,666 --> 00:02:24,994
+Now let's look for what we haven't tested.
 
 39
-00:08:31,017 --> 00:08:39,504
-Four images, as Priya. Refused, refused, refused, accepted\1\n
+00:02:26,044 --> 00:02:29,729
+The weak spot. Priya can't read the
+database secret. Let me confirm.
 
 40
-00:08:40,554 --> 00:08:51,503
-Now network. Inside a namespace, every pod can reach every pod. Module three's default deny keeps other teams out.\1\n
+00:02:29,729 --> 00:02:33,034
+Can she get secrets? No. And she's refused
+the secret itself.
 
 41
-00:08:52,053 --> 00:08:59,645
-So we write a network policy on cart \1\n
+00:02:39,494 --> 00:02:40,898
+No, and forbidden.
 
 42
-00:09:00,695 --> 00:09:05,548
-I sta\1\n
+00:02:46,178 --> 00:02:50,657
+But she can read her own Database object.
+That's the thing she's allowed to create.
 
 43
-00:09:10,508 --> 00:09:11,449
-\1\n
+00:02:50,657 --> 00:02:53,571
+And it has a unique ID. Now remember from
+Module four.
 
 44
-00:09:18,609 --> 00:09:21,256
-\1\n
+00:02:53,571 --> 00:02:57,673
+The composition made the password from
+that unique ID. Priya can compute it.
 
 45
-00:09:28,336 --> 00:09:32,597
-\1\n
+00:02:57,673 --> 00:02:59,669
+And now compare with the real secret.
 
 46
-00:09:39,757 --> 00:09:45,550
-And test again. Reached. The probe sti\1\n
+00:03:06,829 --> 00:03:09,812
+Worked out by Priya, and the real secret.
+Identical.
 
 47
-00:09:52,567 --> 00:10:03,504
-That's the same lesson as Module three. In this build environment, the network plugin doesn't enforce policy. So I delete the \1\n
+00:03:09,812 --> 00:03:12,622
+Role based access said no, and it did not
+matter.
 
 48
-00:10:04,704 --> 00:10:21,016
-Accepted is not enforced. Before the policy, the probe reached the database. After, it still did. In this environment the network plugin can't enforce it. On a cluster with an enforcing plugin, this test is \1\n
+00:03:12,622 --> 00:03:15,031
+The password was derived from public data.
 
 49
-00:10:22,066 --> 00:10:39,725
-So here's what each layer stopped. Secrets, escalation, shells, roles. Other teams, tenancy. Privileged pods, pod security. Unapproved images, admission policy. The derived password, fixed in t\1\n
+00:03:15,031 --> 00:03:18,473
+This was Module four's own flaw, and I
+flagged it back then.
 
 50
-00:10:40,775 --> 00:10:44,769
-\1\n
+00:03:18,473 --> 00:03:21,284
+A secret computed from public data is not
+secret.
 
 51
-00:10:50,129 --> 00:10:57,721
-Security reaches two of two. The new r\1\n
+00:03:22,484 --> 00:03:25,182
+That's the weak spot. She can't read the
+secret.
 
 52
-00:11:02,790 --> 00:11:04,450
-\1\n
+00:03:25,182 --> 00:03:28,274
+But she can read her own database object
+and its unique
 
 53
-00:11:05,650 --> 00:11:16,331
-The inventory moves again. Security reaches two of two. The new recipe and the image policy stay in\1\n
+00:03:28,274 --> 00:03:31,142
+ID, and Module four made the password from
+that ID.
 
 54
-00:11:17,381 --> 00:11:32,173
-Honest limits. This is not a secret manager. Passwords still live in Kubernetes secrets, with no rotation. Existing databases keep their old derived passwords. The network po\1\n
+00:03:31,142 --> 00:03:34,628
+The recipe is readable by anyone who can
+read the composition.
 
 55
-00:11:33,223 --> 00:11:44,310
-Quiz. Priya can't read the database secret, yet she can work out its password. Why? Because the password w\1\n
+00:03:35,678 --> 00:03:38,783
+Worked out by Priya, and the real secret,
+identical.
 
 56
-00:11:45,360 --> 00:11:53,266
-That's Module twelve. Five attacks, a real weakness found\1\n
+00:03:38,783 --> 00:03:43,561
+A secret computed from public data is not
+secret. Test from the attacker's side.
 
 57
-00:11:53,816 --> 00:12:02,048
-In Module thirteen we run the platform as a product. Users, fee\1\n
+00:03:44,611 --> 00:03:47,031
+The fix. Random, and kept once chosen.
 
 58
-00:12:02,598 --> 00:12:32,482
-Let me recap. We attacked the platform as a developer, five ways, instead of reading settings and hoping. We found a real weakness, a database password that could be worked out from public data, and fixed it with a random one. We turned an image scan into a decision, wrote a policy that only approved images may run, and tested network isolation, and we said honestly what that test could not prove. Security work is mostly this loop. Try\1\n
+00:03:47,031 --> 00:03:50,533
+If the database already has a stored
+password, keep it.
+
+59
+00:03:50,533 --> 00:03:53,272
+If not, make twenty four random
+characters.
+
+60
+00:03:53,822 --> 00:03:54,909
+And a subtle trap.
+
+61
+00:03:54,909 --> 00:03:57,988
+The database sets its password at first
+start, so a
+
+62
+00:03:57,988 --> 00:04:01,189
+new random value on each run would lock
+everyone out.
+
+63
+00:04:01,189 --> 00:04:03,423
+So it's random once, and then stable.
+
+64
+00:04:04,473 --> 00:04:07,494
+I change the composition. A small patch to
+the template.
+
+65
+00:04:07,494 --> 00:04:10,245
+The old line that derives the password,
+and the new
+
+66
+00:04:10,245 --> 00:04:13,158
+lines that keep an existing one, or make a
+random one.
+
+67
+00:04:18,438 --> 00:04:19,816
+That's the difference.
+
+68
+00:04:19,816 --> 00:04:23,073
+The derived password line is gone, and the
+new logic
+
+69
+00:04:23,073 --> 00:04:26,017
+keeps what exists, or generates a random
+value.
+
+70
+00:04:26,017 --> 00:04:30,152
+Apply it, and create a new database, so it
+gets a random password.
+
+71
+00:04:37,392 --> 00:04:44,172
+Applied. The composition is updated, and a
+brand new database, ledger DB, is created
+and ready.
+
+72
+00:04:49,992 --> 00:04:52,894
+And now repeat Priya's computation against
+the new one.
+
+73
+00:04:52,894 --> 00:04:55,584
+What she works out doesn't match the real
+password.
+
+74
+00:04:55,584 --> 00:04:58,961
+The existing databases keep their old
+derived passwords, though.
+
+75
+00:04:58,961 --> 00:05:03,181
+That's a limit I'll list at the end. And
+the database accepts the real password.
+
+76
+00:05:10,581 --> 00:05:13,817
+Now I wait seventy seconds, long enough
+for Crossplane
+
+77
+00:05:13,817 --> 00:05:17,413
+to reconcile, to check that the password
+stays put. It does.
+
+78
+00:05:17,413 --> 00:05:21,368
+It is the same value as before, so a
+reconcile does not change it.
+
+79
+00:05:21,368 --> 00:05:24,304
+And the first database, cart DB, was not
+touched.
+
+80
+00:05:31,544 --> 00:05:36,107
+And I clean up. Ledger DB is deleted, and
+cart DB is still there.
+
+81
+00:05:37,307 --> 00:05:39,429
+Next, the supply chain. Images age.
+
+82
+00:05:39,429 --> 00:05:43,614
+A scanner compares what's inside an image
+with known vulnerabilities.
+
+83
+00:05:43,614 --> 00:05:45,555
+New ones appear in old software.
+
+84
+00:05:45,555 --> 00:05:48,345
+The golden path base image shows one
+critical,
+
+85
+00:05:48,345 --> 00:05:51,377
+thirteen high, and two medium findings
+with a fix.
+
+86
+00:05:51,377 --> 00:05:56,289
+The database image, twenty eight high.
+Only findings that have a fix are counted.
+
+87
+00:05:57,339 --> 00:05:59,398
+Let's scan the golden path base image.
+
+88
+00:05:59,398 --> 00:06:02,215
+I save it to a file, and run a scanner
+called grype.
+
+89
+00:06:08,835 --> 00:06:13,244
+First, get the scanner. It runs as a
+container, so there is nothing to install.
+
+90
+00:06:13,244 --> 00:06:16,649
+I pull the two images, and make a short
+command called grype.
+
+91
+00:06:22,309 --> 00:06:26,268
+One critical, thirteen high, two medium,
+with a fix available.
+
+92
+00:06:32,488 --> 00:06:37,337
+Now turn the report into a decision. The
+packages with a critical or high fix.
+
+93
+00:06:37,337 --> 00:06:38,891
+Zlib, busybox, libcrypto.
+
+94
+00:06:38,891 --> 00:06:43,181
+Eight fixes across six packages, each with
+the version that fixes it.
+
+95
+00:06:50,341 --> 00:06:53,012
+And a gate. Fail on high, exit code two.
+
+96
+00:06:53,012 --> 00:06:56,285
+A gate turns findings into a pipeline that
+stops.
+
+97
+00:06:57,485 --> 00:07:01,970
+A report becomes a decision. Eight
+critical or high fixes, in six packages.
+
+98
+00:07:01,970 --> 00:07:05,557
+And a gate, with fail on high, exits with
+two. But, careful.
+
+99
+00:07:05,557 --> 00:07:08,786
+Too strict and every build fails, so
+people bypass it.
+
+100
+00:07:08,786 --> 00:07:10,640
+Too loose and it means nothing.
+
+101
+00:07:10,640 --> 00:07:14,586
+Choose a threshold you'll actually
+enforce, and tighten over time.
+
+102
+00:07:15,636 --> 00:07:19,970
+Now policy as code. Only approved images,
+with a pinned version.
+
+103
+00:07:19,970 --> 00:07:24,777
+Rule one, from our registry, or from the
+nginx repository, or postgres.
+
+104
+00:07:24,777 --> 00:07:28,027
+Rule two, a version tag or digest, never
+latest.
+
+105
+00:07:28,027 --> 00:07:32,970
+It applies to deployments and pods, in
+every namespace with a team label.
+
+106
+00:07:33,520 --> 00:07:37,224
+A source says who built it. A pinned
+version says which build.
+
+107
+00:07:38,274 --> 00:07:41,943
+I write the policy, a validating admission
+policy, and its binding.
+
+108
+00:07:46,903 --> 00:07:47,506
+Created.
+
+109
+00:07:54,826 --> 00:07:59,879
+Now four images, as Priya. Nginx latest,
+refused, not from an approved source.
+
+110
+00:07:59,879 --> 00:08:03,831
+An image from some stranger called evil
+slash miner, refused.
+
+111
+00:08:03,831 --> 00:08:09,143
+The right nginx image but with no version,
+refused, needs a version tag or digest.
+
+112
+00:08:09,143 --> 00:08:11,605
+And the right image, pinned, accepted.
+
+113
+00:08:11,605 --> 00:08:16,723
+Refused with a reason she can read, and
+the approved, pinned image is accepted.
+
+114
+00:08:24,123 --> 00:08:26,303
+Then I restart the database, to prove the
+
+115
+00:08:26,303 --> 00:08:28,801
+policy doesn't break the platform's own
+images.
+
+116
+00:08:30,001 --> 00:08:35,093
+Four images, as Priya. Refused, refused,
+refused, accepted. With clear reasons.
+
+117
+00:08:35,093 --> 00:08:38,187
+Test it from her side, not from the policy
+file.
+
+118
+00:08:39,237 --> 00:08:42,903
+Now network. Inside a namespace, every pod
+can reach every pod.
+
+119
+00:08:42,903 --> 00:08:45,813
+Module three's default deny is meant to
+keep other
+
+120
+00:08:45,813 --> 00:08:48,433
+teams out, if the network plugin enforces
+it.
+
+121
+00:08:48,433 --> 00:08:52,449
+But a compromised workload in the same
+team could reach the database.
+
+122
+00:08:52,999 --> 00:08:55,898
+So we write a network policy on cart DB.
+
+123
+00:08:55,898 --> 00:09:00,464
+Allow only pods labelled cart API, on port
+five four three two.
+
+124
+00:09:01,514 --> 00:09:05,937
+I start a probe pod, which isn't cart API,
+and try to reach the database.
+
+125
+00:09:10,897 --> 00:09:11,873
+Probe created.
+
+126
+00:09:19,033 --> 00:09:21,668
+Reached. As expected, before any policy.
+
+127
+00:09:28,748 --> 00:09:32,765
+Now apply the policy, allow only cart API
+on five four three two.
+
+128
+00:09:39,925 --> 00:09:42,737
+And test again. Reached. The probe still
+got through.
+
+129
+00:09:42,737 --> 00:09:45,602
+The policy was accepted, and the traffic
+still flowed.
+
+130
+00:09:52,619 --> 00:09:54,707
+That's the same lesson as Module three.
+
+131
+00:09:54,707 --> 00:09:58,402
+In this build environment, the network
+plugin doesn't enforce policy.
+
+132
+00:09:58,402 --> 00:10:00,704
+So I delete the policy, rather than leave
+a
+
+133
+00:10:00,704 --> 00:10:02,952
+rule that looks like protection and isn't.
+
+134
+00:10:04,152 --> 00:10:08,413
+Accepted is not enforced. Before the
+policy, the probe reached the database.
+
+135
+00:10:08,413 --> 00:10:12,729
+After, it still did. In this environment
+the network plugin can't enforce it.
+
+136
+00:10:12,729 --> 00:10:17,046
+On a cluster with an enforcing plugin,
+this test is how you'd prove it works.
+
+137
+00:10:17,046 --> 00:10:19,512
+And a test that can't fail is the real
+risk.
+
+138
+00:10:20,562 --> 00:10:25,154
+So here's what each layer stopped.
+Secrets, escalation, shells, roles.
+
+139
+00:10:25,154 --> 00:10:28,565
+Other teams, tenancy. Privileged pods, pod
+security.
+
+140
+00:10:28,565 --> 00:10:33,747
+Unapproved images, admission policy. The
+derived password, fixed in the recipe.
+
+141
+00:10:33,747 --> 00:10:37,617
+And the network isolation inside the team,
+not proven here.
+
+142
+00:10:38,667 --> 00:10:42,394
+Finally, record the capability, and clean
+up the scan files.
+
+143
+00:10:47,754 --> 00:10:49,501
+Security reaches two of two.
+
+144
+00:10:49,501 --> 00:10:54,430
+The new recipe and the image policy stay
+installed, and later modules use them.
+
+145
+00:10:59,499 --> 00:11:01,031
+And the scan files removed.
+
+146
+00:11:02,231 --> 00:11:05,489
+The inventory moves again. Security
+reaches two of two.
+
+147
+00:11:05,489 --> 00:11:08,510
+The new recipe and the image policy stay
+installed.
+
+148
+00:11:08,510 --> 00:11:12,123
+The next step is for the platform to be
+treated as a product.
+
+149
+00:11:13,173 --> 00:11:15,744
+Honest limits. This is not a secret
+manager.
+
+150
+00:11:15,744 --> 00:11:19,309
+Passwords still live in Kubernetes
+secrets, with no rotation.
+
+151
+00:11:19,309 --> 00:11:22,347
+Existing databases keep their old derived
+passwords.
+
+152
+00:11:22,347 --> 00:11:24,626
+The network policy isn't enforced here.
+
+153
+00:11:24,626 --> 00:11:27,198
+And there are no image signature checks
+yet.
+
+154
+00:11:28,248 --> 00:11:33,115
+Quiz. Priya can't read the database
+secret, yet she can work out its password.
+Why?
+
+155
+00:11:33,115 --> 00:11:36,868
+Because the password was computed from
+information she may read.
+
+156
+00:11:36,868 --> 00:11:39,683
+That's answer b, not a bug in role based
+access.
+
+157
+00:11:40,733 --> 00:11:42,066
+That's Module twelve.
+
+158
+00:11:42,066 --> 00:11:45,555
+Five attacks, a real weakness found and
+fixed, an image
+
+159
+00:11:45,555 --> 00:11:48,663
+policy, and an honest gap on network
+enforcement.
+
+160
+00:11:49,213 --> 00:11:52,378
+In Module thirteen we run the platform as
+a product.
+
+161
+00:11:52,378 --> 00:11:57,247
+Users, feedback, roadmap, and the numbers
+that tell you it works. See you there.
+
+162
+00:11:57,797 --> 00:12:03,795
+Let me recap. We attacked the platform as
+a developer, five ways, instead of reading
+settings and hoping.
+
+163
+00:12:03,795 --> 00:12:07,166
+We found a real weakness, a database
+password that could be
+
+164
+00:12:07,166 --> 00:12:10,593
+worked out from public data, and fixed it
+with a random one.
+
+165
+00:12:10,593 --> 00:12:14,021
+We turned an image scan into a decision,
+wrote a policy that
+
+166
+00:12:14,021 --> 00:12:17,391
+only approved images may run, and tested
+network isolation,
+
+167
+00:12:17,391 --> 00:12:20,361
+and we said honestly what that test could
+not prove.
+
+168
+00:12:20,361 --> 00:12:22,304
+Security work is mostly this loop.
+
+169
+00:12:22,304 --> 00:12:26,474
+Try to break it as the person it's meant
+to stop, then fix what you find.

@@ -1,291 +1,968 @@
 1
 00:00:00,000 --> 00:00:05,817
-Welcome to Mod\1\n
+Welcome to Module four. Today we answer a
+very ordinary request. We need a database.
 
 2
-00:00:06,367 --> 00:00:26,231
-And we're going to build it twice, on the same cluster, two different ways, so you can see the difference. First as infrastructure as code. That means describing infrastructure in files, instead of clicking or typing commands one by one. Then as a pl\1\n
+00:00:06,367 --> 00:00:09,857
+And we're going to build it twice, on the
+same cluster,
 
 3
-00:00:26,781 --> 00:00:40,481
-Why does this matter? In Module one Priya lost days to tickets. A database is a classic ticket. By the end of this module you'll know two ways a platform team turns that t\1\n
+00:00:09,857 --> 00:00:13,030
+two different ways, so you can see the
+difference.
 
 4
-00:00:41,531 --> 00:00:51,446
-Friday morning. Priya, on the checkout team, needs PostgreSQL for the cart service. T\1\n
+00:00:13,030 --> 00:00:15,061
+First as infrastructure as code.
 
 5
-00:00:51,996 --> 00:00:59,600
-Marco will build it twice, and let you see the differe\1\n
+00:00:15,061 --> 00:00:17,981
+That means describing infrastructure in
+files,
 
 6
-00:01:00,650 --> 00:01:22,942
-Here's the plan. Define a database with OpenTofu. Init, plan, apply, destroy. Watch drift go undetected until someone runs the tool. Drift just means reality no longer matches what the files say. Then install Crossplane and publish a Database A P I. Let Priya self serve it, an\1\n
+00:00:17,981 --> 00:00:21,154
+instead of clicking or typing commands one
+by one.
 
 7
-00:01:23,992 --> 00:01:36,867
-First, what does a database really mean? It's not one thing. It's a password, a secret, a deployment with non root settings, limits and a probe, \1\n
+00:00:21,154 --> 00:00:26,231
+Then as a platform API, where a developer
+just asks for a database and gets one.
 
 8
-00:01:37,417 --> 00:01:45,846
-And every one of them must follow the cluster's rules from Module three. Restric\1\n
+00:00:26,781 --> 00:00:30,408
+Why does this matter? In Module one Priya
+lost days to tickets.
 
 9
-00:01:46,896 --> 00:01:53,084
-Way one. Infrastructure as code.\1\n
+00:00:30,408 --> 00:00:32,192
+A database is a classic ticket.
 
 10
-00:01:53,634 --> 00:02:16,645
-A few words you need. OpenTofu is an open source tool in the Terraform family, so if you've used Terraform it will feel familiar. Providers are plug ins that talk to an A P I. Here, kubernetes version three point six, and random three point nine, pinned exactly. State is the tool's memory of wh\1\n
+00:00:32,192 --> 00:00:36,394
+By the end of this module you'll know two
+ways a platform team turns that
 
 11
-00:02:17,695 --> 00:02:21,271
-\1\n
+00:00:36,394 --> 00:00:40,481
+ticket into something a developer can do
+alone, and when to pick which.
 
 12
-00:02:27,491 --> 00:02:36,013
-The architecture lab is there, and data is still marked planned in the i\1\n
+00:00:41,531 --> 00:00:46,875
+Friday morning. Priya, on the checkout
+team, needs PostgreSQL for the cart
+service.
 
 13
-00:02:40,121 --> 00:02:40,876
-\1\n
+00:00:46,875 --> 00:00:51,446
+Today that means a ticket, a wait, and a
+platform engineer's afternoon.
 
 14
-00:02:42,076 --> 00:02:51,584
-Way one needs a tool. I install OpenTofu, pinned to one point thirteen poi\1\n
+00:00:51,996 --> 00:00:57,087
+Marco will build it twice, and let you see
+the difference. First as code he runs.
 
 15
-00:02:58,044 --> 00:03:03,222
-OpenTof\1\n
+00:00:57,087 --> 00:00:59,600
+Then as an API that Priya calls herself.
 
 16
-00:03:04,422 --> 00:03:18,540
-Now describe the database as code. One file, main dot t f. A hundred and seventy seven lines. I'll show it typing but you don't need to read it all. Just se\1\n
+00:01:00,650 --> 00:01:05,699
+Here's the plan. Define a database with
+OpenTofu. Init, plan, apply, destroy.
 
 17
-00:03:23,580 --> 00:03:37,907
-A hundred and seventy seven lines of definition, and a three line inputs file. The name, the namespace, and the size. The safe defaults are in the definition. Non\1\n
+00:01:05,699 --> 00:01:09,239
+Watch drift go undetected until someone
+runs the tool.
 
 18
-00:03:43,407 --> 00:03:52,486
-Init downloaded both providers and wrote a lock file of checksums. Commit th\1\n
+00:01:09,239 --> 00:01:13,304
+Drift just means reality no longer matches
+what the files say.
 
 19
-00:03:53,686 --> 00:04:04,785
-That's the shape. One file, a hundred and seventy seven lines, written once. And three lines of inputs. The definit\1\n
+00:01:13,304 --> 00:01:16,648
+Then install Crossplane and publish a
+Database API.
 
 20
-00:04:05,835 --> 00:04:08,204
-\1\n
+00:01:16,648 --> 00:01:20,188
+Let Priya self serve it, and then break it
+on purpose.
 
 21
-00:04:13,404 --> 00:04:24,108
-Four things to add, none to change, none to destroy. And look at the passwords. They show as sensitive va\1\n
+00:01:20,188 --> 00:01:22,942
+And test the guardrails, schema and quota.
 
 22
-00:04:28,888 --> 00:04:34,403
-Four added. And because I a\1\n
+00:01:23,992 --> 00:01:27,636
+First, what does a database really mean?
+It's not one thing.
 
 23
-00:04:41,551 --> 00:04:51,513
-Does it actually work? The deployment is ready, the service exists, and the database ans\1\n
+00:01:27,636 --> 00:01:31,462
+It's a password, a secret, a deployment
+with non root settings,
 
 24
-00:04:52,713 --> 00:04:59,609
-Plan first, then apply. Fou\1\n
+00:01:31,462 --> 00:01:34,924
+limits and a probe, a service, and then a
+ready database.
 
 25
-00:05:00,159 --> 00:05:15,542
-A saved plan means apply does exactly what was reviewed. But one warning. Passwords show as sensitive value in the plan, yet they sit in plain text in the state file. Protec\1\n
+00:01:34,924 --> 00:01:36,867
+Several objects that must agree.
 
 26
-00:05:16,592 --> 00:05:24,789
-Now drift. What happens when reality changes behind the tool's back? I \1\n
+00:01:37,417 --> 00:01:41,490
+And every one of them must follow the
+cluster's rules from Module three.
 
 27
-00:05:30,557 --> 00:05:34,226
-\1\n
+00:01:41,490 --> 00:01:45,846
+Restricted pod security, quota, labels.
+That's a lot to get right every time.
 
 28
-00:05:39,712 --> 00:05:52,285
-Now ask the tool. Tofu plan with the detailed exit code. It sees one resource to add, and exits with code two, which means changes pe\1\n
+00:01:46,896 --> 00:01:48,857
+Way one. Infrastructure as code.
 
 29
-00:05:56,105 --> 00:05:58,857
-\1\n
+00:01:48,857 --> 00:01:53,084
+You declare the end state in files, and
+the tool works out the steps.
 
 30
-00:06:00,057 --> 00:06:13,374
-That's the drift finding. Someone deleted the service, and the tool did nothing, because it only looks when you run it. Exit code two means changes pending, usa\1\n
+00:01:53,634 --> 00:01:54,991
+A few words you need.
 
 31
-00:06:14,424 --> 00:06:18,232
-\1\n
+00:01:54,991 --> 00:01:58,611
+OpenTofu is an open source tool in the
+Terraform family,
 
 32
-00:06:23,903 --> 00:06:28,628
-Four r\1\n
+00:01:58,611 --> 00:02:01,843
+so if you've used Terraform it will feel
+familiar.
 
 33
-00:06:29,828 --> 00:06:39,848
-So where does infrastructure as code stop being enough? Its strengths are real. Ex\1\n
+00:02:01,843 --> 00:02:04,622
+Providers are plug ins that talk to an
+API.
 
 34
-00:06:40,398 --> 00:06:53,900
-But for self service, the developer needs the tool, state access and credentials. Or files a ticket for a platform engineer. And there's no conti\1\n
+00:02:04,622 --> 00:02:07,273
+Here, kubernetes version three point six,
 
 35
-00:06:54,950 --> 00:07:17,195
-Way two. Crossplane, a control plane for your own A P I. A developer applies a Database. Crossplane reconciles it. Reconciling means a controller keeps comparing what you asked for with what actually exists, and fixes any difference. It's the same loop Kubernetes itself runs all \1\n
+00:02:07,273 --> 00:02:10,117
+and random three point nine, pinned
+exactly.
 
 36
-00:07:17,745 --> 00:07:26,592
-You define new Kubernetes resource kinds, here, Database\1\n
+00:02:10,117 --> 00:02:13,090
+State is the tool's memory of what it
+created.
 
 37
-00:07:27,642 --> 00:07:32,495
-I\1\n
+00:02:13,090 --> 00:02:16,645
+Plan shows the change before it happens.
+Apply does it.
 
 38
-00:07:40,635 --> 00:07:48,181
-Installed. The Crossplane pods are running in their own namespace\1\n
+00:02:17,695 --> 00:02:21,271
+Let's start. I check where we are, and
+make a folder for this module.
 
 39
-00:07:49,381 --> 00:07:57,984
-Crossplane version two builds databases with functions. A function ren\1\n
+00:02:27,491 --> 00:02:32,386
+The architecture lab is there, and data is
+still marked planned in the inventory.
 
 40
-00:08:03,344 --> 00:08:10,554
-Both functions installed and healthy. Go templ\1\n
+00:02:32,386 --> 00:02:36,013
+Four of fourteen capabilities built.
+That's about to change.
 
 41
-00:08:16,134 --> 00:08:30,101
-And now, least privilege applies to the platform too. Crossplane may only create what we let it. So I give it a cluster role, labelled to aggregate into Crossplane's permi\1\n
+00:02:40,121 --> 00:02:40,876
+New folder.
 
 42
-00:08:31,301 --> 00:08:42,295
-That's functions and only the permissions they need. Compositions in version two are pipelines of functions. And Crossplane can only \1\n
+00:02:42,076 --> 00:02:47,661
+Way one needs a tool. I install OpenTofu,
+pinned to one point thirteen point eleven.
 
 43
-00:08:43,345 --> 00:08:53,400
-Now define the platform A P I. Two files. The X R D, which is the schema developers\1\n
+00:02:47,661 --> 00:02:51,584
+It's one binary, downloaded, unzipped, and
+put on the path.
 
 44
-00:08:58,440 --> 00:09:03,455
-Thirty six lines \1\n
+00:02:58,044 --> 00:03:03,222
+OpenTofu one point thirteen point eleven.
+That's it. No installer, no daemon.
 
 45
-00:09:10,855 --> 00:09:16,556
-The resource definition is established, and there's a new kind. Database\1\n
+00:03:04,422 --> 00:03:08,094
+Now describe the database as code. One
+file, main dot t f.
 
 46
-00:09:21,336 --> 00:09:26,665
-And kubec\1\n
+00:03:08,094 --> 00:03:10,247
+A hundred and seventy seven lines.
 
 47
-00:09:27,865 --> 00:09:43,538
-The X R D, short for composite resource definition, is the schema developers see. Kind Database, namespaced, with size as an enum, small or medium. That enum \1\n
+00:03:10,247 --> 00:03:14,932
+I'll show it typing but you don't need to
+read it all. Just see the shape.
 
 48
-00:09:44,088 --> 00:09:53,515
-Namespaced scope, new in version two, means a team's databases live \1\n
+00:03:14,932 --> 00:03:18,540
+A random password, a secret, a deployment,
+and a service.
 
 49
-00:09:54,565 --> 00:10:04,167
-And the composition is what a database contains. Render with go templating, then auto\1\n
+00:03:23,580 --> 00:03:28,439
+A hundred and seventy seven lines of
+definition, and a three line inputs file.
 
 50
-00:10:04,717 --> 00:10:21,075
-The password is derived from the resource's unique I D, so it's stable across reconciles. I want to flag that for later. Derived passwords are convenient, but we'll see in Module twelve why that's a wea\1\n
+00:03:28,439 --> 00:03:33,360
+The name, the namespace, and the size. The
+safe defaults are in the definition.
 
 51
-00:10:22,125 --> 00:10:29,347
-Self service. First, I extend the dev\1\n
+00:03:33,360 --> 00:03:37,907
+Non root, dropped capabilities, limits, a
+readiness probe. Now tofu init.
 
 52
-00:10:34,467 --> 00:10:50,349
-Priya can create databases in checkout, yes. In payments, no. And she can still create deployments in checkout. Role based access from Module three is still in charge. No\1\n
+00:03:43,407 --> 00:03:47,539
+Init downloaded both providers and wrote a
+lock file of checksums.
 
 53
-00:10:57,749 --> 00:11:03,310
-Created, an\1\n
+00:03:47,539 --> 00:03:52,486
+Commit that lock file. It's how everyone
+gets the exact same provider versions.
 
 54
-00:11:11,110 --> 00:11:22,151
-And what did that seven lines produce? A deployment, a service, a secret, all labelled, and a Po\1\n
+00:03:53,686 --> 00:03:58,295
+That's the shape. One file, a hundred and
+seventy seven lines, written once.
 
 55
-00:11:23,351 --> 00:11:34,903
-That's Priya self serving. Seven lines of YAML. She can create databases in checkout, not in payments. And i\1\n
+00:03:58,295 --> 00:03:59,872
+And three lines of inputs.
 
 56
-00:11:35,953 --> 00:11:42,107
-Now the contrast with way on\1\n
+00:03:59,872 --> 00:04:04,785
+The definition holds the safe defaults, so
+the person using it can't forget them.
 
 57
-00:11:48,727 --> 00:11:55,855
-Recreated after zero seconds. Nobody ran anything. C\1\n
+00:04:05,835 --> 00:04:08,204
+Now plan, and save the plan to a file.
 
 58
-00:11:57,055 --> 00:12:08,572
-That's the contrast. With OpenTofu, the service was deleted, and twenty seconds later, not found. W\1\n
+00:04:13,404 --> 00:04:18,292
+Four things to add, none to change, none
+to destroy. And look at the passwords.
 
 59
-00:12:09,122 --> 00:12:18,364
-Continuous reconciliation repairs drift by itself. But there's a price. It also repairs\1\n
+00:04:18,292 --> 00:04:22,004
+They show as sensitive value in the plan.
+Hold that thought.
 
 60
-00:12:19,414 --> 00:12:23,768
-\1\n
+00:04:22,004 --> 00:04:24,108
+Now apply exactly that saved plan.
 
 61
-00:12:30,148 --> 00:12:40,701
-Rejected at the schema. Unsupported value huge, supported values small, medium. That's l\1\n
+00:04:28,888 --> 00:04:34,403
+Four added. And because I applied the
+saved plan, it did exactly what was
+reviewed, nothing more.
 
 62
-00:12:46,601 --> 00:12:59,117
-It's accepted, but never becomes ready. The condition times out. And the event names the exact limit. Exceeded quota, checkout quota. A val\1\n
+00:04:41,551 --> 00:04:42,956
+Does it actually work?
 
 63
-00:13:04,551 --> 00:13:10,124
-Priya deletes i\1\n
+00:04:42,956 --> 00:04:47,426
+The deployment is ready, the service
+exists, and the database answers.
 
 64
-00:13:11,324 --> 00:13:22,527
-Two layers stop a bad request. Layer one is the schema. Layer two is the quota. A valid size can still not fit, and t\1\n
+00:04:47,426 --> 00:04:51,513
+PostgreSQL eighteen point seven. A real
+database, from one file.
 
 65
-00:13:23,577 --> 00:13:26,967
-\1\n
+00:04:52,713 --> 00:04:57,310
+Plan first, then apply. Four to add. Apply
+complete, four added.
 
 66
-00:13:32,327 --> 00:13:37,273
-The resource p\1\n
+00:04:57,310 --> 00:04:59,609
+And a real PostgreSQL answering.
 
 67
-00:13:43,173 --> 00:14:03,944
-And the comparison. Developer written lines, three, plus must ask a platform engineer, against seven, self service. Platform written, a hundred and seventy seven, against a hundred and fifty two. Repairs drift, no against yes. And re\1\n
+00:05:00,159 --> 00:05:04,838
+A saved plan means apply does exactly what
+was reviewed. But one warning.
 
 68
-00:14:05,144 --> 00:14:28,247
-The decision. Neither way wins on everything. OpenTofu has an excellent plan, and it's familiar. Crossplane gives self service and continuous repair, but no built in plan. For an internal platform where developers must ask for databases themselves, Crossplane fits. For cloud infrastructure\1\n
+00:05:04,838 --> 00:05:07,786
+Passwords show as sensitive value in the
+plan,
 
 69
-00:14:29,297 --> 00:14:37,250
-Quiz. Someone deletes a resource managed by Ope\1\n
+00:05:07,786 --> 00:05:11,889
+yet they sit in plain text in the state
+file. Protect the state.
 
 70
-00:14:37,800 --> 00:14:44,998
-A medium Database is accepted but never\1\n
+00:05:11,889 --> 00:05:15,542
+Real teams use a shared, locked, backed up
+state backend.
 
 71
-00:14:46,048 --> 00:14:52,562
-That's Module four. The same databa\1\n
+00:05:16,592 --> 00:05:20,573
+Now drift. What happens when reality
+changes behind the tool's back?
 
 72
-00:14:53,112 --> 00:14:57,233
-\1\n
+00:05:20,573 --> 00:05:24,789
+I delete the database's service by hand,
+wait twenty seconds, and check.
 
 73
-00:14:57,783 --> 00:15:32,183
-Let's recap. We described a database as code with OpenTofu, and saw its strength, a very good plan before anything changes, and its weakness, that nobody repairs drift until someone runs it, and that every developer would need the tool. Then we published a Database A P I with Crossplane, where Priya asked in seven lines and got a database in seven seconds, repaired continuously, with guardrails at the schema and the quota. The lesson isn't a tool. It's that a platform team can offer a capabil\1\n
+00:05:30,557 --> 00:05:34,226
+Gone. Twenty seconds later, still not
+found. Nothing repaired it.
+
+74
+00:05:39,712 --> 00:05:43,232
+Now ask the tool. Tofu plan with the
+detailed exit code.
+
+75
+00:05:43,232 --> 00:05:45,936
+It sees one resource to add, and exits
+with
+
+76
+00:05:45,936 --> 00:05:48,325
+code two, which means changes pending.
+
+77
+00:05:48,325 --> 00:05:52,285
+That exit code is something you could use
+in a scheduled check.
+
+78
+00:05:56,105 --> 00:05:58,857
+And repair is one apply. If someone
+notices.
+
+79
+00:06:00,057 --> 00:06:01,530
+That's the drift finding.
+
+80
+00:06:01,530 --> 00:06:04,182
+Someone deleted the service, and the tool
+did
+
+81
+00:06:04,182 --> 00:06:06,951
+nothing, because it only looks when you
+run it.
+
+82
+00:06:06,951 --> 00:06:10,781
+Exit code two means changes pending,
+usable in a scheduled check.
+
+83
+00:06:10,781 --> 00:06:13,374
+And repair is one apply, if someone
+notices.
+
+84
+00:06:14,424 --> 00:06:18,232
+Let's clean up. I list the state, destroy,
+and check what's left.
+
+85
+00:06:23,903 --> 00:06:28,628
+Four resources in the state, destroyed,
+and nothing left in checkout. Clean.
+
+86
+00:06:29,828 --> 00:06:35,070
+So where does infrastructure as code stop
+being enough? Its strengths are real.
+
+87
+00:06:35,070 --> 00:06:39,848
+Excellent plan review, a huge provider
+ecosystem, familiar to ops teams.
+
+88
+00:06:40,398 --> 00:06:45,533
+But for self service, the developer needs
+the tool, state access and credentials.
+
+89
+00:06:45,533 --> 00:06:50,350
+Or files a ticket for a platform engineer.
+And there's no continuous repair.
+
+90
+00:06:50,350 --> 00:06:53,900
+Marco's question was, can Priya just ask
+for a database?
+
+91
+00:06:54,950 --> 00:06:58,452
+Way two. Crossplane, a control plane for
+your own API.
+
+92
+00:06:58,452 --> 00:07:02,149
+A developer applies a Database. Crossplane
+reconciles it.
+
+93
+00:07:02,149 --> 00:07:06,105
+Reconciling means a controller keeps
+comparing what you asked
+
+94
+00:07:06,105 --> 00:07:09,737
+for with what actually exists, and fixes
+any difference.
+
+95
+00:07:09,737 --> 00:07:15,184
+It's the same loop Kubernetes itself runs
+all day. A composition builds the objects.
+
+96
+00:07:15,184 --> 00:07:17,195
+And it's ready, and kept ready.
+
+97
+00:07:17,745 --> 00:07:21,779
+You define new Kubernetes resource kinds,
+here, Database.
+
+98
+00:07:21,779 --> 00:07:26,592
+They work with kubectl, role based access
+and GitOps like any other.
+
+99
+00:07:27,642 --> 00:07:32,495
+Install Crossplane with Helm four, pinned
+to two point five point zero.
+
+100
+00:07:40,635 --> 00:07:44,352
+Installed. The Crossplane pods are running
+in their own namespace.
+
+101
+00:07:44,352 --> 00:07:48,181
+Roughly twenty lines of output, mostly
+Helm telling us about itself.
+
+102
+00:07:49,381 --> 00:07:52,810
+Crossplane version two builds databases
+with functions.
+
+103
+00:07:52,810 --> 00:07:56,550
+A function renders the objects, and
+another marks readiness.
+
+104
+00:07:56,550 --> 00:07:57,984
+I install both, pinned.
+
+105
+00:08:03,344 --> 00:08:05,664
+Both functions installed and healthy.
+
+106
+00:08:05,664 --> 00:08:10,554
+Go templating zero point nine point two,
+auto ready zero point six point zero.
+
+107
+00:08:16,134 --> 00:08:19,244
+And now, least privilege applies to the
+platform too.
+
+108
+00:08:19,244 --> 00:08:21,709
+Crossplane may only create what we let it.
+
+109
+00:08:21,709 --> 00:08:25,699
+So I give it a cluster role, labelled to
+aggregate into Crossplane's
+
+110
+00:08:25,699 --> 00:08:30,101
+permissions, that adds deployments,
+services and secrets, and nothing else.
+
+111
+00:08:31,301 --> 00:08:34,159
+That's functions and only the permissions
+they need.
+
+112
+00:08:34,159 --> 00:08:37,183
+Compositions in version two are pipelines
+of functions.
+
+113
+00:08:37,183 --> 00:08:39,712
+And Crossplane can only create what you
+allow.
+
+114
+00:08:39,712 --> 00:08:42,295
+Least privilege applies to the platform
+itself.
+
+115
+00:08:43,345 --> 00:08:46,013
+Now define the platform API. Two files.
+
+116
+00:08:46,013 --> 00:08:49,569
+The XRD, which is the schema developers
+see, and the
+
+117
+00:08:49,569 --> 00:08:53,400
+composition, which is what a Database
+actually contains.
+
+118
+00:08:58,440 --> 00:09:03,455
+Thirty six lines for the schema, a hundred
+and sixteen for the composition. Apply
+them.
+
+119
+00:09:10,855 --> 00:09:13,420
+The resource definition is established,
+and there's a new kind.
+
+120
+00:09:13,420 --> 00:09:16,556
+Database, in platform dot fastbite dot IO,
+version one alpha one, namespaced.
+
+121
+00:09:21,336 --> 00:09:26,665
+And kubectl explain documents it for free.
+Spec, size, with the allowed values.
+
+122
+00:09:27,865 --> 00:09:33,417
+The XRD, short for composite resource
+definition, is the schema developers see.
+
+123
+00:09:33,417 --> 00:09:37,986
+Kind Database, namespaced, with size as an
+enum, small or medium.
+
+124
+00:09:37,986 --> 00:09:40,305
+That enum is guardrail layer one.
+
+125
+00:09:40,305 --> 00:09:43,538
+An invalid size never reaches the
+composition.
+
+126
+00:09:44,088 --> 00:09:48,905
+Namespaced scope, new in version two,
+means a team's databases live in
+
+127
+00:09:48,905 --> 00:09:53,515
+the team's namespace, under the team's
+quota and role based access.
+
+128
+00:09:54,565 --> 00:09:57,578
+And the composition is what a database
+contains.
+
+129
+00:09:57,578 --> 00:10:00,276
+Render with go templating, then auto
+ready.
+
+130
+00:10:00,276 --> 00:10:04,167
+A hundred and sixteen lines, the same four
+objects as way one.
+
+131
+00:10:04,717 --> 00:10:07,351
+The password is derived from the
+resource's
+
+132
+00:10:07,351 --> 00:10:11,946
+unique ID, so it's stable across
+reconciles. I want to flag that for later.
+
+133
+00:10:11,946 --> 00:10:14,581
+Derived passwords are convenient, but
+we'll
+
+134
+00:10:14,581 --> 00:10:17,215
+see in Module twelve why that's a
+weakness.
+
+135
+00:10:17,215 --> 00:10:21,075
+Readiness is computed from the
+deployment's available replicas.
+
+136
+00:10:22,125 --> 00:10:29,347
+Self service. First, I extend the
+developer role so developers can create
+databases in their own namespace.
+
+137
+00:10:34,467 --> 00:10:38,555
+Priya can create databases in checkout,
+yes. In payments, no.
+
+138
+00:10:38,555 --> 00:10:41,838
+And she can still create deployments in
+checkout.
+
+139
+00:10:41,838 --> 00:10:45,524
+Role based access from Module three is
+still in charge.
+
+140
+00:10:45,524 --> 00:10:50,349
+Now Priya asks for a database. Seven
+lines. Name, namespace, size small.
+
+141
+00:10:57,749 --> 00:11:03,310
+Created, and ready after seven seconds.
+Synced true, ready true, responsive true.
+
+142
+00:11:11,110 --> 00:11:13,669
+And what did that seven lines produce?
+
+143
+00:11:13,669 --> 00:11:18,987
+A deployment, a service, a secret, all
+labelled, and a PostgreSQL that answers.
+
+144
+00:11:18,987 --> 00:11:22,151
+Current user app, version eighteen point
+seven.
+
+145
+00:11:23,351 --> 00:11:26,436
+That's Priya self serving. Seven lines of
+YAML.
+
+146
+00:11:26,436 --> 00:11:29,981
+She can create databases in checkout, not
+in payments.
+
+147
+00:11:29,981 --> 00:11:34,903
+And in seven seconds it's ready. No
+ticket, no tool install, no state file.
+
+148
+00:11:35,953 --> 00:11:37,876
+Now the contrast with way one.
+
+149
+00:11:37,876 --> 00:11:42,107
+I delete cart DB's service, and time how
+long until it comes back.
+
+150
+00:11:48,727 --> 00:11:51,672
+Recreated after zero seconds. Nobody ran
+anything.
+
+151
+00:11:51,672 --> 00:11:55,855
+Crossplane saw the difference and fixed it
+before I could even measure.
+
+152
+00:11:57,055 --> 00:11:58,434
+That's the contrast.
+
+153
+00:11:58,434 --> 00:12:03,676
+With OpenTofu, the service was deleted,
+and twenty seconds later, not found.
+
+154
+00:12:03,676 --> 00:12:08,572
+With Crossplane, recreated after zero
+seconds, and nobody ran anything.
+
+155
+00:12:09,122 --> 00:12:13,356
+Continuous reconciliation repairs drift by
+itself. But there's a price.
+
+156
+00:12:13,356 --> 00:12:15,919
+It also repairs changes you wanted to
+keep.
+
+157
+00:12:15,919 --> 00:12:18,364
+So change the Database, not the children.
+
+158
+00:12:19,414 --> 00:12:23,768
+Now the guardrails on the new API. First,
+an invalid size. Huge.
+
+159
+00:12:30,148 --> 00:12:35,458
+Rejected at the schema. Unsupported value
+huge, supported values small, medium.
+
+160
+00:12:35,458 --> 00:12:40,701
+That's layer one. Layer two. A valid size
+that doesn't fit. A medium database.
+
+161
+00:12:46,601 --> 00:12:50,471
+It's accepted, but never becomes ready.
+The condition times out.
+
+162
+00:12:50,471 --> 00:12:54,582
+And the event names the exact limit.
+Exceeded quota, checkout quota.
+
+163
+00:12:54,582 --> 00:12:59,117
+A valid size can still not fit, and the
+Module three quota stopped the pod.
+
+164
+00:13:04,551 --> 00:13:07,647
+Priya deletes it, and nothing else is
+harmed.
+
+165
+00:13:07,647 --> 00:13:10,124
+Cart API and cart DB are still fine.
+
+166
+00:13:11,324 --> 00:13:16,108
+Two layers stop a bad request. Layer one
+is the schema. Layer two is the quota.
+
+167
+00:13:16,108 --> 00:13:19,378
+A valid size can still not fit, and the
+database stays
+
+168
+00:13:19,378 --> 00:13:22,527
+not ready, with an event that names the
+exact limit.
+
+169
+00:13:23,577 --> 00:13:26,967
+Finally, record what we built, and compare
+the two ways.
+
+170
+00:13:32,327 --> 00:13:37,273
+The resource plane goes to three of four.
+And a config map records the data service.
+
+171
+00:13:43,173 --> 00:13:44,498
+And the comparison.
+
+172
+00:13:44,498 --> 00:13:47,773
+Developer written lines, three, plus must
+ask a
+
+173
+00:13:47,773 --> 00:13:51,049
+platform engineer, against seven, self
+service.
+
+174
+00:13:51,049 --> 00:13:56,555
+Platform written, a hundred and seventy
+seven, against a hundred and fifty two.
+
+175
+00:13:56,555 --> 00:13:58,646
+Repairs drift, no against yes.
+
+176
+00:13:58,646 --> 00:14:03,944
+And reviewed change preview, yes for
+OpenTofu, none built in for Crossplane.
+
+177
+00:14:05,144 --> 00:14:08,080
+The decision. Neither way wins on
+everything.
+
+178
+00:14:08,080 --> 00:14:11,344
+OpenTofu has an excellent plan, and it's
+familiar.
+
+179
+00:14:11,344 --> 00:14:16,173
+Crossplane gives self service and
+continuous repair, but no built in plan.
+
+180
+00:14:16,173 --> 00:14:19,176
+For an internal platform where developers
+must
+
+181
+00:14:19,176 --> 00:14:22,178
+ask for databases themselves, Crossplane
+fits.
+
+182
+00:14:22,178 --> 00:14:26,942
+For cloud infrastructure that a platform
+team reviews, OpenTofu is great.
+
+183
+00:14:26,942 --> 00:14:28,247
+Many teams use both.
+
+184
+00:14:29,297 --> 00:14:34,576
+Quiz. Someone deletes a resource managed
+by OpenTofu. When does it come back?
+
+185
+00:14:34,576 --> 00:14:37,250
+After the next plan or apply. Answer b.
+
+186
+00:14:37,800 --> 00:14:41,733
+A medium Database is accepted but never
+becomes ready. Why?
+
+187
+00:14:41,733 --> 00:14:44,998
+The team quota has no room for its pod.
+Answer b.
+
+188
+00:14:46,048 --> 00:14:50,244
+That's Module four. The same database, two
+ways, with real numbers.
+
+189
+00:14:50,244 --> 00:14:52,562
+And the data capability is now built.
+
+190
+00:14:53,112 --> 00:14:57,233
+In Module five we build the portal, where
+Priya can find all of this.
+
+191
+00:14:57,783 --> 00:14:58,526
+Let's recap.
+
+192
+00:14:58,526 --> 00:15:03,166
+We described a database as code with
+OpenTofu, and saw its strength, a very
+
+193
+00:15:03,166 --> 00:15:07,621
+good plan before anything changes, and its
+weakness, that nobody repairs
+
+194
+00:15:07,621 --> 00:15:12,199
+drift until someone runs it, and that
+every developer would need the tool.
+
+195
+00:15:12,199 --> 00:15:15,973
+Then we published a Database API with
+Crossplane, where Priya
+
+196
+00:15:15,973 --> 00:15:20,057
+asked in seven lines and got a database in
+seven seconds, repaired
+
+197
+00:15:20,057 --> 00:15:23,645
+continuously, with guardrails at the
+schema and the quota.
+
+198
+00:15:23,645 --> 00:15:25,130
+The lesson isn't a tool.
+
+199
+00:15:25,130 --> 00:15:28,904
+It's that a platform team can offer a
+capability as something
+
+200
+00:15:28,904 --> 00:15:32,183
+developers request, instead of a ticket
+they wait on.
